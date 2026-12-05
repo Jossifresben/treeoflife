@@ -1,0 +1,56 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import letters from '../data/letters.json';
+import sefirot from '../data/sefirot.json';
+
+export type SefirahId = 'keter' | 'hokhmah' | 'binah' | 'daat' | 'hesed' | 'gevurah' | 'tiferet' | 'netzah' | 'hod' | 'yesod' | 'malkhut';
+export type LetterId = 'aleph' | 'bet' | 'gimel' | 'dalet' | 'he' | 'vav' | 'zayin' | 'het' | 'tet' | 'yod' | 'kaf' | 'lamed' | 'mem' | 'nun' | 'samekh' | 'ayin' | 'pe' | 'tsadi' | 'qof' | 'resh' | 'shin' | 'tav';
+export type LayoutId = 'ari' | 'kircher';
+
+export type Layout = {
+  id: LayoutId;
+  source: { work: string; locus?: string };
+  /** Normalised [x, y] fractions of the 600 × 800 grid. */
+  nodes: Record<SefirahId, [x: number, y: number]>;
+  paths: Array<{ letter: LetterId; from: SefirahId; to: SefirahId; attribution: string; tarot?: string }>;
+};
+
+const ELEMENTS = ['air', 'water', 'fire'];
+const PLANETS = ['mercury', 'moon', 'venus', 'jupiter', 'mars', 'sun', 'saturn'];
+const SIGNS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
+const KIND = { mother: ELEMENTS, double: PLANETS, simple: SIGNS } as const;
+const KIND_NAME = { mother: 'an element', double: 'a planet', simple: 'a sign' } as const;
+
+const classOf = new Map(letters.map((l) => [l.id, l.class as keyof typeof KIND]));
+const SEFIRAH_IDS = sefirot.map((s) => s.id);
+
+export function loadLayout(id: LayoutId): Layout | null {
+  const file = join(process.env.TOL_LAYOUTS_DIR ?? 'src/data/layouts', `${id}.json`);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Layout) : null;
+}
+
+export function validateLayout(l: Layout): string[] {
+  const errors: string[] = [];
+  if (!l.source?.work?.trim()) errors.push('source.work is empty');
+  for (const id of SEFIRAH_IDS) {
+    const c = l.nodes?.[id as SefirahId];
+    if (!Array.isArray(c) || c.length !== 2 || !c.every(Number.isFinite)) errors.push(`node ${id} has no coordinates`);
+  }
+  if (l.paths.length !== 22) errors.push(`expected 22 paths, found ${l.paths.length}`);
+  const seenLetters = new Set<string>();
+  const seenPairs = new Set<string>();
+  for (const p of l.paths) {
+    if (seenLetters.has(p.letter)) errors.push(`letter ${p.letter} appears twice`);
+    seenLetters.add(p.letter);
+    for (const end of [p.from, p.to])
+      if (end === 'daat' || !SEFIRAH_IDS.includes(end)) errors.push(`${p.letter}: endpoint ${end} is not a valid path endpoint`);
+    const pair = [p.from, p.to].sort().join('–');
+    if (seenPairs.has(pair)) errors.push(`${p.letter}: endpoint pair ${pair} is repeated`);
+    seenPairs.add(pair);
+    const cls = classOf.get(p.letter);
+    if (!cls) errors.push(`unknown letter ${p.letter}`);
+    else if (!KIND[cls].includes(p.attribution)) errors.push(`${p.letter} is a ${cls} letter and needs ${KIND_NAME[cls]}, not "${p.attribution}"`);
+  }
+  for (const { id } of letters) if (!seenLetters.has(id)) errors.push(`letter ${id} is missing`);
+  return errors;
+}

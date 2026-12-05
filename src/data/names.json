@@ -1,6 +1,332 @@
 {
-  "hesed": { "es": { "name": "Jésed", "slug": "jesed" }, "en": { "name": "Chesed", "slug": "chesed" } },
-  "gevurah": { "es": { "name": "Guevurá", "slug": "guevura" }, "en": { "name": "Gevurah", "slug": "gevurah" } },
-  "tiferet": { "es": { "name": "Tiféret", "slug": "tiferet" }, "en": { "name": "Tiferet", "slug": "tiferet" } },
-  "aleph": { "es": { "name": "Álef", "slug": "alef" }, "en": { "name": "Aleph", "slug": "aleph" } }
+  "keter": {
+    "es": {
+      "name": "Kéter",
+      "slug": "keter"
+    },
+    "en": {
+      "name": "Keter",
+      "slug": "keter"
+    }
+  },
+  "hokhmah": {
+    "es": {
+      "name": "Jojmá",
+      "slug": "jojma"
+    },
+    "en": {
+      "name": "Chokhmah",
+      "slug": "chokhmah"
+    }
+  },
+  "binah": {
+    "es": {
+      "name": "Biná",
+      "slug": "bina"
+    },
+    "en": {
+      "name": "Binah",
+      "slug": "binah"
+    }
+  },
+  "daat": {
+    "es": {
+      "name": "Dáat",
+      "slug": "daat"
+    },
+    "en": {
+      "name": "Da'at",
+      "slug": "daat"
+    }
+  },
+  "hesed": {
+    "es": {
+      "name": "Jésed",
+      "slug": "jesed"
+    },
+    "en": {
+      "name": "Chesed",
+      "slug": "chesed"
+    }
+  },
+  "gevurah": {
+    "es": {
+      "name": "Guevurá",
+      "slug": "guevura"
+    },
+    "en": {
+      "name": "Gevurah",
+      "slug": "gevurah"
+    }
+  },
+  "tiferet": {
+    "es": {
+      "name": "Tiféret",
+      "slug": "tiferet"
+    },
+    "en": {
+      "name": "Tiferet",
+      "slug": "tiferet"
+    }
+  },
+  "netzah": {
+    "es": {
+      "name": "Nétsaj",
+      "slug": "netsaj"
+    },
+    "en": {
+      "name": "Netzach",
+      "slug": "netzach"
+    }
+  },
+  "hod": {
+    "es": {
+      "name": "Hod",
+      "slug": "hod"
+    },
+    "en": {
+      "name": "Hod",
+      "slug": "hod"
+    }
+  },
+  "yesod": {
+    "es": {
+      "name": "Yesod",
+      "slug": "yesod"
+    },
+    "en": {
+      "name": "Yesod",
+      "slug": "yesod"
+    }
+  },
+  "malkhut": {
+    "es": {
+      "name": "Maljut",
+      "slug": "maljut"
+    },
+    "en": {
+      "name": "Malkhut",
+      "slug": "malkhut"
+    }
+  },
+  "aleph": {
+    "es": {
+      "name": "Álef",
+      "slug": "alef"
+    },
+    "en": {
+      "name": "Aleph",
+      "slug": "aleph"
+    }
+  },
+  "bet": {
+    "es": {
+      "name": "Bet",
+      "slug": "bet"
+    },
+    "en": {
+      "name": "Bet",
+      "slug": "bet"
+    }
+  },
+  "gimel": {
+    "es": {
+      "name": "Guímel",
+      "slug": "guimel"
+    },
+    "en": {
+      "name": "Gimel",
+      "slug": "gimel"
+    }
+  },
+  "dalet": {
+    "es": {
+      "name": "Dálet",
+      "slug": "dalet"
+    },
+    "en": {
+      "name": "Dalet",
+      "slug": "dalet"
+    }
+  },
+  "he": {
+    "es": {
+      "name": "He",
+      "slug": "he"
+    },
+    "en": {
+      "name": "He",
+      "slug": "he"
+    }
+  },
+  "vav": {
+    "es": {
+      "name": "Vav",
+      "slug": "vav"
+    },
+    "en": {
+      "name": "Vav",
+      "slug": "vav"
+    }
+  },
+  "zayin": {
+    "es": {
+      "name": "Zain",
+      "slug": "zain"
+    },
+    "en": {
+      "name": "Zayin",
+      "slug": "zayin"
+    }
+  },
+  "het": {
+    "es": {
+      "name": "Jet",
+      "slug": "jet"
+    },
+    "en": {
+      "name": "Chet",
+      "slug": "chet"
+    }
+  },
+  "tet": {
+    "es": {
+      "name": "Tet",
+      "slug": "tet"
+    },
+    "en": {
+      "name": "Tet",
+      "slug": "tet"
+    }
+  },
+  "yod": {
+    "es": {
+      "name": "Yod",
+      "slug": "yod"
+    },
+    "en": {
+      "name": "Yod",
+      "slug": "yod"
+    }
+  },
+  "kaf": {
+    "es": {
+      "name": "Kaf",
+      "slug": "kaf"
+    },
+    "en": {
+      "name": "Kaf",
+      "slug": "kaf"
+    }
+  },
+  "lamed": {
+    "es": {
+      "name": "Lámed",
+      "slug": "lamed"
+    },
+    "en": {
+      "name": "Lamed",
+      "slug": "lamed"
+    }
+  },
+  "mem": {
+    "es": {
+      "name": "Mem",
+      "slug": "mem"
+    },
+    "en": {
+      "name": "Mem",
+      "slug": "mem"
+    }
+  },
+  "nun": {
+    "es": {
+      "name": "Nun",
+      "slug": "nun"
+    },
+    "en": {
+      "name": "Nun",
+      "slug": "nun"
+    }
+  },
+  "samekh": {
+    "es": {
+      "name": "Sámej",
+      "slug": "samej"
+    },
+    "en": {
+      "name": "Samekh",
+      "slug": "samekh"
+    }
+  },
+  "ayin": {
+    "es": {
+      "name": "Áyin",
+      "slug": "ayin"
+    },
+    "en": {
+      "name": "Ayin",
+      "slug": "ayin"
+    }
+  },
+  "pe": {
+    "es": {
+      "name": "Pe",
+      "slug": "pe"
+    },
+    "en": {
+      "name": "Pe",
+      "slug": "pe"
+    }
+  },
+  "tsadi": {
+    "es": {
+      "name": "Tsadi",
+      "slug": "tsadi"
+    },
+    "en": {
+      "name": "Tsadi",
+      "slug": "tsadi"
+    }
+  },
+  "qof": {
+    "es": {
+      "name": "Kof",
+      "slug": "kof"
+    },
+    "en": {
+      "name": "Qof",
+      "slug": "qof"
+    }
+  },
+  "resh": {
+    "es": {
+      "name": "Resh",
+      "slug": "resh"
+    },
+    "en": {
+      "name": "Resh",
+      "slug": "resh"
+    }
+  },
+  "shin": {
+    "es": {
+      "name": "Shin",
+      "slug": "shin"
+    },
+    "en": {
+      "name": "Shin",
+      "slug": "shin"
+    }
+  },
+  "tav": {
+    "es": {
+      "name": "Tav",
+      "slug": "tav"
+    },
+    "en": {
+      "name": "Tav",
+      "slug": "tav"
+    }
+  }
 }

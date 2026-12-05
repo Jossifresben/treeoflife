@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,10 +10,17 @@ const outs: Record<'production' | 'preview', string> = {
 };
 
 function build(mode: 'production' | 'preview') {
-  execSync('npx astro build', {
-    stdio: 'pipe',
-    env: { ...process.env, TOL_CONTENT_DIR: 'tests/fixtures/content', TOL_MODE: mode, TOL_OUT_DIR: outs[mode] },
+  const r = spawnSync('npx', ['astro', 'build'], {
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      TOL_CONTENT_DIR: 'tests/fixtures/content',
+      TOL_LAYOUTS_DIR: 'tests/fixtures/layouts',
+      TOL_MODE: mode,
+      TOL_OUT_DIR: outs[mode],
+    },
   });
+  if (r.status !== 0) throw new Error(`astro build (${mode}) failed with status ${r.status}\n${r.stderr}\n${r.stdout}`);
 }
 const read = (m: 'production' | 'preview', p: string) => readFileSync(join(outs[m], p), 'utf8');
 const html = (p: string) => read('production', p);

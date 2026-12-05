@@ -1,0 +1,208 @@
+{
+  "id": "ari",
+  "source": {
+    "work": "TEST FIXTURE: Kircher with five letters permuted among same-class paths; not the Ari tree"
+  },
+  "nodes": {
+    "keter": [
+      0.5,
+      0.08
+    ],
+    "hokhmah": [
+      0.78,
+      0.185
+    ],
+    "binah": [
+      0.22,
+      0.185
+    ],
+    "daat": [
+      0.5,
+      0.29
+    ],
+    "hesed": [
+      0.78,
+      0.395
+    ],
+    "gevurah": [
+      0.22,
+      0.395
+    ],
+    "tiferet": [
+      0.5,
+      0.5
+    ],
+    "netzah": [
+      0.78,
+      0.605
+    ],
+    "hod": [
+      0.22,
+      0.605
+    ],
+    "yesod": [
+      0.5,
+      0.71
+    ],
+    "malkhut": [
+      0.5,
+      0.92
+    ]
+  },
+  "paths": [
+    {
+      "letter": "aleph",
+      "from": "keter",
+      "to": "hokhmah",
+      "attribution": "air",
+      "tarot": "fool"
+    },
+    {
+      "letter": "bet",
+      "from": "keter",
+      "to": "binah",
+      "attribution": "mercury",
+      "tarot": "magician"
+    },
+    {
+      "letter": "gimel",
+      "from": "keter",
+      "to": "tiferet",
+      "attribution": "moon",
+      "tarot": "high-priestess"
+    },
+    {
+      "letter": "dalet",
+      "from": "hokhmah",
+      "to": "binah",
+      "attribution": "venus",
+      "tarot": "empress"
+    },
+    {
+      "letter": "he",
+      "from": "binah",
+      "to": "tiferet",
+      "attribution": "aries",
+      "tarot": "emperor"
+    },
+    {
+      "letter": "vav",
+      "from": "hesed",
+      "to": "gevurah",
+      "attribution": "taurus",
+      "tarot": "hierophant"
+    },
+    {
+      "letter": "zayin",
+      "from": "binah",
+      "to": "gevurah",
+      "attribution": "gemini",
+      "tarot": "lovers"
+    },
+    {
+      "letter": "het",
+      "from": "hokhmah",
+      "to": "tiferet",
+      "attribution": "cancer",
+      "tarot": "chariot"
+    },
+    {
+      "letter": "tet",
+      "from": "hokhmah",
+      "to": "hesed",
+      "attribution": "leo",
+      "tarot": "strength"
+    },
+    {
+      "letter": "yod",
+      "from": "hesed",
+      "to": "tiferet",
+      "attribution": "virgo",
+      "tarot": "hermit"
+    },
+    {
+      "letter": "kaf",
+      "from": "hesed",
+      "to": "netzah",
+      "attribution": "jupiter",
+      "tarot": "wheel"
+    },
+    {
+      "letter": "lamed",
+      "from": "gevurah",
+      "to": "tiferet",
+      "attribution": "libra",
+      "tarot": "justice"
+    },
+    {
+      "letter": "mem",
+      "from": "gevurah",
+      "to": "hod",
+      "attribution": "water",
+      "tarot": "hanged-man"
+    },
+    {
+      "letter": "nun",
+      "from": "tiferet",
+      "to": "netzah",
+      "attribution": "scorpio",
+      "tarot": "death"
+    },
+    {
+      "letter": "samekh",
+      "from": "tiferet",
+      "to": "yesod",
+      "attribution": "sagittarius",
+      "tarot": "temperance"
+    },
+    {
+      "letter": "ayin",
+      "from": "tiferet",
+      "to": "hod",
+      "attribution": "capricorn",
+      "tarot": "devil"
+    },
+    {
+      "letter": "pe",
+      "from": "netzah",
+      "to": "hod",
+      "attribution": "mars",
+      "tarot": "tower"
+    },
+    {
+      "letter": "tsadi",
+      "from": "netzah",
+      "to": "yesod",
+      "attribution": "aquarius",
+      "tarot": "star"
+    },
+    {
+      "letter": "qof",
+      "from": "netzah",
+      "to": "malkhut",
+      "attribution": "pisces",
+      "tarot": "moon"
+    },
+    {
+      "letter": "resh",
+      "from": "hod",
+      "to": "yesod",
+      "attribution": "sun",
+      "tarot": "sun"
+    },
+    {
+      "letter": "shin",
+      "from": "hod",
+      "to": "malkhut",
+      "attribution": "fire",
+      "tarot": "judgement"
+    },
+    {
+      "letter": "tav",
+      "from": "yesod",
+      "to": "malkhut",
+      "attribution": "saturn",
+      "tarot": "world"
+    }
+  ]
+}

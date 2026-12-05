@@ -1,0 +1,149 @@
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, test } from 'vitest';
+import { loadLayout, validateLayout, type Layout, type LetterId, type SefirahId } from '../src/lib/layouts';
+import { LENSES, layoutForLens } from '../src/lib/lenses';
+import names from '../src/data/names.json';
+import sefirot from '../src/data/sefirot.json';
+import letters from '../src/data/letters.json';
+import { t } from '../src/lib/i18n';
+
+const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
+const realKircher = readJson('src/data/layouts/kircher.json') as Layout;
+const fixtureKircher = readJson('tests/fixtures/layouts/kircher.json') as Layout;
+const fixtureAri = readJson('tests/fixtures/layouts/ari.json') as Layout;
+const kircher = loadLayout('kircher')!;
+const path = (l: Layout, letter: LetterId) => l.paths.find((p) => p.letter === letter)!;
+const clone = (): Layout => structuredClone(kircher);
+
+const saved = { dir: process.env.TOL_LAYOUTS_DIR, mode: process.env.TOL_MODE };
+afterEach(() => {
+  for (const [k, v] of [['TOL_LAYOUTS_DIR', saved.dir], ['TOL_MODE', saved.mode]] as const) {
+    if (v === undefined) delete process.env[k]; else process.env[k] = v;
+  }
+});
+
+describe('kircher', () => {
+  test('is valid', () => expect(validateLayout(kircher)).toEqual([]));
+  test('spot checks', () => {
+    expect(path(kircher, 'aleph')).toMatchObject({ from: 'keter', to: 'hokhmah', attribution: 'air', tarot: 'fool' });
+    expect(path(kircher, 'tav')).toMatchObject({ from: 'yesod', to: 'malkhut', attribution: 'saturn', tarot: 'world' });
+    expect(path(kircher, 'qof')).toMatchObject({ from: 'netzah', to: 'malkhut', attribution: 'pisces', tarot: 'moon' });
+  });
+  test('geometry', () => {
+    expect(kircher.nodes.keter).toEqual([0.5, 0.08]);
+    expect(kircher.nodes.daat).toEqual([0.5, 0.29]);
+    expect(kircher.nodes.malkhut).toEqual([0.5, 0.92]);
+    expect(kircher.nodes.hokhmah).toEqual([0.78, 0.185]);
+    expect(kircher.nodes.binah).toEqual([0.22, 0.185]);
+  });
+});
+
+describe('fixtures', () => {
+  test('fixture ari is valid', () => expect(validateLayout(fixtureAri)).toEqual([]));
+  test('fixture kircher equals the real one', () => expect(fixtureKircher).toEqual(realKircher));
+  test('fixture ari permutes five letters and leaves the rest', () => {
+    const moved = fixtureAri.paths.filter((p) => {
+      const k = path(fixtureKircher, p.letter);
+      return k.from !== p.from || k.to !== p.to;
+    }).map((p) => p.letter).sort();
+    expect(moved).toEqual(['he', 'het', 'tet', 'vav', 'zayin']);
+    expect(path(fixtureAri, 'he')).toMatchObject({ from: 'binah', to: 'tiferet', attribution: 'aries' });
+    expect(path(fixtureAri, 'bet')).toEqual(path(fixtureKircher, 'bet'));
+    expect(fixtureAri.source.work).toMatch(/fixture/i);
+  });
+});
+
+describe('loadLayout', () => {
+  test('reads from TOL_LAYOUTS_DIR', () => {
+    process.env.TOL_LAYOUTS_DIR = 'tests/fixtures/layouts';
+    expect(loadLayout('ari')).toEqual(fixtureAri);
+  });
+  test('returns null when the file is absent', () => expect(loadLayout('ari')).toBeNull());
+});
+
+describe('validateLayout', () => {
+  test('duplicate letter', () => {
+    const l = clone(); l.paths[1] = { ...l.paths[1], letter: 'aleph' };
+    expect(validateLayout(l)).toContainEqual(expect.stringMatching(/aleph.*twice/));
+  });
+  test('wrong path count', () => {
+    const l = clone(); l.paths.pop();
+    expect(validateLayout(l)).toContainEqual(expect.stringMatching(/22/));
+  });
+  test('mother letter with a planet', () => {
+    const l = clone(); path(l, 'aleph').attribution = 'mercury';
+    expect(validateLayout(l)).not.toEqual([]);
+  });
+  test('double letter with a sign', () => {
+    const l = clone(); path(l, 'bet').attribution = 'aries';
+    expect(validateLayout(l)).not.toEqual([]);
+  });
+  test('simple letter with an element', () => {
+    const l = clone(); path(l, 'he').attribution = 'fire';
+    expect(validateLayout(l)).not.toEqual([]);
+  });
+  test('path to daat', () => {
+    const l = clone(); path(l, 'aleph').to = 'daat';
+    expect(validateLayout(l)).not.toEqual([]);
+  });
+  test('repeated endpoint pair, in either direction', () => {
+    const l = clone(); const b = path(l, 'bet'); b.from = 'hokhmah'; b.to = 'keter';
+    expect(validateLayout(l)).toContainEqual(expect.stringMatching(/pair|twice|repeat/i));
+  });
+  test('missing node coordinates', () => {
+    const l = clone(); delete (l.nodes as Partial<Record<SefirahId, unknown>>).daat;
+    expect(validateLayout(l)).not.toEqual([]);
+  });
+  test('no source', () => expect(validateLayout({ ...kircher, source: { work: '' } })).not.toEqual([]));
+});
+
+describe('lenses', () => {
+  test('LENSES', () => expect([...LENSES]).toEqual(['jewish', 'inner', 'western']));
+  test('western is always kircher', () => expect(layoutForLens('western')).toBe('kircher'));
+  test('with ari present, jewish and inner use it', () => {
+    process.env.TOL_LAYOUTS_DIR = 'tests/fixtures/layouts';
+    expect(layoutForLens('jewish')).toBe('ari');
+    expect(layoutForLens('inner')).toBe('ari');
+  });
+  test('without ari: preview falls back to kircher', () => {
+    process.env.TOL_MODE = 'preview';
+    expect(layoutForLens('jewish')).toBe('kircher');
+  });
+  test('without ari: production throws', () => {
+    process.env.TOL_MODE = 'production';
+    expect(() => layoutForLens('inner')).toThrow('src/data/layouts/ari.json missing (Plan 2)');
+  });
+});
+
+describe('data', () => {
+  test('names cover every sefirah and letter in both languages', () => {
+    const missing: string[] = [];
+    const n = names as Record<string, Record<'es' | 'en', { name?: string; slug?: string }>>;
+    for (const id of [...sefirot.map((s) => s.id), ...letters.map((l) => l.id)])
+      for (const lang of ['es', 'en'] as const)
+        if (!n[id]?.[lang]?.name || !n[id]?.[lang]?.slug) missing.push(`${id}.${lang}`);
+    expect(missing).toEqual([]);
+  });
+  test('sefirot and letters', () => {
+    expect(sefirot).toHaveLength(11);
+    expect(letters).toHaveLength(22);
+    expect(letters.filter((l) => l.class === 'mother').map((l) => l.id)).toEqual(['aleph', 'mem', 'shin']);
+    expect(letters.filter((l) => l.class === 'double')).toHaveLength(7);
+    expect(letters.filter((l) => l.class === 'simple')).toHaveLength(12);
+  });
+  test('slugs are unique per language and ASCII', () => {
+    for (const lang of ['es', 'en'] as const) {
+      const slugs = Object.values(names).map((v) => v[lang].slug);
+      expect(new Set(slugs).size).toBe(slugs.length);
+      for (const s of slugs) expect(s).toMatch(/^[a-z]+$/);
+    }
+  });
+  test('every attribution and tarot id has a display name in both languages', () => {
+    for (const p of kircher.paths) for (const lang of ['es', 'en'] as const) {
+      expect(t(lang, `attr.${p.attribution}`)).toBeTruthy();
+      expect(t(lang, `tarot.${p.tarot}`)).toBeTruthy();
+    }
+  });
+});

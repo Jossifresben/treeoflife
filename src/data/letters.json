@@ -1,0 +1,112 @@
+[
+  {
+    "id": "aleph",
+    "glyph": "א",
+    "class": "mother"
+  },
+  {
+    "id": "bet",
+    "glyph": "ב",
+    "class": "double"
+  },
+  {
+    "id": "gimel",
+    "glyph": "ג",
+    "class": "double"
+  },
+  {
+    "id": "dalet",
+    "glyph": "ד",
+    "class": "double"
+  },
+  {
+    "id": "he",
+    "glyph": "ה",
+    "class": "simple"
+  },
+  {
+    "id": "vav",
+    "glyph": "ו",
+    "class": "simple"
+  },
+  {
+    "id": "zayin",
+    "glyph": "ז",
+    "class": "simple"
+  },
+  {
+    "id": "het",
+    "glyph": "ח",
+    "class": "simple"
+  },
+  {
+    "id": "tet",
+    "glyph": "ט",
+    "class": "simple"
+  },
+  {
+    "id": "yod",
+    "glyph": "י",
+    "class": "simple"
+  },
+  {
+    "id": "kaf",
+    "glyph": "כ",
+    "class": "double"
+  },
+  {
+    "id": "lamed",
+    "glyph": "ל",
+    "class": "simple"
+  },
+  {
+    "id": "mem",
+    "glyph": "מ",
+    "class": "mother"
+  },
+  {
+    "id": "nun",
+    "glyph": "נ",
+    "class": "simple"
+  },
+  {
+    "id": "samekh",
+    "glyph": "ס",
+    "class": "simple"
+  },
+  {
+    "id": "ayin",
+    "glyph": "ע",
+    "class": "simple"
+  },
+  {
+    "id": "pe",
+    "glyph": "פ",
+    "class": "double"
+  },
+  {
+    "id": "tsadi",
+    "glyph": "צ",
+    "class": "simple"
+  },
+  {
+    "id": "qof",
+    "glyph": "ק",
+    "class": "simple"
+  },
+  {
+    "id": "resh",
+    "glyph": "ר",
+    "class": "double"
+  },
+  {
+    "id": "shin",
+    "glyph": "ש",
+    "class": "mother"
+  },
+  {
+    "id": "tav",
+    "glyph": "ת",
+    "class": "double"
+  }
+]
