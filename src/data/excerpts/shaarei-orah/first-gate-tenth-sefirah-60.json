@@ -1,0 +1,15 @@
+{
+  "work": "shaarei-orah",
+  "locus": "First Gate, Tenth Sefirah 60",
+  "url": "https://www.sefaria.org/Sha'arei_Orah%2C_First_Gate%2C_Tenth_Sefirah.60",
+  "retrieved": "2026-12-05",
+  "licence": "Public Domain",
+  "version": "Shaarei Orah, grimoar",
+  "text": "ולפעמים נקראת מידה זו שכינה, והיא היתה שוכנת עם ישראל תמיד משעת עשיית המשכן, כאמרו: ועשו לי מקדש ושכנתי בתוכם (שמות כה, ח).",
+  "sha256": "a28b2607341cce5da0fef9b932dc457c3f4f784e3576c3c635daed143eebb2c4",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Y a veces este atributo se llama Shejiná, y es la que habitaba siempre con Israel desde la hora en que se hizo el tabernáculo, como está dicho: «Y me harán un santuario, y habitaré entre ellos» (Éxodo 25:8)."
+  }
+}

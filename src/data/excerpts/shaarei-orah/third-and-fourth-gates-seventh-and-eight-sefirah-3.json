@@ -1,0 +1,15 @@
+{
+  "work": "shaarei-orah",
+  "locus": "Third and Fourth Gates, Seventh and Eight Sefirah 3",
+  "url": "https://www.sefaria.org/Sha'arei_Orah%2C_Third_and_Fourth_Gates%2C_Seventh_and_Eight_Sefirah.3",
+  "retrieved": "2026-12-05",
+  "licence": "Public Domain",
+  "version": "Shaarei Orah, grimoar",
+  "text": "והוצרכנו להביא אלו השני שמות בשער אחד, אף על פי ששאר השמות הבאנום כל אחד מיוחד בשער שלו, לפי ששני אלו השמות צריכים בביאורם זה לזה. וכשאנו מפרשים האחד גם השני צריך ביאור עמו, הוצרכנו לבארם כאחד שהרי שניהם מתאחדים זה בזה.",
+  "sha256": "073f010eeb74aea9e53e32a09e24dc1f2c6cce0cd966c5d5db087a97fe9d1484",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Tuvimos que traer estos dos nombres en una sola puerta, aunque los demás nombres los trajimos cada uno en su propia puerta, porque estos dos nombres se necesitan el uno al otro para explicarse. Cuando explicamos uno, también el otro necesita explicación con él; por eso tuvimos que explicarlos juntos, pues los dos se unen el uno con el otro."
+  }
+}

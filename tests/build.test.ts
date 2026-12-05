@@ -13,6 +13,7 @@ import { t } from '../src/lib/i18n';
 import { brokenLinks } from '../src/lib/links';
 import { loadWorks, workById } from '../src/lib/works';
 import { labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../src/lib/map';
+import { nodeUrl } from '../src/lib/routes';
 import { READING_LINE } from '../src/components/walk';
 import { cameFromSite, homeShouldRedirect } from '../src/lib/walk-progress';
 import { memStorage, readOnlyStorage, throwingStorage } from './helpers/storage';
@@ -933,6 +934,22 @@ describe('the real content', () => {
     });
     expect([...shows[0]!].sort()).toEqual(['keter', 'malkhut']);
     expect([...shows.at(-1)!].sort()).toEqual([...ids].sort());
+  });
+
+  // Task 7 of Plan 2a: each of the eleven sefirot in sefirot.json has its Cabalá page in Spanish, built at the URL
+  // nodeUrl gives for its Spanish slug in names.json (/es/arbol/<slug>/), under its Spanish name from names.json.
+  test('each of the eleven sefirot has its Cabalá page at /es/arbol/<es slug>/', () => {
+    expect(sefirot).toHaveLength(11);
+    const es = names as Record<string, Record<'es' | 'en', { name: string; slug: string }>>;
+    for (const { id } of sefirot) {
+      const url = nodeUrl('es', es[id].es.slug, 'jewish');
+      const page = join(outDir, url, 'index.html');
+      expect(existsSync(page), `${id}: no page at ${url}`).toBe(true);
+      const h = readFileSync(page, 'utf8');
+      expect(h, `${id}: ${url} is not titled ${es[id].es.name}`).toMatch(new RegExp(`<h1[^>]*>[\\s\\S]*?${es[id].es.name}[\\s\\S]*?</h1>`));
+    }
+    const files = entries().filter((e) => e?.kind === 'sefirah' && e.lang === 'es' && e.lens === 'jewish').map((e) => e.id).sort();
+    expect(files).toEqual(sefirot.map((s) => s.id).sort());
   });
 
   // Review Focus 5 (Task 7 of Plan 2a): Hermetic material stays out of the Cabalá and Interior lenses. No sefirah or

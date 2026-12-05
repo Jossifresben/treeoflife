@@ -38,6 +38,7 @@ test('citeLine gives a Bible locus its book name in the page language', () => {
   expect(citeLine('es', { work: 'tanakh-he', locus: 'Proverbs 3:18' })).toBe(`${workById('tanakh-he').title.es}, Proverbios 3:18`);
   expect(citeLine('en', { work: 'tanakh-he', locus: 'Isaiah 43:7' })).toBe(`${workById('tanakh-he').title.en}, Isaiah 43:7`);
   expect(citeLine('es', { work: 'tanakh-he', locus: 'Isaiah 43:7' })).toMatch(/, Isaías 43:7$/);
+  expect(citeLine('es', { work: 'rv1909', locus: '1 Chronicles 29:11' })).toMatch(/, 1 Crónicas 29:11$/);
 });
 // A Sefaria node locus ("Introduction 21") is stored as Sefaria spells it; only its display takes the page language.
 test('citeLine gives a Sefaria node locus its name in the page language', () => {

@@ -47,18 +47,24 @@ export function paragraphs(html) {
 // ---- Bible loci on Wikisource ----
 
 // The one table of Bible books: the Hebrew Wikisource title, and the name a reader sees in each page language.
+// One locus fetches both the Hebrew and the Reina-Valera verse, so a book whose verse numbers differ between the two
+// (Psalms with a heading counted as verse 1 in Hebrew) needs its verse checked in both before a page cites it.
 const BOOKS = {
   Genesis: { he: 'בראשית', es: 'Génesis', en: 'Genesis' },
   Exodus: { he: 'שמות', es: 'Éxodo', en: 'Exodus' },
-  Proverbs: { he: 'משלי', es: 'Proverbios', en: 'Proverbs' },
+  '1 Samuel': { he: 'שמואל א', es: '1 Samuel', en: '1 Samuel' },
   Isaiah: { he: 'ישעיהו', es: 'Isaías', en: 'Isaiah' },
+  Psalms: { he: 'תהלים', es: 'Salmos', en: 'Psalms' },
+  Proverbs: { he: 'משלי', es: 'Proverbios', en: 'Proverbs' },
+  '1 Chronicles': { he: 'דברי הימים א', es: '1 Crónicas', en: '1 Chronicles' },
 };
 
-/** "Genesis 2:9" -> { book, chapter, verse }. Throws on a book outside the table or a locus of another shape. */
+/** "Genesis 2:9", "1 Chronicles 29:11" -> { book, chapter, verse }. Throws on a book outside the table or a locus of another shape. */
 export function parseBibleLocus(locus) {
-  const m = /^\s*([A-Za-z]+)\s+(\d+)\s*[:.,]\s*(\d+)\s*$/.exec(locus);
+  const m = /^\s*((?:[1-3]\s+)?[A-Za-z]+)\s+(\d+)\s*[:.,]\s*(\d+)\s*$/.exec(locus);
   if (!m) throw new Error(`Cannot read "${locus}" as a Bible locus like "Genesis 2:9"`);
-  const book = BOOKS[m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()];
+  const name = m[1].replace(/\s+/, ' ').replace(/[A-Za-z]+/, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase());
+  const book = BOOKS[name];
   if (!book) throw new Error(`Bible book "${m[1]}" is not in the table in scripts/excerpt-lib.mjs (have: ${Object.keys(BOOKS).join(', ')})`);
   return { book, chapter: Number(m[2]), verse: Number(m[3]) };
 }

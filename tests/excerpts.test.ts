@@ -32,6 +32,11 @@ test('verse mappers', () => {
   expect(wikisourceHeTitle('Genesis 2:9')).toBe('בראשית ב ט');
   expect(wikisourceHeTitle('Proverbs 3:18')).toBe('משלי ג יח');
   expect(wikisourceEsPage('Genesis 2:9')).toEqual({ page: 'Biblia Reina-Valera 1909/Génesis/2', chapter: 2, verse: 9 });
+  // A numbered book: the number is part of the name in all three languages.
+  expect(wikisourceHeTitle('1 Chronicles 29:11')).toBe('דברי הימים א כט יא');
+  expect(wikisourceEsPage('1 Chronicles 29:11')).toEqual({ page: 'Biblia Reina-Valera 1909/1 Crónicas/29', chapter: 29, verse: 11 });
+  expect(wikisourceHeTitle('1 Samuel 15:29')).toBe('שמואל א טו כט');
+  expect(() => wikisourceHeTitle('2 Samuel 1:1')).toThrow(/2 Samuel/);
   expect(() => wikisourceHeTitle('Jonah 1:1')).toThrow(/Jonah/);
   expect(() => wikisourceEsPage('Genesis 2')).toThrow(/Genesis 2/);
 });
