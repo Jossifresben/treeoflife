@@ -36,8 +36,8 @@ En la puerta que dedica a Kéter, Gikatilla habla de un nombre santo de Dios: Eh
 
 Gikatilla lee ese versículo como la historia de la salida de Egipto. Los hijos de Israel, dice, no merecían ser redimidos por sus obras. Pero llegó el tiempo, se mostró el rostro de Kéter, que es el mundo de la misericordia completa, y fueron redimidos por el nombre de la misericordia, Ehyé, aunque no lo merecían.
 
-Kéter está tan escondida que nadie puede contemplarla. Por eso, explica Gikatilla, se la llama Ayin (<span lang="he" dir="rtl">אין</span>), «no hay». A quien pregunta por ella, la respuesta es *ayin*: no hay quien pueda entrar en su hondura.
+Para Gikatilla, Kéter está tan escondida que nadie puede contemplarla. Por eso, explica, se la llama Ayin (<span lang="he" dir="rtl">אין</span>), «no hay». A quien pregunta por ella, la respuesta es *ayin*: no hay quien pueda entrar en su hondura.
 
-Tampoco tiene letra propia. Gikatilla reparte las sefirot entre las cuatro letras del gran nombre de Dios, <span lang="he" dir="rtl">יהו&quot;ה</span>, y a Kéter le toca solo la punta de la primera, la yod (<span lang="he" dir="rtl">י</span>).
+Tampoco tiene, según Gikatilla, letra propia: él reparte las sefirot entre las cuatro letras del gran nombre de Dios, <span lang="he" dir="rtl">יהו&quot;ה</span>, y a Kéter le toca solo la punta de la primera, la yod (<span lang="he" dir="rtl">י</span>).
 
 Los Tikunei ha-Zohar, otro libro de la Cabalá, tienen un pasaje que empieza «Elías abrió y dijo». En hebreo, Pétaj Eliyahu (<span lang="he" dir="rtl">פתח אליהו</span>). En él, Elías habla a Dios y nombra las sefirot como partes de un cuerpo. A Kéter le da el cráneo, *karkafta* (<span lang="he" dir="rtl">קרקפתא</span>).

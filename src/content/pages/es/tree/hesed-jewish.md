@@ -17,6 +17,10 @@ sources:
     locus: Seventh Gate, Fourth Sefirah 29
   - work: shaarei-orah
     locus: Seventh Gate, Fourth Sefirah 33
+  - work: tanakh-he
+    locus: Genesis 31:53
+  - work: rv1909
+    locus: Genesis 31:53
   - work: tikkunei-zohar
     locus: 17a:9-17b:6
 meaning: Bondad
@@ -34,6 +38,6 @@ En la puerta que dedica a Jésed, Gikatilla habla del nombre santo El (<span lan
 
 Abraham, según Gikatilla, sirvió a Dios desde el jésed. Nadie se lo enseñó. No tuvo maestro ni padre que lo instruyera, y ningún profeta vino a avisarle. Miró, buscó y entendió por sí mismo, hasta llegar a conocer el reino de Dios. Así como Dios creó el mundo por jésed, Abraham conoció a su Creador por jésed.
 
-Gikatilla da a cada patriarca el nombre de su atributo. Abraham se llama jésed. Isaac, que tomó el lado izquierdo, se llama pájad (<span lang="he" dir="rtl">פחד</span>). Jacob, que sostuvo los dos sin inclinarse a la derecha ni a la izquierda, se llama verdad.
+Gikatilla da a cada patriarca el nombre de su atributo. Abraham se llama jésed. Isaac, que tomó el lado izquierdo, se llama pájad (<span lang="he" dir="rtl">פחד</span>), «temor», la palabra que la Reina-Valera pone en Génesis 31:53: «el temor de Isaac». Jacob, que sostuvo los dos sin inclinarse a la derecha ni a la izquierda, se llama verdad.
 
 Los Tikunei ha-Zohar, otro libro de la Cabalá, tienen un pasaje en que Elías habla a Dios y nombra las sefirot como partes de un cuerpo. La primera que nombra es Jésed: «Jésed, el brazo derecho».
