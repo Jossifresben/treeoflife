@@ -1,0 +1,16 @@
+---
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; title: string }
+const { lang, title } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {t(lang, 'site.title')}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

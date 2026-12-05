@@ -1,0 +1,6 @@
+---
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; status: 'draft' | 'approved' }
+const { lang, status } = Astro.props;
+---
+{status === 'draft' && <p data-draft role="note">{t(lang, 'draft.banner')}</p>}

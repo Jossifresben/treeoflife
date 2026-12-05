@@ -1,0 +1,31 @@
+import { expect, test } from 'vitest';
+import es from '../src/i18n/es.json';
+import en from '../src/i18n/en.json';
+import { LANGS, otherLang, t } from '../src/lib/i18n';
+import { chapterUrl, homeUrl, nodeUrl } from '../src/lib/routes';
+
+test('es and en have the same keys', () => expect(Object.keys(es).sort()).toEqual(Object.keys(en).sort()));
+test('no empty strings', () => {
+  for (const d of [es, en]) for (const v of Object.values(d)) expect(v.trim()).not.toBe('');
+});
+test('t returns the string for the language', () => {
+  expect(t('es', 'site.title')).toBe('Árbol de la Vida');
+  expect(t('en', 'site.title')).toBe('Tree of Life');
+});
+test('t throws on a missing key', () => expect(() => t('en', 'no.such.key')).toThrow());
+test('LANGS and otherLang', () => {
+  expect([...LANGS]).toEqual(['es', 'en']);
+  expect(otherLang('es')).toBe('en');
+  expect(otherLang('en')).toBe('es');
+});
+test('homeUrl and chapterUrl', () => {
+  expect(homeUrl('es')).toBe('/es/');
+  expect(chapterUrl('en', 'walk-1')).toBe('/en/walk/walk-1/');
+  expect(chapterUrl('es', 'walk-1')).toBe('/es/camino/walk-1/');
+});
+test('nodeUrl', () => {
+  expect(nodeUrl('es', 'jesed', 'inner')).toBe('/es/arbol/jesed/interior/');
+  expect(nodeUrl('en', 'chesed', 'jewish')).toBe('/en/tree/chesed/');
+  expect(nodeUrl('en', 'aleph', 'western')).toBe('/en/tree/aleph/western/');
+  expect(nodeUrl('es', 'alef', 'western')).toBe('/es/arbol/alef/occidental/');
+});

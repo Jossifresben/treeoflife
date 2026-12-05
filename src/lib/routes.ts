@@ -1,0 +1,71 @@
+import type { CollectionEntry } from 'astro:content';
+import names from '../data/names.json';
+import { otherLang, type Lang } from './i18n';
+import { mode } from './mode';
+import { published } from './publish';
+import type { PageData } from './schema';
+
+export const SEGMENTS = {
+  es: { tree: 'arbol', walk: 'camino', about: 'acerca', sources: 'fuentes', lens: { inner: 'interior', western: 'occidental' } },
+  en: { tree: 'tree', walk: 'walk', about: 'about', sources: 'sources', lens: { inner: 'inner', western: 'western' } },
+} as const;
+
+export type Lens = 'jewish' | 'inner' | 'western';
+
+export const homeUrl = (l: Lang): string => `/${l}/`;
+
+export function nodeUrl(l: Lang, slug: string, lens: Lens): string {
+  const seg = lens === 'jewish' ? '' : `${SEGMENTS[l].lens[lens]}/`;
+  return `/${l}/${SEGMENTS[l].tree}/${slug}/${seg}`;
+}
+
+export const chapterUrl = (l: Lang, slug: string): string => `/${l}/${SEGMENTS[l].walk}/${slug}/`;
+
+export type RoutePage = {
+  entry: CollectionEntry<'pages'>;
+  sections: CollectionEntry<'pages'>[]; // published sections, in order (chapters only)
+  alt: string; // same page in the other language, or that language's home when absent
+};
+
+const nameSlug = (id: string, lang: Lang): string => {
+  const n = (names as Record<string, Record<Lang, { slug: string }>>)[id];
+  if (!n) throw new Error(`names.json has no entry for "${id}"`);
+  return n[lang].slug;
+};
+
+// URL of an entry, or null when it has none of its own (sections).
+export function urlOf(d: PageData): string | null {
+  switch (d.kind) {
+    case 'chapter': return chapterUrl(d.lang, d.slug);
+    case 'sefirah':
+    case 'letter': return nodeUrl(d.lang, nameSlug(d.id, d.lang), d.lens);
+    case 'page': return `/${d.lang}/${d.slug}/`;
+    case 'section': return null;
+  }
+}
+
+export async function allRoutes(): Promise<Array<{ lang: Lang; path: string; page: RoutePage }>> {
+  const { getCollection } = await import('astro:content');
+  const all = await getCollection('pages');
+  const keep = new Set(published(all.map((e) => e.data), mode()));
+  const live = all.filter((e) => keep.has(e.data));
+  const urls = new Map<PageData, string>();
+  for (const e of live) { const u = urlOf(e.data); if (u) urls.set(e.data, u); }
+  const pairKey = (d: PageData) => `${d.kind}|${d.id}|${'lens' in d ? d.lens : ''}`;
+  const byPair = new Map<string, string>();
+  for (const [d, u] of urls) byPair.set(`${d.lang}|${pairKey(d)}`, u);
+
+  const routes: Array<{ lang: Lang; path: string; page: RoutePage }> = [];
+  for (const e of live) {
+    const url = urls.get(e.data);
+    if (!url) continue;
+    const d = e.data;
+    const sections = d.kind === 'chapter'
+      ? live.filter((s) => s.data.kind === 'section' && s.data.chapter === d.id && s.data.lang === d.lang)
+          .sort((a, b) => (a.data as { order: number }).order - (b.data as { order: number }).order)
+      : [];
+    const alt = byPair.get(`${otherLang(d.lang)}|${pairKey(d)}`) ?? homeUrl(otherLang(d.lang));
+    routes.push({ lang: d.lang, path: url.replace(`/${d.lang}/`, '').replace(/\/$/, ''), page: { entry: e, sections, alt } });
+  }
+  return routes;
+}

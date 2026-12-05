@@ -1,0 +1,6 @@
+{
+  "hesed": { "es": { "name": "Jésed", "slug": "jesed" }, "en": { "name": "Chesed", "slug": "chesed" } },
+  "gevurah": { "es": { "name": "Guevurá", "slug": "guevura" }, "en": { "name": "Gevurah", "slug": "gevurah" } },
+  "tiferet": { "es": { "name": "Tiféret", "slug": "tiferet" }, "en": { "name": "Tiferet", "slug": "tiferet" } },
+  "aleph": { "es": { "name": "Álef", "slug": "alef" }, "en": { "name": "Aleph", "slug": "aleph" } }
+}

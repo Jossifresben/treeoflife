@@ -1,0 +1,24 @@
+---
+import { homeUrl } from '../lib/routes';
+import { t } from '../lib/i18n';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{t('en', 'site.title')} · {t('es', 'site.title')}</title>
+  </head>
+  <body>
+    <noscript>
+      <p><a href={homeUrl('es')} hreflang="es" lang="es">{t('es', 'site.title')}</a> · <a href={homeUrl('en')} hreflang="en" lang="en">{t('en', 'site.title')}</a></p>
+    </noscript>
+    <script is:inline>
+      var l = 'en';
+      for (var c of navigator.languages || [navigator.language || 'en']) {
+        var p = String(c).slice(0, 2).toLowerCase();
+        if (p === 'es' || p === 'en') { l = p; break; }
+      }
+      location.replace('/' + l + '/');
+    </script>
+  </body>
+</html>

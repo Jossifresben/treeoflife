@@ -1,0 +1,34 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import LangSwitch from '../../components/LangSwitch.astro';
+import DraftBanner from '../../components/DraftBanner.astro';
+import { t, type Lang } from '../../lib/i18n';
+import { allRoutes } from '../../lib/routes';
+
+export async function getStaticPaths() {
+  return (await allRoutes()).map(({ lang, path, page }) => ({ params: { lang, path }, props: { page } }));
+}
+const lang = Astro.params.lang as Lang;
+const { entry, sections, alt } = Astro.props.page;
+const { Content } = await render(entry);
+const rendered = await Promise.all(sections.map(async (s) => ({ s, Body: (await render(s)).Content })));
+---
+<Base lang={lang} title={entry.data.title}>
+  <LangSwitch lang={lang} href={alt} />
+  <DraftBanner lang={lang} status={entry.data.status} />
+  <h1>{entry.data.title}</h1>
+  <Content />
+  {rendered.length > 0 && (
+    <section>
+      <h2>{t(lang, 'chapter.sections')}</h2>
+      {rendered.map(({ s, Body }) => (
+        <article>
+          <DraftBanner lang={lang} status={s.data.status} />
+          <h3>{s.data.title}</h3>
+          <Body />
+        </article>
+      ))}
+    </section>
+  )}
+</Base>
