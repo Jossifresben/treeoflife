@@ -3,9 +3,11 @@ import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, wri
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
+import { parse as parseYaml } from 'yaml';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import names from '../src/data/names.json';
 import places from '../src/data/places.json';
+import { missingExcerpts } from '../src/lib/excerpts';
 import { t } from '../src/lib/i18n';
 import { brokenLinks } from '../src/lib/links';
 import { labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../src/lib/map';
@@ -858,4 +860,20 @@ describe('bad input fails the build', () => {
     expect(r.out).toMatch(/ari\.json/);
     expect(r.out).toMatch(/aleph: endpoint daat/);
   }, 120_000);
+});
+
+// The real content directory (src/content/pages), in preview mode, with no TOL_CONTENT_DIR or TOL_LAYOUTS_DIR:
+// it builds (with no ari.json, preview falls back to Kircher's layout), and every primary citation in it has an excerpt.
+describe('the real content', () => {
+  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true, recursive: true }).filter((e) => e.isFile() && e.name.endsWith('.md')).map((e) => join(e.parentPath, e.name));
+  test('builds in preview mode, and every primary citation in it has an excerpt', () => {
+    const outDir = mkTmp();
+    const env: NodeJS.ProcessEnv = { ...process.env, TOL_MODE: 'preview', TOL_OUT_DIR: outDir };
+    delete env.TOL_CONTENT_DIR;
+    delete env.TOL_LAYOUTS_DIR;
+    const r = spawnSync('npx', ['astro', 'build'], { encoding: 'utf8', env });
+    expect(r.status, `${r.stderr}\n${r.stdout}`).toBe(0);
+    const entries = walk('src/content/pages').map((f) => parseYaml(/^---\n([\s\S]*?)\n---/.exec(readFileSync(f, 'utf8'))?.[1] ?? '') as { sources?: Array<{ work: string; locus?: string }> });
+    expect(missingExcerpts(entries.map((e) => ({ sources: e?.sources ?? [] })), (p) => existsSync(p))).toEqual([]);
+  }, 180_000);
 });

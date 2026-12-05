@@ -12,7 +12,8 @@ export type Work = {
   licence: string;
   retrieve?:
     | { route: 'sefaria'; index: string; version?: string }
-    | { route: 'wikisource'; lang: string; page: string }
+    // A Bible book on Wikisource: `verses` names the deterministic mapper from a locus ("Genesis 2:9") to its page.
+    | { route: 'wikisource'; lang: 'he' | 'es'; verses: 'he' | 'rv1909' }
     | { route: 'url'; url: string };
 };
 

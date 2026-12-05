@@ -1,0 +1,174 @@
+// Pure helpers for the excerpt CLI (scripts/fetch-excerpt.mjs) and the coverage check (src/lib/excerpts.ts).
+// An excerpt is the passage a page cites, fetched once from its source and stored under src/data/excerpts/.
+// Everything here is deterministic: a locus maps to a page by table and rule, never by a model's guess.
+import { createHash } from 'node:crypto';
+
+export const USER_AGENT = 'treeoflife-site-build/0.1 (fetch-excerpt)';
+
+/** Lower-case; every run of characters outside [a-z0-9] becomes one "-"; trimmed of "-". */
+export const normaliseLocus = (locus) => locus.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+export const excerptPath = (work, locus) => `src/data/excerpts/${work}/${normaliseLocus(locus)}.json`;
+
+const squash = (s) => s.replace(/\s+/g, ' ').trim();
+
+/** Index of the whitespace-normalised quote in the whitespace-normalised page, or -1. */
+export const findQuote = (page, quote) => squash(page).indexOf(squash(quote));
+
+// ---- text clean-up ----
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', thinsp: ' ' };
+const decodeEntities = (s) => s
+  .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+  .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+  .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
+
+/** Inline HTML to plain text: <br> is a space, other tags vanish, entities decode. */
+const inlineText = (html) => squash(decodeEntities(html.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '')));
+
+const flatten = (t) => (Array.isArray(t) ? t.flatMap(flatten) : typeof t === 'string' ? [t] : []);
+
+/** A web page to paragraphs: block boundaries split, scripts and styles dropped, tags stripped, whitespace squashed. */
+export function paragraphs(html) {
+  const body = html
+    .replace(/<(script|style|noscript|template)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<\/?(p|div|li|ul|ol|h[1-6]|section|article|header|footer|nav|tr|table|blockquote|pre|br|dd|dt|dl|form)\b[^>]*>/gi, '\n\n')
+    .replace(/<[^>]*>/g, '');
+  return decodeEntities(body).split(/\n\s*\n/).map(squash).filter(Boolean);
+}
+
+// ---- Bible loci on Wikisource ----
+
+const BOOKS = {
+  Genesis: { he: 'בראשית', es: 'Génesis' },
+  Proverbs: { he: 'משלי', es: 'Proverbios' },
+  Isaiah: { he: 'ישעיהו', es: 'Isaías' },
+};
+
+/** "Genesis 2:9" -> { book, chapter, verse }. Throws on a book outside the table or a locus of another shape. */
+export function parseBibleLocus(locus) {
+  const m = /^\s*([A-Za-z]+)\s+(\d+)\s*[:.,]\s*(\d+)\s*$/.exec(locus);
+  if (!m) throw new Error(`Cannot read "${locus}" as a Bible locus like "Genesis 2:9"`);
+  const book = BOOKS[m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()];
+  if (!book) throw new Error(`Bible book "${m[1]}" is not in the table in scripts/excerpt-lib.mjs (have: ${Object.keys(BOOKS).join(', ')})`);
+  return { book, chapter: Number(m[2]), verse: Number(m[3]) };
+}
+
+/** Hebrew numerals as Wikisource writes them (15 is טו, 16 is טז), for 1 to 999. */
+export function hebrewNumeral(n) {
+  if (!Number.isInteger(n) || n < 1 || n > 999) throw new Error(`No Hebrew numeral for ${n}`);
+  const hundreds = ['', 'ק', 'ר', 'ש', 'ת', 'תק', 'תר', 'תש', 'תת', 'תתק'];
+  const tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'];
+  const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
+  const h = Math.floor(n / 100);
+  let rest = n % 100;
+  let tail;
+  if (rest === 15) tail = 'טו';
+  else if (rest === 16) tail = 'טז';
+  else tail = tens[Math.floor(rest / 10)] + ones[rest % 10];
+  return hundreds[h] + tail;
+}
+
+/** "Genesis 2:9" -> the Hebrew Wikisource page title "בראשית ב ט". */
+export function wikisourceHeTitle(locus) {
+  const { book, chapter, verse } = parseBibleLocus(locus);
+  return `${book.he} ${hebrewNumeral(chapter)} ${hebrewNumeral(verse)}`;
+}
+
+/** "Genesis 2:9" -> the Spanish Wikisource page of the chapter, and the verse to take from it. */
+export function wikisourceEsPage(locus) {
+  const { book, chapter, verse } = parseBibleLocus(locus);
+  return { page: `Biblia Reina-Valera 1909/${book.es}/${chapter}`, chapter, verse };
+}
+
+/** The vocalized edition in a Hebrew Wikisource category extract: after "המהדורה המנוקדת:", up to the next edition heading. */
+export function vocalizedEdition(extract) {
+  const lines = extract.split('\n').map((l) => l.trim());
+  const start = lines.indexOf('המהדורה המנוקדת:');
+  if (start < 0) return '';
+  const out = [];
+  for (const l of lines.slice(start + 1)) {
+    if (/^המהדורה .*:$/.test(l)) break;
+    if (l) out.push(l);
+  }
+  return out.join(' ');
+}
+
+/** One verse out of a Reina-Valera chapter's wikitext, markup stripped; '' when it is not there. */
+export function rvVerse(wikitext, chapter, verse) {
+  const poem = /<poem>([\s\S]*?)(?:<\/poem>|$)/.exec(wikitext)?.[1] ?? wikitext;
+  const start = poem.indexOf(`{{vers|${chapter}|${verse}}}`);
+  if (start < 0) return '';
+  const after = poem.slice(start + `{{vers|${chapter}|${verse}}}`.length);
+  const end = after.indexOf('{{vers|');
+  const raw = end < 0 ? after : after.slice(0, end);
+  return squash(decodeEntities(raw
+    .replace(/\{\{[^{}]*\}\}/g, '')
+    .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1')
+    .replace(/'{2,}/g, '')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]*>/g, '')));
+}
+
+// ---- the three routes ----
+
+async function getJson(fetchFn, url) {
+  const res = await fetchFn(url, { headers: { 'User-Agent': USER_AGENT } });
+  if (!res.ok) throw new Error(`${url} answered ${res.status} ${res.statusText}`);
+  return res.json();
+}
+async function getText(fetchFn, url) {
+  const res = await fetchFn(url, { headers: { 'User-Agent': USER_AGENT } });
+  if (!res.ok) throw new Error(`${url} answered ${res.status} ${res.statusText}`);
+  return res.text();
+}
+
+const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
+
+/**
+ * Builds the excerpt for `locus` of `work` (a registry entry). `fetch` is injected; `now` is the retrieval date.
+ * Throws, rather than return an empty or doubtful excerpt: no text, no quote on a url route, quote not found.
+ */
+export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now }) {
+  const r = work.retrieve;
+  if (!r) throw new Error(`Work "${work.id}" has no retrieve route in src/data/works.json`);
+  let text, url, licence = work.licence, version;
+
+  if (r.route === 'sefaria') {
+    const api = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(`${r.index}.${locus}`)}?version=${encodeURIComponent(r.version ?? 'hebrew')}`;
+    const v = (await getJson(fetchFn, api)).versions?.[0];
+    text = flatten(v?.text).map(inlineText).filter(Boolean).join('\n');
+    if (v?.license) licence = v.license;
+    version = v?.versionTitle || undefined;
+    url = `https://www.sefaria.org/${encodeURIComponent(`${r.index}.${locus}`.replace(/ /g, '_').replace(/[:,]/g, '.'))}`;
+  } else if (r.route === 'wikisource' && r.verses === 'he') {
+    const title = wikisourceHeTitle(locus);
+    const q = new URLSearchParams({ action: 'query', prop: 'extracts', explaintext: '1', redirects: '1', format: 'json', titles: title });
+    const data = await getJson(fetchFn, `https://he.wikisource.org/w/api.php?${q}`);
+    const page = Object.values(data.query?.pages ?? {})[0];
+    text = vocalizedEdition(page?.extract ?? '');
+    url = `https://he.wikisource.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
+    version = 'Hebrew Wikisource, vocalized edition';
+  } else if (r.route === 'wikisource' && r.verses === 'rv1909') {
+    const { page, chapter, verse } = wikisourceEsPage(locus);
+    const q = new URLSearchParams({ action: 'parse', prop: 'wikitext', format: 'json', page });
+    const data = await getJson(fetchFn, `https://es.wikisource.org/w/api.php?${q}`);
+    text = rvVerse(data.parse?.wikitext?.['*'] ?? '', chapter, verse);
+    url = `https://es.wikisource.org/wiki/${page.split('/').map((p) => encodeURIComponent(p.replace(/ /g, '_'))).join('/')}`;
+    version = 'Reina-Valera 1909';
+  } else if (r.route === 'url') {
+    if (!quote) throw new Error(`Work "${work.id}" is a url route: pass --quote "<exact span>" so the excerpt is the passage you checked`);
+    const paras = paragraphs(await getText(fetchFn, r.url));
+    const hit = paras.find((p) => findQuote(p, quote) >= 0);
+    if (!hit) throw new Error(`Quote not found on ${r.url}: "${quote}"`);
+    text = hit;
+    url = r.url;
+  } else {
+    throw new Error(`Work "${work.id}": unknown retrieve route ${JSON.stringify(r)}`);
+  }
+
+  if (!text) throw new Error(`The ${r.route} route returned no text for ${work.id} ${locus}`);
+  if (quote && findQuote(text, quote) < 0) throw new Error(`Quote not found in the text fetched for ${work.id} ${locus}: "${quote}"`);
+  return { work: work.id, locus, url, retrieved: now, licence, ...(version ? { version } : {}), text, sha256: sha256(text) };
+}

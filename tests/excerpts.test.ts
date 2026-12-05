@@ -1,0 +1,109 @@
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { expect, test } from 'vitest';
+import { excerptPath, findQuote, missingExcerpts } from '../src/lib/excerpts';
+import { buildExcerpt, hebrewNumeral, wikisourceHeTitle, wikisourceEsPage, USER_AGENT } from '../scripts/excerpt-lib.mjs';
+
+const rec = (f: string) => readFileSync(`tests/fixtures/excerpts/${f}`, 'utf8');
+const sha = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
+const NOW = '2026-12-05';
+/** An injected fetch that answers every request with the recording, and remembers what was asked. */
+function fakeFetch(body: string) {
+  const calls: Array<{ url: string; ua: string | undefined }> = [];
+  const f = async (url: string, init?: { headers?: Record<string, string> }) => {
+    calls.push({ url, ua: init?.headers?.['User-Agent'] });
+    return { ok: true, status: 200, statusText: 'OK', text: async () => body, json: async () => JSON.parse(body) };
+  };
+  return { f, calls };
+}
+
+test('locus spellings that differ only in punctuation share a file', () => expect(excerptPath('pardes-rimonim', '8:1')).toBe(excerptPath('pardes-rimonim', '8, 1')));
+test('excerptPath is ascii and stable', () => expect(excerptPath('tanakh-he', 'Genesis 2:9')).toBe('src/data/excerpts/tanakh-he/genesis-2-9.json'));
+test('findQuote ignores whitespace differences', () => expect(findQuote('a  b\nc d', 'b c')).toBeGreaterThan(-1));
+test('findQuote returns -1 when absent', () => expect(findQuote('a b c', 'x y')).toBe(-1));
+test('a primary citation without an excerpt is reported; reference and snapshot are not', () => expect(missingExcerpts([{ sources: [{ work: 'tanya', locus: '3' }, { work: 'zohar', locus: 'I.1a' }, { work: 'scholem-major-trends' }] }], () => false)).toEqual([{ work: 'tanya', locus: '3' }]));
+test('a primary citation with no locus is reported', () => expect(missingExcerpts([{ sources: [{ work: 'tanya' }] }], () => true)).toEqual([{ work: 'tanya', locus: '' }]));
+test('a primary citation with an excerpt is not reported', () => expect(missingExcerpts([{ sources: [{ work: 'tanya', locus: '3' }] }], (p) => p === 'src/data/excerpts/tanya/3.json')).toEqual([]));
+
+test('hebrew numerals: 15 is טו, 16 is טז', () => {
+  expect([hebrewNumeral(2), hebrewNumeral(9), hebrewNumeral(15), hebrewNumeral(16), hebrewNumeral(18), hebrewNumeral(29), hebrewNumeral(50)]).toEqual(['ב', 'ט', 'טו', 'טז', 'יח', 'כט', 'נ']);
+});
+test('verse mappers', () => {
+  expect(wikisourceHeTitle('Genesis 2:9')).toBe('בראשית ב ט');
+  expect(wikisourceHeTitle('Proverbs 3:18')).toBe('משלי ג יח');
+  expect(wikisourceEsPage('Genesis 2:9')).toEqual({ page: 'Biblia Reina-Valera 1909/Génesis/2', chapter: 2, verse: 9 });
+  expect(() => wikisourceHeTitle('Jonah 1:1')).toThrow(/Jonah/);
+  expect(() => wikisourceEsPage('Genesis 2')).toThrow(/Genesis 2/);
+});
+
+test('sefaria route builds the excerpt from a recorded response, with sha256 of the text', async () => {
+  const { f, calls } = fakeFetch(rec('sefaria-sefer-yetzirah-1-2.json'));
+  const work = { id: 'sefer-yetzirah', retrieve: { route: 'sefaria', index: 'Sefer Yetzirah' } };
+  const e = await buildExcerpt({ work, locus: '1:2', fetch: f, now: NOW });
+  expect(calls[0].url).toBe('https://www.sefaria.org/api/v3/texts/Sefer%20Yetzirah.1%3A2?version=hebrew');
+  expect(calls[0].ua).toBe(USER_AGENT);
+  expect(USER_AGENT).toBe('treeoflife-site-build/0.1 (fetch-excerpt)');
+  expect(e.text.startsWith('עשר ספירות בלי מה')).toBe(true);
+  expect(e).toMatchObject({ work: 'sefer-yetzirah', locus: '1:2', retrieved: NOW, licence: 'Public Domain', version: 'Sefer Yetzirah, Warsaw 1884' });
+  expect(e.sha256).toBe(sha(e.text));
+});
+test('sefaria: nested arrays are joined and HTML stripped', async () => {
+  const body = JSON.stringify({ versions: [{ versionTitle: 'V', license: 'CC0', text: [['<b>one</b> &amp; two', 'three<br>four'], ['five']] }] });
+  const e = await buildExcerpt({ work: { id: 'w', retrieve: { route: 'sefaria', index: 'X', version: 'english' } }, locus: '1', fetch: fakeFetch(body).f, now: NOW });
+  expect(e.text).toBe('one & two\nthree four\nfive');
+});
+test('sefaria: no text refuses', async () => {
+  const body = JSON.stringify({ versions: [] });
+  await expect(buildExcerpt({ work: { id: 'w', retrieve: { route: 'sefaria', index: 'X' } }, locus: '1', fetch: fakeFetch(body).f, now: NOW })).rejects.toThrow(/no text/i);
+});
+
+test('wikisource he: stores the vocalized edition only', async () => {
+  const { f, calls } = fakeFetch(rec('wikisource-he-proverbs-3-18.json'));
+  const work = { id: 'tanakh-he', retrieve: { route: 'wikisource', lang: 'he', verses: 'he' } };
+  const e = await buildExcerpt({ work, locus: 'Proverbs 3:18', fetch: f, now: NOW });
+  expect(e.text).toBe('עֵץ חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ וְתֹמְכֶיהָ מְאֻשָּׁר.');
+  const u = new URL(calls[0].url);
+  expect(u.origin).toBe('https://he.wikisource.org');
+  expect(u.searchParams.get('titles')).toBe('משלי ג יח');
+  expect(u.searchParams.get('redirects')).toBe('1');
+  expect(calls[0].ua).toBe(USER_AGENT);
+  expect(e.sha256).toBe(sha(e.text));
+});
+test('wikisource es: takes one verse of the chapter, wiki markup stripped', async () => {
+  const { f, calls } = fakeFetch(rec('wikisource-es-genesis-2.json'));
+  const work = { id: 'rv1909', retrieve: { route: 'wikisource', lang: 'es', verses: 'rv1909' } };
+  const e = await buildExcerpt({ work, locus: 'Genesis 2:9', fetch: f, now: NOW });
+  expect(e.text).toMatch(/^Y había Jehová Dios hecho nacer de la tierra todo árbol delicioso/);
+  expect(e.text).not.toMatch(/vers|\{\{|\n/);
+  expect(e.text).toMatch(/del bien y del mal\.$/);
+  const u = new URL(calls[0].url);
+  expect(u.origin).toBe('https://es.wikisource.org');
+  expect(u.searchParams.get('action')).toBe('parse');
+  expect(u.searchParams.get('page')).toBe('Biblia Reina-Valera 1909/Génesis/2');
+});
+test('wikisource es: the last verse stops at the end of the poem', async () => {
+  const work = { id: 'rv1909', retrieve: { route: 'wikisource', lang: 'es', verses: 'rv1909' } };
+  const e = await buildExcerpt({ work, locus: 'Genesis 2:25', fetch: fakeFetch(rec('wikisource-es-genesis-2.json')).f, now: NOW });
+  expect(e.text).toBe('Y estaban ambos desnudos, Adam y su mujer, y no se avergonzaban.');
+});
+test('wikisource es: a verse that is not there refuses', async () => {
+  const work = { id: 'rv1909', retrieve: { route: 'wikisource', lang: 'es', verses: 'rv1909' } };
+  await expect(buildExcerpt({ work, locus: 'Genesis 2:99', fetch: fakeFetch(rec('wikisource-es-genesis-2.json')).f, now: NOW })).rejects.toThrow(/no text/i);
+});
+
+const urlWork = { id: 'liber-777', retrieve: { route: 'url', url: 'https://archive.org/details/Liber777Revised' } };
+test('url route refuses when the quote is absent', async () => {
+  await expect(buildExcerpt({ work: urlWork, locus: '1', quote: 'This sentence is not on the page', fetch: fakeFetch(rec('url-liber777.html')).f, now: NOW })).rejects.toThrow(/quote not found/i);
+});
+test('url route refuses without a quote', async () => {
+  await expect(buildExcerpt({ work: urlWork, locus: '1', fetch: fakeFetch(rec('url-liber777.html')).f, now: NOW })).rejects.toThrow(/--quote/);
+});
+test('url route stores the enclosing paragraph and the url', async () => {
+  const e = await buildExcerpt({ work: urlWork, locus: '1', quote: 'as a trusted citation', fetch: fakeFetch(rec('url-liber777.html')).f, now: NOW });
+  expect(e.text).toBe('Capture a web page as it appears now for use as a trusted citation in the future.');
+  expect(e.url).toBe('https://archive.org/details/Liber777Revised');
+  expect(e.sha256).toBe(sha(e.text));
+});
+test('a work with no retrieve route is refused', async () => {
+  await expect(buildExcerpt({ work: { id: 'steiner-ga-353' }, locus: '1', fetch: fakeFetch('').f, now: NOW })).rejects.toThrow(/no retrieve route/);
+});

@@ -9,6 +9,7 @@
     "build:preview": "TOL_MODE=preview astro build",
     "test": "vitest run",
     "import:zohar": "node scripts/import-zohar.mjs",
+    "fetch:excerpt": "node scripts/fetch-excerpt.mjs",
     "fetch:places": "node scripts/fetch-places.mjs",
     "build:basemap": "sh scripts/build-basemap.sh"
   },
@@ -22,6 +23,7 @@
     "@astrojs/check": "^0.9.12",
     "mapshaper": "^0.8.18",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }

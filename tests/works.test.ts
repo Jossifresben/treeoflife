@@ -38,3 +38,7 @@ test('schema rejects a locus on a reference work', () => {
   expect(pageSchema.safeParse({ ...validSefirah, sources: [{ work: 'scholem-major-trends', locus: 'p. 3' }] }).success).toBe(false);
   expect(pageSchema.safeParse({ ...validSefirah, sources: [{ work: 'scholem-major-trends' }] }).success).toBe(true);
 });
+test('the two Wikisource works name their verse mapper', () => {
+  expect(workById('tanakh-he').retrieve).toEqual({ route: 'wikisource', lang: 'he', verses: 'he' });
+  expect(workById('rv1909').retrieve).toEqual({ route: 'wikisource', lang: 'es', verses: 'rv1909' });
+});

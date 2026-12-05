@@ -136,7 +136,7 @@
     "retrieve": {
       "route": "wikisource",
       "lang": "he",
-      "page": "מקרא"
+      "verses": "he"
     }
   },
   {
@@ -152,7 +152,7 @@
     "retrieve": {
       "route": "wikisource",
       "lang": "es",
-      "page": "Biblia Reina-Valera 1909"
+      "verses": "rv1909"
     }
   },
   {
