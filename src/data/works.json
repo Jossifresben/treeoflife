@@ -133,10 +133,12 @@
       "es": "Tikunei ha-Zohar",
       "en": "Tikkunei ha-Zohar"
     },
+    "edition": "Sefaria, version \"Tikkunei Zohar - Vocalized\" (Public Domain; the default Hebrew version, Constantinople 1740, is CC-BY-NC); Sefaria's index gives compDate 1100–1400 (with an error margin), compPlace Middle-Age Spain and pubDate 1557, pubPlace Mantua (https://www.sefaria.org/api/v2/raw/index/Tikkunei_Zohar)",
     "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
     "retrieve": {
       "route": "sefaria",
-      "index": "Tikkunei Zohar"
+      "index": "Tikkunei Zohar",
+      "version": "hebrew|Tikkunei Zohar - Vocalized"
     }
   },
   {

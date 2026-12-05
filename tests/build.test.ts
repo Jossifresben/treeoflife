@@ -11,6 +11,7 @@ import sefirot from '../src/data/sefirot.json';
 import { missingExcerpts } from '../src/lib/excerpts';
 import { t } from '../src/lib/i18n';
 import { brokenLinks } from '../src/lib/links';
+import { loadWorks, workById } from '../src/lib/works';
 import { labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../src/lib/map';
 import { READING_LINE } from '../src/components/walk';
 import { cameFromSite, homeShouldRedirect } from '../src/lib/walk-progress';
@@ -875,7 +876,7 @@ describe('bad input fails the build', () => {
 // it builds (with no ari.json, preview falls back to Kircher's layout), and every primary citation in it has an excerpt.
 describe('the real content', () => {
   const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true, recursive: true }).filter((e) => e.isFile() && e.name.endsWith('.md')).map((e) => join(e.parentPath, e.name));
-  type Front = { kind?: string; lang?: string; chapter?: string; id?: string; order?: number; sources?: Array<{ work: string; locus?: string }> };
+  type Front = { kind?: string; lang?: string; lens?: string; chapter?: string; id?: string; order?: number; sources?: Array<{ work: string; locus?: string }> };
   const entries = () => walk('src/content/pages').map((f) => parseYaml(/^---\n([\s\S]*?)\n---/.exec(readFileSync(f, 'utf8'))?.[1] ?? '') as Front);
   const outDir = mkTmp();
   let r: SpawnSyncReturns<string>;
@@ -932,5 +933,27 @@ describe('the real content', () => {
     });
     expect([...shows[0]!].sort()).toEqual(['keter', 'malkhut']);
     expect([...shows.at(-1)!].sort()).toEqual([...ids].sort());
+  });
+
+  // Review Focus 5 (Task 7 of Plan 2a): Hermetic material stays out of the Cabalá and Interior lenses. No sefirah or
+  // letter page of the jewish or inner lens cites a work whose registry `tradition` is `western`, in its front matter
+  // or in the provenance line of its built page.
+  test('no Cabalá or Interior page cites a work of the western tradition', () => {
+    const seg = { es: { tree: 'arbol', inner: 'interior' }, en: { tree: 'tree', inner: 'inner' } } as const;
+    const pages = entries().filter((e) => (e?.kind === 'sefirah' || e?.kind === 'letter') && (e.lens === 'jewish' || e.lens === 'inner'));
+    expect(pages.length).toBeGreaterThan(0);
+    const cited = pages.flatMap((e) => (e.sources ?? []).filter((s) => workById(s.work).tradition === 'western').map((s) => `${e.id} (${e.lens}, ${e.lang}): ${s.work}`));
+    expect(cited).toEqual([]);
+    const western = loadWorks().filter((w) => w.tradition === 'western');
+    expect(western.length).toBeGreaterThan(0);
+    for (const e of pages) {
+      const lang = e.lang as 'es' | 'en';
+      const slug = (names as Record<string, Record<'es' | 'en', { slug: string }>>)[e.id!][lang].slug;
+      const page = join(outDir, lang, seg[lang].tree, slug, e.lens === 'inner' ? seg[lang].inner : '', 'index.html');
+      expect(existsSync(page), page).toBe(true);
+      const provenance = readFileSync(page, 'utf8').match(/<aside class="provenance"[\s\S]*?<\/aside>/)?.[0];
+      expect(provenance, `${page} has no provenance line`).toBeDefined();
+      for (const w of western) expect(provenance, `${page} cites ${w.id}`).not.toContain(w.title[lang]);
+    }
   });
 });

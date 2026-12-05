@@ -49,6 +49,7 @@ export function paragraphs(html) {
 // The one table of Bible books: the Hebrew Wikisource title, and the name a reader sees in each page language.
 const BOOKS = {
   Genesis: { he: 'בראשית', es: 'Génesis', en: 'Genesis' },
+  Exodus: { he: 'שמות', es: 'Éxodo', en: 'Exodus' },
   Proverbs: { he: 'משלי', es: 'Proverbios', en: 'Proverbs' },
   Isaiah: { he: 'ישעיהו', es: 'Isaías', en: 'Isaiah' },
 };
