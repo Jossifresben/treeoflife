@@ -114,5 +114,21 @@
   "body.region.earth": "Tierra",
   "body.region.right-arm": "Brazo derecho",
   "body.region.left-arm": "Brazo izquierdo",
-  "body.region.trunk": "Tronco"
+  "body.region.trunk": "Tronco",
+  "footer.licence": "Texto CC BY-SA 4.0, salvo indicación",
+  "footer.sources": "Fuentes",
+  "footer.about": "Acerca de",
+  "sources.title": "Fuentes",
+  "sources.works": "Obras citadas",
+  "sources.works.none": "Todavía no se cita ninguna obra.",
+  "sources.works.lede": "Cada obra nombrada en los textos de este sitio, una sola vez.",
+  "sources.other": "Datos y textos utilizados",
+  "sources.zohar.name": "zohar.digital",
+  "sources.zohar.text": "Los pasajes del Zohar y sus interpretaciones que se muestran en este sitio son traducciones de modelo tomadas de zohar.digital. Ningún especialista las ha revisado. Instantánea de zohar-symbols, commit {commit}, tomada el {date}.",
+  "sources.wikisource.name": "Wikisource en hebreo",
+  "sources.wikisource.text": "Sefer ha-Zohar, el texto hebreo, con licencia CC BY-SA 4.0.",
+  "sources.wikidata.name": "Wikidata",
+  "sources.wikidata.text": "Coordenadas de los lugares, con licencia CC0.",
+  "sources.naturalearth.name": "Natural Earth",
+  "sources.naturalearth.text": "Mapa base, de dominio público."
 }

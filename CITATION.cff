@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Árbol de la Vida / Tree of Life: a bilingual guide to the Kabbalistic Tree of Life"
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/Jossifresben/treeoflife"
+authors:
+  - family-names: "Fresco Benaim"
+    given-names: "Jose"
+    alias: "Jossi"
+    orcid: "https://orcid.org/0009-0000-2026-0836"

@@ -114,5 +114,21 @@
   "body.region.earth": "Earth",
   "body.region.right-arm": "Right arm",
   "body.region.left-arm": "Left arm",
-  "body.region.trunk": "Trunk"
+  "body.region.trunk": "Trunk",
+  "footer.licence": "Text CC BY-SA 4.0, except where noted",
+  "footer.sources": "Sources",
+  "footer.about": "About",
+  "sources.title": "Sources",
+  "sources.works": "Works cited",
+  "sources.works.none": "No works are cited yet.",
+  "sources.works.lede": "Every work named in the texts on this site, once each.",
+  "sources.other": "Data and texts used",
+  "sources.zohar.name": "zohar.digital",
+  "sources.zohar.text": "The Zohar passages and their interpretations shown on this site are model translations from zohar.digital. Specialists have not reviewed them. Snapshot of zohar-symbols, commit {commit}, taken on {date}.",
+  "sources.wikisource.name": "Hebrew Wikisource",
+  "sources.wikisource.text": "Sefer ha-Zohar, the Hebrew text, licensed CC BY-SA 4.0.",
+  "sources.wikidata.name": "Wikidata",
+  "sources.wikidata.text": "Place coordinates, licensed CC0.",
+  "sources.naturalearth.name": "Natural Earth",
+  "sources.naturalearth.text": "Basemap, public domain."
 }

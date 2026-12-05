@@ -7,25 +7,48 @@ import LetterView from '../../components/LetterView.astro';
 import ZoharBlock from '../../components/ZoharBlock.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
 import Walk from '../../components/Walk.astro';
-import type { Lang } from '../../lib/i18n';
-import { allRoutes, walkOf, type RoutePage, type WalkStop } from '../../lib/routes';
+import Sources from '../../components/Sources.astro';
+import snapshotMd from '../../data/zohar/SNAPSHOT.md?raw';
+import { LANGS, t, type Lang } from '../../lib/i18n';
+import { mode } from '../../lib/mode';
+import { published } from '../../lib/publish';
+import { allRoutes, SEGMENTS, walkOf, type RoutePage, type WalkStop } from '../../lib/routes';
+import { collectWorks, snapshotOf } from '../../lib/sources';
 
 export async function getStaticPaths() {
   const routes = await allRoutes();
-  return routes.map(({ lang, path, page }) => ({
+  const { getCollection } = await import('astro:content');
+  const live = published((await getCollection('pages')).map((e) => e.data), mode());
+  const snapshot = snapshotOf(snapshotMd);
+  const sources = LANGS.map((lang) => ({
+    params: { lang, path: SEGMENTS[lang].sources },
+    props: {
+      sources: { works: collectWorks(live, lang), snapshot, alt: `/${LANGS.find((l) => l !== lang)}/${SEGMENTS[LANGS.find((l) => l !== lang)!].sources}/` },
+    },
+  }));
+  const pages = routes.map(({ lang, path, page }) => ({
     params: { lang, path },
     props: { page, walk: page.entry.data.kind === 'chapter' ? walkOf(routes, lang) : [] },
   }));
+  return [...pages, ...sources];
 }
 const lang = Astro.params.lang as Lang;
-const { page, walk } = Astro.props as { page: RoutePage; walk: WalkStop[] };
-const { entry, sections, alt } = page;
-const { Content } = await render(entry);
-const chapter = entry.data.kind === 'chapter';
+const { page, walk, sources } = Astro.props as {
+  page?: RoutePage; walk?: WalkStop[];
+  sources?: { works: string[]; snapshot: { commit: string; date: string }; alt: string };
+};
+const entry = page?.entry;
+const sections = page?.sections ?? [];
+const alt = page?.alt ?? '';
+const { Content } = entry ? await render(entry) : { Content: null };
+const chapter = entry?.data.kind === 'chapter';
 ---
+{sources ? (
+  <Base lang={lang} title={t(lang, 'sources.title')}><Sources lang={lang} {...sources} /></Base>
+) : entry && Content && (
 <Base lang={lang} title={entry.data.title} wide={chapter}>
   {chapter ? (
-    <Walk lang={lang} entry={entry} sections={sections} alt={alt} walk={walk}><Content /></Walk>
+    <Walk lang={lang} entry={entry} sections={sections} alt={alt} walk={walk ?? []}><Content /></Walk>
   ) : (
     <>
       <LangSwitch lang={lang} href={alt} />
@@ -46,3 +69,4 @@ const chapter = entry.data.kind === 'chapter';
     </>
   )}
 </Base>
+)}

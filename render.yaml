@@ -1,0 +1,9 @@
+services:
+  - type: web
+    runtime: static
+    name: treeoflife
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"

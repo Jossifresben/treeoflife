@@ -7,6 +7,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import names from '../src/data/names.json';
 import places from '../src/data/places.json';
 import { t } from '../src/lib/i18n';
+import { brokenLinks } from '../src/lib/links';
 import { labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../src/lib/map';
 import { READING_LINE } from '../src/components/walk';
 import { homeShouldRedirect } from '../src/lib/walk-progress';
@@ -73,7 +74,7 @@ function htmlFiles(dir: string): string[] {
     d.isDirectory() ? htmlFiles(join(dir, d.name)) : d.name.endsWith('.html') ? [join(dir, d.name)] : []);
 }
 function nodeAndAboutPages(m: 'production' | 'preview'): string[] {
-  return ['es/arbol', 'en/tree', 'es/acerca', 'en/about'].flatMap((d) => (existsSync(join(outs[m], d)) ? htmlFiles(join(outs[m], d)) : []));
+  return ['es/arbol', 'en/tree', 'es/acerca', 'en/about', 'es/fuentes', 'en/sources'].flatMap((d) => (existsSync(join(outs[m], d)) ? htmlFiles(join(outs[m], d)) : []));
 }
 
 beforeAll(() => { build('production'); build('preview'); }, 600_000);
@@ -419,7 +420,7 @@ describe('first-visit redirect', () => {
 });
 
 describe.each(['production', 'preview'] as const)('no script in %s', (m) => {
-  test('every sefirah, letter and about page is script-free', () => {
+  test('every sefirah, letter, about and sources page is script-free', () => {
     const files = nodeAndAboutPages(m);
     expect(files.length).toBeGreaterThanOrEqual(m === 'production' ? 8 : 12);
     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/<script/i);
@@ -451,5 +452,22 @@ describe.each(['production', 'preview'] as const)('no third-party requests in %s
     const urls = filesWith(outs[m], '.css').flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/url\(\s*["']?(\/fonts\/[^"')]+)/g)].map((x) => x[1]));
     expect(urls.length).toBeGreaterThanOrEqual(7);
     for (const u of urls) expect(existsSync(join(outs[m], u)), u).toBe(true);
+  });
+});
+
+describe.each(['production', 'preview'] as const)('links and sources in %s', (m) => {
+  test(`every internal href resolves`, () => expect(brokenLinks(outs[m])).toEqual([]));
+  test('sources page lists Pardes Rimonim once, and the fixed sources', () => {
+    const h = read(m, 'en/sources/index.html');
+    expect(h.match(/Pardes Rimonim/g)).toHaveLength(1);
+    for (const s of ['zohar.digital', 'Wikisource', 'Wikidata', 'Natural Earth']) expect(h).toContain(s);
+    expect(h).toMatch(/20f2897c/);
+    expect(read(m, 'es/fuentes/index.html')).toContain('Pardes Rimonim');
+  });
+  test('every page carries the licence line and a Sources link; About is linked where published', () => {
+    expect(read(m, 'en/sources/index.html')).toMatch(/CC BY-SA 4\.0, except where noted/);
+    expect(read(m, 'es/fuentes/index.html')).toMatch(/CC BY-SA 4\.0, salvo indicaci/);
+    expect(read(m, 'en/index.html')).toContain('href="/en/sources/"');
+    expect(read(m, 'en/index.html')).toContain('href="/en/about/"');
   });
 });
