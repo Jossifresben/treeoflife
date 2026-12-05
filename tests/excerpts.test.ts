@@ -47,6 +47,19 @@ test('sefaria route builds the excerpt from a recorded response, with sha256 of 
   expect(e).toMatchObject({ work: 'sefer-yetzirah', locus: '1:2', retrieved: NOW, licence: 'Public Domain', version: 'Sefer Yetzirah, Warsaw 1884' });
   expect(e.sha256).toBe(sha(e.text));
 });
+test('sefaria: a numeric locus is joined to the index with "."', async () => {
+  const e = await buildExcerpt({ work: { id: 'sefer-yetzirah', retrieve: { route: 'sefaria', index: 'Sefer Yetzirah' } }, locus: '1:2', fetch: fakeFetch(rec('sefaria-sefer-yetzirah-1-2.json')).f, now: NOW });
+  expect(e.url).toBe('https://www.sefaria.org/Sefer_Yetzirah.1.2');
+});
+// A complex text (Sha'arei Orah) has named nodes: Sefaria refuses "Sha'arei Orah.Introduction 21" and wants "Sha'arei Orah, Introduction 21".
+test('sefaria: a locus that names a node of a complex text is joined with ", "', async () => {
+  const body = JSON.stringify({ versions: [{ versionTitle: 'V', license: 'Public Domain', text: 'טקסט' }] });
+  const { f, calls } = fakeFetch(body);
+  const e = await buildExcerpt({ work: { id: 'shaarei-orah', retrieve: { route: 'sefaria', index: "Sha'arei Orah" } }, locus: 'Introduction 21', fetch: f, now: NOW });
+  expect(calls[0].url).toBe("https://www.sefaria.org/api/v3/texts/Sha'arei%20Orah%2C%20Introduction%2021?version=hebrew");
+  expect(e.url).toBe("https://www.sefaria.org/Sha'arei_Orah%2C_Introduction.21");
+  expect(excerptPath('shaarei-orah', 'Introduction 21')).toBe('src/data/excerpts/shaarei-orah/introduction-21.json');
+});
 test('sefaria: nested arrays are joined and HTML stripped', async () => {
   const body = JSON.stringify({ versions: [{ versionTitle: 'V', license: 'CC0', text: [['<b>one</b> &amp; two', 'three<br>four'], ['five']] }] });
   const e = await buildExcerpt({ work: { id: 'w', retrieve: { route: 'sefaria', index: 'X', version: 'english' } }, locus: '1', fetch: fakeFetch(body).f, now: NOW });

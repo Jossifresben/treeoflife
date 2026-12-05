@@ -149,12 +149,17 @@ export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now }) 
   let text, url, textUrl, licence = work.licence, version;
 
   if (r.route === 'sefaria') {
-    const api = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(`${r.index}.${locus}`)}?version=${encodeURIComponent(r.version ?? 'hebrew')}`;
+    // A locus that starts with a letter names a node of a complex text ("Introduction 21"): Sefaria joins it with ", ".
+    const node = /^\p{L}/u.test(locus);
+    const ref = node ? `${r.index}, ${locus}` : `${r.index}.${locus}`;
+    const api = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(ref)}?version=${encodeURIComponent(r.version ?? 'hebrew')}`;
     const v = (await getJson(fetchFn, api)).versions?.[0];
     text = flatten(v?.text).map(inlineText).filter(Boolean).join('\n');
     if (v?.license) licence = v.license;
     version = v?.versionTitle || undefined;
-    url = `https://www.sefaria.org/${encodeURIComponent(`${r.index}.${locus}`.replace(/ /g, '_').replace(/[:,]/g, '.'))}`;
+    url = `https://www.sefaria.org/${encodeURIComponent(node
+      ? ref.replace(/ (?=[\d:]+$)/, '.').replace(/ /g, '_').replace(/:/g, '.')
+      : ref.replace(/ /g, '_').replace(/[:,]/g, '.'))}`;
   } else if (r.route === 'wikisource' && r.verses === 'he') {
     const title = wikisourceHeTitle(locus);
     const q = new URLSearchParams({ action: 'query', prop: 'extracts', explaintext: '1', redirects: '1', format: 'json', titles: title });
