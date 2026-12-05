@@ -7,7 +7,7 @@
 
 .walk-page { --walk-bar: 3rem; --pane: 40svh; }
 
-/* Skip and the language switch, kept in view */
+/* Skip, kept in view */
 .walk-bar {
   position: sticky;
   top: 0;
@@ -22,7 +22,6 @@
   font-family: var(--font-ui);
   font-size: var(--text-sm);
 }
-.walk-bar nav { margin: 0; }
 .walk-skip {
   padding: var(--space-1) var(--space-3);
   border: 1px solid var(--accent);

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Header from '../components/Header.astro';
+import ThemeScript from '../components/ThemeScript.astro';
 import Licensed from '../components/Licensed.astro';
 import { t, type Lang } from '../lib/i18n';
 import { mode } from '../lib/mode';
@@ -9,8 +10,9 @@ import { allRoutes, SEGMENTS, walkOf } from '../lib/routes';
 import '../styles/global.css';
 // title: the page's own title, shown before the site's (omit on the home page). wide: a page-wide <main> (home, walk).
 // Slot "head": what must run before the page draws (home's first-visit redirect).
-interface Props { lang: Lang; title?: string; wide?: boolean }
-const { lang, title, wide } = Astro.props;
+// alt: this page in the other language, for the header's language link.
+interface Props { lang: Lang; alt: string; title?: string; wide?: boolean }
+const { lang, alt, title, wide } = Astro.props;
 // The About link shows only where an About page is published, so no page ever links to nothing.
 const pages = published((await getCollection('pages')).map((e) => e.data), mode());
 const about = pages.find((d) => d.kind === 'page' && d.id === 'about' && d.lang === lang);
@@ -22,10 +24,11 @@ const walk = walkOf(await allRoutes(), lang);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} · ` : ''}{t(lang, 'site.title')}</title>
+    <ThemeScript />
     <slot name="head" />
   </head>
   <body>
-    <Header lang={lang} aboutHref={about && about.kind === 'page' ? `/${lang}/${about.slug}/` : undefined} walk={walk} />
+    <Header lang={lang} alt={alt} aboutHref={about && about.kind === 'page' ? `/${lang}/${about.slug}/` : undefined} walk={walk} />
     <main class:list={[{ wide }]}>
       <slot />
     </main>

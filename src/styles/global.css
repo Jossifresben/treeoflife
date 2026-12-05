@@ -127,16 +127,6 @@ i, em, cite { font-style: italic; }
   line-height: 1.3;
 }
 
-/* Language switch (the first nav on every page) */
-nav:has(> a[hreflang]) {
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  text-align: end;
-  margin-bottom: var(--space-4);
-}
-nav:has(> a[hreflang]) a { color: var(--ink-2); text-decoration: none; }
-nav:has(> a[hreflang]) a:hover { color: var(--ink); text-decoration: underline; }
-
 /* Draft banner: preview builds only */
 [data-draft] {
   font-family: var(--font-ui);
@@ -302,8 +292,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; 
   padding: var(--space-3) var(--space-4);
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-1) var(--space-6);
 }
 .site-title {
@@ -312,6 +301,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; 
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
+  margin-inline-end: auto;
 }
 .site-header nav {
   display: flex;
@@ -326,4 +316,36 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; 
   padding: var(--space-2) 0;
 }
 .site-header nav a:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 40rem) {
+  /* The title and the two icons share the first row; the nav wraps below. */
+  .site-tools { order: 1; }
+  .site-header nav { order: 2; flex-basis: 100%; }
+}
 .site-header nav a[aria-current='page'] { color: var(--ink); font-weight: 500; }
+
+/* Language link and theme button: icons, at least 40 x 40 px to hit */
+.site-tools { display: flex; align-items: center; gap: var(--space-1); }
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  cursor: pointer;
+}
+.tool:hover { color: var(--ink); background: var(--rule); text-decoration: none; }
+.tool[hidden] { display: none; }
+.tool-code { font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-weight: 600; }
+/* The moon while light is in effect, the sun while dark is (the script keeps aria-pressed true for dark) */
+.icon-sun, [data-theme-toggle][aria-pressed='true'] .icon-moon { display: none; }
+[data-theme-toggle][aria-pressed='true'] .icon-sun { display: block; }

@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import LangSwitch from '../../components/LangSwitch.astro';
 import Tree from '../../components/Tree.astro';
 import { fill, LANGS, otherLang, t, type Lang } from '../../lib/i18n';
 import { allRoutes, homeUrl, walkOf } from '../../lib/routes';
@@ -14,7 +13,7 @@ const first = walk[0]?.url;
 // "Continue the walk (n/total)" for each chapter n, for the island to pick from.
 const resume = walk.map((w, i) => ({ href: w.url, text: fill(t(lang, 'walk.continue'), { n: i + 1, total: walk.length }) }));
 ---
-<Base lang={lang} wide>
+<Base lang={lang} alt={homeUrl(otherLang(lang))} wide>
   {first && (
     <Fragment slot="head">
       <script is:inline define:vars={{ first }}>
@@ -45,7 +44,6 @@ const resume = walk.map((w, i) => ({ href: w.url, text: fill(t(lang, 'walk.conti
       </script>
     </Fragment>
   )}
-  <LangSwitch lang={lang} href={homeUrl(otherLang(lang))} />
   <Tree lang={lang} class="tree-home">
     <h1 slot="title">{t(lang, 'site.title')}</h1>
     <div slot="below" data-continue-slot data-continue={JSON.stringify(resume)}>

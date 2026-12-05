@@ -84,12 +84,13 @@ describe('production', () => {
   test('root page offers both languages without JS', () =>
     expect(html('index.html')).toMatch(/<noscript>[\s\S]*href="\/es\/"[\s\S]*href="\/en\/"/));
   test('root page has a viewport meta', () => expect(html('index.html')).toMatch(/<meta name="viewport" content="width=device-width, initial-scale=1"/));
-  test('404.html is bilingual, links to both homes, and needs no script', () => {
+  test('404.html is bilingual, links to both homes, and ships only the theme script', () => {
     const h = html('404.html');
     expect(h).toMatch(/<section lang="es">[\s\S]*Página no encontrada[\s\S]*<a href="\/es\/"[^>]*>Árbol de la Vida<\/a>/);
     expect(h).toMatch(/<section lang="en">[\s\S]*Page not found[\s\S]*<a href="\/en\/"[^>]*>Tree of Life<\/a>/);
     expect(h).toMatch(/<meta name="viewport"/);
-    expect(h).not.toMatch(/<script/i);
+    expect(themeScripts(h)).toHaveLength(1);
+    expect(h.match(/<script/gi)).toHaveLength(1);
   });
   test('root page redirects by browser language', () => expect(html('index.html')).toContain('location.replace'));
   test('draft page absent', () => expect(exists('es/arbol/tiferet/index.html')).toBe(false));
@@ -493,11 +494,157 @@ describe('first-visit redirect', () => {
   });
 });
 
-describe.each(['production', 'preview'] as const)('no script in %s', (m) => {
-  test('every sefirah, letter, about and sources page is script-free', () => {
+// The inline theme scripts of a page: no src, not a module, and about the stored theme.
+const themeScripts = (h: string) => [...h.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]).filter((c) => c.includes('tol:theme'));
+
+describe.each(['production', 'preview'] as const)('scripts in %s', (m) => {
+  test('every sefirah, letter, about and sources page ships exactly one script: the inline theme script', () => {
     const files = nodeAndAboutPages(m);
     expect(files.length).toBeGreaterThanOrEqual(m === 'production' ? 8 : 12);
-    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/<script/i);
+    const theme = themeScripts(html('index.html'))[0];
+    expect(theme).toBeTruthy();
+    for (const f of files) {
+      const h = readFileSync(f, 'utf8');
+      expect(h.match(/<script/gi), f).toHaveLength(1);
+      expect(h, f).not.toMatch(/<script[^>]*\b(?:src|type)=/i);
+      expect(themeScripts(h), f).toEqual([theme]);
+      expect(h.split('</head>')[0], f).toContain('tol:theme');
+    }
+  });
+});
+
+describe.each(['production', 'preview'] as const)('the header controls in %s', (m) => {
+  const header = (p: string) => read(m, p).match(/<header[\s\S]*?<\/header>/)![0];
+  const link = (h: string) => h.match(/<a [^>]*\bhreflang="[^"]*"[^>]*>[\s\S]*?<\/a>/)![0];
+  test.each([
+    ['en/tree/chesed/index.html', '/es/arbol/jesed/', 'es', 'Español', 'ES'],
+    ['es/arbol/jesed/index.html', '/en/tree/chesed/', 'en', 'English', 'EN'],
+    ['en/sources/index.html', '/es/fuentes/', 'es', 'Español', 'ES'],
+    ['es/fuentes/index.html', '/en/sources/', 'en', 'English', 'EN'],
+    ['en/walk/walk-1/index.html', '/es/camino/walk-1/', 'es', 'Español', 'ES'],
+    ['es/camino/walk-1/index.html', '/en/walk/walk-1/', 'en', 'English', 'EN'],
+    ['en/index.html', '/es/', 'es', 'Español', 'ES'],
+    ['es/index.html', '/en/', 'en', 'English', 'EN'],
+  ])('%s carries the language link to %s', (page, href, other, label, code) => {
+    const a = link(header(page));
+    expect(a).toContain(`href="${href}"`);
+    expect(a).toContain(`hreflang="${other}"`);
+    expect(a).toMatch(new RegExp(`\\slang="${other}"`));
+    expect(a).toContain(`aria-label="${label}"`);
+    expect(a).toContain(`>${code}</span>`);
+    expect(a).toMatch(/<svg[^>]*aria-hidden="true"[^>]*focusable="false"/);
+  });
+  test('the theme button renders hidden, named, and with aria-pressed', () => {
+    const b = header('en/tree/chesed/index.html').match(/<button[^>]*>/)![0];
+    expect(b).toMatch(/\bhidden\b/);
+    expect(b).toContain('aria-pressed="false"');
+    expect(b).toContain('aria-label="Dark theme"');
+    expect(b).toContain('type="button"');
+    expect(header('es/arbol/jesed/index.html')).toContain('aria-label="Tema oscuro"');
+    expect(header('en/tree/chesed/index.html')).toMatch(/<button[\s\S]*<svg[^>]*aria-hidden="true"[^>]*focusable="false"[\s\S]*<svg[^>]*aria-hidden="true"/);
+  });
+  test('the body of a page no longer carries its own language switch', () => {
+    for (const p of ['en/tree/chesed/index.html', 'en/sources/index.html', 'en/walk/walk-1/index.html', 'en/index.html']) {
+      const h = read(m, p);
+      expect(h.match(/hreflang=/g), p).toHaveLength(1);
+    }
+  });
+});
+
+describe('the theme script', () => {
+  const src = () => themeScripts(html('es/arbol/jesed/index.html'))[0];
+  type Handler = (e?: unknown) => void;
+  // A fake page: the root element, a button, storage, matchMedia; returns what the script did.
+  function run(opts: { stored?: string | null; storage?: 'ok' | 'throws' | 'readonly'; dark?: boolean; ready?: boolean }) {
+    const attrs = new Map<string, string>();
+    const doc: Record<string, Handler[]> = {};
+    const btn = { hidden: true, attrs: new Map<string, string>(), setAttribute(k: string, v: string) { this.attrs.set(k, v); }, closest(sel: string) { return sel.includes('data-theme-toggle') ? this : null; } };
+    const mem = memStorage(opts.stored ? { 'tol:theme': opts.stored } : {});
+    const storage = opts.storage === 'throws' ? throwingStorage : opts.storage === 'readonly' ? readOnlyStorage(opts.stored ? { 'tol:theme': opts.stored } : {}) : mem;
+    const order: string[] = [];
+    const root = { setAttribute: (k: string, v: string) => { order.push(`${k}=${v}`); attrs.set(k, v); }, getAttribute: (k: string) => attrs.get(k) ?? null };
+    const document = {
+      documentElement: root,
+      readyState: opts.ready ? 'complete' : 'loading',
+      querySelector: (sel: string) => (sel.includes('data-theme-toggle') ? btn : null),
+      addEventListener: (t: string, f: Handler) => { (doc[t] ??= []).push(f); },
+    };
+    const sandbox = {
+      document,
+      matchMedia: () => ({ matches: !!opts.dark, addEventListener: () => {} }),
+      get localStorage() { if (opts.storage === 'throws') throw new Error('SecurityError'); return storage; },
+    };
+    runInNewContext(src(), sandbox);
+    return {
+      attrs, btn, order, storage: mem, doc,
+      parsed: () => (doc.DOMContentLoaded ?? []).forEach((f) => f()),
+      click: () => (doc.click ?? []).forEach((f) => f({ target: btn })),
+    };
+  }
+  test('a stored "dark" is applied before anything else runs', () => {
+    const r = run({ stored: 'dark', dark: false });
+    expect(r.order[0]).toBe('data-theme=dark');
+  });
+  test('a stored "light" wins over a dark system', () => expect(run({ stored: 'light', dark: true }).attrs.get('data-theme')).toBe('light'));
+  test('nothing stored leaves the system theme alone', () => expect(run({ dark: true }).attrs.has('data-theme')).toBe(false));
+  test('a stored value that is neither is ignored', () => expect(run({ stored: 'blue' }).attrs.has('data-theme')).toBe(false));
+  test('storage that throws leaves no data-theme and throws nothing', () => {
+    expect(() => run({ storage: 'throws' })).not.toThrow();
+    expect(run({ storage: 'throws' }).attrs.has('data-theme')).toBe(false);
+  });
+  test('the button is revealed once the page is parsed, with aria-pressed for the theme in effect', () => {
+    const r = run({ dark: true });
+    r.parsed();
+    expect(r.btn.hidden).toBe(false);
+    expect(r.btn.attrs.get('aria-pressed')).toBe('true');
+    const l = run({ dark: false });
+    l.parsed();
+    expect(l.btn.attrs.get('aria-pressed')).toBe('false');
+  });
+  test('when the page is already parsed, it reveals the button at once', () => {
+    const r = run({ ready: true });
+    expect(r.btn.hidden).toBe(false);
+  });
+  test('a click flips the theme in effect, stores it, and updates aria-pressed', () => {
+    const r = run({ dark: false });
+    r.parsed();
+    r.click();
+    expect(r.attrs.get('data-theme')).toBe('dark');
+    expect(r.storage.getItem('tol:theme')).toBe('dark');
+    expect(r.btn.attrs.get('aria-pressed')).toBe('true');
+    r.click();
+    expect(r.attrs.get('data-theme')).toBe('light');
+    expect(r.storage.getItem('tol:theme')).toBe('light');
+    expect(r.btn.attrs.get('aria-pressed')).toBe('false');
+  });
+  test('on a dark system, the first click goes to light', () => {
+    const r = run({ dark: true });
+    r.parsed();
+    r.click();
+    expect(r.attrs.get('data-theme')).toBe('light');
+  });
+  test('with storage blocked or full, the click still switches this page and throws nothing', () => {
+    for (const storage of ['throws', 'readonly'] as const) {
+      const r = run({ storage, dark: false });
+      r.parsed();
+      expect(() => r.click(), storage).not.toThrow();
+      expect(r.attrs.get('data-theme'), storage).toBe('dark');
+    }
+  });
+  test('a click elsewhere does nothing', () => {
+    const r = run({ dark: false });
+    r.parsed();
+    r.btn.closest = () => null;
+    r.click();
+    expect(r.attrs.has('data-theme')).toBe(false);
+  });
+});
+
+describe('the root page', () => {
+  test('applies the stored theme too, from its head, and still redirects', () => {
+    const head = html('index.html').split('</head>')[0];
+    expect(themeScripts(head)).toHaveLength(1);
+    expect(html('index.html')).toContain('location.replace');
   });
 });
 

@@ -1,8 +1,7 @@
 ---
 import { fill, t, type Lang } from '../lib/i18n';
-import LangSwitch from './LangSwitch.astro';
-interface Props { lang: Lang; works: string[]; snapshot: { commit: string; date: string }; alt: string }
-const { lang, works, snapshot, alt } = Astro.props;
+interface Props { lang: Lang; works: string[]; snapshot: { commit: string; date: string } }
+const { lang, works, snapshot } = Astro.props;
 const fixed = [
   { key: 'zohar', href: 'https://zohar.digital/', text: '' },
   { key: 'wikisource', href: 'https://he.wikisource.org/', text: t(lang, 'sources.wikisource.text') },
@@ -12,7 +11,6 @@ const fixed = [
 // The commit goes in <code> so the long hash can wrap on a narrow screen.
 const [zoharBefore, zoharAfter] = fill(t(lang, 'sources.zohar.text'), { commit: '\u0000', date: snapshot.date }).split('\u0000');
 ---
-<LangSwitch lang={lang} href={alt} />
 <h1>{t(lang, 'sources.title')}</h1>
 <h2>{t(lang, 'sources.works')}</h2>
 <p>{t(lang, works.length ? 'sources.works.lede' : 'sources.works.none')}</p>

@@ -1,12 +1,15 @@
 ---
 // The site header on every page that uses Base: the site title (home) and the main links. The tree is the hub, so
-// every page has a way back to it. The language switch stays where each page puts it. About shows only where an
-// About page is published, like the footer's link. No script: the home page itself skips its first-visit redirect
-// for readers who come from inside the site (cameFromSite in walk-progress.ts).
-import { t, type Lang } from '../lib/i18n';
+// every page has a way back to it. At the right end: the language link (a plain link to `alt`, this page in the other
+// language) and the theme button, which renders hidden and is revealed and handled by the inline theme script in
+// <head> (ThemeScript), so without JS there is no dead control. About shows only where an About page is published,
+// like the footer's link. The home page skips its first-visit redirect for readers who come from inside the site
+// (cameFromSite in walk-progress.ts).
+import { otherLang, t, type Lang } from '../lib/i18n';
 import { homeUrl, SEGMENTS, type WalkStop } from '../lib/routes';
-interface Props { lang: Lang; aboutHref?: string; walk: WalkStop[] }
-const { lang, aboutHref, walk } = Astro.props;
+interface Props { lang: Lang; alt: string; aboutHref?: string; walk: WalkStop[] }
+const { lang, alt, aboutHref, walk } = Astro.props;
+const other = otherLang(lang);
 const here = Astro.url.pathname;
 const home = homeUrl(lang);
 const links = [
@@ -22,6 +25,16 @@ const links = [
     <nav aria-label={t(lang, 'nav.main')}>
       {links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{t(lang, `nav.${l.key}`)}</a>)}
     </nav>
+    <div class="site-tools">
+      <a class="tool" href={alt} hreflang={other} lang={other} aria-label={t(lang, 'lang.other')}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg>
+        <span class="tool-code">{t(lang, 'lang.code')}</span>
+      </a>
+      <button class="tool" type="button" data-theme-toggle aria-pressed="false" aria-label={t(lang, 'theme.dark')} hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 

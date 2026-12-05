@@ -7,7 +7,6 @@
 import { render, type CollectionEntry } from 'astro:content';
 import '../styles/walk.css';
 import DraftBanner from './DraftBanner.astro';
-import LangSwitch from './LangSwitch.astro';
 import Provenance from './Provenance.astro';
 import Tree from './Tree.astro';
 import BodyMaps from './scenes/BodyMaps.astro';
@@ -19,10 +18,9 @@ interface Props {
   lang: Lang;
   entry: CollectionEntry<'pages'>; // the chapter; its body comes in the default slot
   sections: CollectionEntry<'pages'>[]; // its published sections, in order
-  alt: string; // this chapter in the other language
   walk: WalkStop[]; // every published chapter in this language, in order
 }
-const { lang, entry, sections, alt, walk } = Astro.props;
+const { lang, entry, sections, walk } = Astro.props;
 const d = entry.data;
 if (d.kind !== 'chapter') throw new Error(`Walk renders chapters, not ${d.kind} "${d.id}"`);
 const n = walk.findIndex((w) => w.url === chapterUrl(lang, d.slug)) + 1;
@@ -35,7 +33,6 @@ const scenes = new Set(steps.flatMap(({ s }) => ('visual' in s && s.visual?.kind
 <div class="walk-page" data-walk data-chapter={n} data-total={total}>
   <div class="walk-bar">
     <a class="walk-skip" data-skip href={homeUrl(lang)}>{t(lang, 'walk.skip')}</a>
-    <LangSwitch lang={lang} href={alt} />
   </div>
   <div class="walk">
     <div class="walk-pane">

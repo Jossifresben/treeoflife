@@ -1,9 +1,0 @@
----
-import { otherLang, t, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; href: string }
-const { lang, href } = Astro.props;
-const other = otherLang(lang);
----
-<nav aria-label={t(lang, 'lang.switch')}>
-  <a href={href} hreflang={other} lang={other}>{t(lang, 'lang.other')}</a>
-</nav>

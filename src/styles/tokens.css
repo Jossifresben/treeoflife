@@ -30,74 +30,43 @@
   --measure: 40rem;
   --page-max: 72rem;
 
-  /* Light ground */
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --ink: #151515;
-  --ink-2: #55534d;
-  --rule: #dedbd3;
-  --path: #8f8a80;
-  --node-fill: #ffffff;
-  --node-stroke: #151515;
+  /* Each colour is light-dark(light, dark): the system decides unless the header's switch sets data-theme. */
+  /* Ground */
+  --bg: light-dark(#fbfaf7, #131416);
+  --surface: light-dark(#ffffff, #1b1c1f);
+  --ink: light-dark(#151515, #ece9e2);
+  --ink-2: light-dark(#55534d, #a8a49b);
+  --rule: light-dark(#dedbd3, #2e3034);
+  --path: light-dark(#8f8a80, #6a6b70);
+  --node-fill: light-dark(#ffffff, #1b1c1f);
+  --node-stroke: light-dark(#151515, #ece9e2);
 
   /* One colour per lens */
-  --lens-jewish: #1f4e79;
-  --lens-inner: #8a5a12;
-  --lens-western: #7d2a48;
-  --on-lens: #ffffff;
+  --lens-jewish: light-dark(#1f4e79, #8fb8e0);
+  --lens-inner: light-dark(#8a5a12, #e0b169);
+  --lens-western: light-dark(#7d2a48, #e39cb8);
+  --on-lens: light-dark(#ffffff, #131416);
 
   /* One colour per provenance label: tinted ground, dark ink */
-  --label-tradition-bg: #e6eef6;
-  --label-tradition-ink: #1f4e79;
-  --label-later-bg: #e2f0ed;
-  --label-later-ink: #1d5c57;
-  --label-christian-cabala-bg: #f4e6ec;
-  --label-christian-cabala-ink: #7d2a48;
-  --label-western-esoteric-bg: #ede7f4;
-  --label-western-esoteric-ink: #57367a;
-  --label-modern-bg: #ebeae6;
-  --label-modern-ink: #45443f;
-  --label-authorial-bg: #f5ecda;
-  --label-authorial-ink: #7a4f0e;
+  --label-tradition-bg: light-dark(#e6eef6, #1c2a38);
+  --label-tradition-ink: light-dark(#1f4e79, #a9c8e8);
+  --label-later-bg: light-dark(#e2f0ed, #18302d);
+  --label-later-ink: light-dark(#1d5c57, #94d0c6);
+  --label-christian-cabala-bg: light-dark(#f4e6ec, #3a1f2a);
+  --label-christian-cabala-ink: light-dark(#7d2a48, #eab0c6);
+  --label-western-esoteric-bg: light-dark(#ede7f4, #2b2238);
+  --label-western-esoteric-ink: light-dark(#57367a, #c8b2e6);
+  --label-modern-bg: light-dark(#ebeae6, #2a2a2a);
+  --label-modern-ink: light-dark(#45443f, #cfccc4);
+  --label-authorial-bg: light-dark(#f5ecda, #352a17);
+  --label-authorial-ink: light-dark(#7a4f0e, #e6c48a);
 
   /* Draft banner (preview builds only) */
-  --draft-bg: #fff4d6;
-  --draft-ink: #6b4a00;
+  --draft-bg: light-dark(#fff4d6, #352a17);
+  --draft-ink: light-dark(#6b4a00, #e6c48a);
 
   --accent: var(--lens-jewish);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Dark ground */
-    --bg: #131416;
-    --surface: #1b1c1f;
-    --ink: #ece9e2;
-    --ink-2: #a8a49b;
-    --rule: #2e3034;
-    --path: #6a6b70;
-    --node-fill: #1b1c1f;
-    --node-stroke: #ece9e2;
-
-    --lens-jewish: #8fb8e0;
-    --lens-inner: #e0b169;
-    --lens-western: #e39cb8;
-    --on-lens: #131416;
-
-    --label-tradition-bg: #1c2a38;
-    --label-tradition-ink: #a9c8e8;
-    --label-later-bg: #18302d;
-    --label-later-ink: #94d0c6;
-    --label-christian-cabala-bg: #3a1f2a;
-    --label-christian-cabala-ink: #eab0c6;
-    --label-western-esoteric-bg: #2b2238;
-    --label-western-esoteric-ink: #c8b2e6;
-    --label-modern-bg: #2a2a2a;
-    --label-modern-ink: #cfccc4;
-    --label-authorial-bg: #352a17;
-    --label-authorial-ink: #e6c48a;
-
-    --draft-bg: #352a17;
-    --draft-ink: #e6c48a;
-  }
-}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }

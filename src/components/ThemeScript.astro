@@ -1,0 +1,38 @@
+---
+// The one script every page ships, inline in <head>: it applies the reader's stored theme before first paint, reveals
+// the header's theme button once the page is parsed (the button renders hidden, so without JS there is no dead control
+// and the system theme applies), and handles the click through one delegated listener. No external file.
+// Storage may be missing, blocked or full: every access is wrapped, and the switch still works for the current page.
+// tests/build.test.ts runs this text in node:vm.
+---
+<script is:inline>
+  (function () {
+    var root = document.documentElement, key = 'tol:theme';
+    function stored() {
+      try { var v = localStorage.getItem(key); return v === 'dark' || v === 'light' ? v : null; } catch (e) { return null; }
+    }
+    function dark() {
+      var t = root.getAttribute('data-theme');
+      if (t) return t === 'dark';
+      try { return !!matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
+    }
+    function sync() {
+      var b = document.querySelector('[data-theme-toggle]');
+      if (!b) return;
+      b.hidden = false;
+      b.setAttribute('aria-pressed', dark() ? 'true' : 'false');
+    }
+    var s = stored();
+    if (s) root.setAttribute('data-theme', s);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+    try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch (e) {}
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('[data-theme-toggle]');
+      if (!b) return;
+      var next = dark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem(key, next); } catch (x) {}
+      sync();
+    });
+  })();
+</script>

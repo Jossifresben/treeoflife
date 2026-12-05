@@ -1,6 +1,7 @@
 ---
 import { homeUrl } from '../lib/routes';
 import { t } from '../lib/i18n';
+import ThemeScript from '../components/ThemeScript.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -8,6 +9,7 @@ import { t } from '../lib/i18n';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t('en', 'site.title')} · {t('es', 'site.title')}</title>
+    <ThemeScript />
   </head>
   <body>
     <noscript>

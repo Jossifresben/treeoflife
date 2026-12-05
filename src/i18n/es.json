@@ -1,6 +1,8 @@
 {
   "site.title": "Árbol de la Vida",
   "lang.other": "English",
+  "lang.code": "EN",
+  "theme.dark": "Tema oscuro",
   "lang.switch": "Cambiar de idioma",
   "draft.banner": "Borrador: este texto aún no ha sido aprobado.",
   "404.title": "Página no encontrada",

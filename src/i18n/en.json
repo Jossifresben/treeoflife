@@ -1,6 +1,8 @@
 {
   "site.title": "Tree of Life",
   "lang.other": "Español",
+  "lang.code": "ES",
+  "theme.dark": "Dark theme",
   "lang.switch": "Change language",
   "draft.banner": "Draft: this text has not been approved yet.",
   "404.title": "Page not found",
