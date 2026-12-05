@@ -1,0 +1,15 @@
+{
+  "work": "sefer-yetzirah",
+  "locus": "1:4",
+  "url": "https://www.sefaria.org/Sefer_Yetzirah.1.4",
+  "retrieved": "2026-12-05",
+  "licence": "Public Domain",
+  "version": "Sefer Yetzirah, Warsaw 1884",
+  "text": "עשר ספירות בלימה עשר ולא תשע, עשר ולא אחת עשרה, הבן בחכמה וחכם בבינה, בחון בהם וחקור מהם והעמד דבר על בוריו והשב יוצר על מכונו:",
+  "sha256": "f8ad3b4277d400910983174a88bcf9588bd4b9cc35e2e8e740a7a23c11dc6551",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Diez y no nueve, diez y no once."
+  }
+}

@@ -50,6 +50,7 @@
       "es": "Yosef Gikatilla",
       "en": "Joseph Gikatilla"
     },
+    "edition": "Sefaria, version \"Shaarei Orah, grimoar\"; Sefaria's index gives compDate 1260–1300 (with an error margin) and pubDate 1715 (https://www.sefaria.org/api/v2/raw/index/Sha'arei_Orah)",
     "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
     "retrieve": {
       "route": "sefaria",
@@ -68,6 +69,7 @@
       "es": "Moisés Cordovero",
       "en": "Moses Cordovero"
     },
+    "edition": "Sefaria, version \"Pardes Rimonim\"; Sefaria's index gives compDate 1548, compPlace Safed and pubDate 1651 (https://www.sefaria.org/api/v2/raw/index/Pardes_Rimmonim)",
     "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
     "retrieve": {
       "route": "sefaria",

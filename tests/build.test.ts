@@ -893,4 +893,16 @@ describe('the real content', () => {
     expect(expected.length).toBeGreaterThanOrEqual(3);
     expect(order(readFileSync(page, 'utf8'))).toEqual(expected);
   });
+
+  // Chapter 2 (Task 6 of Plan 2a): the same check for "Diez luces".
+  test('es/camino/diez-luces/ lists its sections in order', () => {
+    const page = join(outDir, 'es/camino/diez-luces/index.html');
+    expect(existsSync(page)).toBe(true);
+    const expected = entries()
+      .filter((e) => e?.kind === 'section' && e.lang === 'es' && e.chapter === 'ten-lights')
+      .sort((a, b) => a.order! - b.order!)
+      .map((e) => e.id);
+    expect(expected.length).toBeGreaterThanOrEqual(4);
+    expect(order(readFileSync(page, 'utf8'))).toEqual(expected);
+  });
 });
