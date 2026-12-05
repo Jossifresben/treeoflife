@@ -119,8 +119,9 @@ describe('production', () => {
   });
   test('zohar slot exists', () => expect(html('en/tree/chesed/index.html')).toContain('data-zohar-slot'));
   test('letter pages carry no zohar block', () => expect(html('en/tree/aleph/index.html')).not.toContain('zohar.digital'));
-  test('zohar block on chesed links to zohar.digital and labels the translation', () => {
-    expect(html('en/tree/chesed/index.html')).toMatch(/zohar\.digital\/passage\/[\s\S]*not reviewed/);
+  test('zohar block on chesed links to zohar.digital and carries no per-block model label', () => {
+    expect(html('en/tree/chesed/index.html')).toMatch(/href="https:\/\/zohar\.digital\/passage\/\d\.\d{3}[ab]\.\d{3}"/);
+    expect(html('en/tree/chesed/index.html')).not.toContain('not reviewed');
     expect(html('en/tree/chesed/index.html')).toMatch(/href="https:\/\/zohar\.digital\/symbol\/[a-z_]+"/);
     expect(html('en/tree/chesed/index.html')).toContain('What this passage means');
   });
@@ -128,7 +129,7 @@ describe('production', () => {
     const h = html('es/arbol/jesed/index.html');
     expect(h).toMatch(/href="https:\/\/zohar\.digital\/es\/symbol\/[a-z_]+"/);
     expect(h).toMatch(/href="https:\/\/zohar\.digital\/es\/passage\/\d\.\d{3}[ab]\.\d{3}"/);
-    expect(h).toContain('no revisada por especialistas');
+    expect(h).not.toContain('no revisada por especialistas');
     expect(h).toContain('Qué significa este pasaje');
     expect(h).toMatch(/<[^>]*lang="he"[^>]*dir="rtl"[^>]*>[\u0590-\u05FF ]+</);
   });

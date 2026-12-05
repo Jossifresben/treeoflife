@@ -22,12 +22,10 @@ const interp = p ? p[`interp_${lang}`] : undefined;
     <h3>{t(lang, 'zohar.passage')}</h3>
     <blockquote lang={lang}>{p[lang]}</blockquote>
     <p><a href={`${base}/passage/${p.id}`}>{t(lang, 'zohar.read_more')}</a> ({p.id})</p>
-    <p class="zohar-note">{t(lang, 'zohar.model_label')}</p>
     {interp && (
       <>
         <h3>{t(lang, 'zohar.interp_heading')}</h3>
         <p lang={lang}>{interp}</p>
-        <p class="zohar-note">{t(lang, 'zohar.model_label')}</p>
       </>
     )}
     <p class="zohar-note">{t(lang, 'zohar.source')}</p>
