@@ -1,0 +1,35 @@
+---
+import LensTabs from './LensTabs.astro';
+import NodeHead from './NodeHead.astro';
+import Provenance from './Provenance.astro';
+import letters from '../data/letters.json';
+import names from '../data/names.json';
+import { t, type Lang } from '../lib/i18n';
+import { loadLayout, type LayoutId } from '../lib/layouts';
+import type { Lens } from '../lib/routes';
+import type { PageData } from '../lib/schema';
+interface Props { lang: Lang; data: Extract<PageData, { kind: 'letter' }> }
+const { lang, data } = Astro.props;
+const letter = letters.find((l) => l.id === data.id)!;
+const nm = (id: string) => (names as Record<string, Record<Lang, { name: string }>>)[id][lang].name;
+const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+const lines = (['ari', 'kircher'] as LayoutId[]).flatMap((id) => {
+  const path = loadLayout(id)?.paths.find((p) => p.letter === data.id);
+  return path ? [{ id, path }] : [];
+});
+const tarot = lines.find((l) => l.id === 'kircher')?.path.tarot;
+---
+<NodeHead lang={lang} id={data.id} he={letter.glyph} title={data.title} />
+<LensTabs lang={lang} kind="letter" id={data.id} current={data.lens as Lens} />
+<p class="letter-class">{t(lang, `letter.class.${letter.class}`)}</p>
+<ul class="connections">
+  {lines.map(({ id, path }) => (
+    <li>
+      {fill(t(lang, 'letter.joins'), { tree: t(lang, `layout.${id}`), a: nm(path.from), b: nm(path.to) })}
+      {' '}{fill(t(lang, 'letter.attribution'), { tree: t(lang, `layout.${id}`), attr: t(lang, `attr.${path.attribution}`) })}
+    </li>
+  ))}
+</ul>
+{data.lens === 'western' && tarot && <p class="tarot">{t(lang, 'letter.tarot')}: {t(lang, `tarot.${tarot}`)}</p>}
+<slot />
+<Provenance label={data.label} period={data.period} sources={data.sources} lang={lang} />

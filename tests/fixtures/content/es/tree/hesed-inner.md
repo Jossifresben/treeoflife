@@ -8,6 +8,7 @@ label: tradition
 period: Medieval
 sources:
   - work: Zohar
+soul_power: El corazón que siente
 status: approved
 drafted_by: claude
 drafted_on: "2026-12-05"

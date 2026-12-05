@@ -8,6 +8,13 @@ label: tradition
 period: Medieval
 sources:
   - work: Zohar
+    locus: I.1a
+  - work: Pardes Rimonim
+    locus: "Sha'ar 8"
+meaning: Bondad amorosa
+divine_name: אל
+body: Right arm
+soul_power: El corazón que siente
 status: approved
 drafted_by: claude
 drafted_on: "2026-12-05"

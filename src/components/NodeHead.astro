@@ -1,0 +1,9 @@
+---
+import type { Lang } from '../lib/i18n';
+import names from '../data/names.json';
+interface Props { lang: Lang; id: string; he: string; title: string }
+const { lang, id, he, title } = Astro.props;
+const name = (names as Record<string, Record<Lang, { name: string }>>)[id][lang].name;
+---
+<h1><span class="he" lang="he" dir="rtl">{he}</span> <span class="name">{name}</span></h1>
+<h2>{title}</h2>

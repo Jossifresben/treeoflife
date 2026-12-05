@@ -44,6 +44,16 @@ export function urlOf(d: PageData): string | null {
   }
 }
 
+// Two routes at one path would silently overwrite each other in the build: fail loudly instead.
+export function assertUniquePaths(routes: Array<{ lang: string; path: string }>): void {
+  const seen = new Set<string>();
+  for (const r of routes) {
+    const k = `${r.lang}/${r.path}`;
+    if (seen.has(k)) throw new Error(`Two routes resolve to the same path: ${k}`);
+    seen.add(k);
+  }
+}
+
 export async function allRoutes(): Promise<Array<{ lang: Lang; path: string; page: RoutePage }>> {
   const { getCollection } = await import('astro:content');
   const all = await getCollection('pages');
@@ -67,5 +77,6 @@ export async function allRoutes(): Promise<Array<{ lang: Lang; path: string; pag
     const alt = byPair.get(`${otherLang(d.lang)}|${pairKey(d)}`) ?? homeUrl(otherLang(d.lang));
     routes.push({ lang: d.lang, path: url.replace(`/${d.lang}/`, '').replace(/\/$/, ''), page: { entry: e, sections, alt } });
   }
+  assertUniquePaths(routes);
   return routes;
 }

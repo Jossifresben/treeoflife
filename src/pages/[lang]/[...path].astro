@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import LangSwitch from '../../components/LangSwitch.astro';
+import SefirahView from '../../components/SefirahView.astro';
+import LetterView from '../../components/LetterView.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
 import { t, type Lang } from '../../lib/i18n';
 import { allRoutes } from '../../lib/routes';
@@ -17,8 +19,16 @@ const rendered = await Promise.all(sections.map(async (s) => ({ s, Body: (await 
 <Base lang={lang} title={entry.data.title}>
   <LangSwitch lang={lang} href={alt} />
   <DraftBanner lang={lang} status={entry.data.status} />
-  <h1>{entry.data.title}</h1>
-  <Content />
+  {entry.data.kind === 'sefirah' ? (
+    <SefirahView lang={lang} data={entry.data}><Content /></SefirahView>
+  ) : entry.data.kind === 'letter' ? (
+    <LetterView lang={lang} data={entry.data}><Content /></LetterView>
+  ) : (
+    <>
+      <h1>{entry.data.title}</h1>
+      <Content />
+    </>
+  )}
   {rendered.length > 0 && (
     <section>
       <h2>{t(lang, 'chapter.sections')}</h2>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import { t, type Lang } from '../lib/i18n';
+import { mode } from '../lib/mode';
+import { published } from '../lib/publish';
+import { nodeUrl, type Lens } from '../lib/routes';
+import names from '../data/names.json';
+interface Props { lang: Lang; kind: 'sefirah' | 'letter'; id: string; current: Lens }
+const { lang, kind, id, current } = Astro.props;
+const slug = (names as Record<string, Record<Lang, { slug: string }>>)[id][lang].slug;
+const all = (await getCollection('pages')).map((e) => e.data);
+const have = new Set(published(all, mode()).filter((e) => e.kind === kind && e.id === id && e.lang === lang && 'lens' in e).map((e) => ('lens' in e ? e.lens : '')));
+const order: Lens[] = kind === 'letter' ? ['jewish', 'western'] : ['jewish', 'inner', 'western'];
+const tabs = order.filter((l) => have.has(l));
+---
+<nav aria-label={t(lang, 'lens.nav')} class="lens-tabs">
+  {tabs.map((l) => <a href={nodeUrl(lang, slug, l)} aria-current={l === current ? 'page' : undefined}>{t(lang, `lens.${l}`)}</a>)}
+</nav>
