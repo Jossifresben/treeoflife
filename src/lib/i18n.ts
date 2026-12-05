@@ -12,4 +12,12 @@ export function t(lang: Lang, key: string): string {
   return v;
 }
 
+/** Puts values into a string's {placeholders}; throws on a placeholder with no value, like t on a missing key. */
+export function fill(s: string, v: Record<string, string | number>): string {
+  return s.replace(/\{(\w+)\}/g, (_, k: string) => {
+    if (!(k in v)) throw new Error(`No value for {${k}} in "${s}"`);
+    return String(v[k]);
+  });
+}
+
 export const otherLang = (l: Lang): Lang => (l === 'es' ? 'en' : 'es');

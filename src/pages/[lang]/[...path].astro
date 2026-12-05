@@ -6,43 +6,43 @@ import SefirahView from '../../components/SefirahView.astro';
 import LetterView from '../../components/LetterView.astro';
 import ZoharBlock from '../../components/ZoharBlock.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
-import { t, type Lang } from '../../lib/i18n';
-import { allRoutes } from '../../lib/routes';
+import Walk from '../../components/Walk.astro';
+import type { Lang } from '../../lib/i18n';
+import { allRoutes, walkOf, type RoutePage, type WalkStop } from '../../lib/routes';
 
 export async function getStaticPaths() {
-  return (await allRoutes()).map(({ lang, path, page }) => ({ params: { lang, path }, props: { page } }));
+  const routes = await allRoutes();
+  return routes.map(({ lang, path, page }) => ({
+    params: { lang, path },
+    props: { page, walk: page.entry.data.kind === 'chapter' ? walkOf(routes, lang) : [] },
+  }));
 }
 const lang = Astro.params.lang as Lang;
-const { entry, sections, alt } = Astro.props.page;
+const { page, walk } = Astro.props as { page: RoutePage; walk: WalkStop[] };
+const { entry, sections, alt } = page;
 const { Content } = await render(entry);
-const rendered = await Promise.all(sections.map(async (s) => ({ s, Body: (await render(s)).Content })));
+const chapter = entry.data.kind === 'chapter';
 ---
-<Base lang={lang} title={entry.data.title}>
-  <LangSwitch lang={lang} href={alt} />
-  <DraftBanner lang={lang} status={entry.data.status} />
-  {entry.data.kind === 'sefirah' ? (
-    <SefirahView lang={lang} data={entry.data}>
-      <Content />
-      <ZoharBlock slot="zohar" lang={lang} id={entry.data.id} />
-    </SefirahView>
-  ) : entry.data.kind === 'letter' ? (
-    <LetterView lang={lang} data={entry.data}><Content /></LetterView>
+<Base lang={lang} title={entry.data.title} wide={chapter}>
+  {chapter ? (
+    <Walk lang={lang} entry={entry} sections={sections} alt={alt} walk={walk}><Content /></Walk>
   ) : (
     <>
-      <h1>{entry.data.title}</h1>
-      <Content />
+      <LangSwitch lang={lang} href={alt} />
+      <DraftBanner lang={lang} status={entry.data.status} />
+      {entry.data.kind === 'sefirah' ? (
+        <SefirahView lang={lang} data={entry.data}>
+          <Content />
+          <ZoharBlock slot="zohar" lang={lang} id={entry.data.id} />
+        </SefirahView>
+      ) : entry.data.kind === 'letter' ? (
+        <LetterView lang={lang} data={entry.data}><Content /></LetterView>
+      ) : (
+        <>
+          <h1>{entry.data.title}</h1>
+          <Content />
+        </>
+      )}
     </>
-  )}
-  {rendered.length > 0 && (
-    <section>
-      <h2>{t(lang, 'chapter.sections')}</h2>
-      {rendered.map(({ s, Body }) => (
-        <article>
-          <DraftBanner lang={lang} status={s.data.status} />
-          <h3>{s.data.title}</h3>
-          <Body />
-        </article>
-      ))}
-    </section>
   )}
 </Base>

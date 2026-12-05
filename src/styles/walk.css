@@ -1,0 +1,99 @@
+/* The walk (Walk.astro). Tokens only; light and dark follow tokens.css.
+   Phones: one column, the pane with the tree above the text. While the island runs ([data-live]) the pane holds
+   its place under the bar at about 40% of the screen and the text scrolls under it, so the tree it drives stays in
+   view; without JS the page reads top to bottom. From 64rem: the text on the left, the pane on the right, held in view. */
+
+.walk-page { --walk-bar: 3rem; }
+
+/* Skip and the language switch, kept in view */
+.walk-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: var(--walk-bar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+.walk-bar nav { margin: 0; }
+.walk-skip {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.walk-skip:hover { background: var(--accent); color: var(--on-lens); }
+
+/* The pane: the tree fills it, scaled to fit */
+.walk-pane { height: 40svh; }
+.walk-pane .tree { height: 100%; }
+.walk-pane .tree-svg { height: 100%; max-height: none; margin: 0; }
+
+/* The text */
+.walk-text, .walk-nav { max-width: var(--measure); margin-inline: auto; }
+.walk-text > section { margin-top: var(--space-12); }
+[data-walk-end] { height: 1px; }
+
+/* Progress dots (each a link, with a 24px target), then previous and next */
+.walk-nav {
+  margin-top: var(--space-12);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+.walk-progress { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-2); }
+.walk-dots { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+.walk-dots a { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; }
+.walk-dots a::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+}
+.walk-dots a[aria-current='page']::before { background: var(--accent); }
+.walk-turn { display: flex; gap: var(--space-4); margin-top: var(--space-6); }
+.walk-turn a { text-decoration: none; }
+.walk-turn a[rel='next'] { margin-inline-start: auto; text-align: end; }
+.walk-turn small {
+  display: block;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+@media (width < 64rem) {
+  .walk-page[data-live] .walk-pane {
+    position: sticky;
+    top: var(--walk-bar);
+    z-index: 1;
+    background: var(--bg);
+  }
+}
+
+@media (min-width: 64rem) {
+  .walk {
+    display: grid;
+    grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+    column-gap: var(--space-12);
+    align-items: start;
+  }
+  .walk-text, .walk-nav { grid-column: 1; margin-inline: 0; }
+  .walk-text { grid-row: 1; }
+  .walk-nav { grid-row: 2; }
+  .walk-pane {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: calc(var(--walk-bar) + var(--space-4));
+    height: calc(100svh - var(--walk-bar) - var(--space-8));
+  }
+}

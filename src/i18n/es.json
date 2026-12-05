@@ -3,7 +3,6 @@
   "lang.other": "English",
   "lang.switch": "Cambiar de idioma",
   "draft.banner": "Borrador: este texto aún no ha sido aprobado.",
-  "chapter.sections": "En este capítulo",
   "root.choose": "Elige un idioma",
   "attr.air": "Aire",
   "attr.water": "Agua",
@@ -80,5 +79,13 @@
   "zohar.source": "Fuente: Hebrew Wikisource, Sefer ha-Zohar (CC BY-SA 4.0), vía zohar.digital",
   "tree.label": "El Árbol de la Vida: las sefirot y los 22 senderos",
   "tree.sefirot": "Las sefirot",
-  "tree.paths": "Los 22 senderos"
+  "tree.paths": "Los 22 senderos",
+  "walk.nav": "El camino",
+  "walk.skip": "Ir al árbol",
+  "walk.take": "Recorrer el camino",
+  "walk.continue": "Continuar el camino ({n}/{total})",
+  "walk.dot": "Capítulo {n} de {total}",
+  "walk.prev": "Anterior",
+  "walk.next": "Siguiente",
+  "walk.tree": "El árbol"
 }

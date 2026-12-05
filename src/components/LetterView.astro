@@ -4,7 +4,7 @@ import NodeHead from './NodeHead.astro';
 import Provenance from './Provenance.astro';
 import letters from '../data/letters.json';
 import names from '../data/names.json';
-import { t, type Lang } from '../lib/i18n';
+import { fill, t, type Lang } from '../lib/i18n';
 import { loadLayout, type LayoutId } from '../lib/layouts';
 import type { Lens } from '../lib/routes';
 import type { PageData } from '../lib/schema';
@@ -12,7 +12,6 @@ interface Props { lang: Lang; data: Extract<PageData, { kind: 'letter' }> }
 const { lang, data } = Astro.props;
 const letter = letters.find((l) => l.id === data.id)!;
 const nm = (id: string) => (names as Record<string, Record<Lang, { name: string }>>)[id][lang].name;
-const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
 const lines = (['ari', 'kircher'] as LayoutId[]).flatMap((id) => {
   const path = loadLayout(id)?.paths.find((p) => p.letter === data.id);
   return path ? [{ id, path }] : [];

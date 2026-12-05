@@ -1,0 +1,73 @@
+---
+// One chapter of the walk: a bar with Skip, the text (chapter body, then its published sections in order), the
+// pane with the tree beside it, and the way on (progress dots, previous and next). Each part of the text carries
+// the visual it shows in data-visual; the island (walk.ts) applies the one in view and keeps the reader's place.
+// Without JS this is a plain page with the full tree.
+import { render, type CollectionEntry } from 'astro:content';
+import '../styles/walk.css';
+import DraftBanner from './DraftBanner.astro';
+import LangSwitch from './LangSwitch.astro';
+import Tree from './Tree.astro';
+import { fill, t, type Lang } from '../lib/i18n';
+import { chapterUrl, homeUrl, type WalkStop } from '../lib/routes';
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'pages'>; // the chapter; its body comes in the default slot
+  sections: CollectionEntry<'pages'>[]; // its published sections, in order
+  alt: string; // this chapter in the other language
+  walk: WalkStop[]; // every published chapter in this language, in order
+}
+const { lang, entry, sections, alt, walk } = Astro.props;
+const d = entry.data;
+if (d.kind !== 'chapter') throw new Error(`Walk renders chapters, not ${d.kind} "${d.id}"`);
+const n = walk.findIndex((w) => w.url === chapterUrl(lang, d.slug)) + 1;
+if (n === 0) throw new Error(`Chapter "${d.id}" (${lang}) is not in its walk`);
+const total = walk.length;
+const [prev, next] = [walk[n - 2], walk[n]];
+const steps = await Promise.all(sections.map(async (s) => ({ s: s.data, Body: (await render(s)).Content })));
+---
+<div class="walk-page" data-walk data-chapter={n} data-total={total}>
+  <div class="walk-bar">
+    <a class="walk-skip" data-skip href={homeUrl(lang)}>{t(lang, 'walk.skip')}</a>
+    <LangSwitch lang={lang} href={alt} />
+  </div>
+  <div class="walk">
+    <div class="walk-pane"><Tree lang={lang} variant="pane" /></div>
+    <article class="walk-text">
+      <div data-visual="null">
+        <DraftBanner lang={lang} status={d.status} />
+        <h1>{d.title}</h1>
+        <slot />
+      </div>
+      {steps.map(({ s, Body }) => (
+        <section data-section={s.id} data-visual={JSON.stringify(('visual' in s && s.visual) || null)}>
+          <DraftBanner lang={lang} status={s.status} />
+          <h2>{s.title}</h2>
+          <Body />
+        </section>
+      ))}
+      {n === total && <div data-walk-end aria-hidden="true"></div>}
+    </article>
+    <nav class="walk-nav" aria-label={t(lang, 'walk.nav')}>
+      <div class="walk-progress">
+        <ol class="walk-dots">
+          {walk.map((w, i) => (
+            <li><a href={w.url} aria-label={fill(t(lang, 'walk.dot'), { n: i + 1, total })} aria-current={i + 1 === n ? 'page' : undefined}></a></li>
+          ))}
+        </ol>
+        <span aria-hidden="true">{n}/{total}</span>
+      </div>
+      <div class="walk-turn">
+        {prev && <a rel="prev" href={prev.url}><small>{t(lang, 'walk.prev')}</small> {prev.title}</a>}
+        <a rel="next" href={next ? next.url : homeUrl(lang)}><small>{t(lang, 'walk.next')}</small> {next ? next.title : t(lang, 'walk.tree')}</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<script>
+  import { mountWalk } from './walk';
+  import type { Lang } from '../lib/i18n';
+  const page = document.querySelector<HTMLElement>('[data-walk]');
+  if (page) mountWalk(page, document.documentElement.lang as Lang);
+</script>

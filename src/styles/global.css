@@ -268,9 +268,6 @@ h1 + h2 {
   color: var(--ink-2);
 }
 
-/* Chapter sections */
-main > section > article + article { margin-top: var(--space-8); }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

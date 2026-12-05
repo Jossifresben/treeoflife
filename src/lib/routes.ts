@@ -44,6 +44,16 @@ export function urlOf(d: PageData): string | null {
   }
 }
 
+export type WalkStop = { url: string; title: string };
+
+// The walk in one language: its published chapters in order, so chapter n of the walk is walk[n - 1].
+export function walkOf(routes: Array<{ page: { entry: { data: PageData } } }>, l: Lang): WalkStop[] {
+  return routes.map((r) => r.page.entry.data)
+    .filter((d): d is Extract<PageData, { kind: 'chapter' }> => d.kind === 'chapter' && d.lang === l)
+    .sort((a, b) => a.order - b.order)
+    .map((d) => ({ url: chapterUrl(l, d.slug), title: d.title }));
+}
+
 // Two routes at one path would silently overwrite each other in the build: fail loudly instead.
 export function assertUniquePaths(routes: Array<{ lang: string; path: string }>): void {
   const seen = new Set<string>();

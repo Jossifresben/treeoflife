@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import es from '../src/i18n/es.json';
 import en from '../src/i18n/en.json';
-import { LANGS, otherLang, t } from '../src/lib/i18n';
+import { fill, LANGS, otherLang, t } from '../src/lib/i18n';
 import { chapterUrl, homeUrl, nodeUrl } from '../src/lib/routes';
 
 test('es and en have the same keys', () => expect(Object.keys(es).sort()).toEqual(Object.keys(en).sort()));
@@ -13,6 +13,9 @@ test('t returns the string for the language', () => {
   expect(t('en', 'site.title')).toBe('Tree of Life');
 });
 test('t throws on a missing key', () => expect(() => t('en', 'no.such.key')).toThrow());
+test('fill puts values into placeholders', () =>
+  expect(fill('Chapter {n} of {total}', { n: 2, total: 6 })).toBe('Chapter 2 of 6'));
+test('fill throws on a placeholder with no value', () => expect(() => fill('{a} and {b}', { a: 'x' })).toThrow(/\{b\}/));
 test('LANGS and otherLang', () => {
   expect([...LANGS]).toEqual(['es', 'en']);
   expect(otherLang('es')).toBe('en');

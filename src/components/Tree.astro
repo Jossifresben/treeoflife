@@ -1,23 +1,25 @@
 ---
 // The interactive tree. The server draws the Kabbalah lens and works out, for every lens, which page each
 // node and path links to; the island (tree.ts) only applies those tables. Without JS this is the whole tree.
+// variant 'home': title slot, lens buttons, diagram, below slot and text list, mounted by the script below.
+// variant 'pane': the diagram alone, for the walk, which mounts it itself (walk.ts) and drives its state.
 import { getCollection } from 'astro:content';
 import '../styles/tree.css';
 import letters from '../data/letters.json';
 import names from '../data/names.json';
 import sefirot from '../data/sefirot.json';
-import { t, type Lang } from '../lib/i18n';
+import { fill, t, type Lang } from '../lib/i18n';
 import { loadLayout, type Layout, type LayoutId, type SefirahId } from '../lib/layouts';
 import { LENSES, layoutForLens, type Lens } from '../lib/lenses';
 import { mode } from '../lib/mode';
 import { published } from '../lib/publish';
 import { urlOf } from '../lib/routes';
 import { point } from '../lib/tree-geometry';
-interface Props { lang: Lang; class?: string }
-const { lang, class: className } = Astro.props;
+interface Props { lang: Lang; class?: string; variant?: 'home' | 'pane' }
+const { lang, class: className, variant = 'home' } = Astro.props;
+const home = variant === 'home';
 
 const nm = (id: string) => (names as Record<string, Record<Lang, { name: string }>>)[id][lang].name;
-const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
 const f = (v: number) => Math.round(v * 100) / 100;
 
 // A node links to its published page in the lens, else to its published Kabbalah page, else nowhere.
@@ -49,12 +51,14 @@ const texts = Object.fromEntries(Object.values(layouts).map((L) => [L.id, Object
 const shown = layouts[lenses.jewish.layout]!;
 const links = lenses.jewish.links;
 ---
-<div class:list={['tree', className]} data-tree data-lens="jewish"
+<div class:list={['tree', className]} data-tree data-tree-mount={home ? undefined : 'manual'} data-lens="jewish"
   data-layouts={JSON.stringify(layouts)} data-lenses={JSON.stringify(lenses)} data-texts={JSON.stringify(texts)}>
-  <slot name="title" />
-  <div class="lens-tabs" role="group" aria-label={t(lang, 'lens.nav')} data-tree-lenses hidden>
-    {LENSES.map((l) => <button type="button" data-lens={l} aria-pressed={l === 'jewish' ? 'true' : 'false'}>{t(lang, `lens.${l}`)}</button>)}
-  </div>
+  {home && <slot name="title" />}
+  {home && (
+    <div class="lens-tabs" role="group" aria-label={t(lang, 'lens.nav')} data-tree-lenses hidden>
+      {LENSES.map((l) => <button type="button" data-lens={l} aria-pressed={l === 'jewish' ? 'true' : 'false'}>{t(lang, `lens.${l}`)}</button>)}
+    </div>
+  )}
   <svg class="tree-svg" viewBox="70 -60 460 870" aria-label={t(lang, 'tree.label')}>
     <defs>
       <radialGradient id="tree-ein-sof" class="ein-sof-glow">
@@ -87,29 +91,31 @@ const links = lenses.jewish.links;
       );
     })}
   </svg>
-  <slot name="below" />
-  <div class="tree-index">
-    <h2>{t(lang, 'tree.sefirot')}</h2>
-    <ul data-tree-list>
-      {sefirot.map((s) => {
-        const Tag = links[s.id] ? 'a' : 'span';
-        return <li><Tag data-id={s.id} href={links[s.id] ?? undefined}>{nm(s.id)}{' '}<span lang="he" dir="rtl">{s.he}</span></Tag></li>;
-      })}
-    </ul>
-    <h2>{t(lang, 'tree.paths')}</h2>
-    <ul data-tree-list>
-      {letters.map((l) => {
-        const Tag = links[l.id] ? 'a' : 'span';
-        return <li><Tag data-id={l.id} href={links[l.id] ?? undefined}><span lang="he" dir="rtl">{l.glyph}</span>{' '}<span class="line">{texts[shown.id][l.id].line}</span></Tag></li>;
-      })}
-    </ul>
-  </div>
+  {home && <slot name="below" />}
+  {home && (
+    <div class="tree-index">
+      <h2>{t(lang, 'tree.sefirot')}</h2>
+      <ul data-tree-list>
+        {sefirot.map((s) => {
+          const Tag = links[s.id] ? 'a' : 'span';
+          return <li><Tag data-id={s.id} href={links[s.id] ?? undefined}>{nm(s.id)}{' '}<span lang="he" dir="rtl">{s.he}</span></Tag></li>;
+        })}
+      </ul>
+      <h2>{t(lang, 'tree.paths')}</h2>
+      <ul data-tree-list>
+        {letters.map((l) => {
+          const Tag = links[l.id] ? 'a' : 'span';
+          return <li><Tag data-id={l.id} href={links[l.id] ?? undefined}><span lang="he" dir="rtl">{l.glyph}</span>{' '}<span class="line">{texts[shown.id][l.id].line}</span></Tag></li>;
+        })}
+      </ul>
+    </div>
+  )}
 </div>
 
 <script>
   import { browserStorage, mountTree, readLens } from './tree';
   import type { Lang } from '../lib/i18n';
   const lang = document.documentElement.lang as Lang;
-  for (const root of document.querySelectorAll<HTMLElement>('[data-tree]'))
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tree]:not([data-tree-mount="manual"])'))
     mountTree(root, { lang, lens: readLens(browserStorage()) ?? 'jewish' });
 </script>

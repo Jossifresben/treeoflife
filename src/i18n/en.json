@@ -3,7 +3,6 @@
   "lang.other": "Español",
   "lang.switch": "Change language",
   "draft.banner": "Draft: this text has not been approved yet.",
-  "chapter.sections": "In this chapter",
   "root.choose": "Choose a language",
   "attr.air": "Air",
   "attr.water": "Water",
@@ -80,5 +79,13 @@
   "zohar.source": "Source: Hebrew Wikisource, Sefer ha-Zohar (CC BY-SA 4.0), via zohar.digital",
   "tree.label": "The Tree of Life: the sefirot and the 22 paths",
   "tree.sefirot": "The sefirot",
-  "tree.paths": "The 22 paths"
+  "tree.paths": "The 22 paths",
+  "walk.nav": "The walk",
+  "walk.skip": "Skip to the tree",
+  "walk.take": "Take the walk",
+  "walk.continue": "Continue the walk ({n}/{total})",
+  "walk.dot": "Chapter {n} of {total}",
+  "walk.prev": "Previous",
+  "walk.next": "Next",
+  "walk.tree": "The tree"
 }

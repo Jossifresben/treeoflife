@@ -2,7 +2,10 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { homeShouldRedirect } from '../src/lib/walk-progress';
+import { memStorage, readOnlyStorage, throwingStorage } from './helpers/storage';
 
 const outs: Record<'production' | 'preview', string> = {
   production: mkdtempSync(join(tmpdir(), 'tol-prod-')),
@@ -27,12 +30,35 @@ const html = (p: string) => read('production', p);
 const exists = (p: string) => existsSync(join(outs.production, p));
 const htmlPreview = (p: string) => read('preview', p);
 const existsPreview = (p: string) => existsSync(join(outs.preview, p));
-// The JSON in a data-* attribute of the tree root, unescaped.
+// An attribute value with its HTML entities decoded.
+const decode = (v: string) => {
+  const ents: Record<string, string> = { quot: '"', amp: '&', lt: '<', gt: '>', '#39': "'", '#x27': "'" };
+  return v.replace(/&(quot|amp|lt|gt|#39|#x27);/g, (_, e) => ents[e]);
+};
+// The JSON in the first data-<name> attribute of a page, decoded.
 function dataAttr(h: string, name: string) {
   const m = h.match(new RegExp(`data-${name}="([^"]*)"`));
   if (!m) throw new Error(`no data-${name} attribute`);
-  const ents: Record<string, string> = { quot: '"', amp: '&', lt: '<', gt: '>', '#39': "'", '#x27': "'" };
-  return JSON.parse(m[1].replace(/&(quot|amp|lt|gt|#39|#x27);/g, (_, e) => ents[e]));
+  return JSON.parse(decode(m[1]));
+}
+
+// A chapter's section ids, in page order.
+const order = (h: string) => [...h.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
+// The visual a chapter section carries, parsed.
+function visualOf(h: string, section: string) {
+  const m = h.match(new RegExp(`data-section="${section}"[^>]*data-visual="([^"]*)"`));
+  if (!m) throw new Error(`no data-visual on section ${section}`);
+  return JSON.parse(decode(m[1]));
+}
+// The sentinel that marks the end of the walk (the inlined stylesheet also names the attribute).
+const END = /<div[^>]*\bdata-walk-end\b/;
+// The walk's progress dots on a chapter page.
+function dots(h: string) {
+  const ol = h.match(/<ol[^>]*class="walk-dots"[^>]*>([\s\S]*?)<\/ol>/);
+  if (!ol) throw new Error('no progress dots');
+  return [...ol[1].matchAll(/<a\b([^>]*)>/g)].map(([, a]) => ({
+    href: a.match(/href="([^"]*)"/)?.[1], label: a.match(/aria-label="([^"]*)"/)?.[1], current: /aria-current="page"/.test(a),
+  }));
 }
 
 function htmlFiles(dir: string): string[] {
@@ -77,6 +103,32 @@ describe('production', () => {
   test('chapter with a half-approved section is absent', () => {
     expect(exists('es/camino/walk-2/index.html')).toBe(false);
     expect(exists('en/walk/walk-2/index.html')).toBe(false);
+  });
+  test('chapter lists published sections in order', () => expect(order(html('es/camino/walk-1/index.html'))).toEqual(['w1-a', 'w1-b']));
+  test('each section carries its visual as JSON, or null', () => {
+    const h = html('en/walk/walk-1/index.html');
+    expect(visualOf(h, 'w1-a')).toEqual({ kind: 'tree', show: ['keter', 'hokhmah', 'binah', 'aleph'], highlight: ['hokhmah'], layout: 'kircher' });
+    expect(visualOf(h, 'w1-b')).toBeNull();
+  });
+  test('the chapter pane is the bare tree, mounted by the walk', () => {
+    const h = html('en/walk/walk-1/index.html');
+    expect(h).toMatch(/<div[^>]*data-tree-mount="manual"[^>]*>\s*<svg[^>]*class="tree-svg"/);
+    expect(h).not.toMatch(/<div[^>]*\bdata-tree-lenses\b/);
+    expect(h).not.toMatch(/<ul[^>]*\bdata-tree-list\b/);
+    expect(h).toMatch(/<script[^>]*type="module"/);
+  });
+  test('a lone chapter is chapter 1 of 1 and ends on the tree', () => {
+    const h = html('en/walk/walk-1/index.html');
+    expect(dots(h)).toEqual([{ href: '/en/walk/walk-1/', label: 'Chapter 1 of 1', current: true }]);
+    expect(dots(html('es/camino/walk-1/index.html'))[0].label).toBe('Capítulo 1 de 1');
+    expect(h).not.toContain('rel="prev"');
+    expect(h).toMatch(/<a[^>]*rel="next"[^>]*href="\/en\/"/);
+    expect(h).toMatch(END);
+  });
+  test('home offers the walk, and the continue line for each chapter', () => {
+    expect(html('en/index.html')).toMatch(/data-continue-slot[^>]*>\s*<a href="\/en\/walk\/walk-1\/">Take the walk<\/a>/);
+    expect(html('es/index.html')).toMatch(/data-continue-slot[^>]*>\s*<a href="\/es\/camino\/walk-1\/">Recorrer el camino<\/a>/);
+    expect(dataAttr(html('es/index.html'), 'continue')).toEqual([{ href: '/es/camino/walk-1/', text: 'Continuar el camino (1/1)' }]);
   });
   test('about routes at its front-matter slug', () => {
     expect(html('es/acerca/index.html')).toContain('About es');
@@ -218,11 +270,66 @@ describe('preview', () => {
   test('chapter with a draft section is present and lists it', () => {
     expect(htmlPreview('en/walk/walk-2/index.html')).toContain('Section w2-a en');
   });
+  test('the walk counts every chapter in the build; the last one ends on the tree', () => {
+    const one = htmlPreview('en/walk/walk-1/index.html');
+    const two = htmlPreview('en/walk/walk-2/index.html');
+    expect(dots(one).map((d) => d.current)).toEqual([true, false]);
+    expect(dots(two)).toEqual([
+      { href: '/en/walk/walk-1/', label: 'Chapter 1 of 2', current: false },
+      { href: '/en/walk/walk-2/', label: 'Chapter 2 of 2', current: true },
+    ]);
+    expect(one).toMatch(/<a[^>]*rel="next"[^>]*href="\/en\/walk\/walk-2\/"/);
+    expect(one).not.toMatch(END);
+    expect(two).toMatch(/<a[^>]*rel="prev"[^>]*href="\/en\/walk\/walk-1\/"/);
+    expect(two).toMatch(/<a[^>]*rel="next"[^>]*href="\/en\/"/);
+    expect(two).toMatch(END);
+  });
   test('language switch pairs draft pages', () =>
     expect(htmlPreview('es/arbol/tiferet/index.html')).toContain('href="/en/tree/tiferet/"'));
   test('home links to draft pages', () => {
     expect(htmlPreview('es/index.html')).toContain('href="/es/arbol/guevura/"');
     expect(htmlPreview('es/index.html')).toContain('href="/es/arbol/tiferet/"');
+  });
+});
+
+describe.each(['production', 'preview'] as const)('walk in %s', (m) => {
+  test('skip control on every chapter', () => {
+    const pages = (['es/camino', 'en/walk'] as const).flatMap((d) => htmlFiles(join(outs[m], d)));
+    expect(pages.length).toBe(m === 'production' ? 2 : 4);
+    for (const f of pages) {
+      const lang = f.slice(outs[m].length + 1, outs[m].length + 3);
+      expect(readFileSync(f, 'utf8'), f).toMatch(new RegExp(`data-skip[^>]*href="/${lang}/"`));
+    }
+  });
+});
+
+describe('first-visit redirect', () => {
+  // The inline script in the <head> of the built home page, run in a sandbox with this localStorage.
+  function run(localStorage: () => Storage | null): string | null {
+    const head = html('es/index.html').split('</head>')[0];
+    const scripts = [...head.matchAll(/<script(?![^>]*type="module")[^>]*>([\s\S]*?)<\/script>/g)]
+      .map((x) => x[1]).filter((c) => c.includes('location.replace'));
+    expect(scripts).toHaveLength(1);
+    let to: string | null = null;
+    const location = { replace: (u: string) => { to = u; } };
+    runInNewContext(scripts[0], { location, window: { location, get localStorage() { return localStorage(); } } });
+    return to;
+  }
+  const progress = (p: object) => memStorage({ 'tol:walk': JSON.stringify(p) });
+
+  test('empty working storage goes to chapter 1', () => expect(run(() => memStorage())).toBe('/es/camino/walk-1/'));
+  test('stored progress stays on the tree', () => expect(run(() => progress({ chapter: 1, total: 1 }))).toBeNull());
+  test('a localStorage getter that throws stays on the tree', () =>
+    expect(run(() => { throw new Error('SecurityError'); })).toBeNull());
+  test('it decides exactly as homeShouldRedirect', () => {
+    const cases: Array<[string, () => Storage | null]> = [
+      ['none', () => null], ['blocked', () => throwingStorage], ['empty', () => memStorage()],
+      ['refuses writes', () => readOnlyStorage()], ['bad JSON', () => memStorage({ 'tol:walk': '{"chapter":' })],
+      ['not progress', () => memStorage({ 'tol:walk': '[]' })], ['chapter 0', () => progress({ chapter: 0, total: 6 })],
+      ['past the end', () => progress({ chapter: 7, total: 6 })], ['fraction', () => progress({ chapter: 1.5, total: 6 })],
+      ['midway', () => progress({ chapter: 3, total: 6, skipped: true })], ['done', () => progress({ chapter: 6, total: 6, done: true })],
+    ];
+    for (const [name, s] of cases) expect(run(s) !== null, name).toBe(homeShouldRedirect(s()));
   });
 });
 
