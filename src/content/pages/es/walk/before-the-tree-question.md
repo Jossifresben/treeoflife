@@ -8,21 +8,22 @@ visual:
   highlight: [keter]
 title: La pregunta
 lang: es
-label: tradition
-period: Del Sefer Yetzirá al Zohar
+label: later
+period: Jaim Vital, 1570–1590
 sources:
-  - work: scholem-major-trends
-  - work: zohar
+  - work: etz-chaim
+    locus: "1:2:1"
   - work: sefer-yetzirah
     locus: "1:2"
+  - work: zohar
 status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
-Esa distancia es la pregunta de la Cabalá: ¿cómo llega lo infinito a ser un mundo? Dios no tiene límite. Un jardín tiene bordes, y un árbol, y una persona. Algo tiene que llevar de lo uno a lo otro.
+Esa distancia es la pregunta: ¿cómo llega lo infinito a ser un mundo? Vital la plantea en el Ets Jaim, al hablar de Ein Sof: cómo empezaron los mundos a salir de él. Para la Cabalá, Dios no tiene límite. Un jardín tiene bordes, y un árbol, y una persona. Algo tiene que llevar de lo uno a lo otro.
 
-Los cabalistas respondieron con un árbol. Arriba, justo debajo del resplandor, está el primer círculo: Kéter (<span lang="he" dir="rtl">כתר</span>), «corona». Es lo más alto del árbol y lo más escondido. Ahí empieza la respuesta. Desde la corona, el árbol baja círculo a círculo hasta el más bajo, que la tradición asocia con la tierra.
+En el dibujo, la respuesta tiene forma de árbol. Arriba, justo debajo del resplandor, está el primer círculo: Kéter (<span lang="he" dir="rtl">כתר</span>). Es el más alto. Desde ahí el árbol baja, círculo a círculo, hasta el más bajo, que el Zohar, otro libro de la Cabalá, vincula con la tierra.
 
-A cada círculo del árbol se le llama *sefirá*; en plural, *sefirot*. La palabra aparece en el Sefer Yetzirá, el Libro de la Formación, un texto hebreo que habla de diez sefirot. Si cuentas los círculos del dibujo, el de línea discontinua es un caso aparte; el capítulo siguiente lo explica.
+Los círculos son las *sefirot*; en singular, *sefirá*. La palabra aparece en el Séfer Yetsirá, el Libro de la Formación, un texto hebreo que habla de diez sefirot. Su orden se discutió mucho. Vital cuenta que unos cabalistas las ponían una debajo de otra; otros, en tres líneas, a la derecha, a la izquierda y en el centro; y muchos, en círculos, uno dentro de otro.
 
-Allí se encienden las diez, una a una.
+Si cuentas los círculos del dibujo, el de línea discontinua es un caso aparte; el capítulo siguiente lo explica. Allí se encienden las diez, una a una.

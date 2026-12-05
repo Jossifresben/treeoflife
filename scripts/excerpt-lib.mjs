@@ -46,10 +46,11 @@ export function paragraphs(html) {
 
 // ---- Bible loci on Wikisource ----
 
+// The one table of Bible books: the Hebrew Wikisource title, and the name a reader sees in each page language.
 const BOOKS = {
-  Genesis: { he: 'בראשית', es: 'Génesis' },
-  Proverbs: { he: 'משלי', es: 'Proverbios' },
-  Isaiah: { he: 'ישעיהו', es: 'Isaías' },
+  Genesis: { he: 'בראשית', es: 'Génesis', en: 'Genesis' },
+  Proverbs: { he: 'משלי', es: 'Proverbios', en: 'Proverbs' },
+  Isaiah: { he: 'ישעיהו', es: 'Isaías', en: 'Isaiah' },
 };
 
 /** "Genesis 2:9" -> { book, chapter, verse }. Throws on a book outside the table or a locus of another shape. */
@@ -59,6 +60,12 @@ export function parseBibleLocus(locus) {
   const book = BOOKS[m[1][0].toUpperCase() + m[1].slice(1).toLowerCase()];
   if (!book) throw new Error(`Bible book "${m[1]}" is not in the table in scripts/excerpt-lib.mjs (have: ${Object.keys(BOOKS).join(', ')})`);
   return { book, chapter: Number(m[2]), verse: Number(m[3]) };
+}
+
+/** "Genesis 2:9" as a reader of `lang` ('es' | 'en') sees it: "Génesis 2:9", "Genesis 2:9". Throws like parseBibleLocus. */
+export function bibleLocus(locus, lang) {
+  const { book, chapter, verse } = parseBibleLocus(locus);
+  return `${book[lang]} ${chapter}:${verse}`;
 }
 
 /** Hebrew numerals as Wikisource writes them (15 is טו, 16 is טז), for 1 to 999. */

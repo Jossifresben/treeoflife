@@ -15,7 +15,7 @@
     "kind": "primary",
     "tradition": "jewish",
     "title": {
-      "es": "Sefer Yetzirá (Libro de la Formación)",
+      "es": "Séfer Yetsirá (Libro de la Formación)",
       "en": "Sefer Yetzirah (Book of Formation)"
     },
     "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
@@ -29,7 +29,7 @@
     "kind": "primary",
     "tradition": "jewish",
     "title": {
-      "es": "Sefer ha-Bahir",
+      "es": "Séfer ha-Bahir",
       "en": "Sefer HaBahir"
     },
     "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
@@ -79,13 +79,14 @@
     "kind": "primary",
     "tradition": "jewish",
     "title": {
-      "es": "Etz Jaim (Árbol de la vida)",
+      "es": "Ets Jaim (Árbol de la vida)",
       "en": "Etz Chaim (Tree of Life)"
     },
     "author": {
       "es": "Jaim Vital",
       "en": "Hayyim Vital"
     },
+    "edition": "Sefaria, version \"Sefer Etz Chaim\"; Sefaria's index gives compDate 1570–1590 and pubDate 1782 (https://www.sefaria.org/api/v2/raw/index/Sefer_Etz_Chaim)",
     "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
     "retrieve": {
       "route": "sefaria",

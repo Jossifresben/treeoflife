@@ -32,6 +32,13 @@ test('citeLine uses the title in the page language', () => {
   expect(citeLine('es', { work: 'pardes-rimonim' })).toBe(workById('pardes-rimonim').title.es);
   expect(citeLine('en', { work: 'pardes-rimonim' })).toBe(workById('pardes-rimonim').title.en);
 });
+test('citeLine gives a Bible locus its book name in the page language', () => {
+  expect(citeLine('es', { work: 'rv1909', locus: 'Genesis 2:9' })).toMatch(/Génesis 2:9$/);
+  expect(citeLine('en', { work: 'rv1909', locus: 'Genesis 2:9' })).toMatch(/, Genesis 2:9$/);
+  expect(citeLine('es', { work: 'tanakh-he', locus: 'Proverbs 3:18' })).toBe(`${workById('tanakh-he').title.es}, Proverbios 3:18`);
+  expect(citeLine('en', { work: 'tanakh-he', locus: 'Isaiah 43:7' })).toBe(`${workById('tanakh-he').title.en}, Isaiah 43:7`);
+  expect(citeLine('es', { work: 'tanakh-he', locus: 'Isaiah 43:7' })).toMatch(/, Isaías 43:7$/);
+});
 test('schema accepts a registry id', () => expect(pageSchema.safeParse(validSefirah).success).toBe(true));
 test('schema rejects an unknown work id', () => expect(pageSchema.safeParse({ ...validSefirah, sources: [{ work: 'Zohar' }] }).success).toBe(false));
 test('schema rejects a locus on a reference work', () => {

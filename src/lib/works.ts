@@ -1,4 +1,5 @@
 // The registry of works the site cites (src/data/works.json). Content and data files name a work by its id.
+import { bibleLocus } from '../../scripts/excerpt-lib.mjs';
 import works from '../data/works.json';
 import type { Lang } from './i18n';
 
@@ -31,8 +32,10 @@ export function workById(id: string): Work {
 
 export const hasWork = (id: string): boolean => BY_ID.has(id);
 
-/** "<title in lang>, <locus>", or the title alone. */
+/** "<title in lang>, <locus>", or the title alone. A Bible work's locus ("Genesis 2:9") takes the book's name in `lang`. */
 export function citeLine(lang: Lang, s: { work: string; locus?: string }): string {
-  const title = workById(s.work).title[lang];
-  return s.locus ? `${title}, ${s.locus}` : title;
+  const w = workById(s.work);
+  if (!s.locus) return w.title[lang];
+  const locus = w.retrieve && 'verses' in w.retrieve ? bibleLocus(s.locus, lang) : s.locus;
+  return `${w.title[lang]}, ${locus}`;
 }

@@ -8,16 +8,19 @@ visual:
   show: []
 title: Antes de todo
 lang: es
-label: tradition
-period: Cabalá medieval
+label: later
+period: Jaim Vital, 1570–1590
 sources:
-  - work: scholem-major-trends
+  - work: etz-chaim
+    locus: "1:2:2"
 status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
-La Cabalá empieza más arriba que el jardín. Antes de cualquier árbol y de cualquier mundo, pone a Dios tal como es en sí mismo, sin límite alguno. Lo llama Ein Sof (<span lang="he" dir="rtl">אין סוף</span>): «sin fin». Es un nombre hecho con una negación: *ein* es «no hay», y *sof*, «final».
+Jaim Vital escribió un libro de Cabalá que se llama como el árbol: Ets Jaim, *Árbol de la vida*. Su relato empieza más arriba que el jardín. Antes de que hubiera nada emanado ni creado, dice, una luz alta y simple lo llenaba todo, y no quedaba ningún lugar vacío.
 
-De Ein Sof casi nada puede decirse. No tiene forma ni borde, y tampoco tiene un círculo propio en el árbol. En el dibujo es apenas un resplandor, arriba de todo.
+Esa luz no tenía principio ni fin, y se llama luz de Ein Sof (<span lang="he" dir="rtl">אין סוף</span>). *Sof* es la palabra que usa Vital para «fin»: Ein Sof es lo que no tiene fin.
+
+En el dibujo, Ein Sof no tiene círculo propio. Es apenas un resplandor, arriba de todo.
 
 Entre ese resplandor y un jardín con árboles hay una distancia enorme.
