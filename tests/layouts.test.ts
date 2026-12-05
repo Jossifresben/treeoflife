@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { loadLayout, validateLayout, type Layout, type LetterId, type SefirahId } from '../src/lib/layouts';
 import { LENSES, layoutForLens } from '../src/lib/lenses';
 import names from '../src/data/names.json';
@@ -18,7 +18,10 @@ const path = (l: Layout, letter: LetterId) => l.paths.find((p) => p.letter === l
 const clone = (): Layout => structuredClone(kircher);
 
 const saved = { dir: process.env.TOL_LAYOUTS_DIR, mode: process.env.TOL_MODE };
+let emptyDir = '';
+beforeEach(() => { emptyDir = mkdtempSync(join(tmpdir(), 'tol-empty-')); });
 afterEach(() => {
+  rmSync(emptyDir, { recursive: true, force: true });
   for (const [k, v] of [['TOL_LAYOUTS_DIR', saved.dir], ['TOL_MODE', saved.mode]] as const) {
     if (v === undefined) delete process.env[k]; else process.env[k] = v;
   }
@@ -60,7 +63,10 @@ describe('loadLayout', () => {
     process.env.TOL_LAYOUTS_DIR = 'tests/fixtures/layouts';
     expect(loadLayout('ari')).toEqual(fixtureAri);
   });
-  test('returns null when the file is absent', () => expect(loadLayout('ari')).toBeNull());
+  test('returns null when the file is absent', () => {
+    process.env.TOL_LAYOUTS_DIR = emptyDir;
+    expect(loadLayout('ari')).toBeNull();
+  });
 });
 
 describe('validateLayout', () => {
@@ -108,10 +114,12 @@ describe('lenses', () => {
     expect(layoutForLens('inner')).toBe('ari');
   });
   test('without ari: preview falls back to kircher', () => {
+    process.env.TOL_LAYOUTS_DIR = emptyDir;
     process.env.TOL_MODE = 'preview';
     expect(layoutForLens('jewish')).toBe('kircher');
   });
   test('without ari: production throws', () => {
+    process.env.TOL_LAYOUTS_DIR = emptyDir;
     process.env.TOL_MODE = 'production';
     expect(() => layoutForLens('inner')).toThrow('src/data/layouts/ari.json missing (Plan 2)');
   });
