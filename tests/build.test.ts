@@ -878,7 +878,7 @@ describe('bad input fails the build', () => {
 // it builds (with no ari.json, preview falls back to Kircher's layout), and every primary citation in it has an excerpt.
 describe('the real content', () => {
   const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true, recursive: true }).filter((e) => e.isFile() && e.name.endsWith('.md')).map((e) => join(e.parentPath, e.name));
-  type Front = { kind?: string; lang?: string; lens?: string; chapter?: string; id?: string; order?: number; sources?: Array<{ work: string; locus?: string }> };
+  type Front = { kind?: string; lang?: string; lens?: string; chapter?: string; id?: string; order?: number; soul_power?: string; sources?: Array<{ work: string; locus?: string }> };
   const entries = () => walk('src/content/pages').map((f) => parseYaml(/^---\n([\s\S]*?)\n---/.exec(readFileSync(f, 'utf8'))?.[1] ?? '') as Front);
   const outDir = mkTmp();
   let r: SpawnSyncReturns<string>;
@@ -951,6 +951,24 @@ describe('the real content', () => {
     }
     const files = entries().filter((e) => e?.kind === 'sefirah' && e.lang === 'es' && e.lens === 'jewish').map((e) => e.id).sort();
     expect(files).toEqual(sefirot.map((s) => s.id).sort());
+  });
+
+  // Task 8a of Plan 2a: the first six sefirot have their Interior page in Spanish, built at the URL nodeUrl gives for
+  // the inner lens (/es/arbol/<slug>/interior/), and each shows the power of the soul its front matter gives.
+  test('keter to gevurah have their Interior page, showing their power of the soul', () => {
+    const six = ['keter', 'hokhmah', 'binah', 'daat', 'hesed', 'gevurah'];
+    const es = names as Record<string, Record<'es' | 'en', { name: string; slug: string }>>;
+    const inner = new Map(entries().filter((e) => e?.kind === 'sefirah' && e.lang === 'es' && e.lens === 'inner').map((e) => [e.id!, e]));
+    const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const id of six) {
+      const power = inner.get(id)?.soul_power;
+      expect(power, `${id}: no inner page with a soul_power`).toBeTruthy();
+      const url = nodeUrl('es', es[id].es.slug, 'inner');
+      const page = join(outDir, url, 'index.html');
+      expect(existsSync(page), `${id}: no page at ${url}`).toBe(true);
+      expect(readFileSync(page, 'utf8'), `${id}: ${url} does not show its power of the soul`)
+        .toMatch(new RegExp(`<dt[^>]*>${esc(t('es', 'fact.soul_power'))}</dt>\\s*<dd[^>]*>${esc(power!)}</dd>`));
+    }
   });
 
   // Each Bible work is cited under its own locus. Where the Hebrew and the Reina-Valera number a chapter differently,

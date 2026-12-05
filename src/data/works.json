@@ -119,10 +119,19 @@
       "es": "Shneur Zalman de Liadi",
       "en": "Shneur Zalman of Liadi"
     },
-    "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
+    "edition": "Sefaria, version \"Kehot Publication Society\", the only Hebrew version Sefaria has; Sefaria's index gives compDate 1786–1796 (with an error margin), compPlace Liozna, pubDate 1796, pubPlace Slavuta (https://www.sefaria.org/api/v2/raw/index/Tanya)",
+    "licence": "Sefaria lists its only Hebrew version (Kehot Publication Society) as CC-BY-NC",
     "retrieve": {
       "route": "sefaria",
-      "index": "Tanya"
+      "index": "Tanya",
+      "version": "hebrew|Kehot Publication Society"
+    },
+    "nodes": {
+      "Part I; Likkutei Amarim": { "es": "Primera parte, Likutei Amarim", "en": "Part I; Likkutei Amarim" },
+      "Part II; Shaar HaYichud VehaEmunah": { "es": "Segunda parte, Sha’ar ha-Yijud ve-ha-Emuná", "en": "Part II; Shaar HaYichud VehaEmunah" },
+      "Part III; Iggeret HaTeshuvah": { "es": "Tercera parte, Igueret ha-Teshuvá", "en": "Part III; Iggeret HaTeshuvah" },
+      "Part IV; Iggeret HaKodesh": { "es": "Cuarta parte, Igueret ha-Kódesh", "en": "Part IV; Iggeret HaKodesh" },
+      "Part V; Kuntres Acharon": { "es": "Quinta parte, Kuntrés Ajarón", "en": "Part V; Kuntres Acharon" }
     }
   },
   {
