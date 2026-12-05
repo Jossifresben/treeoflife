@@ -16,7 +16,10 @@ export type Work = {
     // A Bible book on Wikisource: `verses` names the deterministic mapper from a locus ("Genesis 2:9") to its page.
     | { route: 'wikisource'; lang: 'he' | 'es'; verses: 'he' | 'rv1909' }
     // `url` is the citation page; `text_url` is the plain-text file the excerpt CLI fetches.
-    | { route: 'url'; url: string; text_url?: string };
+    | { route: 'url'; url: string; text_url?: string }
+    // A scanned book with no text layer: `url` is the landing page, `pdf_url` the PDF, `pdf_sha256` the PDF's hash.
+    // The excerpt CLI never downloads it; it reads a local copy the caller names and checks the hash (R26, R30).
+    | { route: 'scan'; url: string; pdf_url: string; pdf_sha256: string };
   // A Sefaria complex text's named nodes ("Introduction"), as Sefaria spells them, with the name a reader sees in each language.
   nodes?: Record<string, { es: string; en: string }>;
 };

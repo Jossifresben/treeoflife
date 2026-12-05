@@ -144,7 +144,7 @@ export function rvVerse(wikitext, chapter, verse) {
     .replace(/<[^>]*>/g, '')));
 }
 
-// ---- the three routes ----
+// ---- the four routes ----
 
 async function getJson(fetchFn, url) {
   const res = await fetchFn(url, { headers: { 'User-Agent': USER_AGENT } });
@@ -158,15 +158,18 @@ async function getText(fetchFn, url) {
 }
 
 const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
+const sha256Bytes = (b) => createHash('sha256').update(b).digest('hex');
 
 /**
  * Builds the excerpt for `locus` of `work` (a registry entry). `fetch` is injected; `now` is the retrieval date.
- * Throws, rather than return an empty or doubtful excerpt: no text, no quote on a url route, quote not found.
+ * A scan route takes `scan`: the bytes of the caller's local copy of the PDF, the PDF page, and the transcription.
+ * Throws, rather than return an empty or doubtful excerpt: no text, no quote on a url route, quote not found,
+ * a local copy that is not the registry's PDF.
  */
-export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now }) {
+export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now, scan }) {
   const r = work.retrieve;
   if (!r) throw new Error(`Work "${work.id}" has no retrieve route in src/data/works.json`);
-  let text, url, textUrl, licence = work.licence, version;
+  let text, url, textUrl, licence = work.licence, version, scanned;
 
   if (r.route === 'sefaria') {
     // A locus that starts with a letter names a node of a complex text ("Introduction 21"): Sefaria joins it with ", ".
@@ -204,11 +207,26 @@ export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now }) 
     text = hit;
     url = r.url;
     textUrl = r.text_url;
+  } else if (r.route === 'scan') {
+    // A scanned book with no text layer (rulings R26, R30). Nothing is downloaded: the caller names a local copy of
+    // the PDF, which must be the very file the registry names (its sha256), and supplies the model's transcription
+    // of the cited page. The excerpt says so: `transcription: { by: "model" }`.
+    if (!scan?.pdf) throw new Error(`Work "${work.id}" is a scan route: pass --pdf <path to a local copy of ${r.pdf_url}>`);
+    if (!Number.isInteger(scan.page) || scan.page < 1) throw new Error(`Work "${work.id}" is a scan route: pass --page <the PDF page cited, from 1>`);
+    const got = sha256Bytes(scan.pdf);
+    if (got !== r.pdf_sha256) throw new Error(`The local PDF's sha256 is ${got}, but src/data/works.json gives ${r.pdf_sha256} for ${work.id}: it is not the same file`);
+    text = scan.text?.trim();
+    if (!text) throw new Error(`Work "${work.id}" is a scan route: pass --text "<transcription>" or --text-file <path> with the transcription of PDF page ${scan.page}`);
+    url = r.url;
+    scanned = { pdf_url: r.pdf_url, pdf_sha256: r.pdf_sha256, page: scan.page };
   } else {
     throw new Error(`Work "${work.id}": unknown retrieve route ${JSON.stringify(r)}`);
   }
 
   if (!text) throw new Error(`The ${r.route} route returned no text for ${work.id} ${locus}`);
   if (quote && findQuote(text, quote) < 0) throw new Error(`Quote not found in the text fetched for ${work.id} ${locus}: "${quote}"`);
-  return { work: work.id, locus, url, ...(textUrl ? { text_url: textUrl } : {}), retrieved: now, licence, ...(version ? { version } : {}), text, sha256: sha256(text) };
+  return {
+    work: work.id, locus, url, ...(textUrl ? { text_url: textUrl } : {}), ...(scanned ?? {}), retrieved: now, licence,
+    ...(version ? { version } : {}), text, sha256: sha256(text), ...(scanned ? { transcription: { by: 'model' } } : {}),
+  };
 }

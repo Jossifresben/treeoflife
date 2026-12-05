@@ -10,12 +10,18 @@ export type Excerpt = {
   locus: string;
   url: string;
   text_url?: string;
+  // A scan route's excerpt (rulings R26, R30): the PDF, its sha256 as checked on the local copy, and the PDF page.
+  pdf_url?: string;
+  pdf_sha256?: string;
+  page?: number;
   retrieved: string;
   licence: string;
   version?: string;
   text: string;
   sha256: string;
   translation?: { by: 'model'; checked_by: string | null; es?: string; en?: string };
+  // The text of a scan-route excerpt is the model's reading of a page image.
+  transcription?: { by: 'model' };
 };
 
 /**

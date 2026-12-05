@@ -157,3 +157,50 @@ test('joinHyphens joins letter-hyphen-newline-letter only', () => {
 test('a work with no retrieve route is refused', async () => {
   await expect(buildExcerpt({ work: { id: 'steiner-ga-353' }, locus: '1', fetch: fakeFetch('').f, now: NOW })).rejects.toThrow(/no retrieve route/);
 });
+
+// The scan route (rulings R26, R30): a scanned book with no text layer. It never downloads: the caller names a local
+// copy of the PDF, the route checks the copy's sha256 against the registry, and the text is the model's transcription.
+const PDF = new TextEncoder().encode('%PDF-1.5\n% a stand-in for a scanned book\n');
+const scanWork = {
+  id: 'some-scan', licence: 'Individual use only',
+  retrieve: { route: 'scan', url: 'https://example.org/book', pdf_url: 'https://example.org/book.pdf', pdf_sha256: createHash('sha256').update(PDF).digest('hex') },
+};
+/** A fetch that fails the test if anything calls it. */
+function noNetwork() {
+  const calls: string[] = [];
+  return { calls, f: async (url: string) => { calls.push(url); throw new Error(`network touched: ${url}`); } };
+}
+const TRANSCRIPTION = 'ציור הכ"ב אותיות\nאיך הם בקוי הספירות';
+test('scan route: records the landing page, the PDF url, its sha256 and the page, marks the text a model transcription, and touches no network', async () => {
+  const net = noNetwork();
+  const e = await buildExcerpt({ work: scanWork, locus: 'p. 52', fetch: net.f, now: NOW, scan: { pdf: PDF, page: 52, text: TRANSCRIPTION } });
+  expect(net.calls).toEqual([]);
+  expect(e).toMatchObject({
+    work: 'some-scan', locus: 'p. 52', url: 'https://example.org/book', pdf_url: 'https://example.org/book.pdf',
+    pdf_sha256: scanWork.retrieve.pdf_sha256, page: 52, retrieved: NOW, licence: 'Individual use only', text: TRANSCRIPTION,
+  });
+  expect(e.transcription).toEqual({ by: 'model' });
+  expect(e.sha256).toBe(sha(e.text));
+});
+test('scan route: a local copy whose sha256 differs from the registry fails, naming both hashes', async () => {
+  const other = new TextEncoder().encode('%PDF-1.5\n% another file\n');
+  const got = createHash('sha256').update(other).digest('hex');
+  const net = noNetwork();
+  await expect(buildExcerpt({ work: scanWork, locus: 'p. 52', fetch: net.f, now: NOW, scan: { pdf: other, page: 52, text: TRANSCRIPTION } }))
+    .rejects.toThrow(new RegExp(`${got}[\\s\\S]*${scanWork.retrieve.pdf_sha256}`));
+  expect(net.calls).toEqual([]);
+});
+test('scan route: refuses without a local copy, a page or a transcription', async () => {
+  const net = noNetwork();
+  const go = (scan?: { pdf?: Uint8Array; page?: number; text?: string }) =>
+    buildExcerpt({ work: scanWork, locus: 'p. 52', fetch: net.f, now: NOW, scan: scan as never });
+  await expect(go()).rejects.toThrow(/--pdf/);
+  await expect(go({ pdf: PDF, text: TRANSCRIPTION })).rejects.toThrow(/--page/);
+  await expect(go({ pdf: PDF, page: 0, text: TRANSCRIPTION })).rejects.toThrow(/--page/);
+  await expect(go({ pdf: PDF, page: 52, text: '  ' })).rejects.toThrow(/--text/);
+  expect(net.calls).toEqual([]);
+});
+test('scan route: a --quote must be in the transcription', async () => {
+  await expect(buildExcerpt({ work: scanWork, locus: 'p. 52', quote: 'not there', fetch: noNetwork().f, now: NOW, scan: { pdf: PDF, page: 52, text: TRANSCRIPTION } }))
+    .rejects.toThrow(/quote not found/i);
+});
