@@ -1,0 +1,272 @@
+@import './tokens.css';
+
+/* Fonts: self-hosted OFL faces in /public/fonts (licences beside them). No third-party requests. */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-serif-4-latin-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-serif-4-latin-ext-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-serif-4-latin-opsz-italic.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-serif-4-latin-ext-opsz-italic.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Frank Ruhl Libre';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('/fonts/frank-ruhl-libre-hebrew-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+/* The active lens colours the page: links, focus ring, the current tab. */
+:root:has(.lens-tabs a[data-lens='inner'][aria-current='page']) { --accent: var(--lens-inner); }
+:root:has(.lens-tabs a[data-lens='western'][aria-current='page']) { --accent: var(--lens-western); }
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 100%;
+  line-height: var(--leading);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-size: var(--text-base);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4) var(--space-12);
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin: var(--space-8) 0 var(--space-3);
+  text-wrap: balance;
+}
+h1 { font-size: var(--text-2xl); margin-top: var(--space-4); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+
+p, ul, ol, dl, blockquote { margin: 0 0 var(--space-4); }
+p { text-wrap: pretty; }
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+i, em, cite { font-style: italic; }
+
+/* Hebrew: its own face, a touch larger so niqqud stays legible */
+.he, [lang='he'] {
+  font-family: var(--font-hebrew);
+  font-size: 1.15em;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Language switch (the first nav on every page) */
+nav:has(> a[hreflang]) {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  text-align: end;
+  margin-bottom: var(--space-4);
+}
+nav:has(> a[hreflang]) a { color: var(--ink-2); text-decoration: none; }
+nav:has(> a[hreflang]) a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Draft banner: preview builds only */
+[data-draft] {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  background: var(--draft-bg);
+  color: var(--draft-ink);
+  border: 1px dashed currentColor;
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+}
+
+/* Node page head: name on the left, Hebrew on the right */
+h1:has(> .he) {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+h1 > .he { color: var(--accent); font-size: 1.1em; font-weight: 500; }
+h1 + h2 {
+  font-size: var(--text-lg);
+  font-weight: 400;
+  color: var(--ink-2);
+  margin-top: 0;
+}
+
+/* Lens tabs: one segmented control; the current lens carries its colour */
+.lens-tabs {
+  display: flex;
+  margin: var(--space-6) 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+.lens-tabs a {
+  flex: 1;
+  text-align: center;
+  padding: var(--space-2) var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+.lens-tabs a + a { border-inline-start: 1px solid var(--rule); }
+.lens-tabs a:hover { background: var(--bg); }
+.lens-tabs a[aria-current='page'] { background: var(--accent); color: var(--on-lens); font-weight: 500; }
+
+/* Facts: label above value on a phone, side by side from tablet up */
+.facts { display: grid; gap: var(--space-1) var(--space-6); }
+.facts dt {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding-top: 0.35em;
+}
+.facts dd { margin: 0 0 var(--space-3); }
+@media (min-width: 40rem) {
+  .facts { grid-template-columns: max-content 1fr; }
+  .facts dd { margin: 0; }
+}
+
+/* Provenance: where this comes from, always visible */
+.provenance {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.provenance p { margin-bottom: var(--space-2); }
+.provenance .label {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.15em 0.6em;
+  border-radius: 99px;
+  margin-inline-end: var(--space-2);
+}
+.label[data-label='tradition'] { background: var(--label-tradition-bg); color: var(--label-tradition-ink); }
+.label[data-label='later'] { background: var(--label-later-bg); color: var(--label-later-ink); }
+.label[data-label='christian-cabala'] { background: var(--label-christian-cabala-bg); color: var(--label-christian-cabala-ink); }
+.label[data-label='western-esoteric'] { background: var(--label-western-esoteric-bg); color: var(--label-western-esoteric-ink); }
+.label[data-label='modern'] { background: var(--label-modern-bg); color: var(--label-modern-ink); }
+.label[data-label='authorial'] { background: var(--label-authorial-bg); color: var(--label-authorial-ink); }
+
+/* Letter pages */
+.letter-class {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.connections { padding-inline-start: 1.2em; }
+
+/* Zohar block: a card, quoted passage, model labels kept plain */
+.zohar {
+  margin-top: var(--space-8);
+  padding: var(--space-4) var(--space-6) var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.zohar h2 { font-size: var(--text-lg); margin-top: var(--space-2); }
+.zohar h3 {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-top: var(--space-6);
+}
+.zohar-symbols { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.zohar blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 3px solid var(--accent);
+  font-style: italic;
+}
+.zohar-note {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+/* Chapter sections */
+main > section > article + article { margin-top: var(--space-8); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

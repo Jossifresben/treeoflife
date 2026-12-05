@@ -1,0 +1,103 @@
+/* Design tokens: direction C, "Museo" (chosen by Jossi, 2026-12-05).
+   Every text pair below meets WCAG AA (4.5:1); tree paths meet 3:1 for graphics.
+   The active lens sets --accent for the whole page (see global.css). */
+
+:root {
+  color-scheme: light dark;
+
+  /* Type */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hebrew: 'Frank Ruhl Libre', 'Times New Roman', serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --leading: 1.6;
+
+  /* Space and shape */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --radius: 8px;
+  --measure: 40rem;
+  --page-max: 72rem;
+
+  /* Light ground */
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #151515;
+  --ink-2: #55534d;
+  --rule: #dedbd3;
+  --path: #8f8a80;
+  --node-fill: #ffffff;
+  --node-stroke: #151515;
+
+  /* One colour per lens */
+  --lens-jewish: #1f4e79;
+  --lens-inner: #8a5a12;
+  --lens-western: #7d2a48;
+  --on-lens: #ffffff;
+
+  /* One colour per provenance label: tinted ground, dark ink */
+  --label-tradition-bg: #e6eef6;
+  --label-tradition-ink: #1f4e79;
+  --label-later-bg: #e2f0ed;
+  --label-later-ink: #1d5c57;
+  --label-christian-cabala-bg: #f4e6ec;
+  --label-christian-cabala-ink: #7d2a48;
+  --label-western-esoteric-bg: #ede7f4;
+  --label-western-esoteric-ink: #57367a;
+  --label-modern-bg: #ebeae6;
+  --label-modern-ink: #45443f;
+  --label-authorial-bg: #f5ecda;
+  --label-authorial-ink: #7a4f0e;
+
+  /* Draft banner (preview builds only) */
+  --draft-bg: #fff4d6;
+  --draft-ink: #6b4a00;
+
+  --accent: var(--lens-jewish);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark ground */
+    --bg: #131416;
+    --surface: #1b1c1f;
+    --ink: #ece9e2;
+    --ink-2: #a8a49b;
+    --rule: #2e3034;
+    --path: #6a6b70;
+    --node-fill: #1b1c1f;
+    --node-stroke: #ece9e2;
+
+    --lens-jewish: #8fb8e0;
+    --lens-inner: #e0b169;
+    --lens-western: #e39cb8;
+    --on-lens: #131416;
+
+    --label-tradition-bg: #1c2a38;
+    --label-tradition-ink: #a9c8e8;
+    --label-later-bg: #18302d;
+    --label-later-ink: #94d0c6;
+    --label-christian-cabala-bg: #3a1f2a;
+    --label-christian-cabala-ink: #eab0c6;
+    --label-western-esoteric-bg: #2b2238;
+    --label-western-esoteric-ink: #c8b2e6;
+    --label-modern-bg: #2a2a2a;
+    --label-modern-ink: #cfccc4;
+    --label-authorial-bg: #352a17;
+    --label-authorial-ink: #e6c48a;
+
+    --draft-bg: #352a17;
+    --draft-ink: #e6c48a;
+  }
+}

@@ -174,3 +174,31 @@ describe.each(['production', 'preview'] as const)('no script in %s', (m) => {
     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/<script/i);
   });
 });
+
+function filesWith(dir: string, ext: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory() ? filesWith(join(dir, d.name), ext) : d.name.endsWith(ext) ? [join(dir, d.name)] : []);
+}
+
+describe.each(['production', 'preview'] as const)('no third-party requests in %s', (m) => {
+  test('no page loads anything from another host', () => {
+    const files = filesWith(outs[m], '.html');
+    expect(files.length).toBeGreaterThan(0);
+    const external = /<(?:script|img|link|iframe|source|video|audio|object|embed)\b[^>]*\b(?:src|href|srcset|data)=["']?(?:https?:)?\/\//i;
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(external);
+  });
+  test('no stylesheet loads anything from another host', () => {
+    const files = filesWith(outs[m], '.css');
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) {
+      const css = readFileSync(f, 'utf8');
+      expect(css, f).not.toMatch(/url\(\s*["']?(?:https?:)?\/\//i);
+      expect(css, f).not.toMatch(/@import\s+(?:url\()?\s*["']?(?:https?:)?\/\//i);
+    }
+  });
+  test('every font the stylesheets name is in the build', () => {
+    const urls = filesWith(outs[m], '.css').flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/url\(\s*["']?(\/fonts\/[^"')]+)/g)].map((x) => x[1]));
+    expect(urls.length).toBeGreaterThanOrEqual(7);
+    for (const u of urls) expect(existsSync(join(outs[m], u)), u).toBe(true);
+  });
+});

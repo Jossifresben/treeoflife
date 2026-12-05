@@ -14,5 +14,5 @@ const order: Lens[] = kind === 'letter' ? ['jewish', 'western'] : ['jewish', 'in
 const tabs = order.filter((l) => have.has(l));
 ---
 <nav aria-label={t(lang, 'lens.nav')} class="lens-tabs">
-  {tabs.map((l) => <a href={nodeUrl(lang, slug, l)} aria-current={l === current ? 'page' : undefined}>{t(lang, `lens.${l}`)}</a>)}
+  {tabs.map((l) => <a href={nodeUrl(lang, slug, l)} data-lens={l} aria-current={l === current ? 'page' : undefined}>{t(lang, `lens.${l}`)}</a>)}
 </nav>

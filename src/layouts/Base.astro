@@ -1,5 +1,6 @@
 ---
 import { t, type Lang } from '../lib/i18n';
+import '../styles/global.css';
 interface Props { lang: Lang; title: string }
 const { lang, title } = Astro.props;
 ---
@@ -11,6 +12,8 @@ const { lang, title } = Astro.props;
     <title>{title} · {t(lang, 'site.title')}</title>
   </head>
   <body>
-    <slot />
+    <main>
+      <slot />
+    </main>
   </body>
 </html>
