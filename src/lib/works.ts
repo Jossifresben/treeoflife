@@ -7,7 +7,7 @@ export type Work = {
   kind: 'primary' | 'reference' | 'snapshot';
   tradition: 'jewish' | 'western' | 'modern' | 'bible';
   title: { es: string; en: string };
-  author?: string;
+  author?: { es: string; en: string };
   edition?: string;
   licence: string;
   retrieve?:

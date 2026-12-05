@@ -17,6 +17,10 @@ test('every work has a unique id, a kind, a tradition, both titles and a licence
     expect(x.title.es && x.title.en && x.licence, x.id).toBeTruthy();
   }
 });
+test('every author, where present, is given in both languages', () => {
+  for (const x of loadWorks()) if (x.author) expect(x.author.es && x.author.en, x.id).toBeTruthy();
+  expect(workById('pardes-rimonim').author).toEqual({ es: 'Moisés Cordovero', en: 'Moses Cordovero' });
+});
 test('primary works carry a retrieve route', () => {
   // steiner-ga-353 is the one exception: its German archive is found in a later plan (chapter 6).
   for (const x of loadWorks().filter((x) => x.kind === 'primary' && x.id !== 'steiner-ga-353')) expect(x.retrieve, x.id).toBeDefined();

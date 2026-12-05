@@ -761,6 +761,11 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(h.match(/Oedipus Aegyptiacus, vol\. II/g)).toHaveLength(1);
     expect(h).toContain('777 (Liber 777)');
     expect(h).not.toContain('kircher-oedipus');
+    // authors come in the page's language (Etz Chaim is cited by a fixture that only the preview build publishes)
+    if (m === 'preview') {
+      expect(h).toContain('Hayyim Vital');
+      expect(read(m, 'es/fuentes/index.html')).toContain('Jaim Vital');
+    }
     expect(read(m, 'es/fuentes/index.html')).toContain('Oedipus Aegyptiacus, vol. II');
     // body.json's works appear once a published section uses the body scene: in the preview build, not in production.
     expect(h.includes('Tikkunei ha-Zohar')).toBe(m === 'preview');
