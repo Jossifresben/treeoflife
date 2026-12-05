@@ -1,4 +1,6 @@
 import { z } from 'astro/zod';
+import letters from '../data/letters.json';
+import sefirot from '../data/sefirot.json';
 
 const slug = z.string().regex(/^[a-z0-9-]+$/);
 const source = z.object({ work: z.string().min(1), locus: z.string().optional() });
@@ -14,7 +16,10 @@ const visual = z.union([
              highlight: z.array(z.string()).optional(), layout: z.enum(['ari', 'kircher']).optional() }),
   z.object({ kind: z.literal('scene'), scene: z.enum(['unfold', 'map', 'body']), step: z.number().int().min(0).optional() }),
 ]);
-export const pageSchema = z.discriminatedUnion('kind', [
+const SEFIROT: string[] = sefirot.map((s) => s.id);
+const LETTERS: string[] = letters.map((l) => l.id);
+
+const entries = z.discriminatedUnion('kind', [
   z.object({ ...base, kind: z.literal('chapter'), order: z.number().int().min(1), slug }),
   z.object({ ...base, kind: z.literal('section'), chapter: slug, order: z.number().int().min(1), visual: visual.optional() }),
   z.object({ ...base, kind: z.literal('sefirah'), lens: z.enum(['jewish', 'inner', 'western']),
@@ -23,4 +28,17 @@ export const pageSchema = z.discriminatedUnion('kind', [
   z.object({ ...base, kind: z.literal('letter'), lens: z.enum(['jewish', 'western']) }),
   z.object({ ...base, kind: z.literal('page'), slug }),
 ]);
-export type PageData = z.infer<typeof pageSchema>;
+
+// Ids that name a sefirah or a letter must be one the site has, or a typo would hide the tree or crash a page build.
+export const pageSchema = entries.superRefine((d, ctx) => {
+  const bad = (path: (string | number)[], id: string, among: string) =>
+    ctx.addIssue({ code: 'custom', path, message: `"${id}" is not ${among}` });
+  if (d.kind === 'sefirah' && !SEFIROT.includes(d.id)) bad(['id'], d.id, 'a sefirah id (see src/data/sefirot.json)');
+  if (d.kind === 'letter' && !LETTERS.includes(d.id)) bad(['id'], d.id, 'a letter id (see src/data/letters.json)');
+  if (d.kind === 'section' && d.visual?.kind === 'tree')
+    for (const key of ['show', 'highlight'] as const)
+      d.visual[key]?.forEach((id, i) => {
+        if (!SEFIROT.includes(id) && !LETTERS.includes(id)) bad(['visual', key, i], id, 'a sefirah or letter id (see src/data/sefirot.json and letters.json)');
+      });
+});
+export type PageData = z.infer<typeof entries>;

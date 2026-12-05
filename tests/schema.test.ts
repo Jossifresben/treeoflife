@@ -14,3 +14,19 @@ test('rejects a page with no sources', () => expect(pageSchema.safeParse({ ...va
 test('rejects an inner lens on a letter', () => expect(pageSchema.safeParse({ ...validLetter, lens: 'inner' }).success).toBe(false));
 test('accepts a section with a scene visual', () => expect(pageSchema.safeParse({ ...validSection, visual: { kind: 'scene', scene: 'map' } }).success).toBe(true));
 test('rejects a malformed drafted_on date', () => expect(pageSchema.safeParse({ ...validSefirah, drafted_on: '5/12/2026' }).success).toBe(false));
+
+const treeSection = (visual: object) => ({ ...validSection, visual: { kind: 'tree', ...visual } });
+test('accepts a tree visual that names known sefirot and letters', () =>
+  expect(pageSchema.safeParse(treeSection({ show: ['keter', 'aleph'], highlight: ['daat'] })).success).toBe(true));
+test('rejects a visual.show id that is not a sefirah or letter, naming the id', () => {
+  const r = pageSchema.safeParse(treeSection({ show: ['keter', 'chesed'] }));
+  expect(r.success).toBe(false);
+  expect(JSON.stringify(r.error?.issues)).toContain('chesed');
+});
+test('rejects a visual.highlight id that is not known', () =>
+  expect(pageSchema.safeParse(treeSection({ highlight: ['nope'] })).success).toBe(false));
+test('rejects a sefirah file with a letter id, and a letter file with a sefirah id', () => {
+  expect(pageSchema.safeParse({ ...validSefirah, id: 'aleph' }).success).toBe(false);
+  expect(pageSchema.safeParse({ ...validLetter, id: 'hesed' }).success).toBe(false);
+  expect(pageSchema.safeParse({ ...validLetter, id: 'aleph' }).success).toBe(true);
+});
