@@ -1,0 +1,97 @@
+/* The tree (Tree.astro): SVG diagram, lens buttons and the text list. Tokens only; light and dark follow tokens.css.
+   SVG sizes are in grid units (600 × 800); the diagram scales with its column. */
+
+/* The current lens colours the tree and everything inside its root. */
+[data-tree][data-lens='inner'] { --accent: var(--lens-inner); }
+[data-tree][data-lens='western'] { --accent: var(--lens-western); }
+
+.tree-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--space-8));
+  margin-block: var(--space-4);
+}
+.tree-svg a:focus-visible { outline: none; } /* the strokes below mark focus; a box around a diagonal path would not */
+
+/* Ein Sof: a glow above Keter, in the lens colour */
+.tree-svg .ein-sof-glow stop { stop-color: var(--accent); }
+
+/* Paths: a visible stroke and a wide transparent one for fingers */
+.tree-svg .path line { stroke-linecap: round; }
+.tree-svg .path .stroke { stroke: var(--path); stroke-width: 2.2; }
+.tree-svg .path .hit { stroke: transparent; stroke-width: 22; }
+.tree-svg a.path:is(:hover, :focus-visible) .stroke,
+.tree-svg .path.is-highlighted .stroke { stroke: var(--accent); stroke-width: 4.5; }
+
+/* Sefirot: Hebrew inside the circle, the page-language name below it */
+.tree-svg .node circle { fill: var(--node-fill); stroke: var(--node-stroke); stroke-width: 1.6; }
+.tree-svg .node text { text-anchor: middle; }
+.tree-svg .node .he {
+  font-family: var(--font-hebrew);
+  font-size: 25px;
+  dominant-baseline: central;
+  fill: var(--ink);
+}
+.tree-svg .node .name {
+  font-family: var(--font-ui);
+  font-size: 19px;
+  fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.tree-svg a.node:is(:hover, :focus-visible) circle { stroke: var(--accent); stroke-width: 4; }
+.tree-svg a.node:is(:hover, :focus-visible) .name { fill: var(--ink); }
+
+/* Da'at, the hidden one: a dashed outline, no paths of its own */
+.tree-svg .node.daat circle { fill: none; stroke-dasharray: 6 5; pointer-events: all; }
+.tree-svg .node.daat .he {
+  fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+/* State the walk sets */
+.tree-svg .node.is-highlighted circle { fill: var(--accent); stroke: var(--accent); }
+.tree-svg .node.is-highlighted .he { fill: var(--on-lens); stroke: none; }
+.tree-svg .is-hidden { visibility: hidden; }
+
+/* Text alternative: the same links as the diagram */
+.tree-index { font-family: var(--font-ui); font-size: var(--text-sm); }
+.tree-index h2 {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: var(--space-6) 0 var(--space-2);
+}
+.tree-index ul { list-style: none; padding: 0; }
+.tree-index ul:first-of-type { columns: 2; column-gap: var(--space-6); }
+.tree-index li { padding-block: 0.15em; break-inside: avoid; }
+.tree-index li > span { color: var(--ink-2); } /* no page yet */
+.tree-index [lang='he'] { font-size: 1.1em; }
+
+/* Home: one column on phones (title, lenses, tree, continue, list);
+   from 64rem the tree on the left, held in view, and the rest on the right. */
+@media (min-width: 64rem) {
+  .tree-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto) 1fr;
+    column-gap: var(--space-12);
+    align-items: start;
+  }
+  .tree-home > * { grid-column: 2; }
+  .tree-home > .tree-svg {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    position: sticky;
+    top: var(--space-4);
+    margin-block: 0;
+  }
+}

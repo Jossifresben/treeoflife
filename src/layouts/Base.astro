@@ -1,18 +1,19 @@
 ---
 import { t, type Lang } from '../lib/i18n';
 import '../styles/global.css';
-interface Props { lang: Lang; title: string }
-const { lang, title } = Astro.props;
+// title: the page's own title, shown before the site's (omit on the home page). wide: a page-wide <main> (home).
+interface Props { lang: Lang; title?: string; wide?: boolean }
+const { lang, title, wide } = Astro.props;
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · {t(lang, 'site.title')}</title>
+    <title>{title ? `${title} · ` : ''}{t(lang, 'site.title')}</title>
   </head>
   <body>
-    <main>
+    <main class:list={[{ wide }]}>
       <slot />
     </main>
   </body>

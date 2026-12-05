@@ -1,0 +1,135 @@
+// The tree island: lens buttons, lens switching and the state the walk drives.
+// The server decides what is published and writes every href and text into the root's data-* attributes;
+// this file only applies them. Type-only imports from lib/: layouts.ts and lenses.ts read files and cannot ship.
+import type { Lang } from '../lib/i18n';
+import type { Layout, LayoutId, SefirahId } from '../lib/layouts';
+import type { Lens } from '../lib/lenses';
+import { interpolate, point, rewirePlan, type P } from '../lib/tree-geometry';
+
+export type TreeState = { show?: string[]; highlight?: string[]; layout?: LayoutId };
+export type TreeController = { setLens(l: Lens): void; setState(s: TreeState): void };
+
+type LensTable = { layout: LayoutId; links: Record<string, string | null> };
+type Texts = Record<string, { title: string; line: string }>;
+
+const KEY = 'tol:lens';
+// Mirrors LENSES in lib/lenses.ts (tests/tree.test.ts checks every one round-trips).
+const LENS_IDS: readonly Lens[] = ['jewish', 'inner', 'western'];
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const DURATION = 600;
+
+/** localStorage, or null when there is none or the browser blocks it. */
+export function browserStorage(): Storage | null {
+  try { return window.localStorage ?? null; } catch { return null; }
+}
+
+export function readLens(s: Storage | null): Lens | null {
+  try {
+    const v = s?.getItem(KEY);
+    return LENS_IDS.find((l) => l === v) ?? null;
+  } catch { return null; }
+}
+
+export function writeLens(s: Storage | null, l: Lens): void {
+  try { s?.setItem(KEY, l); } catch { /* blocked or full: the lens is simply not remembered */ }
+}
+
+const fmt = (v: number) => String(Math.round(v * 100) / 100);
+const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Make `el` a link to `href`, or plain (<g> in the SVG, <span> in the list) when href is null.
+function retarget(el: Element, href: string | null): void {
+  const tag = href ? 'a' : el.namespaceURI === SVG_NS ? 'g' : 'span';
+  let node = el;
+  if (el.localName !== tag) {
+    node = document.createElementNS(el.namespaceURI, tag);
+    for (const { name, value } of el.attributes) if (name !== 'href') node.setAttribute(name, value);
+    node.append(...el.childNodes);
+    el.replaceWith(node);
+  }
+  if (href) node.setAttribute('href', href);
+}
+
+export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens }): TreeController {
+  const layouts = JSON.parse(root.dataset.layouts!) as Partial<Record<LayoutId, Layout>>;
+  const lenses = JSON.parse(root.dataset.lenses!) as Record<Lens, LensTable>;
+  const texts = JSON.parse(root.dataset.texts!) as Partial<Record<LayoutId, Texts>>;
+  const svg = root.querySelector<SVGSVGElement>('svg.tree-svg')!;
+  const group = root.querySelector<HTMLElement>('[data-tree-lenses]');
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-tree-lenses] button[data-lens]')];
+
+  let lens: Lens = lenses[opts.lens] ? opts.lens : 'jewish';
+  let state: TreeState = {};
+  let drawn: LayoutId = lenses[root.dataset.lens as Lens].layout; // what the server drew
+  let frame = 0;
+
+  function move(from: Layout, to: Layout, animate: boolean) {
+    cancelAnimationFrame(frame);
+    const paths = rewirePlan(from, to).map((r) => ({ ...r, lines: svg.querySelectorAll(`.path[data-id="${r.letter}"] line`) }));
+    const nodes = (Object.keys(to.nodes) as SefirahId[]).map((id) => ({ id, a: point(from, id), b: point(to, id) }));
+    const step = (t: number) => {
+      for (const p of paths) {
+        const [s, e]: P[] = [interpolate(p.a[0], p.b[0], t), interpolate(p.a[1], p.b[1], t)];
+        for (const line of p.lines) {
+          line.setAttribute('x1', fmt(s[0])); line.setAttribute('y1', fmt(s[1]));
+          line.setAttribute('x2', fmt(e[0])); line.setAttribute('y2', fmt(e[1]));
+        }
+      }
+      for (const n of nodes) {
+        const [x, y] = interpolate(n.a, n.b, t);
+        svg.querySelector(`.node[data-id="${n.id}"]`)?.setAttribute('transform', `translate(${fmt(x)} ${fmt(y)})`);
+      }
+    };
+    if (!animate || reducedMotion()) return step(1);
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - t0) / DURATION);
+      step(ease(t));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  }
+
+  function render(animate: boolean) {
+    const target = state.layout && layouts[state.layout] ? state.layout : lenses[lens].layout;
+    root.dataset.lens = lens;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.lens === lens));
+    for (const el of root.querySelectorAll('svg [data-id], [data-tree-list] [data-id]'))
+      retarget(el, lenses[lens].links[el.getAttribute('data-id')!] ?? null);
+    for (const el of root.querySelectorAll('.path > title, [data-tree-list] .line')) {
+      const id = el.closest('[data-id]')!.getAttribute('data-id')!;
+      const text = texts[target]?.[id]?.[el.localName === 'title' ? 'title' : 'line'];
+      if (text) el.textContent = text;
+    }
+    const show = state.show && new Set(state.show);
+    const highlight = new Set(state.highlight);
+    for (const el of svg.querySelectorAll('[data-id]')) {
+      const id = el.getAttribute('data-id')!;
+      el.classList.toggle('is-hidden', !!show && !show.has(id));
+      el.classList.toggle('is-highlighted', highlight.has(id));
+    }
+    if (target !== drawn) {
+      move(layouts[drawn]!, layouts[target]!, animate);
+      drawn = target;
+    }
+  }
+
+  const controller: TreeController = {
+    setLens(l) {
+      if (!lenses[l]) return;
+      lens = l;
+      writeLens(browserStorage(), l);
+      render(true);
+    },
+    setState(s) {
+      state = s;
+      render(true);
+    },
+  };
+
+  for (const b of buttons) b.addEventListener('click', () => controller.setLens(b.dataset.lens as Lens));
+  group?.removeAttribute('hidden');
+  render(false);
+  return controller;
+}

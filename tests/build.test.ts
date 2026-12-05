@@ -27,6 +27,13 @@ const html = (p: string) => read('production', p);
 const exists = (p: string) => existsSync(join(outs.production, p));
 const htmlPreview = (p: string) => read('preview', p);
 const existsPreview = (p: string) => existsSync(join(outs.preview, p));
+// The JSON in a data-* attribute of the tree root, unescaped.
+function dataAttr(h: string, name: string) {
+  const m = h.match(new RegExp(`data-${name}="([^"]*)"`));
+  if (!m) throw new Error(`no data-${name} attribute`);
+  const ents: Record<string, string> = { quot: '"', amp: '&', lt: '<', gt: '>', '#39': "'", '#x27': "'" };
+  return JSON.parse(m[1].replace(/&(quot|amp|lt|gt|#39|#x27);/g, (_, e) => ents[e]));
+}
 
 function htmlFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
@@ -75,9 +82,56 @@ describe('production', () => {
     expect(html('es/acerca/index.html')).toContain('About es');
     expect(html('en/about/index.html')).toContain('About en');
   });
-  test('home stub has the tree slot', () => {
+  test('home renders the tree, its hidden lens buttons and the continue slot', () => {
+    const h = html('en/index.html');
     expect(html('es/index.html')).toContain('Árbol de la Vida');
-    expect(html('en/index.html')).toContain('data-tree-slot');
+    expect(h).toMatch(/<svg[^>]*class="tree-svg"/);
+    expect(h).toMatch(/<div[^>]*data-tree-lenses[^>]*\bhidden\b/);
+    expect(h).toContain('data-continue-slot');
+    expect(h).toMatch(/<script[^>]*type="module"/);
+  });
+  test('home links only to published pages', () => {
+    const h = html('es/index.html');
+    expect(h).toContain('href="/es/arbol/jesed/"');
+    expect(h).not.toContain('href="/es/arbol/guevura/"');
+    expect(h).not.toContain('href="/es/arbol/tiferet/"');
+  });
+  test('unpublished paths have a title, not a link', () => {
+    const h = html('en/index.html');
+    expect(h).toMatch(/<title>[^<]*Bet[^<]*Keter[^<]*Binah/);
+    expect(h).toMatch(/<g class="path" data-id="bet">\s*<title>/);
+    expect(h).toMatch(/<a class="path" data-id="aleph" href="\/en\/tree\/aleph\/">/);
+  });
+  test('text alternative lists published nodes', () =>
+    expect(html('en/index.html')).toMatch(/<ul[^>]*data-tree-list[\s\S]*\/en\/tree\/chesed\//));
+  test('hebrew labels are rtl', () =>
+    expect(html('es/index.html')).toMatch(/lang="he"[^>]*direction="rtl"|direction="rtl"[^>]*lang="he"/));
+  test('sefirah labels in the page language', () => {
+    expect(html('es/index.html')).toMatch(/<text[^>]*class="name"[^>]*>Jésed</);
+    expect(html('en/index.html')).toMatch(/<text[^>]*class="name"[^>]*>Chesed</);
+  });
+  test('the island gets both layouts', () =>
+    expect(Object.keys(dataAttr(html('en/index.html'), 'layouts')).sort()).toEqual(['ari', 'kircher']));
+  test('link tables follow the rules for every lens', () => {
+    const lenses = dataAttr(html('en/index.html'), 'lenses');
+    expect(lenses.jewish.layout).toBe('ari');
+    expect(lenses.western.layout).toBe('kircher');
+    expect(lenses.jewish.links.hesed).toBe('/en/tree/chesed/');
+    expect(lenses.inner.links.hesed).toBe('/en/tree/chesed/inner/');
+    expect(lenses.western.links.hesed).toBe('/en/tree/chesed/');
+    expect(lenses.western.links.aleph).toBe('/en/tree/aleph/hermetic/');
+    expect(lenses.inner.links.aleph).toBe('/en/tree/aleph/');
+    for (const l of ['jewish', 'inner', 'western']) {
+      expect(lenses[l].links.gevurah).toBeNull();
+      expect(lenses[l].links.tiferet).toBeNull();
+      expect(lenses[l].links.bet).toBeNull();
+    }
+  });
+  test('path texts follow each layout’s wiring, in the page language', () => {
+    const texts = dataAttr(html('es/index.html'), 'texts');
+    expect(texts.ari.he.title).toMatch(/árbol de Luria.*Biná y Tiféret/);
+    expect(texts.kircher.he.title).toMatch(/árbol de Kircher.*Jojmá y Tiféret/);
+    expect(texts.kircher.he.title).toContain('Aries');
   });
   test('language switch links to the same page in the other language', () => {
     expect(html('en/tree/chesed/index.html')).toContain('href="/es/arbol/jesed/"');
@@ -166,6 +220,10 @@ describe('preview', () => {
   });
   test('language switch pairs draft pages', () =>
     expect(htmlPreview('es/arbol/tiferet/index.html')).toContain('href="/en/tree/tiferet/"'));
+  test('home links to draft pages', () => {
+    expect(htmlPreview('es/index.html')).toContain('href="/es/arbol/guevura/"');
+    expect(htmlPreview('es/index.html')).toContain('href="/es/arbol/tiferet/"');
+  });
 });
 
 describe.each(['production', 'preview'] as const)('no script in %s', (m) => {

@@ -77,5 +77,8 @@
   "zohar.passage": "Un pasaje del Zohar",
   "zohar.interp_heading": "Qué significa este pasaje",
   "zohar.read_more": "Leer este pasaje en zohar.digital",
-  "zohar.source": "Fuente: Hebrew Wikisource, Sefer ha-Zohar (CC BY-SA 4.0), vía zohar.digital"
+  "zohar.source": "Fuente: Hebrew Wikisource, Sefer ha-Zohar (CC BY-SA 4.0), vía zohar.digital",
+  "tree.label": "El Árbol de la Vida: las sefirot y los 22 senderos",
+  "tree.sefirot": "Las sefirot",
+  "tree.paths": "Los 22 senderos"
 }

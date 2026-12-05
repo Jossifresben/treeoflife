@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import LangSwitch from '../../components/LangSwitch.astro';
+import Tree from '../../components/Tree.astro';
 import { LANGS, otherLang, t, type Lang } from '../../lib/i18n';
 import { homeUrl } from '../../lib/routes';
 
@@ -9,8 +10,10 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 ---
-<Base lang={lang} title={t(lang, 'site.title')}>
+<Base lang={lang} wide>
   <LangSwitch lang={lang} href={homeUrl(otherLang(lang))} />
-  <h1>{t(lang, 'site.title')}</h1>
-  <div data-tree-slot></div>
+  <Tree lang={lang} class="tree-home">
+    <h1 slot="title">{t(lang, 'site.title')}</h1>
+    <div slot="below" data-continue-slot></div>
+  </Tree>
 </Base>

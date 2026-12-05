@@ -64,6 +64,7 @@
 
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html {
   background: var(--bg);
@@ -87,6 +88,7 @@ main {
   margin-inline: auto;
   padding: var(--space-6) var(--space-4) var(--space-12);
 }
+main.wide { max-width: var(--page-max); }
 
 h1, h2, h3 {
   font-weight: 600;
@@ -161,7 +163,8 @@ h1 + h2 {
   margin-top: 0;
 }
 
-/* Lens tabs: one segmented control; the current lens carries its colour */
+/* Lens tabs: one segmented control; the current lens carries its colour.
+   Links on node pages, buttons on the tree. */
 .lens-tabs {
   display: flex;
   margin: var(--space-6) 0;
@@ -171,16 +174,17 @@ h1 + h2 {
   font-family: var(--font-ui);
   font-size: var(--text-sm);
 }
-.lens-tabs a {
+.lens-tabs :is(a, button) {
   flex: 1;
   text-align: center;
   padding: var(--space-2) var(--space-3);
   color: var(--ink);
   text-decoration: none;
 }
-.lens-tabs a + a { border-inline-start: 1px solid var(--rule); }
-.lens-tabs a:hover { background: var(--bg); }
-.lens-tabs a[aria-current='page'] { background: var(--accent); color: var(--on-lens); font-weight: 500; }
+.lens-tabs button { font: inherit; background: none; border: 0; cursor: pointer; }
+.lens-tabs :is(a, button) + :is(a, button) { border-inline-start: 1px solid var(--rule); }
+.lens-tabs :is(a, button):hover { background: var(--bg); }
+.lens-tabs :is(a[aria-current='page'], button[aria-pressed='true']) { background: var(--accent); color: var(--on-lens); font-weight: 500; }
 
 /* Facts: label above value on a phone, side by side from tablet up */
 .facts { display: grid; gap: var(--space-1) var(--space-6); }
