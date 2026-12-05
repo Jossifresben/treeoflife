@@ -1,8 +1,8 @@
 {
-  "id": "ari",
+  "id": "gra",
   "source": {
     "work": "kircher-oedipus",
-    "locus": "TEST FIXTURE: Kircher with five letters permuted among same-class paths; not the Ari tree"
+    "locus": "TEST FIXTURE: Kircher with five letters permuted among same-class paths; not the Gra’s tree"
   },
   "nodes": {
     "keter": [

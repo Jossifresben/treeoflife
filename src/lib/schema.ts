@@ -24,7 +24,7 @@ const base = {
 };
 const visual = z.union([
   z.object({ kind: z.literal('tree'), show: z.array(z.string()).optional(),
-             highlight: z.array(z.string()).optional(), layout: z.enum(['ari', 'kircher']).optional() }),
+             highlight: z.array(z.string()).optional(), layout: z.enum(['gra', 'kircher']).optional() }),
   z.object({ kind: z.literal('scene'), scene: z.enum(['unfold', 'map', 'body']), step: z.number().int().min(0).optional() }),
 ]);
 const SEFIROT: string[] = sefirot.map((s) => s.id);

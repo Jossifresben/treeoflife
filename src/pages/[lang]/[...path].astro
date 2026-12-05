@@ -24,7 +24,7 @@ export async function getStaticPaths() {
   const sources = LANGS.map((lang) => ({
     params: { lang, path: SEGMENTS[lang].sources },
     props: {
-      sources: { works: collectWorks(live, lang, dataWorks([loadLayout('ari'), loadLayout('kircher')], body, live, lang)), snapshot, alt: `/${LANGS.find((l) => l !== lang)}/${SEGMENTS[LANGS.find((l) => l !== lang)!].sources}/` },
+      sources: { works: collectWorks(live, lang, dataWorks([loadLayout('gra'), loadLayout('kircher')], body, live, lang)), snapshot, alt: `/${LANGS.find((l) => l !== lang)}/${SEGMENTS[LANGS.find((l) => l !== lang)!].sources}/` },
     },
   }));
   const pages = routes.map(({ lang, path, page }) => ({

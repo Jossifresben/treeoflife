@@ -22,7 +22,7 @@ npm run build:preview  # a full build that includes drafts
 - `preview` builds every entry, drafts included, each marked as a draft. `npm run dev` and `npm run build:preview` use it.
 - `production` (the default, and what `npm run build` uses) builds only entries whose Spanish and English versions are both approved. A chapter ships only if all its sections do. One approved language alone never ships.
 
-A production build of the real site needs `src/data/layouts/ari.json`, which is not in this repository yet (Plan 2 adds it). Until then `npm run build` fails on purpose. Use `npm run build:preview`.
+A production build of the real site needs `src/data/layouts/gra.json`, which is not in this repository yet (Plan 2 adds it). Until then `npm run build` fails on purpose. Use `npm run build:preview`.
 
 ## Data scripts
 

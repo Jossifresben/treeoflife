@@ -37,7 +37,7 @@ const lenses = Object.fromEntries(LENSES.map((l) => [l, {
 }])) as Record<Lens, { layout: LayoutId; links: Record<string, string | null> }>;
 
 const layouts: Partial<Record<LayoutId, Layout>> = {};
-for (const id of ['ari', 'kircher'] as const) { const l = loadLayout(id); if (l) layouts[id] = l; }
+for (const id of ['gra', 'kircher'] as const) { const l = loadLayout(id); if (l) layouts[id] = l; }
 
 // Each path's tooltip and list line, for each lens and each layout the lens may draw (the walk can ask for either),
 // since the wiring differs between the trees. The Hermetic lens adds the tarot card's name.

@@ -12,7 +12,7 @@ interface Props { lang: Lang; data: Extract<PageData, { kind: 'letter' }> }
 const { lang, data } = Astro.props;
 const letter = letters.find((l) => l.id === data.id)!;
 const nm = (id: string) => (names as Record<string, Record<Lang, { name: string }>>)[id][lang].name;
-const lines = (['ari', 'kircher'] as LayoutId[]).flatMap((id) => {
+const lines = (['gra', 'kircher'] as LayoutId[]).flatMap((id) => {
   const path = loadLayout(id)?.paths.find((p) => p.letter === data.id);
   return path ? [{ id, path }] : [];
 });

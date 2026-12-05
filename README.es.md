@@ -22,7 +22,7 @@ npm run build:preview  # una compilación completa que incluye borradores
 - `preview` compila todas las entradas, borradores incluidos, cada uno marcado como borrador. Lo usan `npm run dev` y `npm run build:preview`.
 - `production` (el valor por defecto, y el que usa `npm run build`) compila solo las entradas cuyas versiones en español y en inglés están aprobadas. Un capítulo se publica solo si todas sus secciones lo están. Un solo idioma aprobado nunca se publica.
 
-La compilación de producción del sitio real necesita `src/data/layouts/ari.json`, que todavía no está en este repositorio (lo añade el Plan 2). Hasta entonces `npm run build` falla a propósito. Usa `npm run build:preview`.
+La compilación de producción del sitio real necesita `src/data/layouts/gra.json`, que todavía no está en este repositorio (lo añade el Plan 2). Hasta entonces `npm run build` falla a propósito. Usa `npm run build:preview`.
 
 ## Scripts de datos
 

@@ -2,7 +2,7 @@
 // The unfolding of the world after Luria, in seven static steps: Ein Sof's light, the tzimtzum (the void), the line,
 // the vessels, their breaking, the repair, and the four worlds. Labels only; the walk's sections carry the text.
 // The walk shows one step at a time (unfold.ts cross-fades); without JS the last step shows.
-// The vessels sit where the sefirot sit on Luria's tree, scaled into the void.
+// The vessels sit where the sefirot sit on the Gra's tree, scaled into the void.
 import '../../styles/scenes.css';
 import sefirot from '../../data/sefirot.json';
 import { t, type Lang } from '../../lib/i18n';
@@ -11,8 +11,8 @@ import { GRID, point } from '../../lib/tree-geometry';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
-const ari = loadLayout('ari');
-if (!ari) throw new Error('The unfold scene draws the vessels on Luria’s tree, and its layout (ari.json) is missing');
+const gra = loadLayout('gra');
+if (!gra) throw new Error('The unfold scene draws the vessels on the Gra’s tree, and its layout (gra.json) is missing');
 
 const HE = ['אין סוף', 'צמצום', 'קו', 'כלים', 'שבירת הכלים', 'תיקון', null];
 const WORLDS = [['atzilut', 'אצילות'], ['beriah', 'בריאה'], ['yetzirah', 'יצירה'], ['asiyah', 'עשייה']] as const;
@@ -29,14 +29,14 @@ const f = (v: number) => Math.round(v * 10) / 10;
 // The ten vessels (no Da'at) between these heights, keeping the tree's proportions.
 const TEN = sefirot.map((s) => s.id as SefirahId).filter((id) => id !== 'daat');
 const [TOP, BOTTOM] = [105, 295];
-const ys = TEN.map((id) => point(ari, id)[1]);
+const ys = TEN.map((id) => point(gra, id)[1]);
 const [y0, scale] = [Math.min(...ys), (BOTTOM - TOP) / (Math.max(...ys) - Math.min(...ys))];
 const at = (id: SefirahId) => {
-  const [x, y] = point(ari, id);
+  const [x, y] = point(gra, id);
   return [f(C + (x - GRID.w / 2) * scale), f(TOP + (y - y0) * scale)] as const;
 };
 const vessels = TEN.map((id, i) => ({ upper: i < 3, p: at(id) })); // the upper three do not break
-const paths = ari.paths.map((p) => [at(p.from), at(p.to)] as const);
+const paths = gra.paths.map((p) => [at(p.from), at(p.to)] as const);
 
 // The breaking: the lower seven vessels in three shards each, falling apart, and the sparks they scatter.
 const rad = (deg: number) => (deg * Math.PI) / 180;

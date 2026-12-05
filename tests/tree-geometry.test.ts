@@ -5,7 +5,7 @@ import { interpolate, point, rewirePlan, type P } from '../src/lib/tree-geometry
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 const kircher = readJson('tests/fixtures/layouts/kircher.json') as Layout;
-const fixtureAri = readJson('tests/fixtures/layouts/ari.json') as Layout;
+const fixtureGra = readJson('tests/fixtures/layouts/gra.json') as Layout;
 const same = (a: [P, P], b: [P, P]) => a.every((p, i) => p[0] === b[i][0] && p[1] === b[i][1]);
 
 describe('point', () => {
@@ -17,14 +17,14 @@ describe('point', () => {
 
 describe('rewirePlan', () => {
   test('rewirePlan covers 22 letters; unchanged letters keep endpoints', () => {
-    const r = rewirePlan(kircher, fixtureAri);
+    const r = rewirePlan(kircher, fixtureGra);
     expect(r).toHaveLength(22);
     expect(r.filter((x) => same(x.a, x.b))).toHaveLength(17);
   });
   test('a moved letter goes from its old pair to its new one', () => {
-    const he = rewirePlan(kircher, fixtureAri).find((x) => x.letter === 'he')!;
+    const he = rewirePlan(kircher, fixtureGra).find((x) => x.letter === 'he')!;
     expect(he.a).toEqual([point(kircher, 'hokhmah'), point(kircher, 'tiferet')]);
-    expect(he.b).toEqual([point(fixtureAri, 'binah'), point(fixtureAri, 'tiferet')]);
+    expect(he.b).toEqual([point(fixtureGra, 'binah'), point(fixtureGra, 'tiferet')]);
   });
   test('the same pair drawn the other way round does not move', () => {
     const flipped = structuredClone(kircher);

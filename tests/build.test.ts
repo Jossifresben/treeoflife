@@ -251,10 +251,10 @@ describe('production', () => {
     expect(html('en/index.html')).toMatch(/<text[^>]*class="name"[^>]*>Chesed</);
   });
   test('the island gets both layouts', () =>
-    expect(Object.keys(dataAttr(html('en/index.html'), 'layouts')).sort()).toEqual(['ari', 'kircher']));
+    expect(Object.keys(dataAttr(html('en/index.html'), 'layouts')).sort()).toEqual(['gra', 'kircher']));
   test('link tables follow the rules for every lens', () => {
     const lenses = dataAttr(html('en/index.html'), 'lenses');
-    expect(lenses.jewish.layout).toBe('ari');
+    expect(lenses.jewish.layout).toBe('gra');
     expect(lenses.western.layout).toBe('kircher');
     expect(lenses.jewish.links.hesed).toBe('/en/tree/chesed/');
     expect(lenses.inner.links.hesed).toBe('/en/tree/chesed/hasidism/');
@@ -269,13 +269,13 @@ describe('production', () => {
   });
   test('path texts follow each layout’s wiring, in the page language, and name the tree once', () => {
     const texts = dataAttr(html('es/index.html'), 'texts');
-    expect(texts.jewish.ari.he.title).toMatch(/árbol de Luria.*Biná y Tiféret/);
+    expect(texts.jewish.gra.he.title).toMatch(/árbol del Gra.*Biná y Tiféret/);
     expect(texts.jewish.kircher.he.title).toMatch(/árbol de Kircher.*Jojmá y Tiféret/);
     expect(texts.jewish.kircher.he.title).toContain('Aries');
     for (const lens of ['jewish', 'inner', 'western'])
-      for (const layout of ['ari', 'kircher'])
+      for (const layout of ['gra', 'kircher'])
         for (const [id, { title }] of Object.entries<{ title: string }>(texts[lens][layout]))
-          expect(title.match(/árbol de (Luria|Kircher)/g), `${lens} ${layout} ${id}`).toHaveLength(1);
+          expect(title.match(/árbol de(l Gra| Kircher)/g), `${lens} ${layout} ${id}`).toHaveLength(1);
   });
   test('the Hermetic lens names each path’s tarot card in its title and list line; the others do not', () => {
     for (const [lang, fool] of [['en', 'The Fool'], ['es', 'El Loco']] as const) {
@@ -284,7 +284,7 @@ describe('production', () => {
       expect(texts.western.kircher.aleph.line).toContain(fool);
       expect(texts.western.kircher.tav.title).toContain(t(lang, 'tarot.world'));
       for (const lens of ['jewish', 'inner'])
-        for (const layout of ['ari', 'kircher']) {
+        for (const layout of ['gra', 'kircher']) {
           expect(texts[lens][layout].aleph.title).not.toContain(fool);
           expect(texts[lens][layout].aleph.line).not.toContain(fool);
         }
@@ -293,7 +293,7 @@ describe('production', () => {
   test('the server draws the Kabbalah texts, without a tarot name', () => {
     const h = html('en/index.html');
     expect(h).not.toMatch(/<(?:title|span class="line")>[^<]*The Fool/);
-    expect(h).toMatch(/<title>Aleph\. In Luria’s tree it joins Keter and Chokhmah and is attributed to Air\.<\/title>/);
+    expect(h).toMatch(/<title>Aleph\. In the Gra’s tree it joins Keter and Chokhmah and is attributed to Air\.<\/title>/);
   });
   test('language switch links to the same page in the other language', () => {
     expect(html('en/tree/chesed/index.html')).toContain('href="/es/arbol/jesed/"');
@@ -360,7 +360,7 @@ describe('production', () => {
     const h = html('en/tree/aleph/index.html');
     expect(h).toContain('א');
     expect(h).toContain('Mother letter');
-    expect(h).toMatch(/In Luria’s tree it joins Keter and Chokhmah/);
+    expect(h).toMatch(/In the Gra’s tree it joins Keter and Chokhmah/);
     expect(h).toMatch(/In Kircher’s tree it joins Keter and Chokhmah/);
     expect(h).toContain('Air');
     expect(html('es/arbol/alef/hermetica/index.html')).toMatch(/En el árbol de Kircher une Kéter y Jojmá/);
@@ -881,19 +881,19 @@ describe('bad input fails the build', () => {
 
   test('a layout with a wrong wiring names its file and what is wrong', () => {
     const r = buildWith((_, layouts) => {
-      const f = join(layouts, 'ari.json');
+      const f = join(layouts, 'gra.json');
       const l = JSON.parse(readFileSync(f, 'utf8'));
       l.paths.find((p: { letter: string }) => p.letter === 'aleph').to = 'daat';
       writeFileSync(f, JSON.stringify(l));
     });
     expect(r.status).not.toBe(0);
-    expect(r.out).toMatch(/ari\.json/);
+    expect(r.out).toMatch(/gra\.json/);
     expect(r.out).toMatch(/aleph: endpoint daat/);
   }, 120_000);
 });
 
 // The real content directory (src/content/pages), in preview mode, with no TOL_CONTENT_DIR or TOL_LAYOUTS_DIR:
-// it builds (with no ari.json, preview falls back to Kircher's layout), and every primary citation in it has an excerpt.
+// it builds (with no gra.json, preview falls back to Kircher's layout), and every primary citation in it has an excerpt.
 describe('the real content', () => {
   const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true, recursive: true }).filter((e) => e.isFile() && e.name.endsWith('.md')).map((e) => join(e.parentPath, e.name));
   type Front = { kind?: string; lang?: string; lens?: string; chapter?: string; id?: string; order?: number; label?: string; period?: string; soul_power?: string; sources?: Array<{ work: string; locus?: string }> };

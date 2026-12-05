@@ -12,7 +12,7 @@ import { t } from '../src/lib/i18n';
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 const realKircher = readJson('src/data/layouts/kircher.json') as Layout;
 const fixtureKircher = readJson('tests/fixtures/layouts/kircher.json') as Layout;
-const fixtureAri = readJson('tests/fixtures/layouts/ari.json') as Layout;
+const fixtureGra = readJson('tests/fixtures/layouts/gra.json') as Layout;
 const kircher = loadLayout('kircher')!;
 const path = (l: Layout, letter: LetterId) => l.paths.find((p) => p.letter === letter)!;
 const clone = (): Layout => structuredClone(kircher);
@@ -44,61 +44,61 @@ describe('kircher', () => {
 });
 
 describe('fixtures', () => {
-  test('fixture ari is valid', () => expect(validateLayout(fixtureAri)).toEqual([]));
+  test('fixture gra is valid', () => expect(validateLayout(fixtureGra)).toEqual([]));
   test('fixture kircher equals the real one', () => expect(fixtureKircher).toEqual(realKircher));
-  test('fixture ari permutes five letters and leaves the rest', () => {
-    const moved = fixtureAri.paths.filter((p) => {
+  test('fixture gra permutes five letters and leaves the rest', () => {
+    const moved = fixtureGra.paths.filter((p) => {
       const k = path(fixtureKircher, p.letter);
       return k.from !== p.from || k.to !== p.to;
     }).map((p) => p.letter).sort();
     expect(moved).toEqual(['he', 'het', 'tet', 'vav', 'zayin']);
-    expect(path(fixtureAri, 'he')).toMatchObject({ from: 'binah', to: 'tiferet', attribution: 'aries' });
-    expect(path(fixtureAri, 'bet')).toEqual(path(fixtureKircher, 'bet'));
-    expect(fixtureAri.source.locus).toMatch(/fixture/i);
+    expect(path(fixtureGra, 'he')).toMatchObject({ from: 'binah', to: 'tiferet', attribution: 'aries' });
+    expect(path(fixtureGra, 'bet')).toEqual(path(fixtureKircher, 'bet'));
+    expect(fixtureGra.source.locus).toMatch(/fixture/i);
   });
 });
 
 describe('loadLayout', () => {
   test('reads from TOL_LAYOUTS_DIR', () => {
     process.env.TOL_LAYOUTS_DIR = 'tests/fixtures/layouts';
-    expect(loadLayout('ari')).toEqual(fixtureAri);
+    expect(loadLayout('gra')).toEqual(fixtureGra);
   });
   test('returns null when the file is absent', () => {
     process.env.TOL_LAYOUTS_DIR = emptyDir;
-    expect(loadLayout('ari')).toBeNull();
+    expect(loadLayout('gra')).toBeNull();
   });
 });
 
 describe('loadLayout validates what it reads', () => {
   const write = (name: string, v: unknown) => { process.env.TOL_LAYOUTS_DIR = emptyDir; writeFileSync(join(emptyDir, `${name}.json`), JSON.stringify(v)); };
   test('a broken file throws an error that names the file and says what is wrong', () => {
-    const l = clone(); l.paths.pop(); l.id = 'ari';
-    write('ari', l);
-    expect(() => loadLayout('ari')).toThrow(/ari\.json[\s\S]*22/);
+    const l = clone(); l.paths.pop(); l.id = 'gra';
+    write('gra', l);
+    expect(() => loadLayout('gra')).toThrow(/gra\.json[\s\S]*22/);
   });
   test('a file whose id is another layout’s throws', () => {
-    write('ari', kircher);
-    expect(() => loadLayout('ari')).toThrow(/ari\.json[\s\S]*kircher/);
+    write('gra', kircher);
+    expect(() => loadLayout('gra')).toThrow(/gra\.json[\s\S]*kircher/);
   });
   test('a file with no paths throws a clear error, not a TypeError', () => {
     const { paths: _p, ...rest } = clone();
-    write('ari', { ...rest, id: 'ari' });
-    expect(() => loadLayout('ari')).toThrow(/ari\.json[\s\S]*paths/);
-    expect(() => loadLayout('ari')).not.toThrow(TypeError);
+    write('gra', { ...rest, id: 'gra' });
+    expect(() => loadLayout('gra')).toThrow(/gra\.json[\s\S]*paths/);
+    expect(() => loadLayout('gra')).not.toThrow(TypeError);
   });
   test('a file that is not JSON throws, naming the file', () => {
-    process.env.TOL_LAYOUTS_DIR = emptyDir; writeFileSync(join(emptyDir, 'ari.json'), '{ nope');
-    expect(() => loadLayout('ari')).toThrow(/ari\.json/);
+    process.env.TOL_LAYOUTS_DIR = emptyDir; writeFileSync(join(emptyDir, 'gra.json'), '{ nope');
+    expect(() => loadLayout('gra')).toThrow(/gra\.json/);
   });
   test('an attribution or tarot with no i18n key in both languages throws', () => {
-    const a = { ...clone(), id: 'ari' as const }; path(a, 'aleph').attribution = 'air'; path(a, 'aleph').tarot = 'no-such-card';
-    write('ari', a);
-    expect(() => loadLayout('ari')).toThrow(/tarot\.no-such-card/);
+    const a = { ...clone(), id: 'gra' as const }; path(a, 'aleph').attribution = 'air'; path(a, 'aleph').tarot = 'no-such-card';
+    write('gra', a);
+    expect(() => loadLayout('gra')).toThrow(/tarot\.no-such-card/);
   });
   test('the shipped and fixture layouts load', () => {
     expect(loadLayout('kircher')).toEqual(realKircher);
     process.env.TOL_LAYOUTS_DIR = 'tests/fixtures/layouts';
-    expect(loadLayout('ari')).toEqual(fixtureAri);
+    expect(loadLayout('gra')).toEqual(fixtureGra);
   });
 });
 
@@ -153,20 +153,20 @@ describe('validateLayout', () => {
 describe('lenses', () => {
   test('LENSES', () => expect([...LENSES]).toEqual(['jewish', 'inner', 'western']));
   test('western is always kircher', () => expect(layoutForLens('western')).toBe('kircher'));
-  test('with ari present, jewish and inner use it', () => {
+  test('with gra present, jewish and inner use it', () => {
     process.env.TOL_LAYOUTS_DIR = 'tests/fixtures/layouts';
-    expect(layoutForLens('jewish')).toBe('ari');
-    expect(layoutForLens('inner')).toBe('ari');
+    expect(layoutForLens('jewish')).toBe('gra');
+    expect(layoutForLens('inner')).toBe('gra');
   });
-  test('without ari: preview falls back to kircher', () => {
+  test('without gra: preview falls back to kircher', () => {
     process.env.TOL_LAYOUTS_DIR = emptyDir;
     process.env.TOL_MODE = 'preview';
     expect(layoutForLens('jewish')).toBe('kircher');
   });
-  test('without ari: production throws', () => {
+  test('without gra: production throws', () => {
     process.env.TOL_LAYOUTS_DIR = emptyDir;
     process.env.TOL_MODE = 'production';
-    expect(() => layoutForLens('inner')).toThrow('src/data/layouts/ari.json missing (Plan 2)');
+    expect(() => layoutForLens('inner')).toThrow('src/data/layouts/gra.json missing (Plan 2)');
   });
 });
 

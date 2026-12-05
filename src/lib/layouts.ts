@@ -8,7 +8,7 @@ import { hasWork } from './works';
 
 export type SefirahId = 'keter' | 'hokhmah' | 'binah' | 'daat' | 'hesed' | 'gevurah' | 'tiferet' | 'netzah' | 'hod' | 'yesod' | 'malkhut';
 export type LetterId = 'aleph' | 'bet' | 'gimel' | 'dalet' | 'he' | 'vav' | 'zayin' | 'het' | 'tet' | 'yod' | 'kaf' | 'lamed' | 'mem' | 'nun' | 'samekh' | 'ayin' | 'pe' | 'tsadi' | 'qof' | 'resh' | 'shin' | 'tav';
-export type LayoutId = 'ari' | 'kircher';
+export type LayoutId = 'gra' | 'kircher';
 
 export type Layout = {
   id: LayoutId;

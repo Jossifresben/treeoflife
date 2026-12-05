@@ -6,7 +6,7 @@ export type Lens = (typeof LENSES)[number];
 
 export function layoutForLens(lens: Lens): LayoutId {
   if (lens === 'western') return 'kircher';
-  if (loadLayout('ari')) return 'ari';
+  if (loadLayout('gra')) return 'gra';
   if (mode() === 'preview') return 'kircher';
-  throw new Error('src/data/layouts/ari.json missing (Plan 2)');
+  throw new Error('src/data/layouts/gra.json missing (Plan 2)');
 }
