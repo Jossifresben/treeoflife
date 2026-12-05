@@ -139,6 +139,7 @@
   "sources.works.lede": "Cada obra nombrada en los textos de este sitio, una sola vez.",
   "sources.other": "Datos y textos utilizados",
   "sources.zohar.name": "zohar.digital",
+  "sources.translations": "Las citas que no son versículos de la Biblia llevan una traducción hecha por un modelo de lenguaje a partir del original. El editor del sitio la revisa antes de publicar cada página.",
   "sources.zohar.text": "Los pasajes del Zohar y sus interpretaciones que se muestran en este sitio son traducciones de modelo tomadas de zohar.digital. Ningún especialista las ha revisado. Instantánea de zohar-symbols, commit {commit}, tomada el {date}.",
   "sources.wikisource.name": "Wikisource en hebreo",
   "sources.wikisource.text": "Sefer ha-Zohar, el texto hebreo, con licencia CC BY-SA 4.0.",

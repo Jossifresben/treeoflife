@@ -10,7 +10,7 @@ sources:
   - work: zohar
     locus: I.1a
   - work: pardes-rimonim
-    locus: "Sha'ar 8"
+    locus: "8:1"
 meaning: Bondad amorosa
 divine_name: אל
 body: Right arm

@@ -17,6 +17,8 @@ export type Work = {
     | { route: 'wikisource'; lang: 'he' | 'es'; verses: 'he' | 'rv1909' }
     // `url` is the citation page; `text_url` is the plain-text file the excerpt CLI fetches.
     | { route: 'url'; url: string; text_url?: string };
+  // A Sefaria complex text's named nodes ("Introduction"), as Sefaria spells them, with the name a reader sees in each language.
+  nodes?: Record<string, { es: string; en: string }>;
 };
 
 const ALL = works as Work[];
@@ -32,10 +34,24 @@ export function workById(id: string): Work {
 
 export const hasWork = (id: string): boolean => BY_ID.has(id);
 
-/** "<title in lang>, <locus>", or the title alone. A Bible work's locus ("Genesis 2:9") takes the book's name in `lang`. */
+/**
+ * A Sefaria locus that names a node of a complex text ("Introduction 21") shown with the node's name in `lang`,
+ * from the work's `nodes` table. Numeric loci pass through. A node the table lacks throws, so a new one is named once.
+ */
+function nodeLocus(w: Work, locus: string, lang: Lang): string {
+  if (w.retrieve?.route !== 'sefaria' || !/^\p{L}/u.test(locus)) return locus;
+  const name = Object.keys(w.nodes ?? {}).sort((a, b) => b.length - a.length).find((n) => locus === n || locus.startsWith(`${n} `));
+  if (!name) throw new Error(`Work "${w.id}": the locus "${locus}" names a node with no display name in its "nodes" (src/data/works.json)`);
+  return w.nodes![name][lang] + locus.slice(name.length);
+}
+
+/**
+ * "<title in lang>, <locus>", or the title alone. A Bible work's locus ("Genesis 2:9") takes the book's name in `lang`,
+ * and a Sefaria node locus ("Introduction 21") the node's name. The stored locus never changes: only what is shown.
+ */
 export function citeLine(lang: Lang, s: { work: string; locus?: string }): string {
   const w = workById(s.work);
   if (!s.locus) return w.title[lang];
-  const locus = w.retrieve && 'verses' in w.retrieve ? bibleLocus(s.locus, lang) : s.locus;
+  const locus = w.retrieve && 'verses' in w.retrieve ? bibleLocus(s.locus, lang) : nodeLocus(w, s.locus, lang);
   return `${w.title[lang]}, ${locus}`;
 }

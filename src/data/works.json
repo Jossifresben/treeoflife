@@ -55,6 +55,18 @@
     "retrieve": {
       "route": "sefaria",
       "index": "Sha'arei Orah"
+    },
+    "nodes": {
+      "Introduction": { "es": "Introducción", "en": "Introduction" },
+      "First Gate, Tenth Sefirah": { "es": "Primera puerta, décima sefirá", "en": "First Gate, Tenth Sefirah" },
+      "Second Gate, Ninth Sefirah": { "es": "Segunda puerta, novena sefirá", "en": "Second Gate, Ninth Sefirah" },
+      "Third and Fourth Gates, Seventh and Eight Sefirah": { "es": "Tercera y cuarta puertas, séptima y octava sefirot", "en": "Third and Fourth Gates, Seventh and Eight Sefirah" },
+      "Fifth Gate, Sixth Sefirah": { "es": "Quinta puerta, sexta sefirá", "en": "Fifth Gate, Sixth Sefirah" },
+      "Sixth Gate, Fifth Sefirah": { "es": "Sexta puerta, quinta sefirá", "en": "Sixth Gate, Fifth Sefirah" },
+      "Seventh Gate, Fourth Sefirah": { "es": "Séptima puerta, cuarta sefirá", "en": "Seventh Gate, Fourth Sefirah" },
+      "Eight Gate, Third Sefirah": { "es": "Octava puerta, tercera sefirá", "en": "Eight Gate, Third Sefirah" },
+      "Ninth Gate, Second Sefirah": { "es": "Novena puerta, segunda sefirá", "en": "Ninth Gate, Second Sefirah" },
+      "Tenth Gate, First Sefirah": { "es": "Décima puerta, primera sefirá", "en": "Tenth Gate, First Sefirah" }
     }
   },
   {

@@ -139,6 +139,7 @@
   "sources.works.lede": "Every work named in the texts on this site, once each.",
   "sources.other": "Data and texts used",
   "sources.zohar.name": "zohar.digital",
+  "sources.translations": "Quoted lines that are not Bible verses carry a translation made by a language model from the original. The site's editor checks it before each page is published.",
   "sources.zohar.text": "The Zohar passages and their interpretations shown on this site are model translations from zohar.digital. Specialists have not reviewed them. Snapshot of zohar-symbols, commit {commit}, taken on {date}.",
   "sources.wikisource.name": "Hebrew Wikisource",
   "sources.wikisource.text": "Sefer ha-Zohar, the Hebrew text, licensed CC BY-SA 4.0.",

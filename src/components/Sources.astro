@@ -18,5 +18,9 @@ const [zoharBefore, zoharAfter] = fill(t(lang, 'sources.zohar.text'), { commit: 
 {works.length > 0 && <ul>{works.map((id) => { const w = workById(id); return <li>{w.title[lang]}{w.author && <> ({w.author[lang]})</>}</li>; })}</ul>}
 <h2>{t(lang, 'sources.other')}</h2>
 <ul>
-  {fixed.map((f) => <li><strong><a href={f.href}>{t(lang, `sources.${f.key}.name`)}</a></strong>. {f.key === 'zohar' ? <>{zoharBefore}<code>{snapshot.commit}</code>{zoharAfter}</> : f.text}</li>)}
+  {fixed.map((f) => <>
+    <li><strong><a href={f.href}>{t(lang, `sources.${f.key}.name`)}</a></strong>. {f.key === 'zohar' ? <>{zoharBefore}<code>{snapshot.commit}</code>{zoharAfter}</> : f.text}</li>
+    {/* Who translated the other quoted lines: stated beside the Zohar's own statement (ruling R15). */}
+    {f.key === 'zohar' && <li>{t(lang, 'sources.translations')}</li>}
+  </>)}
 </ul>
