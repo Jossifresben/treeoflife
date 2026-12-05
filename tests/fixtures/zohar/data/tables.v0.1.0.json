@@ -1,0 +1,114 @@
+{
+ "tables_version": "0.1.0",
+ "symbols": [
+  {
+   "id": "abraham",
+   "node": "hesed",
+   "label_en": "Abraham",
+   "label_es": "Abraham",
+   "label_ar": "אברהם"
+  },
+  {
+   "id": "grace",
+   "node": "hesed",
+   "label_en": "Grace",
+   "label_es": "Gracia",
+   "label_ar": "חסד"
+  },
+  {
+   "id": "right",
+   "node": "hesed",
+   "label_en": "Right",
+   "label_es": "Derecha",
+   "label_ar": "ימין"
+  },
+  {
+   "id": "water",
+   "node": "hesed",
+   "label_en": "Water",
+   "label_es": "Agua",
+   "label_ar": "מים"
+  },
+  {
+   "id": "might",
+   "node": "gevurah",
+   "label_en": "Might",
+   "label_es": "Fuerza",
+   "label_ar": "גבורה"
+  },
+  {
+   "id": "splendor",
+   "node": "hod",
+   "label_en": "Splendor",
+   "label_es": "Esplendor",
+   "label_ar": "הוד"
+  },
+  {
+   "id": "ein_sof",
+   "node": "ein_sof",
+   "label_en": "Ein Sof",
+   "label_es": "Ein Sof",
+   "label_ar": "אין סוף"
+  },
+  {
+   "id": "dross",
+   "node": "sitra_ahra",
+   "label_en": "Dross",
+   "label_es": "Escoria",
+   "label_ar": "סיגים"
+  }
+ ],
+ "symbol_counts": {
+  "abraham": {
+   "passages": 5
+  },
+  "grace": {
+   "passages": 5
+  },
+  "right": {
+   "passages": 3
+  },
+  "water": {
+   "passages": 1
+  },
+  "might": {
+   "passages": 4
+  },
+  "splendor": {
+   "passages": 2
+  },
+  "ein_sof": {
+   "passages": 9
+  },
+  "dross": {
+   "passages": 7
+  }
+ },
+ "surfaced": {
+  "abraham": [
+   "1.001a.001"
+  ],
+  "grace": [
+   "1.001a.001"
+  ],
+  "right": [
+   "1.001a.001"
+  ],
+  "water": [
+   "1.001a.001"
+  ],
+  "might": [
+   "2.001a.001",
+   "2.019a.003"
+  ],
+  "splendor": [
+   "3.001a.001"
+  ],
+  "ein_sof": [
+   "1.001a.001"
+  ],
+  "dross": [
+   "1.001a.001"
+  ]
+ }
+}

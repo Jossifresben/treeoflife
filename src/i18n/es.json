@@ -71,5 +71,12 @@
   "layout.kircher": "el árbol occidental",
   "letter.joins": "En {tree} une {a} y {b}.",
   "letter.attribution": "En {tree} se le atribuye {attr}.",
-  "letter.tarot": "Carta del tarot"
+  "letter.tarot": "Carta del tarot",
+  "zohar.heading": "En el Zohar",
+  "zohar.symbols": "Símbolos que el Zohar vincula con esta sefirá",
+  "zohar.passage": "Un pasaje del Zohar",
+  "zohar.model_label": "Traducción hecha por un modelo, no revisada por especialistas",
+  "zohar.interp_heading": "Qué significa este pasaje",
+  "zohar.read_more": "Leer este pasaje en zohar.digital",
+  "zohar.source": "Fuente: Hebrew Wikisource, Sefer ha-Zohar (CC BY-SA 4.0), vía zohar.digital"
 }

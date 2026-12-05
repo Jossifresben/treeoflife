@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import LangSwitch from '../../components/LangSwitch.astro';
 import SefirahView from '../../components/SefirahView.astro';
 import LetterView from '../../components/LetterView.astro';
+import ZoharBlock from '../../components/ZoharBlock.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
 import { t, type Lang } from '../../lib/i18n';
 import { allRoutes } from '../../lib/routes';
@@ -20,7 +21,10 @@ const rendered = await Promise.all(sections.map(async (s) => ({ s, Body: (await 
   <LangSwitch lang={lang} href={alt} />
   <DraftBanner lang={lang} status={entry.data.status} />
   {entry.data.kind === 'sefirah' ? (
-    <SefirahView lang={lang} data={entry.data}><Content /></SefirahView>
+    <SefirahView lang={lang} data={entry.data}>
+      <Content />
+      <ZoharBlock slot="zohar" lang={lang} id={entry.data.id} />
+    </SefirahView>
   ) : entry.data.kind === 'letter' ? (
     <LetterView lang={lang} data={entry.data}><Content /></LetterView>
   ) : (

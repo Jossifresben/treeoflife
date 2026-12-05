@@ -1,0 +1,336 @@
+{
+  "tables_version": "0.1.0",
+  "source_sha256": {
+    "tables": "bd2c31cf3619fc1dc5036d353c9532af400e4d599a9031adfe2ca45fb8cf747f",
+    "translations": "9deed4500c5e56b7119b2fcbfacfda97cbb4a4afebe8cd389e1b04aaba121282",
+    "interpretations": "d62c280915bf3f7e4e5a83ad48f1748abe490ace2cd90dddcb1a0772439c0b7a"
+  },
+  "by_node": {
+    "keter": {
+      "symbols": [
+        {
+          "id": "atika_kadisha",
+          "label_es": "Anciano Santo",
+          "label_en": "Holy Ancient One",
+          "label_he": "עתיקא קדישא",
+          "passages": 263
+        },
+        {
+          "id": "beard",
+          "label_es": "Barba",
+          "label_en": "Beard",
+          "label_he": "דיקנא",
+          "passages": 118
+        },
+        {
+          "id": "forehead",
+          "label_es": "Frente",
+          "label_en": "Forehead",
+          "label_he": "מצחא",
+          "passages": 49
+        }
+      ],
+      "passage": {
+        "id": "3.136b.003",
+        "es": "Y se ha enseñado: el cabello no se detiene en ese lugar de la frente, para que quede al descubierto ante los que son descarados en sus pecados. Y en la hora en que El Santo, bendito sea, se dispone a deleitarse con los tzadikim, el rostro del Anciano Santo ilumina el rostro de Zeír Anpín, y se descubre su frente e ilumina esta frente, y entonces se llama «tiempo de favor». Y en cada hora en que el juicio está pendiente y esta frente de Zeír Anpín queda al descubierto, se descubre la frente del Anciano Santo, y el juicio se aquieta y no se ejecuta.",
+        "en": "And it has been taught: hair does not stand in this place of the forehead, because it is revealed to those who are brazen in their sins. And at the hour when the Holy One blessed be He is stirred to delight in the tzaddikim, the face of the Holy Ancient One shines into the face of Ze'eir Anpin and His forehead is revealed, and it illumines this forehead; and then it is called a time of favour. And at every hour when judgement hangs over and this forehead of Ze'eir Anpin is revealed, the forehead of the Holy Ancient One is revealed, and the judgement is stilled and is not carried out.",
+        "interp_es": "Este párrafo pertenece a la Idra Rabba, la «Gran Asamblea», donde Rabí Shimón y sus compañeros describen a Dios mediante la imagen de dos rostros. El «Anciano Santo» (Atik Yomin) es el rostro oculto y enteramente misericordioso, que suele identificarse con Keter, la corona, el nivel divino más alto y escondido. «Zeir Anpin», el «rostro pequeño», es el Dios revelado que actúa en el mundo, habitualmente Tiferet, la sefirá central del equilibrio, que sostiene juntas la misericordia y la severidad.\n\nNo se comenta aquí un versículo, sino una enseñanza recibida. Se dice que la frente del rostro pequeño está desnuda, sin cabello que la cubra. La frente descubierta es imagen de exposición y desvergüenza, tomada de la expresión de Jeremías sobre «la frente de ramera». Cuando esa frente queda al descubierto, el juicio estricto (Din, normalmente Gevurá, la sefirá del rigor) pende sobre quienes son insolentes en sus faltas.\n\nEl giro está en lo siguiente: cada vez que se desnuda la frente del rostro pequeño, se descubre también la frente del Anciano, y su luz aquieta el juicio, de modo que «no se ejecuta». A ese instante se le llama «tiempo de favor».\n\nPor qué importa: el pasaje presenta la ira divina como algo que nunca tiene la última palabra. Detrás de cada manifestación del juicio hay un rostro más hondo y oculto de pura benevolencia que le responde y lo suaviza.",
+        "interp_en": "This paragraph belongs to the Idra Rabba, the \"Great Assembly\", where Rabbi Shimon and his companions describe God through the image of two faces. The \"Holy Ancient One\" (Atik Yomin) is the hidden, wholly merciful face, usually identified with Keter, the crown, the highest and most concealed divine level. \"Ze'eir Anpin\", the \"small face\", is the revealed God who acts in the world, usually Tiferet, the central sefirah of balance that holds mercy and judgement together.\n\nThe passage is read as teaching, not as a verse. It says that the forehead of the small face is bare, with no hair to cover it. A bare forehead is an image of exposure and shamelessness, drawn from Jeremiah's phrase about \"the forehead of a harlot\". When that forehead is uncovered, strict judgement (Din, usually Gevurah, the sefirah of severity) hangs over those brazen in their sins.\n\nThe turning point is this: whenever the small face's forehead is laid bare, the forehead of the Ancient One is uncovered too, and its light stills the judgement so that it \"is not carried out\". That moment is called \"a time of favour\".\n\nWhy it matters: the passage pictures divine anger as never the last word. Behind every exposure of judgement stands a deeper, hidden face of pure goodwill, which answers it and softens it.",
+        "model": "claude-fable-5-1",
+        "created_at": "2026-10-11"
+      }
+    },
+    "hokhmah": {
+      "symbols": [
+        {
+          "id": "reshit",
+          "label_es": "Principio",
+          "label_en": "Beginning",
+          "label_he": "ראשית",
+          "passages": 813
+        },
+        {
+          "id": "abba",
+          "label_es": "Padre",
+          "label_en": "Father",
+          "label_he": "אבא",
+          "passages": 228
+        },
+        {
+          "id": "seed",
+          "label_es": "Simiente",
+          "label_en": "Seed",
+          "label_he": "זרעא",
+          "passages": 122
+        }
+      ],
+      "passage": {
+        "id": "1.031b.001",
+        "es": "que es llamada Knéset Israel. Y por eso «Bereshit» es bet-reshit, es decir, «dos principios» (y el principio es la Sabiduría, como tradujo Yonatán: «Bereshit», «con Sabiduría»), porque ella es la segunda en la cuenta y, sin embargo, se llama principio, ya que esa Corona suprema y oculta es la primera; pero como esta no entra en la cuenta, la segunda viene a ser el principio. Por eso, bet-reshit: «dos principios». Y además, así como la Sabiduría superior es principio, la Sabiduría inferior es también principio, y por eso no hay que separar la bet de «reshit».",
+        "en": "...which is called Knesset Yisra'el. And therefore \"Bereshit\" is bet reshit, \"two\" and \"beginning\" (this is Wisdom, as Yonatan translated: \"Bereshit\" — \"with Wisdom\"), because it is second in the count and yet is called beginning, since that supernal hidden crown is the first; but because it does not enter into the count, the second is beginning. For this reason, bet reshit. And further, just as the upper Wisdom is beginning, so the lower Wisdom is beginning as well, and therefore the bet is not to be separated from reshit.",
+        "interp_es": "Este pasaje cierra una discusión iniciada antes de nuestro texto: las líneas previas hablaban de la presencia femenina de Dios, llamada aquí Knéset Israel, la «Comunidad de Israel», que suele representar a Maljut, la realeza divina, la más baja de las diez sefirot (las diez potencias o rostros por los que Dios actúa). No se nombra ningún hablante; habla el propio texto.\n\nLuego lee la primera palabra de la Torá, Bereshit, «En el principio», en dos partes: la letra bet, cuyo valor numérico es dos, y reshit, «principio». Reshit es Jojmá, la Sabiduría divina, el primer destello del pensamiento, y el pasaje recuerda una antigua traducción aramea: «con Sabiduría creó Dios». Pero si la Sabiduría es el principio, ¿por qué le corresponde la segunda letra y no la primera? Porque encima de ella está la corona oculta, Kéter, tan secreta que no se cuenta. La Sabiduría es segunda en número, pero primera en todo cuanto podemos nombrar.\n\nSigue un segundo paso: existe también una «Sabiduría inferior», Knéset Israel, que es asimismo un principio, el punto de partida de todo lo que hay bajo ella. Por eso la bet no debe separarse de reshit: el principio de arriba y el de abajo forman una sola palabra.",
+        "interp_en": "This passage ends a discussion that began before our text: the previous lines spoke of the feminine presence of God, called here Knesset Yisra'el, the \"Community of Israel\", which usually stands for Malkhut, divine kingship, the lowest of the ten sefirot (the ten faces or powers through which God acts). No speaker is named; this is the voice of the text itself.\n\nIt then reads the first word of the Torah, Bereshit, \"In the beginning\", as two parts: the letter bet, whose numerical value is two, and reshit, \"beginning\". Reshit is Hokhmah, divine Wisdom, the first flash of thought, and the passage recalls an old Aramaic rendering: \"with Wisdom God created\". But if Wisdom is the beginning, why is it the second letter, bet, and not the first? Because above Wisdom lies the hidden crown, Keter, so secret that it is not counted. Wisdom is second in number yet first in anything we can name.\n\nA second move follows: there is also a \"lower Wisdom\", Knesset Yisra'el, which is a beginning too, the point where all worlds under it start. So the bet must not be cut from reshit: upper and lower beginnings belong together, one word.",
+        "model": "claude-fable-5-1",
+        "created_at": "2026-10-11"
+      }
+    },
+    "binah": {
+      "symbols": [
+        {
+          "id": "heart",
+          "label_es": "Corazón",
+          "label_en": "Heart",
+          "label_he": "לבא",
+          "passages": 584
+        },
+        {
+          "id": "world_to_come",
+          "label_es": "Mundo venidero",
+          "label_en": "World to Come",
+          "label_he": "עלמא דאתי",
+          "passages": 582
+        },
+        {
+          "id": "imma",
+          "label_es": "Madre",
+          "label_en": "Mother",
+          "label_he": "אימא",
+          "passages": 423
+        }
+      ],
+      "passage": {
+        "id": "2.108a.005",
+        "es": "«Un corazón quebrantado y abatido, oh Elohim, no despreciarás». ¿Qué quiere decir «no despreciarás»? ¿Se deduce de ahí que hay un corazón que sí es despreciado? Sí: es el corazón soberbio, el corazón de espíritu altanero; ése es el corazón que es despreciado. Pero «un corazón quebrantado y abatido, oh Elohim, no despreciarás».",
+        "en": "\"A broken and contrite heart, O God, You will not despise.\" What does \"You will not despise\" mean? Does this imply that there is a heart which is despised? Yes: that is a heart that is proud, a heart swollen with arrogance of spirit. That is the heart that is despised. But \"a broken and contrite heart, O God, You will not despise.\"",
+        "interp_es": "Este breve intercambio continúa la lectura del Salmo 51, el salmo que David pronuncia tras su pecado. El versículo comentado es «Un corazón quebrantado y humillado, oh Dios, no desprecias». El pasaje plantea la pregunta típica del Zóhar: si Dios no desprecia *este* corazón, ¿existe entonces un corazón que sí desprecia? La respuesta es sí: el corazón orgulloso, el «hinchado de soberbia de espíritu».\n\nEl giro adquiere sentido por lo que se dijo justo antes. Los párrafos vecinos explican que David se dirige al nombre Elohim, que representa el juicio divino, el lado severo y medidor de Dios. Las ofrendas de animales se presentan al nombre de cuatro letras, el lado misericordioso; lo que el juicio acepta en su lugar es «un espíritu quebrantado». Así, el corazón roto es él mismo la ofrenda, y el corazón soberbio es lo único que el juicio rechaza.\n\nEn la imaginería cabalística el corazón suele representar a Biná, el entendimiento divino, la «madre superior» de la que brota el juicio. Aquí, sin embargo, el pasaje habla claramente del corazón humano. Una forma de leerlo: el único don que puede depositarse ante el aspecto más duro de Dios es reconocer con honradez la propia fragilidad.",
+        "interp_en": "This short exchange continues a reading of Psalm 51, the psalm David speaks after his sin. The verse under the lens is \"A broken and contrite heart, O God, You will not despise.\" The passage asks a question in the Zohar's typical style: if God does not despise *this* heart, is there a heart He does despise? The answer is yes: the proud heart, the one \"swollen with arrogance of spirit.\"\n\nThe move matters because of what came just before. The surrounding paragraphs explain that David addresses the name Elohim, which stands for divine judgment, the stern measuring side of God. Animal offerings are brought to the four‑letter name, the merciful side; what judgment accepts instead is \"a broken spirit.\" So the broken heart is itself the offering, and the proud heart is the one thing judgment turns away.\n\nIn Kabbalistic imagery the heart often stands for Binah, divine understanding, the \"upper mother\" from which judgment flows. Here, though, the passage plainly means the human heart. One way to read it: the only gift that can be laid before the hardest aspect of God is the honest admission of one's own fragility.",
+        "model": "claude-fable-5-1",
+        "created_at": "2026-10-11"
+      }
+    },
+    "hesed": {
+      "symbols": [
+        {
+          "id": "right",
+          "label_es": "Derecha",
+          "label_en": "Right",
+          "label_he": "ימינא",
+          "passages": 707
+        },
+        {
+          "id": "abraham",
+          "label_es": "Abraham",
+          "label_en": "Abraham",
+          "label_he": "אברהם",
+          "passages": 640
+        },
+        {
+          "id": "water",
+          "label_es": "Agua",
+          "label_en": "Water",
+          "label_he": "מיא",
+          "passages": 598
+        }
+      ],
+      "passage": {
+        "id": "2.159b.004",
+        "es": "Y por eso, cuando se completó por el misterio de los dos lados, de la derecha y de la izquierda, se llamó Elohenu [nuestro Dios]. He aquí que la derecha, la izquierda y el centro están incluidos en este nombre, y este se manifestó y se edificó. El misterio de las letras salió de allí; de este modo se edificó y se manifestó cada uno. He aquí que la derecha quedó incluida en la izquierda, y la izquierda tomó el nombre que es misterio de la derecha. Pero ¿dónde incluyó la derecha dentro de sí a la izquierda, de modo que la derecha tomara el misterio de la izquierda?",
+        "en": "And therefore, when it is completed from the mystery of the two sides, from the right and the left, it is called Eloheinu [\"our God\"]. Here, then, the right, the left and the middle are included within this name, and this is made visible and built up; the mystery of the letters came forth from there, and in this manner each and every one was built up and made visible. Now, the right was included in the left, and the left took the name that is the mystery of the right. But where did the right include the left within itself, so that the right would take the mystery of the left?",
+        "interp_es": "Nadie habla en nombre propio: el pasaje prolonga una enseñanza anónima sobre los nombres divinos —El, Elohim, Elohenu, YHVH—, la misma secuencia que articula el Shemá, «Escucha, Israel». Lee esos nombres como letras que brotan del «mundo venidero», la fuente oculta que suele identificarse con Biná, el entendimiento divino, la «madre superior».\n\nEl tema es cómo los lados de Dios se contienen mutuamente. La Derecha representa a Jésed, el amor y la generosidad sin medida; la Izquierda, a Guevurá, el juicio y el límite. El nombre breve El pertenece a la Derecha; cuando la Izquierda lo recibe se forma Elohim, de modo que el rigor lleva ya la misericordia dentro. Una tercera corriente, la del centro, recoge a ambas y se llama Elohenu, «nuestro Dios»: derecha, izquierda y centro quedan edificados en un solo nombre.\n\nEntonces surge una pregunta aguda. Hemos visto a la Izquierda absorber a la Derecha, pero ¿dónde absorbe la Derecha a la Izquierda? Las líneas siguientes responden recombinando las letras de Elohim en máyim, «agua». Lo decisivo es la idea: ninguna cualidad divina está sola; incluso la severidad contiene amor, y el amor debe aprender a contener el límite.",
+        "interp_en": "No speaker is named here; the passage continues an anonymous teaching on the divine names—El, Elohim, Eloheinu, YHVH—the sequence that governs the Shema, \"Hear, O Israel.\" It is reading the names as letters that emerge from \"the world to come,\" the hidden source usually identified with Binah, divine understanding, the \"upper mother.\"\n\nThe argument is about how the sides of God hold each other. The Right stands for Hesed, boundless love and giving; the Left for Gevurah, judgment and restraint. The short name El belongs to the Right; when it is taken into the Left it becomes Elohim, so that judgment already carries mercy inside it. A third, middle current then gathers both and is called Eloheinu, \"our God\": here right, left and center are built into one name.\n\nThen comes a sharp question. We have seen the Left absorb the Right. But where does the Right absorb the Left? The following lines answer with the letters of Elohim rearranged into mayim, water. What matters is the idea itself: in this vision no divine quality stands alone—even strictness contains love, and love must learn to contain limit.",
+        "model": "claude-fable-5-1",
+        "created_at": "2026-10-11"
+      }
+    },
+    "gevurah": {
+      "symbols": [
+        {
+          "id": "din",
+          "label_es": "Juicio",
+          "label_en": "Judgement",
+          "label_he": "דינא",
+          "passages": 1196
+        },
+        {
+          "id": "left",
+          "label_es": "Izquierda",
+          "label_en": "Left",
+          "label_he": "שמאלא",
+          "passages": 637
+        },
+        {
+          "id": "fire",
+          "label_es": "Fuego",
+          "label_en": "Fire",
+          "label_he": "אשא",
+          "passages": 597
+        }
+      ],
+      "passage": {
+        "id": "3.030b.014",
+        "es": "Pero así lo he oído: ¡los malvados convierten la misericordia en juicio! Pues no hay ninguna de todas esas coronas supremas del Rey santo en la que no esté incluida la misericordia en el juicio y el juicio en la misericordia, ¡y los malvados convierten la misericordia en juicio!",
+        "en": "Rather, this is what I have heard: the wicked turn mercy into judgement! For there is not one among all those supernal crowns of the holy King in which mercy is not included within judgement and judgement within mercy — and the wicked turn mercy into judgement!",
+        "interp_es": "Este breve pasaje responde a una dificultad planteada justo antes. Los compañeros han enseñado que el nombre divino *El* señala siempre a Hesed, la bondad amorosa, esa generosidad desbordante que brota de la luz de la sabiduría más alta. Sin embargo, los Salmos dicen que «*El* se enoja cada día» (Salmo 7, 12), e Isaías lo llama «*El gibbor*», poderoso, una palabra de fuerza y severidad. ¿Cómo puede un nombre de pura bondad unirse a la ira?\n\nQuien habla, uno de los compañeros, ofrece lo que ha «oído»: los malvados convierten la misericordia en juicio. La razón está en la estructura de las sefirot, los diez aspectos o «coronas» mediante los que el Rey santo, la presencia divina, actúa en el mundo. Ninguna es una sola cosa. Incluso Gevurah, el juicio o rigor divino, contiene misericordia; incluso Tiferet, la misericordia, la compasión, contiene juicio. La cualidad que una persona encuentra depende de lo que ella misma aporta: donde hay maldad, el rostro misericordioso se vuelve rostro de juicio.\n\nLa idea importa porque sitúa la severidad no en un cambio dentro de Dios, sino en la conducta humana. Y la conversación no termina aquí: Rabí Yehudá objeta enseguida que esto explica «*El* poderoso», pero no una ira que llega «cada día», y el que habla se queda sin respuesta.",
+        "interp_en": "This short passage answers a difficulty raised just before it. The companions have taught that the divine name *El* always points to Hesed, loving‑kindness, the overflowing generosity that flows from the light of the highest wisdom. Yet the Psalms say \"*El* rages every day\" (Psalm 7:12), and Isaiah calls him \"*El gibbor*\", mighty, a word of strength and severity. How can a name of pure kindness be attached to anger?\n\nThe speaker, one of the companions, offers what he has \"heard\": the wicked turn mercy into judgement. The reason lies in the structure of the sefirot, the ten aspects or \"crowns\" through which the holy King, the divine presence, acts in the world. None of them is one thing only. Even Gevurah, divine judgement or severity, holds mercy inside it; even Tiferet, mercy, compassion, holds judgement. The quality a person meets depends on what they bring. Where there is wrongdoing, the merciful face itself becomes a face of judgement.\n\nThe idea matters because it locates severity not in a change within God but in human action. Note that the discussion does not end here: Rabbi Yehudah immediately objects that this explains \"mighty *El*\" but not a rage that comes \"every day\", and the speaker has no answer.",
+        "model": "claude-fable-5-1",
+        "created_at": "2026-10-11"
+      }
+    },
+    "tiferet": {
+      "symbols": [
+        {
+          "id": "holy_one",
+          "label_es": "El Santo, bendito sea",
+          "label_en": "Holy One blessed be He",
+          "label_he": "קודשא בריך הוא",
+          "passages": 3511
+        },
+        {
+          "id": "king",
+          "label_es": "Rey",
+          "label_en": "King",
+          "label_he": "מלכא",
+          "passages": 1264
+        },
+        {
+          "id": "jacob",
+          "label_es": "Jacob / Israel",
+          "label_en": "Jacob / Israel",
+          "label_he": "יעקב",
+          "passages": 945
+        }
+      ],
+      "passage": {
+        "id": "3.074a.014",
+        "es": "Le dijo: Es como un rey que tenía un hijo de la Matronita. Mientras aquel hijo hacía la voluntad del rey, el rey fijaba su morada junto a la Matronita; y mientras aquel hijo no hacía la voluntad del rey, el rey apartaba su morada de la Matronita. Así ocurre con El Santo, bendito sea, y Knéset Israel. Mientras Israel hace la voluntad de El Santo, bendito sea, El Santo, bendito sea, establece su morada en Knéset Israel; y mientras Israel no hace la voluntad de El Santo, bendito sea, El Santo, bendito sea, no establece su morada en Knéset Israel. ¿Por qué? Porque Israel es el hijo primogénito de El Santo, bendito sea, como está escrito: «Mi hijo primogénito es Israel». Y la «madre» es Knéset Israel, como está escrito: «Y no abandones la enseñanza de tu madre».",
+        "en": "He said to him: This is like a king who had a son by the Matronita. As long as that son did the will of the king, the king made his dwelling with the Matronita; and whenever that son did not do the will of the king, the king withdrew his dwelling from the Matronita. So it is with the Holy One, blessed be He, and Knesset Yisra'el. As long as Israel do the will of the Holy One, blessed be He, the Holy One, blessed be He, sets his dwelling in Knesset Yisra'el; and whenever Israel do not do the will of the Holy One, blessed be He, the Holy One, blessed be He, does not set his dwelling in Knesset Yisra'el. Why? Because Israel is the firstborn son of the Holy One, blessed be He, as it is written, \"Israel is my firstborn son.\" \"Mother\" — this is Knesset Yisra'el, as it is written, \"and do not forsake the teaching of your mother.\"",
+        "interp_es": "Rabí Elazar acaba de preguntar a su padre por qué el defensor y el acusador del mundo se encuentran en la misma figura, la Matronita, la reina. Rabí Shimón responde con una parábola. Un rey tiene un hijo con su reina. Mientras el hijo hace la voluntad del rey, este vive con la reina; cuando no la hace, el rey se aparta de ella. Después se descifra la parábola: el rey es el Santo, bendito sea, que aquí representa a Tiféret, el «corazón» divino de misericordia y equilibrio; la reina es Knéset Israel, la «Asamblea de Israel», nombre de Maljut, la presencia divina más cercana al mundo. El hijo es el pueblo de Israel, llamado «mi hijo primogénito» (Éxodo 4,22), y la reina es su madre, según «no abandones la enseñanza de tu madre» (Proverbios 1,8).\n\nLo llamativo es que el estado de la reina no depende de ella, sino de su hijo. Por eso puede aparecer como defensora o como acusadora: la misma presencia está unida al rey o queda sola. Una manera de leerlo: el pasaje no mide las consecuencias de la conducta humana en premios o castigos, sino en si los dos rostros de Dios están unidos o separados.",
+        "interp_en": "Rabbi El'azar has just asked his father why both the defender and the accuser of the world appear in the same figure, the Matronita, the queen. Rabbi Shim'on answers with a parable. A king has a son by his queen. When the son does the king's will, the king lives with the queen; when he does not, the king withdraws from her. Then the parable is decoded: the king is the Holy One, blessed be He, standing here for Tiferet, the divine \"heart\" of mercy and balance; the queen is Knesset Yisra'el, the \"Assembly of Israel\", a name for Malkhut, the divine presence that dwells closest to the world. The son is the people Israel, called \"my firstborn son\" (Exodus 4:22), and the queen is their mother, as in \"do not forsake your mother's teaching\" (Proverbs 1:8).\n\nThe move is striking: the queen's condition does not depend on herself but on her child. So she can appear as advocate or accuser, because the same presence is either joined to the king or left alone. One way to read this: the passage locates the consequences of human conduct not in reward or punishment but in whether the two faces of God are united or apart.",
+        "model": "claude-fable-5-1",
+        "created_at": "2026-10-11"
+      }
+    },
+    "netzah": {
+      "symbols": [
+        {
+          "id": "moses",
+          "label_es": "Moisés",
+          "label_en": "Moses",
+          "label_he": "משה",
+          "passages": 813
+        },
+        {
+          "id": "two_thighs",
+          "label_es": "Dos muslos",
+          "label_en": "Two Thighs",
+          "label_he": "תרין ירכין",
+          "passages": 54
+        },
+        {
+          "id": "two_pillars",
+          "label_es": "Dos pilares",
+          "label_en": "Two Pillars",
+          "label_he": "תרין עמודין",
+          "passages": 24
+        }
+      ],
+      "passage": {
+        "id": "3.183a.004",
+        "es": "«Y Moisés hizo como se le había ordenado», etc. ¿Por qué «a los ojos de toda la congregación»? Porque Aarón era el más amado del pueblo, más que ninguno, y para que no dijeran que había sido escondido por mano de Moisés. Y Moisés fue llevando a Aarón con palabras hasta que subieron al monte, y todo Israel estaba mirando en el momento en que Moisés despojó a Aarón de sus vestiduras y vistió con ellas a Eleazar. ¿Por qué Moisés y no Aarón? Porque fue Moisés quien vistió a Aarón cuando este ascendió al sacerdocio, como está escrito: «Y Moisés vistió a Aarón con sus vestiduras», y está escrito: «y le puso el manto». Ahora Moisés le quitó lo que él le había dado, y El Santo, bendito sea, le quitó lo que Él le había dado. Y entre los dos despojaron a Aarón de todo: Moisés le quitó lo de fuera y El Santo, bendito sea, lo de dentro. Y hasta que Moisés no se lo quitó, El Santo, bendito sea, no se lo quitó. ¡Dichosa la porción de Moisés! ¡Dichosa la porción de los tzadikim, cuya honra desea El Santo, bendito sea! El Santo, bendito sea, preparó para Aarón un lecho y un candelabro de oro que resplandecía. ¡Y lo tomó de lo que era suyo!, de aquel candelabro que él encendía cada día dos veces.",
+        "en": "\"And Moses did as the Lord commanded...\" Why \"in the sight of all the congregation\"? Because Aaron was more beloved by the people than anyone, and so that they should not say that he had been hidden away by the hand of Moses. So Moses drew Aaron on with words until they went up the mountain, and all Israel were watching at the moment when Moses stripped off Aaron's garments and clothed Elazar in them. Why Moses, and not Aaron? Because it was Moses who had clothed Aaron in them when he was raised to be priest, as it is written, \"And Moses clothed Aaron with his garments,\" and it is written, \"and he clothed him with the robe.\" Now Moses took back from him what he had given him, and the Holy One, blessed be He, took back from him what He had given him. The two of them stripped Aaron of everything: Moses stripped him on the outside, and the Holy One, blessed be He, on the inside. And until Moses had stripped him, the Holy One, blessed be He, did not strip him! Happy is the portion of Moses! Happy is the portion of the tzaddikim, whose honour the Holy One, blessed be He, desires! The Holy One, blessed be He, prepared for Aaron a bed and a lampstand of shining gold. And He took it from what was his own! – from that lampstand that he used to kindle twice every day.",
+        "interp_es": "Aquí no habla ningún sabio con nombre; el pasaje lee Números 20:27-28 y plantea una pregunta sencilla: ¿por qué Moisés despoja a Aarón de sus vestiduras «a la vista de toda la congregación»? La respuesta es delicada. Aarón era el hombre más querido de Israel; su muerte debía ser pública para que nadie murmurase que Moisés había hecho desaparecer a su hermano. Moisés «lo lleva con palabras» monte arriba, y todos ven cómo las vestiduras pasan a Elazar.\n\nLuego viene el paso más hondo. Moisés desviste a Aarón porque fue él quien lo vistió al consagrarlo: lo que uno dio, puede retirarlo. Pero hay dos despojos. Moisés quita lo exterior, las vestiduras; el Santo quita lo interior, el alma viva, y no actúa hasta que Moisés ha terminado. En el lenguaje simbólico del Zohar, Moisés suele representar a Netzaj (la perseverancia divina) y Aarón a Hod (el esplendor divino), su gemela; el Santo es Tiféret, el centro que armoniza. Una manera de leerlo: Dios honra tanto a los justos que los espera. La lámpara junto al lecho de Aarón «se toma de lo suyo», del candelabro que encendía dos veces al día: el servicio de una vida se convierte en su propia luz.",
+        "interp_en": "No named sage speaks here; the passage reads Numbers 20:27–28 and asks a simple question: why did Moses strip Aaron of his priestly garments \"in the sight of all the congregation\"? The answer is tender. Aaron was the most loved man in Israel, so his death had to be public, lest anyone whisper that Moses had made his brother disappear. Moses \"drew him on with words\" up the mountain; everyone watched as the garments passed to Elazar.\n\nThen comes the deeper move. Moses undresses Aaron because Moses had dressed him at his consecration: what one has given, one may take back. But there are two undressings. Moses removes the outer garments; the Holy One removes the inner ones, the living soul, and does not act until Moses has finished. In the Zohar's symbolic language Moses usually stands for Netzah (divine endurance), Aaron for Hod (divine splendour), its paired twin; the Holy One is Tiferet, the harmonising centre. One way to read this: God honours the righteous so much that He waits for them. Aaron's deathbed lamp is \"taken from what was his own\", the lampstand he lit twice daily: a life's service becomes its own light.",
+        "model": "claude-fable-5-1",
+        "created_at": "2026-10-11"
+      }
+    },
+    "hod": {
+      "symbols": [
+        {
+          "id": "aaron",
+          "label_es": "Aarón",
+          "label_en": "Aaron",
+          "label_he": "אהרן",
+          "passages": 283
+        }
+      ],
+      "passage": {
+        "id": "3.183a.004",
+        "es": "«Y Moisés hizo como se le había ordenado», etc. ¿Por qué «a los ojos de toda la congregación»? Porque Aarón era el más amado del pueblo, más que ninguno, y para que no dijeran que había sido escondido por mano de Moisés. Y Moisés fue llevando a Aarón con palabras hasta que subieron al monte, y todo Israel estaba mirando en el momento en que Moisés despojó a Aarón de sus vestiduras y vistió con ellas a Eleazar. ¿Por qué Moisés y no Aarón? Porque fue Moisés quien vistió a Aarón cuando este ascendió al sacerdocio, como está escrito: «Y Moisés vistió a Aarón con sus vestiduras», y está escrito: «y le puso el manto». Ahora Moisés le quitó lo que él le había dado, y El Santo, bendito sea, le quitó lo que Él le había dado. Y entre los dos despojaron a Aarón de todo: Moisés le quitó lo de fuera y El Santo, bendito sea, lo de dentro. Y hasta que Moisés no se lo quitó, El Santo, bendito sea, no se lo quitó. ¡Dichosa la porción de Moisés! ¡Dichosa la porción de los tzadikim, cuya honra desea El Santo, bendito sea! El Santo, bendito sea, preparó para Aarón un lecho y un candelabro de oro que resplandecía. ¡Y lo tomó de lo que era suyo!, de aquel candelabro que él encendía cada día dos veces.",
+        "en": "\"And Moses did as the Lord commanded...\" Why \"in the sight of all the congregation\"? Because Aaron was more beloved by the people than anyone, and so that they should not say that he had been hidden away by the hand of Moses. So Moses drew Aaron on with words until they went up the mountain, and all Israel were watching at the moment when Moses stripped off Aaron's garments and clothed Elazar in them. Why Moses, and not Aaron? Because it was Moses who had clothed Aaron in them when he was raised to be priest, as it is written, \"And Moses clothed Aaron with his garments,\" and it is written, \"and he clothed him with the robe.\" Now Moses took back from him what he had given him, and the Holy One, blessed be He, took back from him what He had given him. The two of them stripped Aaron of everything: Moses stripped him on the outside, and the Holy One, blessed be He, on the inside. And until Moses had stripped him, the Holy One, blessed be He, did not strip him! Happy is the portion of Moses! Happy is the portion of the tzaddikim, whose honour the Holy One, blessed be He, desires! The Holy One, blessed be He, prepared for Aaron a bed and a lampstand of shining gold. And He took it from what was his own! – from that lampstand that he used to kindle twice every day.",
+        "interp_es": "Aquí no habla ningún sabio con nombre; el pasaje lee Números 20:27-28 y plantea una pregunta sencilla: ¿por qué Moisés despoja a Aarón de sus vestiduras «a la vista de toda la congregación»? La respuesta es delicada. Aarón era el hombre más querido de Israel; su muerte debía ser pública para que nadie murmurase que Moisés había hecho desaparecer a su hermano. Moisés «lo lleva con palabras» monte arriba, y todos ven cómo las vestiduras pasan a Elazar.\n\nLuego viene el paso más hondo. Moisés desviste a Aarón porque fue él quien lo vistió al consagrarlo: lo que uno dio, puede retirarlo. Pero hay dos despojos. Moisés quita lo exterior, las vestiduras; el Santo quita lo interior, el alma viva, y no actúa hasta que Moisés ha terminado. En el lenguaje simbólico del Zohar, Moisés suele representar a Netzaj (la perseverancia divina) y Aarón a Hod (el esplendor divino), su gemela; el Santo es Tiféret, el centro que armoniza. Una manera de leerlo: Dios honra tanto a los justos que los espera. La lámpara junto al lecho de Aarón «se toma de lo suyo», del candelabro que encendía dos veces al día: el servicio de una vida se convierte en su propia luz.",
+        "interp_en": "No named sage speaks here; the passage reads Numbers 20:27–28 and asks a simple question: why did Moses strip Aaron of his priestly garments \"in the sight of all the congregation\"? The answer is tender. Aaron was the most loved man in Israel, so his death had to be public, lest anyone whisper that Moses had made his brother disappear. Moses \"drew him on with words\" up the mountain; everyone watched as the garments passed to Elazar.\n\nThen comes the deeper move. Moses undresses Aaron because Moses had dressed him at his consecration: what one has given, one may take back. But there are two undressings. Moses removes the outer garments; the Holy One removes the inner ones, the living soul, and does not act until Moses has finished. In the Zohar's symbolic language Moses usually stands for Netzah (divine endurance), Aaron for Hod (divine splendour), its paired twin; the Holy One is Tiferet, the harmonising centre. One way to read this: God honours the righteous so much that He waits for them. Aaron's deathbed lamp is \"taken from what was his own\", the lampstand he lit twice daily: a life's service becomes its own light.",
+        "model": "claude-fable-5-1",
+        "created_at": "2026-10-11"
+      }
+    },
+    "yesod": {
+      "symbols": [
+        {
+          "id": "tzaddik",
+          "label_es": "Tzadik",
+          "label_en": "Tzaddik",
+          "label_he": "צדיק",
+          "passages": 467
+        },
+        {
+          "id": "joseph",
+          "label_es": "José",
+          "label_en": "Joseph",
+          "label_he": "יוסף",
+          "passages": 317
+        },
+        {
+          "id": "covenant",
+          "label_es": "Pacto",
+          "label_en": "Covenant",
+          "label_he": "ברית",
+          "passages": 269
+        }
+      ],
+      "passage": {
+        "id": "1.162a.002",
+        "es": "Rabí Yesa el Joven solía estar ante Rabí Shimón. Le dijo: Esto que está escrito, «Bendiciones sobre la cabeza del tzadik» (Proverbios 10:6), debería decir «para el tzadik»; ¿qué significa «sobre la cabeza del tzadik»? Le respondió: «La cabeza del tzadik» es la corona santa, y así lo han establecido. Además, «la cabeza del tzadik» es Jacob, que toma las bendiciones y las hace fluir hacia el tzadik, y desde allí se esparcen hacia todos lados y se bendicen todos los mundos. Pero ya lo hemos establecido: «Bendiciones sobre la cabeza del tzadik»: se llama tzadik a aquel lugar del pacto del que salen los manantiales. Aquí fuera, la abertura de la jarra de vino por donde sale el vino es su cabeza; así también «la cabeza del tzadik»: ese lugar, cuando arroja los manantiales hacia lo femenino, se llama «cabeza del tzadik». El tzadik es cabeza, porque todas las bendiciones reposan en él.",
+        "en": "Rabbi Yeisa the Younger was often in the presence of Rabbi Shimon. He said to him: As for what is written, \"Blessings upon the head of the tzaddik\" (Proverbs 10:6) — it ought to have said \"upon the tzaddik\"; why \"upon the head of the tzaddik\"? He answered him: \"The head of the tzaddik\" is the holy crown, and this has already been established. Further, \"the head of the tzaddik\" is Jacob, for he receives the blessings and draws them down to the tzaddik, and from there they are scattered in every direction, and all the worlds are blessed. But we have established it thus: \"Blessings upon the head of the tzaddik\" — \"tzaddik\" is the name given to that place of the covenant, from which the springs issue forth. Consider the opening of a wine flask, from which the wine comes out: that is its head. So too \"the head of the tzaddik\": that place, when it pours its springs into the female, is called \"the head of the tzaddik\". The tzaddik is a head, because all blessings rest in it.",
+        "interp_es": "Un discípulo joven, Rabí Yeisa, plantea a Rabí Shimón una pregunta de lectura atenta. Proverbios 10:6 dice «bendiciones sobre la cabeza del tzadik»; bastaba con decir «sobre el tzadik». ¿Qué añade «cabeza»?\n\nEl tzadik no es aquí solo un hombre justo: es Yesod, «fundamento», la sefirá que la cábala imagina como canal o miembro viril por el que la bendición divina baja al mundo. Rabí Shimón ofrece tres respuestas. Primera: la «cabeza» es la corona santa, Maljut, la presencia divina figurada como la mujer que recibe; descansa sobre el tzadik como una corona sobre una cabeza. Segunda: la «cabeza» es Jacob, es decir, Tiféret, la sefirá central del equilibrio, situada por encima de Yesod: recibe las bendiciones y las vierte en el tzadik, que las esparce en todas direcciones. Tercera: la «cabeza» es la punta del propio pacto, como la boca de un odre de vino: la abertura por donde sale el flujo se llama cabeza, y merece ese nombre justo en el acto de dar a la mujer.\n\nEl pasaje deja en pie las tres lecturas. Lo que afirma con claridad es que la bendición es movimiento, y que el punto donde pasa de lo divino al mundo es el lugar más lleno de ella.",
+        "interp_en": "A young disciple, Rabbi Yeisa, puts a close-reading question to Rabbi Shimon. Proverbs 10:6 says \"Blessings upon the head of the tzaddik\"; the verse could simply have said \"upon the tzaddik\". What does \"head\" add?\n\nThe tzaddik here is not just a righteous man. It is Yesod, \"foundation\", the sefirah pictured as the channel or phallus through which divine blessing flows down into the world. Rabbi Shimon offers three readings. First, the \"head\" is the holy crown, Malkhut, the divine presence pictured as the female who receives; she rests on the tzaddik like a crown on a head. Second, the \"head\" is Jacob, that is, Tiferet, the central sefirah of balance, standing above Yesod: he receives the blessings and pours them into the tzaddik, who scatters them everywhere. Third, the \"head\" is the tip of the covenant itself, like the mouth of a wine flask: the opening where the flow emerges is called its head, and it earns that name precisely in the act of giving to the female.\n\nThe passage leaves all three standing. What it insists on is that blessing is a movement, and the point where it passes from the divine into the world is the place most full of it.",
+        "model": "claude-fable-5-1",
+        "created_at": "2026-10-11"
+      }
+    },
+    "malkhut": {
+      "symbols": [
+        {
+          "id": "earth",
+          "label_es": "Tierra",
+          "label_en": "Earth",
+          "label_he": "ארעא",
+          "passages": 765
+        },
+        {
+          "id": "shekhinah",
+          "label_es": "Shejiná",
+          "label_en": "Shekhinah",
+          "label_he": "שכינתא",
+          "passages": 705
+        },
+        {
+          "id": "night_malkhut",
+          "label_es": "Noche (Maljut)",
+          "label_en": "Night (Malkhut)",
+          "label_he": "ליליא",
+          "passages": 581
+        }
+      ],
+      "passage": {
+        "id": "1.214b.007",
+        "es": "Ahora, hijos, lo que les ha sucedido: iréis engrandeciéndoos, vosotros que fuisteis desterrados fuera de la tierra, y seréis exaltados y multiplicados. Y el Jacob de arriba dirá al de abajo: «Tus hijos, los que están fuera de la tierra, los que nacieron en el exilio en todas y cada una de las tierras, hasta que yo entre en Egipto y ejecute juicio sobre ellos».",
+        "en": "Now, those sons who came to them shall go forth great, those who were exiled outside the earth and were lifted up and multiplied. And the supernal Jacob will say to the lower Jacob: \"Your sons, who are outside the earth, who were born in exile in each and every earth, until I come down to Egypt and execute judgement upon them.\"",
+        "interp_es": "Este pasaje sigue leyendo Génesis 48:5, donde Jacob dice a José: «tus dos hijos, que te nacieron en Egipto antes de que yo viniera a ti, son míos». El Zóhar escucha estas palabras en dos planos a la vez. Quien habla ya no es solo el anciano en su lecho, sino «el Jacob superior», la cualidad divina que las claves llaman Tiféret, la armonía, el corazón de las sefirot. Y habla «al Jacob de abajo», el pueblo de Israel disperso. Los «hijos» son los judíos nacidos en el exilio, «en cada tierra»; la «tierra» de la que están fuera es a la vez la Tierra de Israel y Maljut, la presencia divina, la sefirá más baja, que acompaña al pueblo en su destierro. El gesto es audaz: los nacidos lejos no se pierden, sino que son reclamados, «elevados y multiplicados», igual que Efraín y Manasés, nacidos en Egipto y aun así contados como tribus plenas. La frase final cambia el tiempo del versículo, del pasado al futuro: «hasta que yo baje a Egipto y ejecute juicio», y ese juicio es Guevurá, la fuerza divina. Una manera de leerlo es como promesa de que Dios mismo, y no un ejército humano, pondrá fin al exilio. El texto es escueto y su sintaxis forzada, así que caben otras lecturas.",
+        "interp_en": "This passage continues the reading of Genesis 48:5, where Jacob tells Joseph, \"your two sons, born to you in the land of Egypt before I came to you in Egypt, are mine.\" The Zohar hears these words on two levels. The speaker is no longer only the old man on his deathbed but \"the supernal Jacob\", the divine quality the keys call Tiferet, harmony, the heart of the sefirot. He speaks \"to the lower Jacob\", the people Israel scattered among the nations. The \"sons\" are the Jews born in exile, \"in each and every earth\"; \"the earth\" they live outside of is both the Land of Israel and Malkhut, divine presence, the lowest sefirah that dwells with the people in exile. The move is bold: those born far from home are not lost but claimed, \"lifted up and multiplied\", exactly like Ephraim and Manasseh, who were born in Egypt yet counted as full tribes. The closing phrase changes the verse's tense from past to future, \"until I come down to Egypt and execute judgement\", judgement being Gevurah, divine strength. One way to read this is as a promise that God himself, not a human army, will end the exile. The passage is terse and its grammar strained, so other readings remain possible.",
+        "model": "claude-fable-5-1",
+        "created_at": "2026-10-11"
+      }
+    }
+  }
+}

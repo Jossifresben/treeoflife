@@ -1,0 +1,35 @@
+---
+import zohar from '../data/zohar/zohar.json';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const node = (zohar.by_node as Record<string, any>)[id];
+const base = lang === 'es' ? 'https://zohar.digital/es' : 'https://zohar.digital';
+const p = node?.passage ?? null;
+const interp = p ? p[`interp_${lang}`] : undefined;
+---
+{node && p && (
+  <section class="zohar" aria-labelledby="zohar-h">
+    <h2 id="zohar-h">{t(lang, 'zohar.heading')}</h2>
+    <ul class="zohar-symbols" aria-label={t(lang, 'zohar.symbols')}>
+      {node.symbols.map((s: any) => (
+        <li>
+          <a href={`${base}/symbol/${s.id}`}>{s[`label_${lang}`]}</a>
+          {' '}<span class="he" lang="he" dir="rtl">{s.label_he}</span>
+        </li>
+      ))}
+    </ul>
+    <h3>{t(lang, 'zohar.passage')}</h3>
+    <blockquote lang={lang}>{p[lang]}</blockquote>
+    <p><a href={`${base}/passage/${p.id}`}>{t(lang, 'zohar.read_more')}</a> ({p.id})</p>
+    <p class="zohar-note">{t(lang, 'zohar.model_label')}</p>
+    {interp && (
+      <>
+        <h3>{t(lang, 'zohar.interp_heading')}</h3>
+        <p lang={lang}>{interp}</p>
+        <p class="zohar-note">{t(lang, 'zohar.model_label')}</p>
+      </>
+    )}
+    <p class="zohar-note">{t(lang, 'zohar.source')}</p>
+  </section>
+)}

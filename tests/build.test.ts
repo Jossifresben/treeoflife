@@ -117,7 +117,21 @@ describe('production', () => {
     expect(html('en/tree/chesed/index.html')).toContain('Chesed');
     expect(html('es/arbol/jesed/index.html')).toContain('Jésed');
   });
-  test('zohar slot exists and is empty', () => expect(html('en/tree/chesed/index.html')).toContain('data-zohar-slot'));
+  test('zohar slot exists', () => expect(html('en/tree/chesed/index.html')).toContain('data-zohar-slot'));
+  test('letter pages carry no zohar block', () => expect(html('en/tree/aleph/index.html')).not.toContain('zohar.digital'));
+  test('zohar block on chesed links to zohar.digital and labels the translation', () => {
+    expect(html('en/tree/chesed/index.html')).toMatch(/zohar\.digital\/passage\/[\s\S]*not reviewed/);
+    expect(html('en/tree/chesed/index.html')).toMatch(/href="https:\/\/zohar\.digital\/symbol\/[a-z_]+"/);
+    expect(html('en/tree/chesed/index.html')).toContain('What this passage means');
+  });
+  test('spanish zohar block uses the /es/ links, Spanish labels and Hebrew rtl symbol names', () => {
+    const h = html('es/arbol/jesed/index.html');
+    expect(h).toMatch(/href="https:\/\/zohar\.digital\/es\/symbol\/[a-z_]+"/);
+    expect(h).toMatch(/href="https:\/\/zohar\.digital\/es\/passage\/\d\.\d{3}[ab]\.\d{3}"/);
+    expect(h).toContain('no revisada por especialistas');
+    expect(h).toContain('Qué significa este pasaje');
+    expect(h).toMatch(/<[^>]*lang="he"[^>]*dir="rtl"[^>]*>[\u0590-\u05FF ]+</);
+  });
   test('aleph western shows the tarot name, jewish does not', () => {
     expect(html('en/tree/aleph/western/index.html')).toContain('The Fool');
     expect(html('en/tree/aleph/index.html')).not.toContain('The Fool');
