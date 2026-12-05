@@ -3,6 +3,9 @@ kind: section
 id: w1-b
 chapter: walk-1
 order: 2
+visual:
+  kind: scene
+  scene: map
 title: Section w1-b en
 lang: en
 label: tradition

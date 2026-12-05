@@ -7,3 +7,6 @@ dist/
 # planning and agent workspaces (kept local)
 docs/superpowers/
 .superpowers/
+
+# downloads cached by the data scripts
+.cache/

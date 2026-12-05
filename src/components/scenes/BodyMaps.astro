@@ -1,0 +1,80 @@
+---
+// The tree on the human body: the Zohar's Adam Kadmon and Steiner's four groups (GA 353, 1924), side by side.
+// One figure, drawn for this site, used twice. It is seen from behind, so its right arm is on the viewer's right,
+// as Chesed is on the tree. Each figure shades its regions; the list beside it names them and their sefirot. No JS.
+import '../../styles/scenes.css';
+import body from '../../data/body.json';
+import names from '../../data/names.json';
+import sefirot from '../../data/sefirot.json';
+import { checkBody, type Body, type Region } from '../../lib/body';
+import { t, type Lang } from '../../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const data = body as Body;
+const errors = checkBody(data);
+if (errors.length) throw new Error(`src/data/body.json:\n${errors.join('\n')}`);
+const nm = (id: string) => (names as Record<string, Record<Lang, { name: string }>>)[id][lang].name;
+
+// The figure, 200 × 410, centred on x = 100. Right-hand parts are drawn once and mirrored.
+const mirror = (d: string) => d.replace(/(-?\d+(?:\.\d+)?),/g, (_, x: string) => `${200 - Number(x)},`);
+const RIGHT = {
+  arm: 'M136,90 C146,86 152,92 152,102 L157,160 L162,214 C164,226 152,230 150,218 L145,165 L136,120 Z',
+  leg: 'M101,206 L134,206 C134,250 130,280 127,300 L123,372 C127,378 132,382 131,388 L106,388 L107,372 L104,300 C103,270 101,240 101,206 Z',
+};
+const PARTS = {
+  ground: 'M38,396 C38,386 162,386 162,396 C162,406 38,406 38,396 Z',
+  head: 'M79,38 C79,22 89,13 100,13 C111,13 121,22 121,38 C121,54 111,63 100,63 C89,63 79,54 79,38 Z',
+  chest: 'M92,58 L108,58 L109,76 C122,80 138,82 144,92 L137,150 L63,150 L56,92 C62,82 78,80 91,76 Z',
+  abdomen: 'M63,148 L137,148 C134,164 131,174 131,184 C131,196 133,204 134,212 L66,212 C67,204 69,196 69,184 C69,174 66,164 63,148 Z',
+  'arm-r': RIGHT.arm,
+  'arm-l': mirror(RIGHT.arm),
+  'leg-r': RIGHT.leg,
+  'leg-l': mirror(RIGHT.leg),
+};
+type Part = keyof typeof PARTS;
+const PARTS_OF: Record<Region, Part[]> = {
+  head: ['head'],
+  chest: ['chest'],
+  limbs: ['arm-r', 'arm-l', 'leg-r', 'leg-l'],
+  earth: ['ground'],
+  'right-arm': ['arm-r'],
+  'left-arm': ['arm-l'],
+  trunk: ['chest', 'abdomen'],
+};
+
+// Adam Kadmon's regions in the order of the sefirot; Steiner's groups as body.json lists them.
+const byRegion = new Map<Region, string[]>();
+for (const { id } of sefirot) {
+  const region = data.adam_kadmon.regions[id as keyof Body['adam_kadmon']['regions']];
+  if (region) byRegion.set(region, [...(byRegion.get(region) ?? []), id]);
+}
+const figures = [
+  { title: t(lang, 'body.adam_kadmon'), rows: [...byRegion].map(([region, nodes]) => ({ region, nodes })) },
+  { title: t(lang, 'body.steiner'), rows: data.steiner.groups as Array<{ region: Region; nodes: string[] }> },
+];
+---
+<div class="scene body-maps" data-scene="body" role="group" aria-label={t(lang, 'body.label')}>
+  <div class="body-figures">
+    {figures.map(({ title, rows }) => {
+      const marked = new Set(rows.flatMap((r) => PARTS_OF[r.region]));
+      return (
+        <figure class="body-figure">
+          <figcaption>{title}</figcaption>
+          <svg viewBox="0 0 200 410" aria-hidden="true">
+            <g class="body-outline">{Object.values(PARTS).map((d) => <path d={d} />)}</g>
+            {(Object.entries(PARTS) as Array<[Part, string]>).map(([part, d]) => (
+              <path class:list={['body-part', { 'is-ground': part === 'ground', 'is-marked': marked.has(part) }]} d={d} />
+            ))}
+          </svg>
+          <dl class="body-legend">
+            {rows.map(({ region, nodes }) => (
+              <><dt>{t(lang, `body.region.${region}`)}</dt><dd>{nodes.map(nm).join(', ')}</dd></>
+            ))}
+          </dl>
+        </figure>
+      );
+    })}
+  </div>
+  <p class="scene-caption">{t(lang, 'body.caption')}</p>
+</div>

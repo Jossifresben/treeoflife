@@ -4,6 +4,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import names from '../src/data/names.json';
+import places from '../src/data/places.json';
+import { t } from '../src/lib/i18n';
+import { project, VIEW } from '../src/lib/map';
 import { homeShouldRedirect } from '../src/lib/walk-progress';
 import { memStorage, readOnlyStorage, throwingStorage } from './helpers/storage';
 
@@ -50,6 +54,8 @@ function visualOf(h: string, section: string) {
   if (!m) throw new Error(`no data-visual on section ${section}`);
   return JSON.parse(decode(m[1]));
 }
+// The scenes in a chapter's pane, in page order.
+const scenes = (h: string) => [...h.matchAll(/<div[^>]*\bdata-scene="([a-z]+)"/g)].map((m) => m[1]);
 // The sentinel that marks the end of the walk (the inlined stylesheet also names the attribute).
 const END = /<div[^>]*\bdata-walk-end\b/;
 // The walk's progress dots on a chapter page.
@@ -108,7 +114,32 @@ describe('production', () => {
   test('each section carries its visual as JSON, or null', () => {
     const h = html('en/walk/walk-1/index.html');
     expect(visualOf(h, 'w1-a')).toEqual({ kind: 'tree', show: ['keter', 'hokhmah', 'binah', 'aleph'], highlight: ['hokhmah'], layout: 'kircher' });
-    expect(visualOf(h, 'w1-b')).toBeNull();
+    expect(visualOf(h, 'w1-b')).toEqual({ kind: 'scene', scene: 'map' });
+    expect(h).toMatch(/<div data-visual="null">/);
+  });
+  test('scenes render without JS', () => expect(html('es/camino/walk-1/index.html')).toMatch(/data-scene="map"[\s\S]*<svg/));
+  test('the pane holds the tree, then only the scenes the chapter uses, none hidden', () => {
+    const h = html('en/walk/walk-1/index.html');
+    expect(scenes(h)).toEqual(['map']);
+    expect(h).toMatch(/<div[^>]*class="walk-pane"[^>]*>\s*<div[^>]*data-tree-mount="manual"[\s\S]*<div[^>]*data-scene="map"/);
+    expect(h).not.toMatch(/<[^>]*data-scene="[a-z]+"[^>]*\bhidden\b/);
+  });
+  test('the map: the land, each place at its projected point, names and eras in the page language, the credit', () => {
+    const en = html('en/walk/walk-1/index.html');
+    const es = html('es/camino/walk-1/index.html');
+    expect(en).toMatch(/<svg[^>]*class="map-svg"[^>]*viewBox="0 0 920 480"[\s\S]*?<path d="M/);
+    for (const p of places) {
+      const [x, y] = project(p.lon, p.lat).map((v, i) => +(v / [VIEW.width, VIEW.height][i] * 100).toFixed(2));
+      const li = en.match(new RegExp(`<li[^>]*data-qid="${p.qid}"[^>]*>[\\s\\S]*?</li>`))?.[0] ?? '';
+      expect(li, p.qid).toContain(`left:${x}%`);
+      expect(li, p.qid).toContain(`top:${y}%`);
+      expect(li, p.qid).toContain(p.name.en);
+      expect(li, p.qid).toContain(t('en', `era.${p.era}`));
+      expect(es, p.qid).toContain(p.name.es);
+      expect(es, p.qid).toContain(t('es', `era.${p.era}`));
+    }
+    expect(en).toContain('Map: Natural Earth');
+    expect(es).toContain('Mapa: Natural Earth');
   });
   test('the chapter pane is the bare tree, mounted by the walk', () => {
     const h = html('en/walk/walk-1/index.html');
@@ -283,6 +314,33 @@ describe('preview', () => {
     expect(two).toMatch(/<a[^>]*rel="prev"[^>]*href="\/en\/walk\/walk-1\/"/);
     expect(two).toMatch(/<a[^>]*rel="next"[^>]*href="\/en\/"/);
     expect(two).toMatch(END);
+  });
+  test('a chapter with unfold and body sections carries those scenes, in that order', () =>
+    expect(scenes(htmlPreview('en/walk/walk-2/index.html'))).toEqual(['unfold', 'body']));
+  test('unfold: seven steps, the last one shown without JS, each labelled with its Hebrew term', () => {
+    const h = htmlPreview('en/walk/walk-2/index.html');
+    const steps = [...h.matchAll(/<div class="unfold-step( is-current)?" data-step="(\d)"/g)].map((m) => [Number(m[2]), !!m[1]]);
+    expect(steps).toEqual([0, 1, 2, 3, 4, 5, 6].map((n) => [n, n === 6]));
+    expect(h).toMatch(/Tzimtzum, the withdrawal[\s\S]*?<span lang="he" dir="rtl">צמצום<\/span>/);
+    expect(h).toMatch(/The breaking of the vessels, Shevirat ha-kelim[\s\S]*?<span lang="he" dir="rtl">שבירת הכלים<\/span>/);
+    for (const he of ['אצילות', 'בריאה', 'יצירה', 'עשייה']) expect(h).toContain(`<span lang="he" dir="rtl">${he}</span>`);
+    expect(htmlPreview('es/camino/walk-2/index.html')).toContain('Los cuatro mundos');
+  });
+  test('body maps: two figures with their regions, sefirah names from names.json', () => {
+    const en = htmlPreview('en/walk/walk-2/index.html');
+    const es = htmlPreview('es/camino/walk-2/index.html');
+    const nm = (l: 'es' | 'en', id: string) => (names as Record<string, Record<string, { name: string }>>)[id][l].name;
+    const figures = [...en.matchAll(/<figure class="body-figure"[\s\S]*?<\/figure>/g)].map((m) => m[0]);
+    expect(figures).toHaveLength(2);
+    expect(figures[0]).toContain('Adam Kadmon');
+    expect(figures[0]).toMatch(new RegExp(`Right arm</dt>\\s*<dd>${nm('en', 'hesed')}</dd>`));
+    expect(figures[0]).toMatch(new RegExp(`Left arm</dt>\\s*<dd>${nm('en', 'gevurah')}</dd>`));
+    expect(figures[0]).toMatch(new RegExp(`Trunk</dt>\\s*<dd>${nm('en', 'tiferet')}</dd>`));
+    expect(figures[1]).toContain('Rudolf Steiner, GA 353 (1924)');
+    expect(figures[1]).toMatch(new RegExp(`Head</dt>\\s*<dd>${['keter', 'hokhmah', 'binah'].map((id) => nm('en', id)).join(', ')}</dd>`));
+    expect(figures[1]).toMatch(new RegExp(`Earth</dt>\\s*<dd>${nm('en', 'malkhut')}</dd>`));
+    expect(es).toMatch(new RegExp(`Pecho</dt>\\s*<dd>${['hesed', 'gevurah', 'tiferet'].map((id) => nm('es', id)).join(', ')}</dd>`));
+    expect(en).toContain('seen from behind');
   });
   test('language switch pairs draft pages', () =>
     expect(htmlPreview('es/arbol/tiferet/index.html')).toContain('href="/en/tree/tiferet/"'));

@@ -1,13 +1,17 @@
 ---
 // One chapter of the walk: a bar with Skip, the text (chapter body, then its published sections in order), the
-// pane with the tree beside it, and the way on (progress dots, previous and next). Each part of the text carries
-// the visual it shows in data-visual; the island (walk.ts) applies the one in view and keeps the reader's place.
-// Without JS this is a plain page with the full tree.
+// pane beside it, and the way on (progress dots, previous and next). The pane holds the tree, then one of each scene
+// the sections use (unfold, map, body). Each part of the text carries the visual it shows in data-visual; the island
+// (walk.ts) shows the one in view and keeps the reader's place. Without JS this is a plain page: the full tree and
+// every scene in its final state.
 import { render, type CollectionEntry } from 'astro:content';
 import '../styles/walk.css';
 import DraftBanner from './DraftBanner.astro';
 import LangSwitch from './LangSwitch.astro';
 import Tree from './Tree.astro';
+import BodyMaps from './scenes/BodyMaps.astro';
+import MapScene from './scenes/MapScene.astro';
+import Unfold from './scenes/Unfold.astro';
 import { fill, t, type Lang } from '../lib/i18n';
 import { chapterUrl, homeUrl, type WalkStop } from '../lib/routes';
 interface Props {
@@ -25,6 +29,7 @@ if (n === 0) throw new Error(`Chapter "${d.id}" (${lang}) is not in its walk`);
 const total = walk.length;
 const [prev, next] = [walk[n - 2], walk[n]];
 const steps = await Promise.all(sections.map(async (s) => ({ s: s.data, Body: (await render(s)).Content })));
+const scenes = new Set(steps.flatMap(({ s }) => ('visual' in s && s.visual?.kind === 'scene' ? [s.visual.scene] : [])));
 ---
 <div class="walk-page" data-walk data-chapter={n} data-total={total}>
   <div class="walk-bar">
@@ -32,7 +37,12 @@ const steps = await Promise.all(sections.map(async (s) => ({ s: s.data, Body: (a
     <LangSwitch lang={lang} href={alt} />
   </div>
   <div class="walk">
-    <div class="walk-pane"><Tree lang={lang} variant="pane" /></div>
+    <div class="walk-pane">
+      <Tree lang={lang} variant="pane" />
+      {scenes.has('unfold') && <Unfold lang={lang} />}
+      {scenes.has('map') && <MapScene lang={lang} />}
+      {scenes.has('body') && <BodyMaps lang={lang} />}
+    </div>
     <article class="walk-text">
       <div data-visual="null">
         <DraftBanner lang={lang} status={d.status} />

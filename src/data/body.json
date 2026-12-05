@@ -1,0 +1,15 @@
+{
+  "adam_kadmon": {
+    "source": { "work": "Tikkunei ha-Zohar", "locus": "Second introduction (Petach Eliyahu), 17a" },
+    "regions": { "hesed": "right-arm", "gevurah": "left-arm", "tiferet": "trunk" }
+  },
+  "steiner": {
+    "source": { "work": "Rudolf Steiner, GA 353", "locus": "Dornach, 10 May 1924" },
+    "groups": [
+      { "region": "head", "nodes": ["keter", "hokhmah", "binah"] },
+      { "region": "chest", "nodes": ["hesed", "gevurah", "tiferet"] },
+      { "region": "limbs", "nodes": ["netzah", "hod", "yesod"] },
+      { "region": "earth", "nodes": ["malkhut"] }
+    ]
+  }
+}

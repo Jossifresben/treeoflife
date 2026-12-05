@@ -1,0 +1,99 @@
+---
+// The unfolding of the world after Luria, in seven static steps: Ein Sof's light, the tzimtzum (the void), the line,
+// the vessels, their breaking, the repair, and the four worlds. Labels only; the walk's sections carry the text.
+// The walk shows one step at a time (unfold.ts cross-fades); without JS the last step shows.
+// The vessels sit where the sefirot sit on Luria's tree, scaled into the void.
+import '../../styles/scenes.css';
+import sefirot from '../../data/sefirot.json';
+import { t, type Lang } from '../../lib/i18n';
+import { loadLayout, type SefirahId } from '../../lib/layouts';
+import { GRID, point } from '../../lib/tree-geometry';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const ari = loadLayout('ari');
+if (!ari) throw new Error('The unfold scene draws the vessels on Luria’s tree, and its layout (ari.json) is missing');
+
+const HE = ['אין סוף', 'צמצום', 'קו', 'כלים', 'שבירת הכלים', 'תיקון', null];
+const WORLDS = [['atzilut', 'אצילות'], ['beriah', 'בריאה'], ['yetzirah', 'יצירה'], ['asiyah', 'עשייה']] as const;
+const STEPS = HE.map((_, n) => n);
+const LAST = STEPS.length - 1;
+
+// A 400 × 400 drawing. Ein Sof's light fills a disc; the tzimtzum leaves a void at its centre.
+const C = 200;
+const LIGHT = 190;
+const VOID = 120;
+const R = 9; // a vessel
+const f = (v: number) => Math.round(v * 10) / 10;
+
+// The ten vessels (no Da'at) between these heights, keeping the tree's proportions.
+const TEN = sefirot.map((s) => s.id as SefirahId).filter((id) => id !== 'daat');
+const [TOP, BOTTOM] = [105, 295];
+const ys = TEN.map((id) => point(ari, id)[1]);
+const [y0, scale] = [Math.min(...ys), (BOTTOM - TOP) / (Math.max(...ys) - Math.min(...ys))];
+const at = (id: SefirahId) => {
+  const [x, y] = point(ari, id);
+  return [f(C + (x - GRID.w / 2) * scale), f(TOP + (y - y0) * scale)] as const;
+};
+const vessels = TEN.map((id, i) => ({ upper: i < 3, p: at(id) })); // the upper three do not break
+const paths = ari.paths.map((p) => [at(p.from), at(p.to)] as const);
+
+// The breaking: the lower seven vessels in three shards each, falling apart, and the sparks they scatter.
+const rad = (deg: number) => (deg * Math.PI) / 180;
+const shards = vessels.filter((v) => !v.upper).flatMap(({ p: [x, y] }) => [0, 1, 2].map((k) => {
+  const [a, b, mid] = [rad(k * 120 + 15), rad(k * 120 + 105), rad(k * 120 + 60)];
+  const [dx, dy] = [Math.cos(mid) * 7, Math.sin(mid) * 7 + 8 + k * 3];
+  const pt = (angle: number) => `${f(x + R * Math.cos(angle) + dx)} ${f(y + R * Math.sin(angle) + dy)}`;
+  return `M${pt(a)} A${R} ${R} 0 0 1 ${pt(b)}`;
+}));
+const sparks = vessels.filter((v) => !v.upper).flatMap(({ p: [x, y] }) => [[-17, 10], [16, 15], [-5, 27]].map(([dx, dy]) => [x + dx, y + dy]));
+
+// The line of light reaches the centre, then the last vessel, then through all four worlds.
+const kavEnd = (n: number) => (n === 2 ? C : n === 6 ? C + VOID : BOTTOM);
+// The four worlds: the void in four bands, the light dimming from Atzilut down to Asiyah.
+const band = (VOID * 2) / WORLDS.length;
+const bandTop = (i: number) => C - VOID + i * band;
+---
+<div class="scene unfold" data-scene="unfold" role="group" aria-label={t(lang, 'unfold.label')}>
+  {STEPS.map((n) => (
+    <div class:list={['unfold-step', { 'is-current': n === LAST }]} data-step={n}>
+      <div class="unfold-frame">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id={`unfold-light-${n}`} class="unfold-glow">
+              <stop offset="0" stop-opacity="0.5" />
+              <stop offset="0.7" stop-opacity="0.3" />
+              <stop offset="1" stop-opacity="0" />
+            </radialGradient>
+            {n === 6 && <clipPath id="unfold-void-clip"><circle cx={C} cy={C} r={VOID} /></clipPath>}
+          </defs>
+          <circle cx={C} cy={C} r={LIGHT} fill={`url(#unfold-light-${n})`} />
+          {n >= 1 && <circle class="unfold-void" cx={C} cy={C} r={VOID} />}
+          {n === 6 && (
+            <g clip-path="url(#unfold-void-clip)">
+              {WORLDS.map((_, i) => <rect class="unfold-world" x={C - VOID} y={bandTop(i)} width={VOID * 2} height={band} fill-opacity={f(0.45 - i * 0.12)} />)}
+            </g>
+          )}
+          {n >= 2 && <line class="unfold-kav" x1={C} y1="30" x2={C} y2={kavEnd(n)} />}
+          {n === 5 && paths.map(([[x1, y1], [x2, y2]]) => <line class="unfold-path" x1={x1} y1={y1} x2={x2} y2={y2} />)}
+          {(n === 3 || n === 5) && vessels.map(({ p: [x, y] }) => <circle class:list={['unfold-vessel', { 'is-filled': n === 5 }]} cx={x} cy={y} r={R} />)}
+          {n === 4 && (
+            <>
+              {vessels.filter((v) => v.upper).map(({ p: [x, y] }) => <circle class="unfold-vessel" cx={x} cy={y} r={R} />)}
+              {shards.map((d) => <path class="unfold-shard" d={d} />)}
+              {sparks.map(([x, y]) => <circle class="unfold-spark" cx={f(x)} cy={f(y)} r="2.4" />)}
+            </>
+          )}
+        </svg>
+        {n === 6 && (
+          <ol class="unfold-worlds">
+            {WORLDS.map(([id, he], i) => (
+              <li style={`top:${f(((bandTop(i) + band / 2) / 400) * 100)}%`}>{t(lang, `unfold.world.${id}`)} <span lang="he" dir="rtl">{he}</span></li>
+            ))}
+          </ol>
+        )}
+      </div>
+      <p class="unfold-caption">{t(lang, `unfold.step.${n}`)}{HE[n] && <> <span lang="he" dir="rtl">{HE[n]}</span></>}</p>
+    </div>
+  ))}
+</div>

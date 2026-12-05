@@ -1,20 +1,28 @@
-// The walk island. On a chapter: record where the reader is, let the section in view set the pane's tree, mark the
-// walk done at the end of the last chapter, and note a skip. On home: offer to continue a walk left midway.
-// The server writes every URL, label and visual into data-* attributes; this file only applies them.
+// The walk island. On a chapter: record where the reader is, let the section in view set the pane (the tree in some
+// state, or one of the scenes), mark the walk done at the end of the last chapter, and note a skip. On home: offer to
+// continue a walk left midway. The server writes every URL, label and visual into data-* attributes; this file only
+// applies them.
 import type { Lang } from '../lib/i18n';
 import type { PageData } from '../lib/schema';
 import { continueTarget, readProgress, visit, writeProgress, type Progress } from '../lib/walk-progress';
+import { mountUnfold } from './scenes/unfold';
 import { browserStorage, mountTree, type TreeState } from './tree';
 
 type Visual = NonNullable<Extract<PageData, { kind: 'section' }>['visual']>;
+type SceneId = Extract<Visual, { kind: 'scene' }>['scene'];
 
-// The reading line: a section sets the tree when it crosses a thin band a little below the middle of the screen,
+// The reading line: a section sets the pane when it crosses a thin band a little below the middle of the screen,
 // which on phones is the upper part of the text showing under the pane.
 const READING_LINE = '-55% 0px -40% 0px';
 
-/** The tree a section's visual asks for. Scenes arrive with Task 9; until then a scene, like no visual, is the full tree. */
+/** The tree a section's visual asks for. A scene, like no visual, leaves the full tree (behind the scene). */
 export function stateFor(v: Visual | null): TreeState {
   return v?.kind === 'tree' ? { show: v.show, highlight: v.highlight, layout: v.layout } : {};
+}
+
+/** The scene a section's visual shows in place of the tree, at its step (none: the scene's last); null keeps the tree. */
+export function sceneFor(v: Visual | null): { scene: SceneId; step?: number } | null {
+  return v?.kind === 'scene' ? { scene: v.scene, step: v.step } : null;
 }
 
 export function mountWalk(page: HTMLElement, lang: Lang): void {
@@ -26,15 +34,27 @@ export function mountWalk(page: HTMLElement, lang: Lang): void {
   // Written before the link navigates; the link itself is left alone.
   page.querySelector('[data-skip]')?.addEventListener('click', () => save({ ...progress, skipped: true }));
 
-  const pane = page.querySelector<HTMLElement>('[data-tree-mount="manual"]');
-  if (pane) {
-    const tree = mountTree(pane, { lang, lens: 'jewish' });
+  const treeRoot = page.querySelector<HTMLElement>('[data-tree-mount="manual"]');
+  if (treeRoot) {
+    const tree = mountTree(treeRoot, { lang, lens: 'jewish' });
+    const scenes = [...page.querySelectorAll<HTMLElement>('[data-scene]')];
+    const unfoldRoot = scenes.find((el) => el.dataset.scene === 'unfold');
+    const unfold = unfoldRoot && mountUnfold(unfoldRoot);
+    // One visual in the pane at a time. The unfold step is set before the scene shows, so it appears without a fade.
+    const show = (v: Visual | null) => {
+      const s = sceneFor(v);
+      if (s?.scene === 'unfold') unfold?.setStep(s.step);
+      tree.setState(stateFor(v));
+      for (const el of scenes) el.hidden = el.dataset.scene !== s?.scene;
+      treeRoot.hidden = scenes.some((el) => !el.hidden);
+    };
+    show(null);
     let current: Element | null = null;
     const steps = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting || e.target === current) continue;
         current = e.target;
-        tree.setState(stateFor(JSON.parse((e.target as HTMLElement).dataset.visual!) as Visual | null));
+        show(JSON.parse((e.target as HTMLElement).dataset.visual!) as Visual | null);
       }
     }, { rootMargin: READING_LINE });
     for (const el of page.querySelectorAll('[data-visual]')) steps.observe(el);

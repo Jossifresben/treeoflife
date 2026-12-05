@@ -1,0 +1,138 @@
+/* The walk's scenes (components/scenes/*.astro). Tokens only; light and dark follow tokens.css.
+   While the walk runs, the pane is a size container (walk.css) and the scene showing fills it: sizes below use cqh, the
+   pane's height. Without JS there is no container, cqh falls back to the viewport's height, and each scene takes its
+   natural height. Words over a drawing are HTML in the site's type sizes, never SVG text scaled down with it. */
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-content: safe center; /* a scene taller than the pane keeps its top in view */
+  gap: var(--space-2);
+  font-family: var(--font-ui);
+}
+.scene-caption {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* Unfold: seven layers in one cell; the current one shows, cross-fading over 400 ms (none under reduced motion,
+   see global.css). Hidden layers also leave the accessibility tree. */
+.unfold { display: grid; place-items: center; }
+.unfold-step {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 400ms ease, visibility 0s linear 400ms;
+}
+.unfold-step.is-current { opacity: 1; visibility: visible; transition: opacity 400ms ease; }
+.unfold-frame { position: relative; width: min(100%, 100cqh - 3.5rem); aspect-ratio: 1; }
+.unfold-frame svg { display: block; width: 100%; height: 100%; }
+.unfold-glow stop { stop-color: var(--accent); }
+.unfold-void { fill: var(--bg); stroke: var(--path); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.unfold-kav { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.unfold-path { stroke: var(--path); stroke-width: 1.2; }
+.unfold-vessel { fill: var(--bg); stroke: var(--ink-2); stroke-width: 1.6; }
+.unfold-vessel.is-filled { fill: var(--accent); stroke: var(--accent); }
+.unfold-shard { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
+.unfold-spark { fill: var(--accent); }
+.unfold-world { fill: var(--accent); }
+.unfold-worlds { list-style: none; margin: 0; padding: 0; }
+.unfold-worlds li {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 var(--space-2);
+  border-radius: 99px;
+  background: var(--bg);
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink);
+}
+.unfold-caption {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Map: the frame keeps the land's proportions (920 × 480) and fits the pane; each place is a dot with its name. */
+.map-frame { position: relative; width: min(100%, (100cqh - 2.5rem) * 920 / 480); aspect-ratio: 920 / 480; }
+.map-svg { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid var(--rule); }
+.map-land path { fill: var(--rule); }
+.map-places { list-style: none; margin: 0; padding: 0; }
+.map-places li {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  transform: translate(-4px, -50%);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-shadow: 0 0 2px var(--bg), 0 0 4px var(--bg);
+}
+.map-places li[data-side='left'] { flex-direction: row-reverse; text-align: end; transform: translate(calc(-100% + 4px), -50%); }
+.map-places li::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.map-name { display: block; font-size: var(--text-sm); font-weight: 500; color: var(--ink); }
+.map-era { display: block; font-size: var(--text-xs); color: var(--ink-2); }
+
+/* Body maps: phones stack the two figures, each a row (figure, then its list); from 64rem they stand side by side. */
+.body-figures { display: grid; gap: var(--space-2); width: 100%; }
+.body-figure {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'figure title' 'figure legend'; /* the figure spans both rows: the words sit centred beside it */
+  column-gap: var(--space-4);
+}
+.body-figure figcaption { grid-area: title; align-self: end; font-size: var(--text-sm); font-weight: 600; line-height: 1.3; color: var(--ink); }
+.body-figure svg { grid-area: figure; height: min(24rem, (100cqh - 4.5rem) / 2); width: auto; }
+.body-outline path { fill: var(--ink-2); stroke: var(--ink-2); stroke-width: 3; stroke-linejoin: round; }
+.body-part { fill: var(--surface); }
+.body-part.is-ground { fill: var(--rule); }
+.body-part.is-marked { fill: color-mix(in srgb, var(--accent) 40%, var(--surface)); }
+.body-legend {
+  grid-area: legend;
+  align-self: start;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0 var(--space-2);
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: 1.3;
+}
+.body-legend dt { color: var(--ink-2); }
+.body-legend dd { margin: 0; color: var(--ink); }
+
+@media (min-width: 64rem) {
+  .body-figures { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .body-figure {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'title' 'figure' 'legend';
+    align-content: start;
+    justify-items: center;
+    row-gap: var(--space-2);
+  }
+  .body-figure figcaption { text-align: center; }
+  .body-figure svg { height: min(26rem, 100cqh - 12rem); }
+}

@@ -1,9 +1,11 @@
 /* The walk (Walk.astro). Tokens only; light and dark follow tokens.css.
-   Phones: one column, the pane with the tree above the text. While the island runs ([data-live]) the pane holds
-   its place under the bar at about 40% of the screen and the text scrolls under it, so the tree it drives stays in
-   view; without JS the page reads top to bottom. From 64rem: the text on the left, the pane on the right, held in view. */
+   Phones: one column, the pane above the text. While the island runs ([data-live]) the pane holds its place under
+   the bar at about 40% of the screen and the text scrolls under it, so the visual it drives stays in view; without
+   JS the page reads top to bottom. From 64rem: the text on the left, the pane on the right, held in view.
+   The pane holds the tree and the chapter's scenes (scenes.css). Live, one of them shows and fills the pane, which is
+   a size container for them; without JS all of them show, stacked, the tree at the pane's height. */
 
-.walk-page { --walk-bar: 3rem; }
+.walk-page { --walk-bar: 3rem; --pane: 40svh; }
 
 /* Skip and the language switch, kept in view */
 .walk-bar {
@@ -30,10 +32,12 @@
 }
 .walk-skip:hover { background: var(--accent); color: var(--on-lens); }
 
-/* The pane: the tree fills it, scaled to fit */
-.walk-pane { height: 40svh; }
-.walk-pane .tree { height: 100%; }
+/* The pane: the tree scaled to fit, then the scenes */
+.walk-pane { display: flex; flex-direction: column; gap: var(--space-8); }
+.walk-pane > .tree { height: var(--pane); flex: none; }
 .walk-pane .tree-svg { height: 100%; max-height: none; margin: 0; }
+.walk-page[data-live] .walk-pane { height: var(--pane); container-type: size; }
+.walk-page[data-live] .walk-pane > * { flex: 1; min-height: 0; }
 
 /* The text */
 .walk-text, .walk-nav { max-width: var(--measure); margin-inline: auto; }
@@ -80,6 +84,7 @@
 }
 
 @media (min-width: 64rem) {
+  .walk-page { --pane: calc(100svh - var(--walk-bar) - var(--space-8)); }
   .walk {
     display: grid;
     grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
@@ -94,6 +99,7 @@
     grid-row: 1 / span 2;
     position: sticky;
     top: calc(var(--walk-bar) + var(--space-4));
-    height: calc(100svh - var(--walk-bar) - var(--space-8));
   }
+  /* Without JS a pane with scenes is taller than the screen: it scrolls with the page. */
+  .walk-page:not([data-live]) .walk-pane:has(> [data-scene]) { position: static; }
 }
