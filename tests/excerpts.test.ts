@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { expect, test } from 'vitest';
 import { excerptPath, findQuote, missingExcerpts } from '../src/lib/excerpts';
-import { buildExcerpt, joinHyphens, hebrewNumeral, wikisourceHeTitle, wikisourceEsPage, USER_AGENT } from '../scripts/excerpt-lib.mjs';
+import { buildExcerpt, joinHyphens, hebrewNumeral, versesDiffer, wikisourceHeTitle, wikisourceEsPage, USER_AGENT } from '../scripts/excerpt-lib.mjs';
 
 const rec = (f: string) => readFileSync(`tests/fixtures/excerpts/${f}`, 'utf8');
 const sha = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
@@ -38,7 +38,20 @@ test('verse mappers', () => {
   expect(wikisourceHeTitle('1 Samuel 15:29')).toBe('שמואל א טו כט');
   expect(() => wikisourceHeTitle('2 Samuel 1:1')).toThrow(/2 Samuel/);
   expect(() => wikisourceHeTitle('Jonah 1:1')).toThrow(/Jonah/);
+  // Psalms: each work under its own locus. The Hebrew of Psalms 22:29 is the Reina-Valera's 22:28.
+  expect(wikisourceHeTitle('Psalms 22:29')).toBe('תהלים כב כט');
+  expect(wikisourceEsPage('Psalms 22:28')).toEqual({ page: 'Biblia Reina-Valera 1909/Salmos/22', chapter: 22, verse: 28 });
+  expect(wikisourceHeTitle('Psalms 107:8')).toBe('תהלים קז ח');
   expect(() => wikisourceEsPage('Genesis 2')).toThrow(/Genesis 2/);
+});
+
+// One locus cannot name the same verse in the Hebrew and the Reina-Valera in a chapter whose numbering differs.
+test('versesDiffer flags the chapters whose Hebrew and RV numbering differ, and only those', () => {
+  for (const l of ['Genesis 32:2', 'Exodus 8:1', 'Exodus 22:1', '1 Samuel 21:1', '1 Samuel 24:1', 'Isaiah 9:6', 'Isaiah 64:1', '1 Chronicles 6:1'])
+    expect(versesDiffer(l), l).toBe(true);
+  for (const l of ['Genesis 31:53', 'Genesis 2:9', 'Exodus 28:2', '1 Samuel 15:29', 'Isaiah 6:3', '1 Chronicles 29:11', 'Psalms 107:8'])
+    expect(versesDiffer(l), l).toBe(false);
+  expect(() => versesDiffer('Jonah 1:1')).toThrow(/Jonah/);
 });
 
 test('sefaria route builds the excerpt from a recorded response, with sha256 of the text', async () => {

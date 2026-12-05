@@ -14,6 +14,7 @@ import { brokenLinks } from '../src/lib/links';
 import { loadWorks, workById } from '../src/lib/works';
 import { labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../src/lib/map';
 import { nodeUrl } from '../src/lib/routes';
+import { versesDiffer } from '../scripts/excerpt-lib.mjs';
 import { READING_LINE } from '../src/components/walk';
 import { cameFromSite, homeShouldRedirect } from '../src/lib/walk-progress';
 import { memStorage, readOnlyStorage, throwingStorage } from './helpers/storage';
@@ -950,6 +951,17 @@ describe('the real content', () => {
     }
     const files = entries().filter((e) => e?.kind === 'sefirah' && e.lang === 'es' && e.lens === 'jewish').map((e) => e.id).sort();
     expect(files).toEqual(sefirot.map((s) => s.id).sort());
+  });
+
+  // Each Bible work is cited under its own locus. Where the Hebrew and the Reina-Valera number a chapter differently,
+  // a page that cites both under one locus quotes two different verses: refuse it.
+  test('no page cites the Hebrew and the Reina-Valera under one locus where their numbering differs', () => {
+    const shared = entries().flatMap((e) => {
+      const he = new Set((e?.sources ?? []).filter((s) => s.work === 'tanakh-he').map((s) => String(s.locus)));
+      return (e?.sources ?? []).filter((s) => s.work === 'rv1909' && he.has(String(s.locus)) && versesDiffer(String(s.locus)))
+        .map((s) => `${e.id} (${e.lang}): ${s.locus}`);
+    });
+    expect(shared).toEqual([]);
   });
 
   // Review Focus 5 (Task 7 of Plan 2a): Hermetic material stays out of the Cabalá and Interior lenses. No sefirah or

@@ -47,8 +47,10 @@ export function paragraphs(html) {
 // ---- Bible loci on Wikisource ----
 
 // The one table of Bible books: the Hebrew Wikisource title, and the name a reader sees in each page language.
-// One locus fetches both the Hebrew and the Reina-Valera verse, so a book whose verse numbers differ between the two
-// (Psalms with a heading counted as verse 1 in Hebrew) needs its verse checked in both before a page cites it.
+// Each work is fetched and cited under its own locus: the Hebrew of Psalms 22:29 is the Reina-Valera's Psalms 22:28,
+// so a page cites `tanakh-he` "Psalms 22:29" and `rv1909` "Psalms 22:28". The two numberings differ in Psalms with a
+// title (the title is verse 1 in Hebrew) and in some chapters of books already in this table (SHIFTED below).
+// Whoever cites a verse checks that the two stored texts are the same verse.
 const BOOKS = {
   Genesis: { he: 'בראשית', es: 'Génesis', en: 'Genesis' },
   Exodus: { he: 'שמות', es: 'Éxodo', en: 'Exodus' },
@@ -59,14 +61,25 @@ const BOOKS = {
   '1 Chronicles': { he: 'דברי הימים א', es: '1 Crónicas', en: '1 Chronicles' },
 };
 
-/** "Genesis 2:9", "1 Chronicles 29:11" -> { book, chapter, verse }. Throws on a book outside the table or a locus of another shape. */
+/** "Genesis 2:9", "1 Chronicles 29:11" -> { name, book, chapter, verse }. Throws on a book outside the table or a locus of another shape. */
 export function parseBibleLocus(locus) {
   const m = /^\s*((?:[1-3]\s+)?[A-Za-z]+)\s+(\d+)\s*[:.,]\s*(\d+)\s*$/.exec(locus);
   if (!m) throw new Error(`Cannot read "${locus}" as a Bible locus like "Genesis 2:9"`);
   const name = m[1].replace(/\s+/, ' ').replace(/[A-Za-z]+/, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase());
   const book = BOOKS[name];
   if (!book) throw new Error(`Bible book "${m[1]}" is not in the table in scripts/excerpt-lib.mjs (have: ${Object.keys(BOOKS).join(', ')})`);
-  return { book, chapter: Number(m[2]), verse: Number(m[3]) };
+  return { name, book, chapter: Number(m[2]), verse: Number(m[3]) };
+}
+
+// Chapters, in books of the table, whose verse numbers differ all through between the Hebrew and the Reina-Valera
+// 1909 (the RV follows the English numbering: its Genesis 31 has 55 verses, the Hebrew 54, and so on; checked on
+// Spanish Wikisource, 2026-12-05). Titled Psalms differ too, but they are too many to list: a Psalm is checked by hand.
+const SHIFTED = { Genesis: [32], Exodus: [8, 22], '1 Samuel': [21, 24], Isaiah: [9, 64], '1 Chronicles': [6] };
+
+/** True when `locus` falls in a SHIFTED chapter, where one locus cannot name the same verse in the Hebrew and the RV. */
+export function versesDiffer(locus) {
+  const { name, chapter } = parseBibleLocus(locus);
+  return (SHIFTED[name] ?? []).includes(chapter);
 }
 
 /** "Genesis 2:9" as a reader of `lang` ('es' | 'en') sees it: "Génesis 2:9", "Genesis 2:9". Throws like parseBibleLocus. */

@@ -48,9 +48,9 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
-Frente a Nétsaj, abajo a la izquierda del dibujo, está Hod (<span lang="he" dir="rtl">הוד</span>), la octava sefirá. La palabra cierra una lista de 1 Crónicas 29:11, la de lo que es de Dios, y allí la Reina-Valera la traduce «el honor»: «Tuya es, oh Jehová, la magnificencia, y el poder, y la gloria, la victoria, y el honor». Yosef Gikatilla, que escribió Sha’arei Orá, *Las puertas de la luz*, oye en ese *hod* el nombre de la sefirá.
+Frente a Nétsaj, abajo a la izquierda del dibujo, está Hod (<span lang="he" dir="rtl">הוד</span>), la octava sefirá. La palabra cierra la lista de lo que es de Dios en 1 Crónicas 29:11, donde la Reina-Valera termina con «el honor»: «Tuya es, oh Jehová, la magnificencia, y el poder, y la gloria, la victoria, y el honor». Yosef Gikatilla, que escribió Sha’arei Orá, *Las puertas de la luz*, oye en ese *hod* el nombre de la sefirá.
 
-Se llama Hod, según él, cuando se viste de Guevurá y de fuerza para humillar a los enemigos, ganar las guerras y salvar a los que aman a Dios. Como en ese lugar se ganan las guerras y se hacen los milagros, dice, junto a él se dicen las *hodaot* (<span lang="he" dir="rtl">הודאות</span>), las alabanzas. Ahí pone Gikatilla las que David dejó en los Salmos por los milagros, y cita Salmos 107:8:
+Se llama Hod, según él, cuando se viste de Guevurá y de fuerza para humillar a los enemigos, ganar las guerras y salvar a los que aman a Dios. Como en ese lugar se ganan las guerras y se hacen los milagros, dice, junto a él se dicen las *hodaot* (<span lang="he" dir="rtl">הודאות</span>), las alabanzas. Junto a Nétsaj y Hod pone Gikatilla las alabanzas que David dejó en los Salmos, y para las de los milagros cita Salmos 107:8:
 
 <blockquote lang="he" dir="rtl">יוֹדוּ לַיהֹוָה חַסְדּוֹ וְנִפְלְאוֹתָיו לִבְנֵי אָדָם.</blockquote>
 
@@ -58,6 +58,6 @@ Se llama Hod, según él, cuando se viste de Guevurá y de fuerza para humillar 
 
 Gikatilla no le da a Hod una puerta propia. La explica en la misma que a Nétsaj, junto con los dos nombres santos de ambas: el de Nétsaj, <span lang="he" dir="rtl">יהוה צבאות</span>, y el de Hod, Elohim Tsevaot (<span lang="he" dir="rtl">אלהים צבאות</span>). *Tsevaot* son los ejércitos: la Reina-Valera escribe «Jehová de los ejércitos» en Isaías 6:3. Los dos nombres, explica, obran en todos los ejércitos del mundo, uno desde la bondad y el otro desde el juicio. A Elohim Tsevaot le toca el juicio: trae la fuerza de Guevurá, el temor y el castigo.
 
-Hasta en el cuerpo van juntas. En los Tikunei ha-Zohar, otra obra de la Cabalá, Elías nombra ante Dios las sefirot como miembros, y a Nétsaj y Hod les da «las dos piernas».
+Hasta en el cuerpo van juntas: en los Tikunei ha-Zohar, Elías nombra ante Dios las sefirot como miembros, y a Nétsaj y Hod les da «las dos piernas».
 
 Para Gikatilla, Nétsaj y Hod son también el lugar donde beben los profetas. Cada uno saca de allí su profecía, según su fuerza y lo que alcanza a entender. Moisés no. Su profecía subió más arriba, y él profetizaba sin pasar por ellas.
