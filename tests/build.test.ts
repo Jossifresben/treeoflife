@@ -223,11 +223,33 @@ describe('production', () => {
       expect(lenses[l].links.bet).toBeNull();
     }
   });
-  test('path texts follow each layout’s wiring, in the page language', () => {
+  test('path texts follow each layout’s wiring, in the page language, and name the tree once', () => {
     const texts = dataAttr(html('es/index.html'), 'texts');
-    expect(texts.ari.he.title).toMatch(/árbol de Luria.*Biná y Tiféret/);
-    expect(texts.kircher.he.title).toMatch(/árbol de Kircher.*Jojmá y Tiféret/);
-    expect(texts.kircher.he.title).toContain('Aries');
+    expect(texts.jewish.ari.he.title).toMatch(/árbol de Luria.*Biná y Tiféret/);
+    expect(texts.jewish.kircher.he.title).toMatch(/árbol de Kircher.*Jojmá y Tiféret/);
+    expect(texts.jewish.kircher.he.title).toContain('Aries');
+    for (const lens of ['jewish', 'inner', 'western'])
+      for (const layout of ['ari', 'kircher'])
+        for (const [id, { title }] of Object.entries<{ title: string }>(texts[lens][layout]))
+          expect(title.match(/árbol de (Luria|Kircher)/g), `${lens} ${layout} ${id}`).toHaveLength(1);
+  });
+  test('the Hermetic lens names each path’s tarot card in its title and list line; the others do not', () => {
+    for (const [lang, fool] of [['en', 'The Fool'], ['es', 'El Loco']] as const) {
+      const texts = dataAttr(html(`${lang}/index.html`), 'texts');
+      expect(texts.western.kircher.aleph.title).toContain(fool);
+      expect(texts.western.kircher.aleph.line).toContain(fool);
+      expect(texts.western.kircher.tav.title).toContain(t(lang, 'tarot.world'));
+      for (const lens of ['jewish', 'inner'])
+        for (const layout of ['ari', 'kircher']) {
+          expect(texts[lens][layout].aleph.title).not.toContain(fool);
+          expect(texts[lens][layout].aleph.line).not.toContain(fool);
+        }
+    }
+  });
+  test('the server draws the Kabbalah texts, without a tarot name', () => {
+    const h = html('en/index.html');
+    expect(h).not.toMatch(/<(?:title|span class="line")>[^<]*The Fool/);
+    expect(h).toMatch(/<title>Aleph\. In Luria’s tree it joins Keter and Chokhmah and is attributed to Air\.<\/title>/);
   });
   test('language switch links to the same page in the other language', () => {
     expect(html('en/tree/chesed/index.html')).toContain('href="/es/arbol/jesed/"');

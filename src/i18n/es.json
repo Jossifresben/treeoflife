@@ -71,6 +71,7 @@
   "letter.joins": "En {tree} une {a} y {b}.",
   "letter.attribution": "En {tree} se le atribuye {attr}.",
   "letter.tarot": "Carta del tarot",
+  "letter.path": "En {tree} une {a} y {b}, y se le atribuye {attr}.",
   "zohar.heading": "En el Zohar",
   "zohar.symbols": "Símbolos que el Zohar vincula con esta sefirá",
   "zohar.passage": "Un pasaje del Zohar",

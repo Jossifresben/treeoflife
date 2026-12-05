@@ -39,14 +39,16 @@ const lenses = Object.fromEntries(LENSES.map((l) => [l, {
 const layouts: Partial<Record<LayoutId, Layout>> = {};
 for (const id of ['ari', 'kircher'] as const) { const l = loadLayout(id); if (l) layouts[id] = l; }
 
-// Each path's tooltip and list line, per layout, since the wiring differs between the two trees.
-const texts = Object.fromEntries(Object.values(layouts).map((L) => [L.id, Object.fromEntries(L.paths.map((p) => {
+// Each path's tooltip and list line, for each lens and each layout the lens may draw (the walk can ask for either),
+// since the wiring differs between the trees. The Hermetic lens adds the tarot card's name.
+const texts = Object.fromEntries(LENSES.map((lens) => [lens, Object.fromEntries(Object.values(layouts).map((L) => [L.id, Object.fromEntries(L.paths.map((p) => {
   const [tree, a, b, attr] = [t(lang, `layout.${L.id}`), nm(p.from), nm(p.to), t(lang, `attr.${p.attribution}`)];
+  const tarot = lens === 'western' && p.tarot ? t(lang, `tarot.${p.tarot}`) : null;
   return [p.letter, {
-    title: `${nm(p.letter)}. ${fill(t(lang, 'letter.joins'), { tree, a, b })} ${fill(t(lang, 'letter.attribution'), { tree, attr })}`,
-    line: `${nm(p.letter)}: ${a} – ${b} · ${attr}`,
+    title: `${nm(p.letter)}. ${fill(t(lang, 'letter.path'), { tree, a, b, attr })}${tarot ? ` ${t(lang, 'letter.tarot')}: ${tarot}.` : ''}`,
+    line: `${nm(p.letter)}: ${a} – ${b} · ${attr}${tarot ? ` · ${tarot}` : ''}`,
   }];
-}))])) as Record<LayoutId, Record<string, { title: string; line: string }>>;
+}))]))])) as Record<Lens, Record<LayoutId, Record<string, { title: string; line: string }>>>;
 
 const shown = layouts[lenses.jewish.layout]!;
 const links = lenses.jewish.links;
@@ -73,7 +75,7 @@ const links = lenses.jewish.links;
       const xy = { x1: f(x1), y1: f(y1), x2: f(x2), y2: f(y2) };
       return (
         <Tag class="path" data-id={p.letter} href={links[p.letter] ?? undefined}>
-          <title>{texts[shown.id][p.letter].title}</title>
+          <title>{texts.jewish[shown.id][p.letter].title}</title>
           <line class="hit" {...xy} />
           <line class="stroke" {...xy} />
         </Tag>
@@ -105,7 +107,7 @@ const links = lenses.jewish.links;
       <ul data-tree-list>
         {letters.map((l) => {
           const Tag = links[l.id] ? 'a' : 'span';
-          return <li><Tag data-id={l.id} href={links[l.id] ?? undefined}><span lang="he" dir="rtl">{l.glyph}</span>{' '}<span class="line">{texts[shown.id][l.id].line}</span></Tag></li>;
+          return <li><Tag data-id={l.id} href={links[l.id] ?? undefined}><span lang="he" dir="rtl">{l.glyph}</span>{' '}<span class="line">{texts.jewish[shown.id][l.id].line}</span></Tag></li>;
         })}
       </ul>
     </div>

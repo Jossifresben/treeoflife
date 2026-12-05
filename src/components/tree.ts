@@ -54,7 +54,7 @@ function retarget(el: Element, href: string | null): void {
 export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens }): TreeController {
   const layouts = JSON.parse(root.dataset.layouts!) as Partial<Record<LayoutId, Layout>>;
   const lenses = JSON.parse(root.dataset.lenses!) as Record<Lens, LensTable>;
-  const texts = JSON.parse(root.dataset.texts!) as Partial<Record<LayoutId, Texts>>;
+  const texts = JSON.parse(root.dataset.texts!) as Record<Lens, Partial<Record<LayoutId, Texts>>>;
   const svg = root.querySelector<SVGSVGElement>('svg.tree-svg')!;
   const group = root.querySelector<HTMLElement>('[data-tree-lenses]');
   const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-tree-lenses] button[data-lens]')];
@@ -99,7 +99,7 @@ export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens }): 
       retarget(el, lenses[lens].links[el.getAttribute('data-id')!] ?? null);
     for (const el of root.querySelectorAll('.path > title, [data-tree-list] .line')) {
       const id = el.closest('[data-id]')!.getAttribute('data-id')!;
-      const text = texts[target]?.[id]?.[el.localName === 'title' ? 'title' : 'line'];
+      const text = texts[lens]?.[target]?.[id]?.[el.localName === 'title' ? 'title' : 'line'];
       if (text) el.textContent = text;
     }
     const show = state.show && new Set(state.show);
