@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
@@ -27,6 +27,14 @@ const html = (p: string) => read('production', p);
 const exists = (p: string) => existsSync(join(outs.production, p));
 const htmlPreview = (p: string) => read('preview', p);
 const existsPreview = (p: string) => existsSync(join(outs.preview, p));
+
+function htmlFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory() ? htmlFiles(join(dir, d.name)) : d.name.endsWith('.html') ? [join(dir, d.name)] : []);
+}
+function nodeAndAboutPages(m: 'production' | 'preview'): string[] {
+  return ['es/arbol', 'en/tree', 'es/acerca', 'en/about'].flatMap((d) => (existsSync(join(outs[m], d)) ? htmlFiles(join(outs[m], d)) : []));
+}
 
 beforeAll(() => { build('production'); build('preview'); }, 600_000);
 afterAll(() => { for (const d of Object.values(outs)) rmSync(d, { recursive: true, force: true }); });
@@ -78,12 +86,6 @@ describe('production', () => {
     expect(html('es/acerca/index.html')).toContain('href="/en/about/"');
   });
   test('approved pages carry no draft banner', () => expect(html('en/tree/chesed/index.html')).not.toContain('data-draft'));
-  test('no script in node pages or about', () => {
-    for (const p of ['en/tree/chesed/index.html', 'en/tree/chesed/inner/index.html', 'es/arbol/jesed/index.html',
-      'es/arbol/jesed/interior/index.html', 'en/tree/aleph/index.html', 'en/tree/aleph/western/index.html',
-      'es/arbol/alef/occidental/index.html', 'en/about/index.html', 'es/acerca/index.html'])
-      expect(html(p), p).not.toMatch(/<script/i);
-  });
   test('hesed has jewish and inner pages, no western', () => {
     expect(exists('es/arbol/jesed/index.html')).toBe(true);
     expect(exists('es/arbol/jesed/interior/index.html')).toBe(true);
@@ -149,4 +151,12 @@ describe('preview', () => {
   });
   test('language switch pairs draft pages', () =>
     expect(htmlPreview('es/arbol/tiferet/index.html')).toContain('href="/en/tree/tiferet/"'));
+});
+
+describe.each(['production', 'preview'] as const)('no script in %s', (m) => {
+  test('every sefirah, letter and about page is script-free', () => {
+    const files = nodeAndAboutPages(m);
+    expect(files.length).toBeGreaterThanOrEqual(m === 'production' ? 8 : 12);
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/<script/i);
+  });
 });
