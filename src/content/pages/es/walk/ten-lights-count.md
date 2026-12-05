@@ -2,9 +2,10 @@
 kind: section
 id: ten-lights-count
 chapter: ten-lights
-order: 2
+order: 1
 visual:
   kind: tree
+  show: [keter, malkhut]
   highlight: [keter, malkhut]
 title: Diez, ni nueve ni once
 lang: es
@@ -19,6 +20,8 @@ sources:
     locus: "1:5:2"
   - work: pardes-rimonim
     locus: "1:5:6"
+  - work: pardes-rimonim
+    locus: "1:10:1"
 status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
@@ -29,8 +32,8 @@ El Séfer Yetsirá, el Libro de la Formación, habla de diez sefirot. Y fija el 
 
 > Diez y no nueve, diez y no once.
 
-Cordovero lee en ella varios avisos. El primero: no sacar a Kéter de la cuenta por creer que Kéter es Ein Sof. Muchos lo creyeron, escribe, y añade: «que el Misericordioso nos libre de esa opinión». Para él, las sefirot son diez sin contar al que las emana. Otro aviso: no separar a Maljut de las demás.
+Moisés Cordovero escribió en Safed el Pardes Rimonim, *Jardín de granadas*. Para él, Ein Sof (<span lang="he" dir="rtl">אין סוף</span>) es el que emana las sefirot, y ellas son diez sin contarlo a él. En la frase del Séfer Yetsirá, Cordovero lee varios avisos. El primero: no sacar de la cuenta a Kéter (<span lang="he" dir="rtl">כתר</span>), la primera sefirá, por creer que Kéter es Ein Sof. Muchos lo creyeron, escribe, y añade: «que el Misericordioso nos libre de esa opinión». Otro aviso: no separar de las demás a Maljut (<span lang="he" dir="rtl">מלכות</span>), la décima.
 
 La frase entera, resume Cordovero, afirma un número y cierra el paso a cualquier error que añada o que quite.
 
-Ein Sof queda, así, fuera de la cuenta. En el dibujo es el resplandor que hay sobre Kéter.
+En el dibujo, Kéter está arriba y Maljut abajo. Ein Sof no tiene círculo: es el resplandor que hay sobre Kéter, fuera de la cuenta.

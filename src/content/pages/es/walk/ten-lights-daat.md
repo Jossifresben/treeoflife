@@ -5,6 +5,7 @@ chapter: ten-lights
 order: 5
 visual:
   kind: tree
+  show: [keter, malkhut, hokhmah, hesed, netzah, binah, gevurah, hod, tiferet, yesod, daat]
   highlight: [daat, hokhmah, binah, tiferet]
 title: La escondida
 lang: es
@@ -29,4 +30,4 @@ Queda el círculo de línea discontinua, entre Jojmá y Biná, justo debajo de K
 
 En la lista de Cordovero, Dáat no aparece. Para él, Dáat es Tiféret en su aspecto más alto, un aspecto escondido. Y lo propio de Dáat, dice, es unir a Jojmá y a Biná.
 
-Por eso el dibujo la traza con línea discontinua. Está en el árbol y no entra en la cuenta de las diez.
+Como Cordovero no la cuenta y la llama escondida, el dibujo la traza con línea discontinua: está en el árbol, pero fuera de su cuenta de diez.

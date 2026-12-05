@@ -26,4 +26,4 @@ En el dibujo, la respuesta tiene forma de árbol. Arriba, justo debajo del respl
 
 Los círculos son las *sefirot*; en singular, *sefirá*. La palabra aparece en el Séfer Yetsirá, el Libro de la Formación, un texto hebreo que habla de diez sefirot. Su orden se discutió mucho. Vital cuenta que unos cabalistas las ponían una debajo de otra; otros, en tres líneas, a la derecha, a la izquierda y en el centro; y muchos, en círculos, uno dentro de otro.
 
-Si cuentas los círculos del dibujo, el de línea discontinua es un caso aparte; el capítulo siguiente lo explica. Allí se encienden las diez, una a una.
+Si cuentas los círculos del dibujo, el de línea discontinua es un caso aparte. El capítulo siguiente nombra las diez, columna por columna, y explica ese círculo.

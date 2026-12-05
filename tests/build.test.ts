@@ -7,6 +7,7 @@ import { parse as parseYaml } from 'yaml';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import names from '../src/data/names.json';
 import places from '../src/data/places.json';
+import sefirot from '../src/data/sefirot.json';
 import { missingExcerpts } from '../src/lib/excerpts';
 import { t } from '../src/lib/i18n';
 import { brokenLinks } from '../src/lib/links';
@@ -912,5 +913,24 @@ describe('the real content', () => {
       .map((e) => e.id);
     expect(expected.length).toBeGreaterThanOrEqual(4);
     expect(order(readFileSync(page, 'utf8'))).toEqual(expected);
+  });
+
+  // Chapter 2 builds the tree up: each section's `show` keeps every sefirah the one before it showed and adds more.
+  // It names sefirot only, so the paths stay hidden (they come in chapter 3); it starts from Kéter and Maljut and ends with Dáat.
+  test('es/camino/diez-luces/ shows the tree growing, sefirot only, from Kéter and Maljut to Dáat', () => {
+    const h = readFileSync(join(outDir, 'es/camino/diez-luces/index.html'), 'utf8');
+    const ids = sefirot.map((s) => s.id);
+    const shows = order(h).map((id) => visualOf(h, id).show as string[] | undefined);
+    expect(shows.length).toBeGreaterThanOrEqual(4);
+    shows.forEach((s, i) => {
+      expect(s, `section ${i + 1} has no show list`).toBeDefined();
+      for (const id of s!) expect(ids, `section ${i + 1} shows "${id}", not a sefirah`).toContain(id);
+      if (i > 0) {
+        expect(s!.length, `section ${i + 1} adds no sefirah`).toBeGreaterThan(shows[i - 1]!.length);
+        expect(s, `section ${i + 1} drops a sefirah`).toEqual(expect.arrayContaining(shows[i - 1]!));
+      }
+    });
+    expect([...shows[0]!].sort()).toEqual(['keter', 'malkhut']);
+    expect([...shows.at(-1)!].sort()).toEqual([...ids].sort());
   });
 });

@@ -5,12 +5,17 @@ chapter: ten-lights
 order: 4
 visual:
   kind: tree
+  show: [keter, malkhut, hokhmah, hesed, netzah, binah, gevurah, hod, tiferet, yesod]
   highlight: [keter, tiferet, yesod, malkhut]
 title: La línea del medio
 lang: es
 label: tradition
-period: Séfer ha-Bahir; Yosef Gikatilla, 1260–1300
+period: Yosef Gikatilla, 1260–1300; Séfer ha-Bahir; Moisés Cordovero, 1548
 sources:
+  - work: pardes-rimonim
+    locus: "6:1:13"
+  - work: pardes-rimonim
+    locus: "1:10:1"
   - work: shaarei-orah
     locus: Introduction 21
   - work: bahir
@@ -19,7 +24,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
-Por el medio bajan Kéter, Tiféret, Yesod y Maljut.
+Por el medio bajan Kéter, Tiféret (<span lang="he" dir="rtl">תפארת</span>), Yesod (<span lang="he" dir="rtl">יסוד</span>) y Maljut. En la lista de Cordovero, Tiféret es la sexta sefirá y Yesod la novena. Con ellas quedan nombradas las diez.
 
 Yosef Gikatilla, en Sha’arei Orá, *Las puertas de la luz*, reparte los tres lados entre los tres patriarcas de la Biblia. Abraham tomó el lado derecho. Isaac, el izquierdo. Jacob tomó la línea del medio, «entre la tienda de Abraham y la tienda de Isaac».
 
