@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
@@ -69,7 +69,48 @@ describe('loadLayout', () => {
   });
 });
 
+describe('loadLayout validates what it reads', () => {
+  const write = (name: string, v: unknown) => { process.env.TOL_LAYOUTS_DIR = emptyDir; writeFileSync(join(emptyDir, `${name}.json`), JSON.stringify(v)); };
+  test('a broken file throws an error that names the file and says what is wrong', () => {
+    const l = clone(); l.paths.pop(); l.id = 'ari';
+    write('ari', l);
+    expect(() => loadLayout('ari')).toThrow(/ari\.json[\s\S]*22/);
+  });
+  test('a file whose id is another layout’s throws', () => {
+    write('ari', kircher);
+    expect(() => loadLayout('ari')).toThrow(/ari\.json[\s\S]*kircher/);
+  });
+  test('a file with no paths throws a clear error, not a TypeError', () => {
+    const { paths: _p, ...rest } = clone();
+    write('ari', { ...rest, id: 'ari' });
+    expect(() => loadLayout('ari')).toThrow(/ari\.json[\s\S]*paths/);
+    expect(() => loadLayout('ari')).not.toThrow(TypeError);
+  });
+  test('a file that is not JSON throws, naming the file', () => {
+    process.env.TOL_LAYOUTS_DIR = emptyDir; writeFileSync(join(emptyDir, 'ari.json'), '{ nope');
+    expect(() => loadLayout('ari')).toThrow(/ari\.json/);
+  });
+  test('an attribution or tarot with no i18n key in both languages throws', () => {
+    const a = { ...clone(), id: 'ari' as const }; path(a, 'aleph').attribution = 'air'; path(a, 'aleph').tarot = 'no-such-card';
+    write('ari', a);
+    expect(() => loadLayout('ari')).toThrow(/tarot\.no-such-card/);
+  });
+  test('the shipped and fixture layouts load', () => {
+    expect(loadLayout('kircher')).toEqual(realKircher);
+    process.env.TOL_LAYOUTS_DIR = 'tests/fixtures/layouts';
+    expect(loadLayout('ari')).toEqual(fixtureAri);
+  });
+});
+
 describe('validateLayout', () => {
+  test('missing paths is reported, not thrown', () => {
+    const l = clone(); delete (l as Partial<Layout>).paths;
+    expect(validateLayout(l)).toContainEqual(expect.stringMatching(/paths/));
+  });
+  test('missing i18n keys are reported once per language', () => {
+    const l = clone(); path(l, 'aleph').tarot = 'nope';
+    expect(validateLayout(l)).toEqual(expect.arrayContaining([expect.stringMatching(/tarot\.nope.*\bes\b/), expect.stringMatching(/tarot\.nope.*\ben\b/)]));
+  });
   test('duplicate letter', () => {
     const l = clone(); l.paths[1] = { ...l.paths[1], letter: 'aleph' };
     expect(validateLayout(l)).toContainEqual(expect.stringMatching(/aleph.*twice/));
