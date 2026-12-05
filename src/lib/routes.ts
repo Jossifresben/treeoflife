@@ -6,8 +6,8 @@ import { published } from './publish';
 import type { PageData } from './schema';
 
 export const SEGMENTS = {
-  es: { tree: 'arbol', walk: 'camino', about: 'acerca', sources: 'fuentes', lens: { inner: 'interior', western: 'hermetica' } },
-  en: { tree: 'tree', walk: 'walk', about: 'about', sources: 'sources', lens: { inner: 'inner', western: 'hermetic' } },
+  es: { tree: 'arbol', walk: 'camino', about: 'acerca', sources: 'fuentes', lens: { inner: 'jasidismo', western: 'hermetica' } },
+  en: { tree: 'tree', walk: 'walk', about: 'about', sources: 'sources', lens: { inner: 'hasidism', western: 'hermetic' } },
 } as const;
 
 export type Lens = 'jewish' | 'inner' | 'western';

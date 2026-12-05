@@ -109,8 +109,8 @@ describe('production', () => {
     expect(html('es/arbol/jesed/index.html')).toContain('<html lang="es"');
   });
   test('lens routes exist; missing lens does not', () => {
-    expect(exists('es/arbol/jesed/interior/index.html')).toBe(true);
-    expect(exists('en/tree/chesed/inner/index.html')).toBe(true);
+    expect(exists('es/arbol/jesed/jasidismo/index.html')).toBe(true);
+    expect(exists('en/tree/chesed/hasidism/index.html')).toBe(true);
     expect(exists('en/tree/aleph/hermetic/index.html')).toBe(true);
     expect(exists('es/arbol/jesed/hermetica/index.html')).toBe(false);
   });
@@ -257,7 +257,7 @@ describe('production', () => {
     expect(lenses.jewish.layout).toBe('ari');
     expect(lenses.western.layout).toBe('kircher');
     expect(lenses.jewish.links.hesed).toBe('/en/tree/chesed/');
-    expect(lenses.inner.links.hesed).toBe('/en/tree/chesed/inner/');
+    expect(lenses.inner.links.hesed).toBe('/en/tree/chesed/hasidism/');
     expect(lenses.western.links.hesed).toBe('/en/tree/chesed/');
     expect(lenses.western.links.aleph).toBe('/en/tree/aleph/hermetic/');
     expect(lenses.inner.links.aleph).toBe('/en/tree/aleph/');
@@ -297,20 +297,23 @@ describe('production', () => {
   });
   test('language switch links to the same page in the other language', () => {
     expect(html('en/tree/chesed/index.html')).toContain('href="/es/arbol/jesed/"');
-    expect(html('es/arbol/jesed/interior/index.html')).toContain('href="/en/tree/chesed/inner/"');
+    expect(html('es/arbol/jesed/jasidismo/index.html')).toContain('href="/en/tree/chesed/hasidism/"');
     expect(html('es/camino/walk-1/index.html')).toContain('href="/en/walk/walk-1/"');
     expect(html('es/acerca/index.html')).toContain('href="/en/about/"');
   });
   test('approved pages carry no draft banner', () => expect(html('en/tree/chesed/index.html')).not.toContain('data-draft'));
   test('hesed has jewish and inner pages, no western', () => {
     expect(exists('es/arbol/jesed/index.html')).toBe(true);
-    expect(exists('es/arbol/jesed/interior/index.html')).toBe(true);
+    expect(exists('es/arbol/jesed/jasidismo/index.html')).toBe(true);
     expect(exists('es/arbol/jesed/hermetica/index.html')).toBe(false);
   });
   test('tabs show only published lenses', () => {
     const h = html('es/arbol/jesed/index.html');
-    expect(h).toContain('/es/arbol/jesed/interior/');
+    expect(h).toContain('/es/arbol/jesed/jasidismo/');
     expect(h).not.toContain('/es/arbol/jesed/hermetica/');
+    // The lens names (Jossi, 2026-12-06): Cabalá · Jasidismo · Hermética / Kabbalah · Hasidism · Hermetic.
+    expect(h).toMatch(/data-lens="inner"[^>]*>Jasidismo</);
+    expect(html('en/tree/chesed/index.html')).toMatch(/data-lens="inner"[^>]*>Hasidism</);
     expect(h).toMatch(/<a[^>]*aria-current="page"[^>]*>/);
   });
   test('provenance lists sources', () => {
@@ -327,7 +330,7 @@ describe('production', () => {
     expect(h).toContain('Loving-kindness');
     expect(h).toMatch(/<[^>]+lang="he"[^>]+dir="rtl"[^>]*>אל</);
     expect(h).not.toContain('The sensing heart');
-    expect(html('en/tree/chesed/inner/index.html')).toContain('The sensing heart');
+    expect(html('en/tree/chesed/hasidism/index.html')).toContain('The sensing heart');
   });
   test('sefirah page names: Hebrew, language name', () => {
     expect(html('en/tree/chesed/index.html')).toContain('Chesed');
@@ -365,7 +368,7 @@ describe('production', () => {
   test('letters have no inner tab', () => {
     const h = html('en/tree/aleph/index.html');
     expect(h).toContain('/en/tree/aleph/hermetic/');
-    expect(h).not.toContain('/inner/');
+    expect(h).not.toContain('/hasidism/');
   });
   test('hebrew name is rtl', () =>
     expect(html('en/tree/chesed/index.html')).toMatch(/<[^>]+lang="he"[^>]+dir="rtl"[^>]*>חסד/));
@@ -968,10 +971,10 @@ describe('the real content', () => {
     expect(files).toEqual(sefirot.map((s) => s.id).sort());
   });
 
-  // Task 8 of Plan 2a: each of the eleven sefirot has its Interior page in Spanish, built at the URL nodeUrl gives for
-  // the inner lens (/es/arbol/<slug>/interior/). A page whose front matter gives a power of the soul shows it in its
+  // Task 8 of Plan 2a: each of the eleven sefirot has its Jasidismo page in Spanish, built at the URL nodeUrl gives for
+  // the inner lens (/es/arbol/<slug>/jasidismo/). A page whose front matter gives a power of the soul shows it in its
   // facts; a page without one shows no such fact. Each page's provenance line shows the label its front matter gives.
-  test('each of the eleven sefirot has its Interior page, with its power of the soul and its label', () => {
+  test('each of the eleven sefirot has its Jasidismo page, with its power of the soul and its label', () => {
     expect(sefirot).toHaveLength(11);
     const es = names as Record<string, Record<'es' | 'en', { name: string; slug: string }>>;
     const inner = new Map(entries().filter((e) => e?.kind === 'sefirah' && e.lang === 'es' && e.lens === 'inner').map((e) => [e.id!, e]));
@@ -1009,11 +1012,11 @@ describe('the real content', () => {
     expect(shared).toEqual([]);
   });
 
-  // Review Focus 5 (Task 7 of Plan 2a): Hermetic material stays out of the Cabalá and Interior lenses. No sefirah or
+  // Review Focus 5 (Task 7 of Plan 2a): Hermetic material stays out of the Cabalá and Jasidismo lenses. No sefirah or
   // letter page of the jewish or inner lens cites a work whose registry `tradition` is `western`, in its front matter
   // or in the provenance line of its built page.
-  test('no Cabalá or Interior page cites a work of the western tradition', () => {
-    const seg = { es: { tree: 'arbol', inner: 'interior' }, en: { tree: 'tree', inner: 'inner' } } as const;
+  test('no Cabalá or Jasidismo page cites a work of the western tradition', () => {
+    const seg = { es: { tree: 'arbol', inner: 'jasidismo' }, en: { tree: 'tree', inner: 'hasidism' } } as const;
     const pages = entries().filter((e) => (e?.kind === 'sefirah' || e?.kind === 'letter') && (e.lens === 'jewish' || e.lens === 'inner'));
     expect(pages.length).toBeGreaterThan(0);
     const cited = pages.flatMap((e) => (e.sources ?? []).filter((s) => workById(s.work).tradition === 'western').map((s) => `${e.id} (${e.lens}, ${e.lang}): ${s.work}`));
