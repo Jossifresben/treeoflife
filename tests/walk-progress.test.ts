@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  continueTarget, homeShouldRedirect, readProgress, shouldRedirectToWalk, visit, writeProgress, type Progress,
+  cameFromSite, continueTarget, homeShouldRedirect, readProgress, shouldRedirectToWalk, visit, writeProgress, type Progress,
 } from '../src/lib/walk-progress';
 import { memStorage, readOnlyStorage, throwingStorage } from './helpers/storage';
 
@@ -61,4 +61,17 @@ describe('arriving at a chapter', () => {
   test('a skip is forgotten', () => expect(visit({ chapter: 2, total: 6, skipped: true }, 4, 6)).toEqual({ chapter: 4, total: 6 }));
   test('a finished walk stays finished', () =>
     expect(visit({ chapter: 6, total: 6, done: true }, 2, 6)).toEqual({ chapter: 2, total: 6, done: true }));
+});
+
+describe('cameFromSite', () => {
+  const o = 'https://tree.example';
+  test.each([
+    ['an empty referrer', '', false],
+    ['an external referrer', 'https://other.example/es/arbol/jesed/', false],
+    ['the root page (the language redirect)', `${o}/`, false],
+    ['a node page', `${o}/es/arbol/jesed/`, true],
+    ['sources', `${o}/en/sources/`, true],
+    ['a malformed string', 'ht!tp:// not a url', false],
+  ])('%s', (_, referrer, want) => expect(cameFromSite(referrer, o)).toBe(want));
+  test('never throws', () => expect(() => cameFromSite('::::', '')).not.toThrow());
 });

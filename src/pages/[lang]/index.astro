@@ -36,6 +36,11 @@ const resume = walk.map((w, i) => ({ href: w.url, text: fill(t(lang, 'walk.conti
             go = !(p && typeof p === 'object' && count(p.chapter) && count(p.total) && p.chapter <= p.total);
           } catch (e) {}
         }
+        // Not a first visit when the reader comes from a page of this site (cameFromSite in walk-progress.ts).
+        try {
+          var u = document.referrer ? new URL(document.referrer) : null;
+          if (u && u.origin === location.origin && /^\/(es|en)\//.test(u.pathname)) go = false;
+        } catch (e) {}
         if (go) location.replace(first);
       </script>
     </Fragment>

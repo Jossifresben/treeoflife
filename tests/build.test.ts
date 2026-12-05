@@ -10,7 +10,7 @@ import { t } from '../src/lib/i18n';
 import { brokenLinks } from '../src/lib/links';
 import { labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../src/lib/map';
 import { READING_LINE } from '../src/components/walk';
-import { homeShouldRedirect } from '../src/lib/walk-progress';
+import { cameFromSite, homeShouldRedirect } from '../src/lib/walk-progress';
 import { memStorage, readOnlyStorage, throwingStorage } from './helpers/storage';
 
 const outs: Record<'production' | 'preview', string> = {
@@ -450,22 +450,37 @@ describe.each(['production', 'preview'] as const)('walk in %s', (m) => {
 
 describe('first-visit redirect', () => {
   // The inline script in the <head> of the built home page, run in a sandbox with this localStorage.
-  function run(localStorage: () => Storage | null): string | null {
+  function run(localStorage: () => Storage | null, referrer = ''): string | null {
     const head = html('es/index.html').split('</head>')[0];
     const scripts = [...head.matchAll(/<script(?![^>]*type="module")[^>]*>([\s\S]*?)<\/script>/g)]
       .map((x) => x[1]).filter((c) => c.includes('location.replace'));
     expect(scripts).toHaveLength(1);
     let to: string | null = null;
-    const location = { replace: (u: string) => { to = u; } };
-    runInNewContext(scripts[0], { location, window: { location, get localStorage() { return localStorage(); } } });
+    const location = { origin: ORIGIN, replace: (u: string) => { to = u; } };
+    runInNewContext(scripts[0], { location, document: { referrer }, URL, window: { location, get localStorage() { return localStorage(); } } });
     return to;
   }
+  const ORIGIN = 'https://tree.example';
   const progress = (p: object) => memStorage({ 'tol:walk': JSON.stringify(p) });
 
   test('empty working storage goes to chapter 1', () => expect(run(() => memStorage())).toBe('/es/camino/walk-1/'));
   test('stored progress stays on the tree', () => expect(run(() => progress({ chapter: 1, total: 1 }))).toBeNull());
   test('a localStorage getter that throws stays on the tree', () =>
     expect(run(() => { throw new Error('SecurityError'); })).toBeNull());
+  test('it decides exactly as cameFromSite, for a first visit with empty storage', () => {
+    const referrers: Array<[string, string]> = [
+      ['no referrer', ''], ['an external site', 'https://other.example/es/arbol/jesed/'], ['the root redirect', `${ORIGIN}/`],
+      ['a node page', `${ORIGIN}/es/arbol/jesed/`], ['sources', `${ORIGIN}/en/sources/`], ['the other language’s home', `${ORIGIN}/en/`],
+      ['a look-alike host', 'https://tree.example.evil.test/es/'], ['malformed', 'ht!tp:// not a url'], ['a path that only starts like one', `${ORIGIN}/espanol/`],
+    ];
+    for (const [name, r] of referrers) {
+      expect(run(() => memStorage(), r) === null, name).toBe(cameFromSite(r, ORIGIN));
+      expect(() => cameFromSite(r, ORIGIN), name).not.toThrow();
+    }
+    expect(run(() => memStorage(), `${ORIGIN}/es/arbol/jesed/`)).toBeNull();
+    expect(run(() => memStorage(), `${ORIGIN}/`)).toBe('/es/camino/walk-1/');
+    expect(run(() => memStorage(), '')).toBe('/es/camino/walk-1/');
+  });
   test('it decides exactly as homeShouldRedirect', () => {
     const cases: Array<[string, () => Storage | null]> = [
       ['none', () => null], ['blocked', () => throwingStorage], ['empty', () => memStorage()],
@@ -478,18 +493,11 @@ describe('first-visit redirect', () => {
   });
 });
 
-describe.each(['production', 'preview'] as const)('scripts on content pages in %s', (m) => {
-  test('every sefirah, letter, about and sources page carries no inline script, and only the header’s module script', () => {
+describe.each(['production', 'preview'] as const)('no script in %s', (m) => {
+  test('every sefirah, letter, about and sources page is script-free', () => {
     const files = nodeAndAboutPages(m);
     expect(files.length).toBeGreaterThanOrEqual(m === 'production' ? 8 : 12);
-    for (const f of files) {
-      const h = readFileSync(f, 'utf8');
-      const scripts = [...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-      expect(scripts, f).toHaveLength(1);
-      expect(scripts[0][1], f).toMatch(/type="module"/);
-      expect(scripts[0][1], f).toMatch(/src="\/_astro\/[^"]+"/);
-      expect(scripts[0][2].trim(), f).toBe('');
-    }
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/<script/i);
   });
 });
 
@@ -544,7 +552,7 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
       const h = header(`${page}/index.html`);
       expect(h, page).toMatch(new RegExp(`<a class="site-title" href="${home}"[^>]*>${title}</a>`));
       expect([...h.matchAll(/<nav[^>]*>([\s\S]*?)<\/nav>/g)][0][1].match(/<a [^>]*>([^<]*)<\/a>/g)!.map((a) => a.replace(/<[^>]+>/g, '')), page).toEqual(names);
-      expect(h, page).toMatch(new RegExp(`<a href="${home}" data-home[^>]*>${names[0]}</a>`));
+      expect(h, page).toMatch(new RegExp(`<a href="${home}"[^>]*>${names[0]}</a>`));
     }
   });
   test('the header’s Walk link goes to chapter 1, Sources and About to their pages', () => {
@@ -554,14 +562,13 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(h).toContain('href="/en/about/"');
     expect(read(m, 'es/arbol/jesed/index.html').match(/<header[\s\S]*?<\/header>/)![0]).toContain('href="/es/camino/walk-1/"');
   });
-  test('the header marks the current section, and the home links carry data-home', () => {
+  test('the header marks the current section and needs no script', () => {
     const cur = (p: string) => read(m, p).match(/<header[\s\S]*?<\/header>/)![0].match(/<a [^>]*aria-current="page"[^>]*>([^<]*)</)?.[1];
     expect(cur('en/tree/chesed/index.html')).toBe('Tree');
     expect(cur('en/walk/walk-1/index.html')).toBe('Walk');
     expect(cur('en/sources/index.html')).toBe('Sources');
     expect(cur('en/about/index.html')).toBe('About');
-    expect(read(m, 'en/index.html').match(/<header[\s\S]*?<\/header>/)![0].match(/data-home/g)).toHaveLength(2);
-    expect(read(m, 'en/tree/chesed/index.html')).toMatch(/data-walk-total="1"|data-walk-total="2"/);
+    expect(read(m, 'en/tree/chesed/index.html').match(/<header[\s\S]*?<\/header>/)![0]).not.toMatch(/data-home|<script/);
   });
   test('the footer nav has its own label, apart from the header’s', () => {
     const h = read(m, 'en/tree/chesed/index.html');

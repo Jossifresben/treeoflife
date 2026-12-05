@@ -58,3 +58,16 @@ function usable(s: Storage): boolean {
 export function homeShouldRedirect(s: Storage | null): boolean {
   return s !== null && usable(s) && shouldRedirectToWalk(readProgress(s));
 }
+
+/**
+ * True when the reader arrives from a page of this site (same origin, under /es/ or /en/), so the home page is theirs
+ * to read and not a first visit. The root page's language redirect does not count. Never throws. The home page's
+ * <head> repeats this by hand (src/pages/[lang]/index.astro); tests/build.test.ts checks the two agree.
+ */
+export function cameFromSite(referrer: string, origin: string): boolean {
+  try {
+    if (!referrer) return false;
+    const u = new URL(referrer);
+    return u.origin === origin && /^\/(es|en)\//.test(u.pathname);
+  } catch { return false; }
+}
