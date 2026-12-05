@@ -7,7 +7,7 @@
 
 .walk-page { --walk-bar: 3rem; --pane: 40svh; }
 
-/* Skip, kept in view */
+/* The bar, kept in view: previous, the dots (the count on phones), next; Skip at the end */
 .walk-bar {
   position: sticky;
   top: 0;
@@ -21,6 +21,14 @@
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
+}
+.walk-steps { display: flex; align-items: center; gap: var(--space-1); }
+.walk-steps .tool.is-off { opacity: 0.35; cursor: default; }
+.walk-steps .tool.is-off:hover { background: none; color: var(--ink-2); }
+.walk-count { display: none; min-width: 2.5rem; text-align: center; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+@media (width < 40rem) {
+  .walk-steps .walk-dots { display: none; }
+  .walk-count { display: block; }
 }
 .walk-skip {
   padding: var(--space-1) var(--space-3);
@@ -56,7 +64,7 @@
    section reaches the line and sets the pane however short it and the page are. Without JS there is no line. */
 .walk-page[data-live] .walk-text { padding-bottom: 50vh; }
 
-/* Progress dots (each a link, with a 24px target), then previous and next */
+/* Progress dots (each a link, with a 24px target); at the end of the text, previous and next by title */
 .walk-nav {
   margin-top: var(--space-12);
   padding-top: var(--space-6);
@@ -64,7 +72,6 @@
   font-family: var(--font-ui);
   font-size: var(--text-sm);
 }
-.walk-progress { display: flex; align-items: center; gap: var(--space-2); color: var(--ink-2); }
 .walk-dots { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
 .walk-dots a { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; }
 .walk-dots a::before {
@@ -75,7 +82,7 @@
   border-radius: 50%;
 }
 .walk-dots a[aria-current='page']::before { background: var(--accent); }
-.walk-turn { display: flex; gap: var(--space-4); margin-top: var(--space-6); }
+.walk-turn { display: flex; gap: var(--space-4); }
 .walk-turn a { text-decoration: none; }
 .walk-turn a[rel='next'] { margin-inline-start: auto; text-align: end; }
 .walk-turn small {

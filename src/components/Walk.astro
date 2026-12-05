@@ -1,6 +1,6 @@
 ---
-// One chapter of the walk: a bar with Skip, the text (chapter body, then its published sections in order), the
-// pane beside it, and the way on (progress dots, previous and next). The pane holds the tree, then one of each scene
+// One chapter of the walk: a bar kept in view (previous, the progress dots, next, and Skip), the text (chapter body,
+// then its published sections in order), the pane beside it, and at the end the way on (previous and next, by title). The pane holds the tree, then one of each scene
 // the sections use (unfold, map, body). Each part of the text carries the visual it shows in data-visual; the island
 // (walk.ts) shows the one in view and keeps the reader's place. Without JS this is a plain page: the full tree and
 // every scene in its final state.
@@ -32,6 +32,18 @@ const scenes = new Set(steps.flatMap(({ s }) => ('visual' in s && s.visual?.kind
 ---
 <div class="walk-page" data-walk data-chapter={n} data-total={total}>
   <div class="walk-bar">
+    <nav class="walk-steps" aria-label={t(lang, 'walk.chapters')}>
+      {prev
+        ? <a class="tool" href={prev.url} aria-label={fill(t(lang, 'walk.prevTo'), { title: prev.title })}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></a>
+        : <span class="tool is-off" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></span>}
+      <ol class="walk-dots">
+        {walk.map((w, i) => (
+          <li><a href={w.url} aria-label={fill(t(lang, 'walk.dot'), { n: i + 1, total })} aria-current={i + 1 === n ? 'page' : undefined}></a></li>
+        ))}
+      </ol>
+      <span class="walk-count"><span aria-hidden="true">{n}/{total}</span><span class="visually-hidden">{fill(t(lang, 'walk.dot'), { n, total })}</span></span>
+      <a class="tool" href={next ? next.url : homeUrl(lang)} aria-label={next ? fill(t(lang, 'walk.nextTo'), { title: next.title }) : t(lang, 'walk.toTree')}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></a>
+    </nav>
     <a class="walk-skip" data-skip href={homeUrl(lang)}>{t(lang, 'walk.skip')}</a>
   </div>
   <div class="walk">
@@ -60,14 +72,6 @@ const scenes = new Set(steps.flatMap(({ s }) => ('visual' in s && s.visual?.kind
       {n === total && <div data-walk-end aria-hidden="true"></div>}
     </article>
     <nav class="walk-nav" aria-label={t(lang, 'walk.nav')}>
-      <div class="walk-progress">
-        <ol class="walk-dots">
-          {walk.map((w, i) => (
-            <li><a href={w.url} aria-label={fill(t(lang, 'walk.dot'), { n: i + 1, total })} aria-current={i + 1 === n ? 'page' : undefined}></a></li>
-          ))}
-        </ol>
-        <span aria-hidden="true">{n}/{total}</span>
-      </div>
       <div class="walk-turn">
         {prev && <a rel="prev" href={prev.url}><small>{t(lang, 'walk.prev')}</small> {prev.title}</a>}
         <a rel="next" href={next ? next.url : homeUrl(lang)}><small>{t(lang, 'walk.next')}</small> {next ? next.title : t(lang, 'walk.tree')}</a>

@@ -388,6 +388,29 @@ describe('preview', () => {
     expect(two).toMatch(/<a[^>]*rel="next"[^>]*href="\/en\/"/);
     expect(two).toMatch(END);
   });
+  test('the walk bar at the top carries the way on: previous, the dots, next and skip, before the text', () => {
+    const one = htmlPreview('en/walk/walk-1/index.html');
+    const two = htmlPreview('en/walk/walk-2/index.html');
+    const bar = (h: string) => {
+      const m = h.match(/<div class="walk-bar"[^>]*>([\s\S]*?)<div class="walk">/);
+      if (!m) throw new Error('no walk bar before the text');
+      return m[1];
+    };
+    const b2 = bar(two);
+    expect(b2).toMatch(/<nav[^>]*aria-label="Chapters"/);
+    expect(b2).toMatch(/<a[^>]*href="\/en\/walk\/walk-1\/"[^>]*aria-label="Previous chapter: Chapter walk-1 en"/);
+    expect(b2).toMatch(/<a[^>]*href="\/en\/"[^>]*aria-label="Next: the tree"/);
+    expect(b2).toMatch(/<ol[^>]*class="walk-dots"/);
+    expect(b2).toContain('Chapter 2 of 2');
+    expect(b2).toMatch(/data-skip[^>]*href="\/en\/"/);
+    const b1 = bar(one);
+    expect(b1).toMatch(/<a[^>]*href="\/en\/walk\/walk-2\/"[^>]*aria-label="Next chapter: Chapter walk-2 en"/);
+    expect(b1).not.toMatch(/<a[^>]*aria-label="Previous chapter/);
+    expect(bar(htmlPreview('es/camino/walk-2/index.html'))).toMatch(/aria-label="Capítulo anterior: Chapter walk-1 es"/);
+    // One set of dots per page; the end of the chapter keeps previous and next with their titles.
+    expect(two.match(/class="walk-dots"/g)).toHaveLength(1);
+    expect(two).toMatch(/<nav class="walk-nav"[\s\S]*rel="prev"[^>]*href="\/en\/walk\/walk-1\/"/);
+  });
   test('a chapter with unfold and body sections carries those scenes, in that order', () =>
     expect(scenes(htmlPreview('en/walk/walk-2/index.html'))).toEqual(['unfold', 'body']));
   test('unfold: seven steps, the last one shown without JS, each labelled with its Hebrew term', () => {
