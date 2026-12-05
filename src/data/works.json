@@ -119,7 +119,7 @@
       "es": "Shneur Zalman de Liadi",
       "en": "Shneur Zalman of Liadi"
     },
-    "edition": "Sefaria, version \"Kehot Publication Society\", the only Hebrew version Sefaria has; Sefaria's index gives compDate 1786–1796 (with an error margin), compPlace Liozna, pubDate 1796, pubPlace Slavuta (https://www.sefaria.org/api/v2/raw/index/Tanya)",
+    "edition": "Sefaria, version \"Kehot Publication Society\", the only Hebrew version Sefaria has; Sefaria's index files it under the categories Chasidut, Chabad, and gives compDate 1786–1796 (with an error margin), compPlace Liozna, pubDate 1796, pubPlace Slavuta (https://www.sefaria.org/api/v2/raw/index/Tanya)",
     "licence": "Sefaria lists its only Hebrew version (Kehot Publication Society) as CC-BY-NC",
     "retrieve": {
       "route": "sefaria",
@@ -132,6 +132,29 @@
       "Part III; Iggeret HaTeshuvah": { "es": "Tercera parte, Igueret ha-Teshuvá", "en": "Part III; Iggeret HaTeshuvah" },
       "Part IV; Iggeret HaKodesh": { "es": "Cuarta parte, Igueret ha-Kódesh", "en": "Part IV; Iggeret HaKodesh" },
       "Part V; Kuntres Acharon": { "es": "Quinta parte, Kuntrés Ajarón", "en": "Part V; Kuntres Acharon" }
+    }
+  },
+  {
+    "id": "likkutei-torah",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Likutei Torá",
+      "en": "Likkutei Torah"
+    },
+    "author": {
+      "es": "Shneur Zalman de Liadi",
+      "en": "Shneur Zalman of Liadi"
+    },
+    "edition": "Sefaria, version \"Kehot Publication Society\", the only Hebrew version Sefaria has; Sefaria's index files it under the categories Chasidut, Chabad, and gives compDate 1796–1812 (with an error margin), pubDate 1848, pubPlace Zhitomer/Warsaw (https://www.sefaria.org/api/v2/raw/index/Likkutei_Torah)",
+    "licence": "Sefaria lists its only Hebrew version (Kehot Publication Society) as CC-BY-NC",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Likkutei Torah",
+      "version": "hebrew|Kehot Publication Society"
+    },
+    "nodes": {
+      "Sh'lach": { "es": "Shlaj", "en": "Sh'lach" }
     }
   },
   {

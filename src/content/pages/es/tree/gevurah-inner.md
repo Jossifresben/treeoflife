@@ -5,12 +5,12 @@ lens: inner
 title: Guevurá
 lang: es
 label: later
-period: Shneur Zalman de Liadi, 1786–1796; Yosef Gikatilla, 1260–1300; Tikunei ha-Zohar
+period: Shneur Zalman de Liadi (jasidismo), 1786–1796; Yosef Gikatilla, 1260–1300; Tikunei ha-Zohar
 sources:
   - work: tanya
-    locus: "Part I; Likkutei Amarim 3:8"
-  - work: tanya
     locus: "Part I; Likkutei Amarim 3:15"
+  - work: tanya
+    locus: "Part I; Likkutei Amarim 3:8"
   - work: tanya
     locus: "Part I; Likkutei Amarim 3:2-4"
   - work: tanya
@@ -31,14 +31,12 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
-En el capítulo 3 del Tanya, el temor de Dios tiene dos palabras. Una es *yirá* (<span lang="he" dir="rtl">יראה</span>), el temor; la otra, *pájad* (<span lang="he" dir="rtl">פחד</span>), el pavor. Shneur Zalman de Liadi les da sitios distintos.
+En el alma, Guevurá (<span lang="he" dir="rtl">גבורה</span>) es la *yirá* (<span lang="he" dir="rtl">יראה</span>), el temor, y con él sus ramas: así lo pone Shneur Zalman de Liadi en el capítulo 3 del Tanya, al contar lo que contiene Dáat. La ficha de Sefaria sitúa ese libro en el jasidismo.
 
-Meditar a fondo en la grandeza de Dios, escribe, hace nacer en el cerebro y en el pensamiento la *yirat ha-romemut* (<span lang="he" dir="rtl">יראת הרוממות</span>), el temor ante la majestad. Es temer y avergonzarse ante una grandeza que no tiene fin ni límite. Y en el corazón nace el pájad de Dios.
+Meditar a fondo en la grandeza de Dios, según ese capítulo, hace nacer en el cerebro y en el pensamiento la *yirat ha-romemut* (<span lang="he" dir="rtl">יראת הרוממות</span>), el temor ante la majestad. Es temer y avergonzarse ante una grandeza que no tiene fin ni límite. Y en el corazón, añade, nace el *pájad* (<span lang="he" dir="rtl">פחד</span>) de Dios, su pavor.
 
-Las dos palabras van juntas, una detrás de otra, en la lista que el capítulo da de las *midot* (<span lang="he" dir="rtl">מדות</span>), la mitad del alma que no es intelecto: el amor a Dios, su pavor, su temor, el glorificarlo y otras.
-
-Guevurá (<span lang="he" dir="rtl">גבורה</span>) es, en el alma, la yirá. El pasaje del Tanya sobre Dáat, la que sostiene a las midot y les da vida, dice qué contiene: Jésed y Guevurá, «es decir, el amor y sus ramas y el temor y sus ramas».
+En la lista que el capítulo da de las *midot* (<span lang="he" dir="rtl">מדות</span>), la mitad del alma que no es intelecto, el pavor y el temor van uno detrás de otro: el amor a Dios, su pavor, su temor, el glorificarlo y otras.
 
 Las demás midot, escribe, son ramas del temor y del amor, y descendencia suya.
 
-El temor no tarda lo mismo en todos. Hay almas puras por naturaleza, dice en el capítulo 42, a las que el temor y el pavor de Dios les llegan en cuanto meditan en su grandeza. Cita para ello el Shulján Aruj, la «mesa servida»: cuando una persona medita en que el gran Rey, el Rey de los reyes de los reyes, está de pie a su lado y ve sus obras, al instante le llega el temor.
+En el capítulo 42 habla de un esfuerzo del alma: que no le pese fatigar el pensamiento meditando en la grandeza de Dios un rato largo y seguido. Cuánto dura ese rato, dice, cambia de un alma a otra. Hay almas puras por naturaleza a las que el temor y el pavor de Dios les llegan en cuanto meditan en su grandeza. Cita para ello el Shulján Aruj: cuando una persona medita en que el gran Rey, el Rey de los reyes de los reyes, está de pie sobre ella y ve sus obras, al instante le llega el temor.
