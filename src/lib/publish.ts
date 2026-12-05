@@ -1,8 +1,9 @@
 import type { PageData } from './schema';
 import type { Mode } from './mode';
 
-// Entries pair across languages by (kind, id, lens).
-const pairKey = (e: PageData): string => `${e.kind}|${e.id}|${'lens' in e ? e.lens : ''}`;
+// Entries pair across languages by (kind, id, lens); a section also by its chapter, since section ids are only
+// unique within a chapter.
+const pairKey = (e: PageData): string => `${e.kind}|${e.id}|${'lens' in e ? e.lens : ''}|${e.kind === 'section' ? e.chapter : ''}`;
 
 // True when both an es and an en entry exist for this entry's pair and both are approved.
 function pairApproved(e: PageData, all: PageData[]): boolean {

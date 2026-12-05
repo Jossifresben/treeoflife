@@ -53,3 +53,14 @@ test('published() filters by gate', () => {
   expect(published(all, 'preview')).toHaveLength(all.length);
   expect(published([hesedEsApproved, hesedEnApproved, gevurahEsApproved], 'production')).toEqual([hesedEsApproved, hesedEnApproved]);
 });
+
+test('sections with the same id in two chapters do not block each other', () => {
+  const sec = (chap: string, lang: 'es' | 'en', status: 'draft' | 'approved') => section('intro', chap, lang, status);
+  const set = [
+    chapter('c1', 'es', 'approved'), chapter('c1', 'en', 'approved'), sec('c1', 'es', 'approved'), sec('c1', 'en', 'approved'),
+    chapter('c2', 'es', 'approved'), chapter('c2', 'en', 'approved'), sec('c2', 'es', 'approved'), sec('c2', 'en', 'draft'),
+  ];
+  expect(isPublishable(chapter('c1', 'es', 'approved'), set, 'production')).toBe(true);
+  expect(isPublishable(sec('c1', 'en', 'approved'), set, 'production')).toBe(true);
+  expect(isPublishable(chapter('c2', 'es', 'approved'), set, 'production')).toBe(false);
+});

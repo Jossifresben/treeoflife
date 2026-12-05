@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { assertUniquePaths, walkOf } from '../src/lib/routes';
+import { assertUniquePaths, sourcesPaths, walkOf } from '../src/lib/routes';
 
 test('assertUniquePaths passes distinct routes', () =>
   expect(() => assertUniquePaths([{ lang: 'en', path: 'a' }, { lang: 'es', path: 'a' }, { lang: 'en', path: 'b' }])).not.toThrow());
@@ -23,3 +23,9 @@ test('walkOf: the chapters of one language, in order, at their URLs', () =>
     { url: '/en/walk/c3-en/', title: 'c3 en' },
   ]));
 test('walkOf: no chapters, no walk', () => expect(walkOf([page('es')], 'es')).toEqual([]));
+
+test('the Sources routes are part of the uniqueness check', () => {
+  expect(sourcesPaths()).toEqual([{ lang: 'es', path: 'fuentes' }, { lang: 'en', path: 'sources' }]);
+  expect(() => assertUniquePaths([{ lang: 'en', path: 'sources' }, ...sourcesPaths()])).toThrow(/en\/sources/);
+  expect(() => assertUniquePaths([{ lang: 'es', path: 'sources' }, ...sourcesPaths()])).not.toThrow();
+});

@@ -1,6 +1,6 @@
 import type { CollectionEntry } from 'astro:content';
 import names from '../data/names.json';
-import { otherLang, type Lang } from './i18n';
+import { LANGS, otherLang, type Lang } from './i18n';
 import { mode } from './mode';
 import { published } from './publish';
 import type { PageData } from './schema';
@@ -43,6 +43,9 @@ export function urlOf(d: PageData): string | null {
     case 'section': return null;
   }
 }
+
+/** The generated Sources pages (src/pages/[lang]/[...path].astro), which no entry may take the path of. */
+export const sourcesPaths = (): Array<{ lang: Lang; path: string }> => LANGS.map((lang) => ({ lang, path: SEGMENTS[lang].sources }));
 
 export type WalkStop = { url: string; title: string };
 
@@ -87,6 +90,6 @@ export async function allRoutes(): Promise<Array<{ lang: Lang; path: string; pag
     const alt = byPair.get(`${otherLang(d.lang)}|${pairKey(d)}`) ?? homeUrl(otherLang(d.lang));
     routes.push({ lang: d.lang, path: url.replace(`/${d.lang}/`, '').replace(/\/$/, ''), page: { entry: e, sections, alt } });
   }
-  assertUniquePaths(routes);
+  assertUniquePaths([...routes, ...sourcesPaths()]);
   return routes;
 }
