@@ -1,0 +1,30 @@
+---
+// Served by the host as /404.html for any address with no page. It cannot know the reader's language, so it speaks
+// both and points to each language's home. No script, and every link is absolute because the page is shown at any depth.
+import '../styles/global.css';
+import { homeUrl } from '../lib/routes';
+import { t } from '../lib/i18n';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{t('en', '404.title')} · {t('es', '404.title')}</title>
+  </head>
+  <body>
+    <main>
+      <section lang="es">
+        <h1>{t('es', '404.title')}</h1>
+        <p>{t('es', '404.text')}</p>
+        <p><a href={homeUrl('es')} hreflang="es">{t('es', 'site.title')}</a></p>
+      </section>
+      <section lang="en">
+        <h1>{t('en', '404.title')}</h1>
+        <p>{t('en', '404.text')}</p>
+        <p><a href={homeUrl('en')} hreflang="en">{t('en', 'site.title')}</a></p>
+      </section>
+    </main>
+  </body>
+</html>

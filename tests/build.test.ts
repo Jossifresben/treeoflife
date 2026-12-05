@@ -83,6 +83,14 @@ afterAll(() => { for (const d of Object.values(outs)) rmSync(d, { recursive: tru
 describe('production', () => {
   test('root page offers both languages without JS', () =>
     expect(html('index.html')).toMatch(/<noscript>[\s\S]*href="\/es\/"[\s\S]*href="\/en\/"/));
+  test('root page has a viewport meta', () => expect(html('index.html')).toMatch(/<meta name="viewport" content="width=device-width, initial-scale=1"/));
+  test('404.html is bilingual, links to both homes, and needs no script', () => {
+    const h = html('404.html');
+    expect(h).toMatch(/<section lang="es">[\s\S]*Página no encontrada[\s\S]*<a href="\/es\/"[^>]*>Árbol de la Vida<\/a>/);
+    expect(h).toMatch(/<section lang="en">[\s\S]*Page not found[\s\S]*<a href="\/en\/"[^>]*>Tree of Life<\/a>/);
+    expect(h).toMatch(/<meta name="viewport"/);
+    expect(h).not.toMatch(/<script/i);
+  });
   test('root page redirects by browser language', () => expect(html('index.html')).toContain('location.replace'));
   test('draft page absent', () => expect(exists('es/arbol/tiferet/index.html')).toBe(false));
   test('half-approved pair absent', () => {

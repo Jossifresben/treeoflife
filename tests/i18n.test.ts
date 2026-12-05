@@ -51,3 +51,13 @@ test('the READMEs name the lenses as the site does', () => {
   expect(read('README.md')).not.toMatch(/Jewish/);
   expect(read('README.es.md')).not.toMatch(/judía/);
 });
+test('the unused root.choose key is gone from both languages', () => {
+  expect('root.choose' in es).toBe(false);
+  expect('root.choose' in en).toBe(false);
+});
+test('CITATION.cff agrees with package.json on version, and names both licences', () => {
+  const cff = readFileSync('CITATION.cff', 'utf8');
+  const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
+  expect(cff.match(/^version:\s*"?([^"\n]+)"?/m)?.[1]).toBe(version);
+  expect(cff).toMatch(/^license:\s*\n\s*- MIT\s*\n\s*- CC-BY-SA-4\.0/m);
+});
