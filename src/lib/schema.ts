@@ -4,12 +4,17 @@ import sefirot from '../data/sefirot.json';
 
 const slug = z.string().regex(/^[a-z0-9-]+$/);
 const source = z.object({ work: z.string().min(1), locus: z.string().optional() });
+// YAML reads an unquoted 2026-12-05 as a date, not a string: accept either and keep the string form.
+const drafted = z.preprocess(
+  (v) => (v instanceof Date && !Number.isNaN(v.getTime()) ? v.toISOString().slice(0, 10) : v),
+  z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+);
 const base = {
   id: slug, lang: z.enum(['es', 'en']), title: z.string().min(1),
   label: z.enum(['tradition', 'later', 'christian-cabala', 'western-esoteric', 'modern', 'authorial']),
   period: z.string().min(1), sources: z.array(source).min(1),
   status: z.enum(['draft', 'approved']), drafted_by: z.string().min(1),
-  drafted_on: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  drafted_on: drafted,
 };
 const visual = z.union([
   z.object({ kind: z.literal('tree'), show: z.array(z.string()).optional(),

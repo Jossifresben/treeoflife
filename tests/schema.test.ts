@@ -30,3 +30,9 @@ test('rejects a sefirah file with a letter id, and a letter file with a sefirah 
   expect(pageSchema.safeParse({ ...validLetter, id: 'hesed' }).success).toBe(false);
   expect(pageSchema.safeParse({ ...validLetter, id: 'aleph' }).success).toBe(true);
 });
+test('accepts an unquoted YAML date and normalises it to YYYY-MM-DD', () => {
+  const r = pageSchema.safeParse({ ...validSefirah, drafted_on: new Date('2026-12-05T00:00:00Z') });
+  expect(r.success).toBe(true);
+  expect(r.success && r.data.drafted_on).toBe('2026-12-05');
+});
+test('rejects an invalid Date', () => expect(pageSchema.safeParse({ ...validSefirah, drafted_on: new Date('nope') }).success).toBe(false));

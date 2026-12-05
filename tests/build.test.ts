@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
@@ -161,6 +161,12 @@ describe('production', () => {
     expect(room, 'a padding-bottom in vh on the live walk text').not.toBeNull();
     const fromBottom = Number(READING_LINE.match(/^-?\d+% \S+ -(\d+)% /)![1]);
     expect(Number(room![1])).toBeGreaterThan(fromBottom);
+  });
+  test('running text breaks only at need; only code may break anywhere', () => {
+    const css = filesWith(outs.production, '.css').map((f) => readFileSync(f, 'utf8')).join('\n');
+    expect(css).toMatch(/main\{[^}]*overflow-wrap:break-word/);
+    expect(css).not.toMatch(/main\{[^}]*overflow-wrap:anywhere/);
+    expect(css).toMatch(/code\{[^}]*overflow-wrap:anywhere/);
   });
   test('the chapter pane is the bare tree, mounted by the walk', () => {
     const h = html('en/walk/walk-1/index.html');
@@ -521,4 +527,65 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(read(m, 'en/index.html')).toContain('href="/en/sources/"');
     expect(read(m, 'en/index.html')).toContain('href="/en/about/"');
   });
+});
+
+// Builds that must fail, and say why: bad input is caught at build time, naming the file and the id.
+// They run in this file, after the two builds above, because two Astro builds at once trip over each other.
+const dirs: string[] = [];
+const mkTmp = () => { const d = mkdtempSync(join(tmpdir(), 'tol-err-')); dirs.push(d); return d; };
+afterAll(() => { for (const d of dirs) rmSync(d, { recursive: true, force: true }); });
+
+/** Builds the fixtures site (preview mode) with the given changes to its content or layouts; returns the output. */
+function buildWith(change: (content: string, layouts: string) => void): { status: number | null; out: string } {
+  const [content, layouts, outDir] = [mkTmp(), mkTmp(), mkTmp()];
+  cpSync('tests/fixtures/content', content, { recursive: true });
+  cpSync('tests/fixtures/layouts', layouts, { recursive: true });
+  change(content, layouts);
+  const r = spawnSync('npx', ['astro', 'build'], {
+    encoding: 'utf8',
+    env: { ...process.env, TOL_CONTENT_DIR: content, TOL_LAYOUTS_DIR: layouts, TOL_MODE: 'preview', TOL_OUT_DIR: outDir },
+  });
+  return { status: r.status, out: `${r.stderr}\n${r.stdout}` };
+}
+
+describe('hand-written content builds', () => {
+  test('an unquoted YAML date in drafted_on is accepted', () => {
+    const r = buildWith((content) => {
+      const f = join(content, 'en/walk/w1-a.md');
+      writeFileSync(f, readFileSync(f, 'utf8').replace('drafted_on: "2026-12-05"', 'drafted_on: 2026-12-05'));
+    });
+    expect(r.out).not.toMatch(/drafted_on/);
+    expect(r.status).toBe(0);
+  }, 120_000);
+});
+
+describe('bad input fails the build', () => {
+  test('a page whose slug is the Sources route collides with it', () => {
+    const r = buildWith((content) => writeFileSync(join(content, 'en/pages/sources.md'), readFileSync(join(content, 'en/pages/about.md'), 'utf8')
+      .replace('id: about', 'id: sources').replace('slug: about', 'slug: sources')));
+    expect(r.status).not.toBe(0);
+    expect(r.out).toMatch(/same path: en\/sources/);
+  }, 120_000);
+
+  test('a typo in a section’s visual ids names the file and the id', () => {
+    const r = buildWith((content) => {
+      const f = join(content, 'en/walk/w1-a.md');
+      writeFileSync(f, readFileSync(f, 'utf8').replace('highlight: [hokhmah]', 'highlight: [chochma]'));
+    });
+    expect(r.status).not.toBe(0);
+    expect(r.out).toMatch(/w1-a\.md/);
+    expect(r.out).toMatch(/chochma/);
+  }, 120_000);
+
+  test('a layout with a wrong wiring names its file and what is wrong', () => {
+    const r = buildWith((_, layouts) => {
+      const f = join(layouts, 'ari.json');
+      const l = JSON.parse(readFileSync(f, 'utf8'));
+      l.paths.find((p: { letter: string }) => p.letter === 'aleph').to = 'daat';
+      writeFileSync(f, JSON.stringify(l));
+    });
+    expect(r.status).not.toBe(0);
+    expect(r.out).toMatch(/ari\.json/);
+    expect(r.out).toMatch(/aleph: endpoint daat/);
+  }, 120_000);
 });
