@@ -1,0 +1,275 @@
+[
+  {
+    "id": "zohar",
+    "kind": "snapshot",
+    "tradition": "jewish",
+    "title": {
+      "es": "Zohar",
+      "en": "Zohar"
+    },
+    "edition": "zohar-symbols snapshot, see the Sources page",
+    "licence": "CC BY-SA 4.0 (zohar.digital data; model translations, not reviewed by specialists)"
+  },
+  {
+    "id": "sefer-yetzirah",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Sefer Yetzirá (Libro de la Formación)",
+      "en": "Sefer Yetzirah (Book of Formation)"
+    },
+    "author": null,
+    "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Sefer Yetzirah"
+    }
+  },
+  {
+    "id": "bahir",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Sefer ha-Bahir",
+      "en": "Sefer HaBahir"
+    },
+    "author": null,
+    "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Sefer HaBahir"
+    }
+  },
+  {
+    "id": "shaarei-orah",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Sha’arei Orá (Las puertas de la luz)",
+      "en": "Sha’arei Orah (Gates of Light)"
+    },
+    "author": "Yosef Gikatilla",
+    "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Sha'arei Orah"
+    }
+  },
+  {
+    "id": "pardes-rimonim",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Pardes Rimonim (Jardín de granadas)",
+      "en": "Pardes Rimonim (Orchard of Pomegranates)"
+    },
+    "author": "Moisés Cordovero",
+    "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Pardes Rimmonim"
+    }
+  },
+  {
+    "id": "etz-chaim",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Etz Jaim (Árbol de la vida)",
+      "en": "Etz Chaim (Tree of Life)"
+    },
+    "author": "Jaim Vital",
+    "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Sefer Etz Chaim"
+    }
+  },
+  {
+    "id": "tanya",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Tanya",
+      "en": "Tanya"
+    },
+    "author": "Shneur Zalman de Liadi",
+    "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Tanya"
+    }
+  },
+  {
+    "id": "tikkunei-zohar",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Tikunei ha-Zohar",
+      "en": "Tikkunei ha-Zohar"
+    },
+    "author": null,
+    "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Tikkunei Zohar"
+    }
+  },
+  {
+    "id": "tanakh-he",
+    "kind": "primary",
+    "tradition": "bible",
+    "title": {
+      "es": "Tanaj (texto hebreo)",
+      "en": "Tanakh (Hebrew text)"
+    },
+    "licence": "Hebrew Wikisource: public-domain text; page contributions CC BY-SA 4.0",
+    "retrieve": {
+      "route": "wikisource",
+      "lang": "he",
+      "page": "מקרא"
+    }
+  },
+  {
+    "id": "rv1909",
+    "kind": "primary",
+    "tradition": "bible",
+    "title": {
+      "es": "Biblia Reina-Valera (revisión de 1909)",
+      "en": "Reina-Valera Bible (1909 revision)"
+    },
+    "edition": "Revisión de 1909",
+    "licence": "Public domain (1909); Spanish Wikisource page contributions CC BY-SA 4.0",
+    "retrieve": {
+      "route": "wikisource",
+      "lang": "es",
+      "page": "Biblia Reina-Valera 1909"
+    }
+  },
+  {
+    "id": "jps1917",
+    "kind": "primary",
+    "tradition": "bible",
+    "title": {
+      "es": "Sagradas Escrituras, traducción JPS (1917)",
+      "en": "The Holy Scriptures: A New Translation (JPS 1917)"
+    },
+    "edition": "JPS 1917",
+    "licence": "Public domain (1917); Sefaria lists it as Public Domain",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Genesis",
+      "version": "The Holy Scriptures: A New Translation (JPS 1917)"
+    }
+  },
+  {
+    "id": "kircher-oedipus",
+    "kind": "primary",
+    "tradition": "western",
+    "title": {
+      "es": "Oedipus Aegyptiacus, vol. II",
+      "en": "Oedipus Aegyptiacus, vol. II"
+    },
+    "author": "Athanasius Kircher",
+    "edition": "Rome, 1653",
+    "licence": "Public domain (1653); the scan on the Internet Archive is a public-domain reproduction",
+    "retrieve": {
+      "route": "url",
+      "url": "https://archive.org/details/AthanasiiKircheriOedipusAegyptiacusVolII1653"
+    }
+  },
+  {
+    "id": "crowley-777",
+    "kind": "primary",
+    "tradition": "western",
+    "title": {
+      "es": "777 (Liber 777)",
+      "en": "777 (Liber 777)"
+    },
+    "author": "Aleister Crowley",
+    "edition": "1909; the Internet Archive copy is the 1955 revised edition",
+    "licence": "Author died 1947: public domain in the EU and UK; check local law elsewhere",
+    "retrieve": {
+      "route": "url",
+      "url": "https://archive.org/details/Liber777Revised"
+    }
+  },
+  {
+    "id": "mathers-kabbalah-unveiled",
+    "kind": "primary",
+    "tradition": "western",
+    "title": {
+      "es": "The Kabbalah Unveiled (La Kabbalah desvelada)",
+      "en": "The Kabbalah Unveiled"
+    },
+    "author": "S. L. MacGregor Mathers",
+    "edition": "London, 1887",
+    "licence": "Public domain (1887; author died 1918)",
+    "retrieve": {
+      "route": "url",
+      "url": "https://archive.org/details/mathers-s.-l.-mac-gregor-the-kabbalah-unveiled-1887"
+    }
+  },
+  {
+    "id": "levi-dogme-rituel",
+    "kind": "primary",
+    "tradition": "western",
+    "title": {
+      "es": "Dogma y ritual de la alta magia",
+      "en": "Dogme et rituel de la haute magie (Transcendental Magic)"
+    },
+    "author": "Éliphas Lévi",
+    "edition": "Paris, 1854–56; 2nd ed. 1861",
+    "licence": "Public domain (19th century; author died 1875)",
+    "retrieve": {
+      "route": "url",
+      "url": "https://archive.org/details/dogmeetrituelde00lvgoog"
+    }
+  },
+  {
+    "id": "steiner-ga-353",
+    "kind": "primary",
+    "tradition": "modern",
+    "title": {
+      "es": "Rudolf Steiner, GA 353",
+      "en": "Rudolf Steiner, GA 353"
+    },
+    "author": "Rudolf Steiner",
+    "licence": "Rudolf Steiner died in 1925, so the German text is public domain; the archive edition is chosen in a later plan"
+  },
+  {
+    "id": "scholem-major-trends",
+    "kind": "reference",
+    "tradition": "jewish",
+    "title": {
+      "es": "Las grandes tendencias de la mística judía",
+      "en": "Major Trends in Jewish Mysticism"
+    },
+    "author": "Gershom Scholem",
+    "edition": "1941",
+    "licence": "Copyrighted: cited for background, not quoted"
+  },
+  {
+    "id": "idel-new-perspectives",
+    "kind": "reference",
+    "tradition": "jewish",
+    "title": {
+      "es": "Cábala: nuevas perspectivas",
+      "en": "Kabbalah: New Perspectives"
+    },
+    "author": "Moshe Idel",
+    "edition": "1988",
+    "licence": "Copyrighted: cited for background, not quoted"
+  },
+  {
+    "id": "chajes-kabbalistic-tree",
+    "kind": "reference",
+    "tradition": "jewish",
+    "title": {
+      "es": "El árbol kabalístico",
+      "en": "The Kabbalistic Tree"
+    },
+    "author": "J. H. Chajes",
+    "licence": "Copyrighted: cited for background, not quoted"
+  }
+]

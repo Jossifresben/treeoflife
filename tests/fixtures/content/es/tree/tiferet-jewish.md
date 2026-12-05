@@ -7,7 +7,7 @@ lang: es
 label: tradition
 period: Medieval
 sources:
-  - work: Zohar
+  - work: zohar
 status: draft
 drafted_by: claude
 drafted_on: "2026-12-05"

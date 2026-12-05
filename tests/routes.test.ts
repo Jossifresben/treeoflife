@@ -8,12 +8,12 @@ test('assertUniquePaths throws on a collision, naming it', () =>
 
 const chapter = (lang: 'es' | 'en', id: string, order: number) => ({ page: { entry: { data: {
   kind: 'chapter' as const, id, slug: `${id}-${lang}`, lang, order, title: `${id} ${lang}`,
-  label: 'tradition' as const, period: 'Medieval', sources: [{ work: 'Zohar' }],
+  label: 'tradition' as const, period: 'Medieval', sources: [{ work: 'zohar' }],
   status: 'approved' as const, drafted_by: 'claude', drafted_on: '2026-12-05',
 } } } });
 const page = (lang: 'es' | 'en') => ({ page: { entry: { data: {
   kind: 'page' as const, id: 'about', slug: 'about', lang, title: 'About',
-  label: 'tradition' as const, period: 'Medieval', sources: [{ work: 'Zohar' }],
+  label: 'tradition' as const, period: 'Medieval', sources: [{ work: 'zohar' }],
   status: 'approved' as const, drafted_by: 'claude', drafted_on: '2026-12-05',
 } } } });
 

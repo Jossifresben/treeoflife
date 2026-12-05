@@ -1,8 +1,9 @@
 ---
 import { t, type Lang } from '../lib/i18n';
+import { citeLine } from '../lib/works';
 interface Props { label: string; period: string; sources: Array<{ work: string; locus?: string }>; lang: Lang }
 const { label, period, sources, lang } = Astro.props;
-const list = sources.map((s) => (s.locus ? `${s.work}, ${s.locus}` : s.work)).join('; ');
+const list = sources.map((s) => citeLine(lang, s)).join('; ');
 ---
 <aside class="provenance">
   <p><span class="label" data-label={label}>{t(lang, `label.${label}`)}</span> <span class="period">{period}</span></p>

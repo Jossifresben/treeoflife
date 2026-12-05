@@ -26,7 +26,7 @@ describe('body.json', () => {
     expect(data.adam_kadmon.regions).toMatchObject({ hesed: 'right-arm', gevurah: 'left-arm', tiferet: 'trunk' }));
   test('both maps name their source', () => {
     expect(data.adam_kadmon.source.work).toBeTruthy();
-    expect(data.steiner.source.work).toMatch(/GA 353/);
+    expect(data.steiner.source.work).toBe('steiner-ga-353');
   });
   test('passes checkBody', () => expect(checkBody(data)).toEqual([]));
   test('every region has a name in both languages', () => {
@@ -54,6 +54,8 @@ describe('checkBody', () => {
     expect(broken((b) => { (b.adam_kadmon.regions as Record<string, string>).bet = 'trunk'; })).toContain('adam_kadmon: bet is not a sefirah');
     expect(broken((b) => { (b.adam_kadmon.regions as Record<string, string>).hesed = 'wing'; })).toContain('adam_kadmon: hesed is on "wing", which the figure does not have');
   });
+  test('a source that is not a registry id', () =>
+    expect(broken((b) => { b.steiner.source.work = 'GA 353'; })).toContain('steiner: source.work "GA 353" is not a work id (see src/data/works.json)'));
   test('a missing source', () => {
     expect(broken((b) => { b.adam_kadmon.source.work = ' '; })).toContain('adam_kadmon: source.work is empty');
     expect(broken((b) => { b.steiner.source.work = ''; })).toContain('steiner: source.work is empty');

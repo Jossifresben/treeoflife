@@ -1,9 +1,15 @@
 import { z } from 'astro/zod';
 import letters from '../data/letters.json';
 import sefirot from '../data/sefirot.json';
+import { hasWork, workById } from './works';
 
 const slug = z.string().regex(/^[a-z0-9-]+$/);
-const source = z.object({ work: z.string().min(1), locus: z.string().optional() });
+// A source names a work of the registry (src/data/works.json) by id; a reference work is cited for background, so it takes no locus.
+const source = z.object({ work: z.string().min(1), locus: z.string().optional() }).superRefine((s, ctx) => {
+  if (!hasWork(s.work)) ctx.addIssue({ code: 'custom', path: ['work'], message: `"${s.work}" is not a work id (see src/data/works.json)` });
+  else if (s.locus !== undefined && workById(s.work).kind === 'reference')
+    ctx.addIssue({ code: 'custom', path: ['locus'], message: `"${s.work}" is a reference work and takes no locus` });
+});
 // YAML reads an unquoted 2026-12-05 as a date, not a string: accept either and keep the string form.
 const drafted = z.preprocess(
   (v) => (v instanceof Date && !Number.isNaN(v.getTime()) ? v.toISOString().slice(0, 10) : v),

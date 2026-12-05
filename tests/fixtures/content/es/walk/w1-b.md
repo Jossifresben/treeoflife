@@ -11,7 +11,7 @@ lang: es
 label: tradition
 period: Medieval
 sources:
-  - work: Zohar
+  - work: zohar
 status: approved
 drafted_by: claude
 drafted_on: "2026-12-05"

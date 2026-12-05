@@ -2,6 +2,7 @@
 // src/data/body.json holds them; checkBody says what is wrong with it. Region ids name parts of the one figure.
 import sefirot from '../data/sefirot.json';
 import type { SefirahId } from './layouts';
+import { hasWork } from './works';
 
 export const STEINER_REGIONS = ['head', 'chest', 'limbs', 'earth'] as const;
 export const REGIONS = [...STEINER_REGIONS, 'right-arm', 'left-arm', 'trunk'] as const;
@@ -19,7 +20,10 @@ const TEN = SEFIRAH_IDS.filter((id) => id !== 'daat');
 
 export function checkBody(b: Body): string[] {
   const errors: string[] = [];
-  for (const [name, { source }] of Object.entries(b)) if (!source?.work?.trim()) errors.push(`${name}: source.work is empty`);
+  for (const [name, { source }] of Object.entries(b)) {
+    if (!source?.work?.trim()) errors.push(`${name}: source.work is empty`);
+    else if (!hasWork(source.work)) errors.push(`${name}: source.work "${source.work}" is not a work id (see src/data/works.json)`);
+  }
 
   for (const [id, region] of Object.entries(b.adam_kadmon.regions)) {
     if (!SEFIRAH_IDS.includes(id)) errors.push(`adam_kadmon: ${id} is not a sefirah`);

@@ -4,6 +4,7 @@ import letters from '../data/letters.json';
 import sefirot from '../data/sefirot.json';
 import en from '../i18n/en.json';
 import es from '../i18n/es.json';
+import { hasWork } from './works';
 
 export type SefirahId = 'keter' | 'hokhmah' | 'binah' | 'daat' | 'hesed' | 'gevurah' | 'tiferet' | 'netzah' | 'hod' | 'yesod' | 'malkhut';
 export type LetterId = 'aleph' | 'bet' | 'gimel' | 'dalet' | 'he' | 'vav' | 'zayin' | 'het' | 'tet' | 'yod' | 'kaf' | 'lamed' | 'mem' | 'nun' | 'samekh' | 'ayin' | 'pe' | 'tsadi' | 'qof' | 'resh' | 'shin' | 'tav';
@@ -12,6 +13,8 @@ export type LayoutId = 'ari' | 'kircher';
 export type Layout = {
   id: LayoutId;
   source: { work: string; locus?: string };
+  /** Who the attributions and tarot come from, when not the plate's author. */
+  attributions_source?: { work: string; locus?: string };
   /** Normalised [x, y] fractions of the 600 × 800 grid. */
   nodes: Record<SefirahId, [x: number, y: number]>;
   paths: Array<{ letter: LetterId; from: SefirahId; to: SefirahId; attribution: string; tarot?: string }>;
@@ -40,7 +43,11 @@ export function loadLayout(id: LayoutId): Layout | null {
 
 export function validateLayout(l: Layout): string[] {
   const errors: string[] = [];
-  if (!l.source?.work?.trim()) errors.push('source.work is empty');
+  for (const key of ['source', 'attributions_source'] as const) {
+    const w = l[key]?.work;
+    if (key === 'source' && !w?.trim()) errors.push('source.work is empty');
+    else if (w !== undefined && w.trim() && !hasWork(w)) errors.push(`${key}.work "${w}" is not a work id (see src/data/works.json)`);
+  }
   for (const id of SEFIRAH_IDS) {
     const c = l.nodes?.[id as SefirahId];
     if (!Array.isArray(c) || c.length !== 2 || !c.every(Number.isFinite)) errors.push(`node ${id} has no coordinates`);

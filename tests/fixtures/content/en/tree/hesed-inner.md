@@ -7,7 +7,7 @@ lang: en
 label: tradition
 period: Medieval
 sources:
-  - work: Zohar
+  - work: zohar
 soul_power: The sensing heart
 status: approved
 drafted_by: claude

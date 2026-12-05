@@ -1,0 +1,36 @@
+import { expect, test } from 'vitest';
+import { pageSchema } from '../src/lib/schema';
+import { citeLine, loadWorks, workById } from '../src/lib/works';
+
+const validSefirah = {
+  label: 'tradition', period: 'Medieval', sources: [{ work: 'sefer-yetzirah', locus: '1:1' }],
+  status: 'draft', drafted_by: 'claude', drafted_on: '2026-12-05',
+  kind: 'sefirah', id: 'hesed', lang: 'es', title: 'Jésed', lens: 'jewish',
+};
+
+test('every work has a unique id, a kind, a tradition, both titles and a licence', () => {
+  const w = loadWorks();
+  expect(new Set(w.map((x) => x.id)).size).toBe(w.length);
+  for (const x of w) {
+    expect(['primary', 'reference', 'snapshot']).toContain(x.kind);
+    expect(['jewish', 'western', 'modern', 'bible']).toContain(x.tradition);
+    expect(x.title.es && x.title.en && x.licence, x.id).toBeTruthy();
+  }
+});
+test('primary works carry a retrieve route', () => {
+  // steiner-ga-353 is the one exception: its German archive is found in a later plan (chapter 6).
+  for (const x of loadWorks().filter((x) => x.kind === 'primary' && x.id !== 'steiner-ga-353')) expect(x.retrieve, x.id).toBeDefined();
+  expect(workById('steiner-ga-353').retrieve).toBeUndefined();
+});
+test('unknown id throws with the file named', () => expect(() => workById('nope')).toThrow(/Unknown work "nope".*works\.json/));
+test('citeLine uses the title in the page language', () => {
+  expect(citeLine('es', { work: 'pardes-rimonim', locus: '8:1' })).toMatch(/, 8:1$/);
+  expect(citeLine('es', { work: 'pardes-rimonim' })).toBe(workById('pardes-rimonim').title.es);
+  expect(citeLine('en', { work: 'pardes-rimonim' })).toBe(workById('pardes-rimonim').title.en);
+});
+test('schema accepts a registry id', () => expect(pageSchema.safeParse(validSefirah).success).toBe(true));
+test('schema rejects an unknown work id', () => expect(pageSchema.safeParse({ ...validSefirah, sources: [{ work: 'Zohar' }] }).success).toBe(false));
+test('schema rejects a locus on a reference work', () => {
+  expect(pageSchema.safeParse({ ...validSefirah, sources: [{ work: 'scholem-major-trends', locus: 'p. 3' }] }).success).toBe(false);
+  expect(pageSchema.safeParse({ ...validSefirah, sources: [{ work: 'scholem-major-trends' }] }).success).toBe(true);
+});

@@ -7,9 +7,9 @@ lang: en
 label: tradition
 period: Medieval
 sources:
-  - work: Zohar
+  - work: zohar
     locus: I.1a
-  - work: Pardes Rimonim
+  - work: pardes-rimonim
     locus: "Sha'ar 8"
 meaning: Loving-kindness
 divine_name: אל

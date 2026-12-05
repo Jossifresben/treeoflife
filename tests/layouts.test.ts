@@ -54,7 +54,7 @@ describe('fixtures', () => {
     expect(moved).toEqual(['he', 'het', 'tet', 'vav', 'zayin']);
     expect(path(fixtureAri, 'he')).toMatchObject({ from: 'binah', to: 'tiferet', attribution: 'aries' });
     expect(path(fixtureAri, 'bet')).toEqual(path(fixtureKircher, 'bet'));
-    expect(fixtureAri.source.work).toMatch(/fixture/i);
+    expect(fixtureAri.source.locus).toMatch(/fixture/i);
   });
 });
 
@@ -142,6 +142,10 @@ describe('validateLayout', () => {
   test('missing node coordinates', () => {
     const l = clone(); delete (l.nodes as Partial<Record<SefirahId, unknown>>).daat;
     expect(validateLayout(l)).not.toEqual([]);
+  });
+  test('a source or attributions source that is not a registry id', () => {
+    expect(validateLayout({ ...kircher, source: { work: 'Kircher' } })).toContainEqual(expect.stringMatching(/source\.work "Kircher" is not a work id/));
+    expect(validateLayout({ ...kircher, attributions_source: { work: '777' } })).toContainEqual(expect.stringMatching(/attributions_source\.work "777" is not a work id/));
   });
   test('no source', () => expect(validateLayout({ ...kircher, source: { work: '' } })).not.toEqual([]));
 });

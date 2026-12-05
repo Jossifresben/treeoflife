@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { pageSchema } from '../src/lib/schema';
 
 const common = {
-  label: 'tradition', period: 'Medieval', sources: [{ work: 'Sefer Yetzirah', locus: '1:1' }],
+  label: 'tradition', period: 'Medieval', sources: [{ work: 'sefer-yetzirah', locus: '1:1' }],
   status: 'draft', drafted_by: 'claude', drafted_on: '2026-12-05',
 };
 const validSefirah = { ...common, kind: 'sefirah', id: 'hesed', lang: 'es', title: 'Jésed', lens: 'jewish' };

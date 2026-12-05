@@ -11,7 +11,7 @@ lang: es
 label: modern
 period: Dornach, 1924
 sources:
-  - work: Rudolf Steiner, GA 353
+  - work: steiner-ga-353
 status: approved
 drafted_by: claude
 drafted_on: "2026-12-05"

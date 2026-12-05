@@ -3,7 +3,7 @@ import type { PageData } from '../src/lib/schema';
 import { isPublishable, published } from '../src/lib/publish';
 
 const common = {
-  label: 'tradition', period: 'Medieval', sources: [{ work: 'Zohar' }],
+  label: 'tradition', period: 'Medieval', sources: [{ work: 'zohar' }],
   drafted_by: 'claude', drafted_on: '2026-12-05',
 } as const;
 const sef = (id: string, lang: 'es' | 'en', status: 'draft' | 'approved', lens: 'jewish' | 'inner' | 'western' = 'jewish'): PageData =>

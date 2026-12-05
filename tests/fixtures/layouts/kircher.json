@@ -1,8 +1,12 @@
 {
   "id": "kircher",
   "source": {
-    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1653)",
-    "locus": "the Tree of the ten sefirot and 22 paths; attributions and tarot after the Golden Dawn as tabulated in Crowley, 777 (1909)"
+    "work": "kircher-oedipus",
+    "locus": "the Tree of the ten sefirot and 22 paths"
+  },
+  "attributions_source": {
+    "work": "crowley-777",
+    "locus": "attributions and tarot after the Golden Dawn, as tabulated in Crowley"
   },
   "nodes": {
     "keter": [

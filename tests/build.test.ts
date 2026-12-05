@@ -757,12 +757,15 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
   });
   test('the sources page also lists the works its data files cite, once each', () => {
     const h = read(m, 'en/sources/index.html');
-    expect(h.match(/Athanasius Kircher, Oedipus Aegyptiacus II \(1653\)/g)).toHaveLength(1);
-    expect(h).toContain('TEST FIXTURE');
-    expect(read(m, 'es/fuentes/index.html')).toContain('Athanasius Kircher, Oedipus Aegyptiacus II (1653)');
+    // Registry titles, not ids; Kircher's plate cites both layouts, so he appears once. The Crowley attributions are listed too.
+    expect(h.match(/Oedipus Aegyptiacus, vol\. II/g)).toHaveLength(1);
+    expect(h).toContain('777 (Liber 777)');
+    expect(h).not.toContain('kircher-oedipus');
+    expect(read(m, 'es/fuentes/index.html')).toContain('Oedipus Aegyptiacus, vol. II');
     // body.json's works appear once a published section uses the body scene: in the preview build, not in production.
     expect(h.includes('Tikkunei ha-Zohar')).toBe(m === 'preview');
     expect(h.includes('Rudolf Steiner, GA 353')).toBe(m === 'preview');
+    expect(h).not.toContain('steiner-ga-353');
   });
   test('the sources page wraps the full snapshot commit in <code>, in both languages', () => {
     for (const f of ['en/sources', 'es/fuentes']) expect(read(m, `${f}/index.html`)).toMatch(/<code[^>]*>20f2897cc62cb23ee1f7839e7372dff5a803c243<\/code>/);

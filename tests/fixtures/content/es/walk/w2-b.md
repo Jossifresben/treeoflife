@@ -12,7 +12,7 @@ lang: es
 label: later
 period: Safed, 16th century
 sources:
-  - work: Etz Chaim
+  - work: etz-chaim
 status: approved
 drafted_by: claude
 drafted_on: "2026-12-05"
