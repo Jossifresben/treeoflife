@@ -1,31 +1,32 @@
 ---
 // Where Kabbalah grew: a static map. The land is Natural Earth's (scripts/build-basemap.sh); the places come from
-// places.json, their coordinates from Wikidata (scripts/fetch-places.mjs), set on the land by project().
+// places.json, their coordinates from Wikidata (scripts/fetch-places.mjs), set on the land by project(). land.svg is plain
+// lon/lat; scale(STRETCH 1) narrows it to the map's projection, equirectangular at 40°N (src/lib/map.ts).
 // Place names are HTML over the drawing, so they keep their type size however small the map is drawn. No JS.
 import '../../styles/scenes.css';
 import land from '../../data/map/land.svg?raw';
 import places from '../../data/places.json';
 import { t, type Lang } from '../../lib/i18n';
-import { project, VIEW } from '../../lib/map';
+import { labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../../lib/map';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
 const coast = [...land.matchAll(/\sd="([^"]+)"/g)].map((m) => m[1]);
 const pct = (v: number, of: number) => +((v / of) * 100).toFixed(2);
-// A place in the east of the map is named to the left of its dot, so the name stays on the map.
+// labelAnchor() says on which side of its dot, and at what height, a place's name stays on the map.
 const marks = places.map((p) => {
-  const [x, y] = project(p.lon, p.lat);
-  return { ...p, left: pct(x, VIEW.width), top: pct(y, VIEW.height) };
+  const point = project(p.lon, p.lat);
+  return { ...p, ...labelAnchor(point), left: pct(point[0], VIEW.width), top: pct(point[1], VIEW.height) };
 });
 ---
 <div class="scene map-scene" data-scene="map">
-  <div class="map-frame">
-    <svg class="map-svg" viewBox={`0 0 ${VIEW.width} ${VIEW.height}`} role="img" aria-label={t(lang, 'map.label')}>
-      <g class="map-land">{coast.map((d) => <path d={d} />)}</g>
+  <div class="map-frame" style={`--map-ratio: ${+VIEW.width.toFixed(2)} / ${VIEW.height}`}>
+    <svg class="map-svg" viewBox={VIEWBOX} role="img" aria-label={t(lang, 'map.label')}>
+      <g class="map-land" transform={`scale(${STRETCH} 1)`}>{coast.map((d) => <path d={d} />)}</g>
     </svg>
     <ol class="map-places">
       {marks.map((p) => (
-        <li data-qid={p.qid} data-side={p.left > 60 ? 'left' : 'right'} style={`left:${p.left}%;top:${p.top}%`}>
+        <li data-qid={p.qid} data-side={p.side} data-level={p.level} style={`left:${p.left}%;top:${p.top}%`}>
           <span><span class="map-name">{p.name[lang]}</span> <span class="map-era">{t(lang, `era.${p.era}`)}</span></span>
         </li>
       ))}

@@ -7,7 +7,8 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import names from '../src/data/names.json';
 import places from '../src/data/places.json';
 import { t } from '../src/lib/i18n';
-import { project, VIEW } from '../src/lib/map';
+import { labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../src/lib/map';
+import { READING_LINE } from '../src/components/walk';
 import { homeShouldRedirect } from '../src/lib/walk-progress';
 import { memStorage, readOnlyStorage, throwingStorage } from './helpers/storage';
 
@@ -124,15 +125,19 @@ describe('production', () => {
     expect(h).toMatch(/<div[^>]*class="walk-pane"[^>]*>\s*<div[^>]*data-tree-mount="manual"[\s\S]*<div[^>]*data-scene="map"/);
     expect(h).not.toMatch(/<[^>]*data-scene="[a-z]+"[^>]*\bhidden\b/);
   });
-  test('the map: the land, each place at its projected point, names and eras in the page language, the credit', () => {
+  test('the map: the land narrowed to 40°N, each place at its projected point, names and eras in the page language, the credit', () => {
     const en = html('en/walk/walk-1/index.html');
     const es = html('es/camino/walk-1/index.html');
-    expect(en).toMatch(/<svg[^>]*class="map-svg"[^>]*viewBox="0 0 920 480"[\s\S]*?<path d="M/);
+    expect(en).toContain(`<svg class="map-svg" viewBox="${VIEWBOX}"`);
+    expect(en).toMatch(new RegExp(`<g class="map-land" transform="scale\\(${STRETCH} 1\\)">\\s*<path d="M`));
     for (const p of places) {
-      const [x, y] = project(p.lon, p.lat).map((v, i) => +(v / [VIEW.width, VIEW.height][i] * 100).toFixed(2));
+      const point = project(p.lon, p.lat);
+      const [x, y] = point.map((v, i) => +(v / [VIEW.width, VIEW.height][i] * 100).toFixed(2));
+      const { side, level } = labelAnchor(point);
       const li = en.match(new RegExp(`<li[^>]*data-qid="${p.qid}"[^>]*>[\\s\\S]*?</li>`))?.[0] ?? '';
       expect(li, p.qid).toContain(`left:${x}%`);
       expect(li, p.qid).toContain(`top:${y}%`);
+      expect(li, p.qid).toContain(`data-side="${side}" data-level="${level}"`);
       expect(li, p.qid).toContain(p.name.en);
       expect(li, p.qid).toContain(t('en', `era.${p.era}`));
       expect(es, p.qid).toContain(p.name.es);
@@ -140,6 +145,13 @@ describe('production', () => {
     }
     expect(en).toContain('Map: Natural Earth');
     expect(es).toContain('Mapa: Natural Earth');
+  });
+  test('live, the text leaves room after the last section, more than the reading line’s distance from the bottom', () => {
+    const css = filesWith(outs.production, '.css').map((f) => readFileSync(f, 'utf8')).join('\n');
+    const room = css.match(/\.walk-page\[data-live\] \.walk-text\{[^}]*padding-bottom:(\d+)vh/);
+    expect(room, 'a padding-bottom in vh on the live walk text').not.toBeNull();
+    const fromBottom = Number(READING_LINE.match(/^-?\d+% \S+ -(\d+)% /)![1]);
+    expect(Number(room![1])).toBeGreaterThan(fromBottom);
   });
   test('the chapter pane is the bare tree, mounted by the walk', () => {
     const h = html('en/walk/walk-1/index.html');
@@ -341,6 +353,21 @@ describe('preview', () => {
     expect(figures[1]).toMatch(new RegExp(`Earth</dt>\\s*<dd>${nm('en', 'malkhut')}</dd>`));
     expect(es).toMatch(new RegExp(`Pecho</dt>\\s*<dd>${['hesed', 'gevurah', 'tiferet'].map((id) => nm('es', id)).join(', ')}</dd>`));
     expect(en).toContain('seen from behind');
+  });
+  test('body maps: each legend region is numbered, and the same number marks its shaded parts on the figure', () => {
+    for (const h of [htmlPreview('en/walk/walk-2/index.html'), htmlPreview('es/camino/walk-2/index.html')]) {
+      const figures = [...h.matchAll(/<figure class="body-figure"[\s\S]*?<\/figure>/g)].map((m) => m[0]);
+      const legends = figures.map((fig) => [...fig.matchAll(/<dt data-region="([a-z-]+)"><span class="body-mark"[^>]*>(\d+)<\/span>/g)]
+        .map((m) => ({ region: m[1], n: Number(m[2]) })));
+      expect(legends.map((l) => l.map((r) => r.region))).toEqual([['right-arm', 'left-arm', 'trunk'], ['head', 'chest', 'limbs', 'earth']]);
+      figures.forEach((fig, i) => {
+        expect(legends[i].map((r) => r.n)).toEqual(legends[i].map((_, k) => k + 1));
+        for (const { region, n } of legends[i]) {
+          expect(fig, region).toMatch(new RegExp(`<path class="body-part[^"]*\\bis-marked\\b[^"]*" data-region="${region}"`));
+          expect(fig, region).toMatch(new RegExp(`<span class="body-mark" data-region="${region}"[^>]*>${n}</span>`));
+        }
+      });
+    }
   });
   test('language switch pairs draft pages', () =>
     expect(htmlPreview('es/arbol/tiferet/index.html')).toContain('href="/en/tree/tiferet/"'));

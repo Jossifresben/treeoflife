@@ -43,6 +43,9 @@
 .walk-text, .walk-nav { max-width: var(--measure); margin-inline: auto; }
 .walk-text > section { margin-top: var(--space-12); }
 [data-walk-end] { height: 1px; }
+/* Live, room after the last section, more than the reading line's distance from the bottom (40%, walk.ts), so the last
+   section reaches the line and sets the pane however short it and the page are. Without JS there is no line. */
+.walk-page[data-live] .walk-text { padding-bottom: 50vh; }
 
 /* Progress dots (each a link, with a 24px target), then previous and next */
 .walk-nav {

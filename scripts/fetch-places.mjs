@@ -1,7 +1,8 @@
 // The places on the walk's map. Pure placesFrom() + a CLI that reads src/data/places.src.json
 // ([{ qid, name: { es, en }, era }]), asks Wikidata for those items (wbgetentities) and writes:
 //   src/data/places.json                 [{ qid, name, era, lat, lon }]: coordinates from P625 and nowhere else
-//   tests/fixtures/wikidata/places.json  the response as received, so the tests can check places.json against it
+//   tests/fixtures/wikidata/places.json  the response, trimmed to what placesFrom reads (ruling R25): per entity only
+//                                        id, labels and claims.P625, each P625 claim whole (id, rank, references)
 // Usage: npm run fetch:places
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -28,6 +29,12 @@ export function placesFrom(response, src) {
   });
 }
 
+/** The wbgetentities `response` cut to what placesFrom reads: per entity id, labels and its P625 claims as they came. */
+export function trimResponse(response) {
+  const keep = (e) => ('missing' in e ? e : { id: e.id, labels: e.labels, claims: { P625: e.claims?.P625 } });
+  return { ...response, entities: Object.fromEntries(Object.entries(response.entities ?? {}).map(([q, e]) => [q, keep(e)])) };
+}
+
 function requestUrl(qids) {
   if (qids.length > MAX_IDS) throw new Error(`wbgetentities takes at most ${MAX_IDS} ids; split the request`);
   const q = new URLSearchParams({ action: 'wbgetentities', ids: qids.join('|'), props: 'claims|labels', languages: 'es|en', format: 'json' });
@@ -39,10 +46,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const src = JSON.parse(readFileSync(join(root, 'src/data/places.src.json'), 'utf8'));
   const res = await fetch(requestUrl(src.map((p) => p.qid)), { headers: { 'User-Agent': USER_AGENT } });
   if (!res.ok) throw new Error(`Wikidata answered ${res.status} ${res.statusText}`);
-  const raw = await res.text();
-  const response = JSON.parse(raw);
+  const response = await res.json();
   const places = placesFrom(response, src);
-  writeFileSync(join(root, 'tests/fixtures/wikidata/places.json'), raw);
+  writeFileSync(join(root, 'tests/fixtures/wikidata/places.json'), JSON.stringify(trimResponse(response), null, 2) + '\n');
   writeFileSync(join(root, 'src/data/places.json'), JSON.stringify(places, null, 2) + '\n');
   // Check each item is the place meant by the label Wikidata gives it.
   for (const p of places) console.log(p.qid.padEnd(10), String(response.entities[p.qid].labels?.en?.value).padEnd(12), p.lat, p.lon);

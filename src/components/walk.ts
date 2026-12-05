@@ -12,8 +12,9 @@ type Visual = NonNullable<Extract<PageData, { kind: 'section' }>['visual']>;
 type SceneId = Extract<Visual, { kind: 'scene' }>['scene'];
 
 // The reading line: a section sets the pane when it crosses a thin band a little below the middle of the screen,
-// which on phones is the upper part of the text showing under the pane.
-const READING_LINE = '-55% 0px -40% 0px';
+// which on phones is the upper part of the text showing under the pane. Live, walk.css leaves room after the last
+// section so it, too, can reach the line.
+export const READING_LINE = '-55% 0px -40% 0px';
 
 /** The tree a section's visual asks for. A scene, like no visual, leaves the full tree (behind the scene). */
 export function stateFor(v: Visual | null): TreeState {

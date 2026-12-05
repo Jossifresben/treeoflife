@@ -1,7 +1,8 @@
 ---
 // The tree on the human body: the Zohar's Adam Kadmon and Steiner's four groups (GA 353, 1924), side by side.
 // One figure, drawn for this site, used twice. It is seen from behind, so its right arm is on the viewer's right,
-// as Chesed is on the tree. Each figure shades its regions; the list beside it names them and their sefirot. No JS.
+// as Chesed is on the tree. Each figure shades its regions, each in its own tint and marked with its number; the list
+// beside it gives the same number, then the region and its sefirot. Colour is never the only cue. No JS.
 import '../../styles/scenes.css';
 import body from '../../data/body.json';
 import names from '../../data/names.json';
@@ -42,6 +43,18 @@ const PARTS_OF: Record<Region, Part[]> = {
   'left-arm': ['arm-l'],
   trunk: ['chest', 'abdomen'],
 };
+// Where a region's number sits on the figure, in its units: on one of its parts, clear of the other numbers even when
+// the figure is drawn smallest (about 77 px tall on a 320 × 568 phone).
+const MARK_AT: Record<Region, [x: number, y: number]> = {
+  head: [100, 40],
+  chest: [100, 125],
+  limbs: [117, 300],
+  earth: [56, 396],
+  'right-arm': [155, 200],
+  'left-arm': [45, 200],
+  trunk: [100, 110],
+};
+const pct = (v: number, of: number) => +((v / of) * 100).toFixed(2);
 
 // Adam Kadmon's regions in the order of the sefirot; Steiner's groups as body.json lists them.
 const byRegion = new Map<Region, string[]>();
@@ -57,19 +70,30 @@ const figures = [
 <div class="scene body-maps" data-scene="body" role="group" aria-label={t(lang, 'body.label')}>
   <div class="body-figures">
     {figures.map(({ title, rows }) => {
-      const marked = new Set(rows.flatMap((r) => PARTS_OF[r.region]));
+      // Each region numbered from 1 in the list's order; each of its parts carries the region and its tint.
+      const regionOf = new Map(rows.flatMap((r, i) => PARTS_OF[r.region].map((part) => [part, { region: r.region, n: i + 1 }] as const)));
       return (
         <figure class="body-figure">
           <figcaption>{title}</figcaption>
-          <svg viewBox="0 0 200 410" aria-hidden="true">
-            <g class="body-outline">{Object.values(PARTS).map((d) => <path d={d} />)}</g>
-            {(Object.entries(PARTS) as Array<[Part, string]>).map(([part, d]) => (
-              <path class:list={['body-part', { 'is-ground': part === 'ground', 'is-marked': marked.has(part) }]} d={d} />
+          <div class="body-plate" aria-hidden="true">
+            <svg viewBox="0 0 200 410">
+              <g class="body-outline">{Object.values(PARTS).map((d) => <path d={d} />)}</g>
+              {(Object.entries(PARTS) as Array<[Part, string]>).map(([part, d]) => (
+                <path
+                  class:list={['body-part', { 'is-ground': part === 'ground', 'is-marked': regionOf.has(part) }]}
+                  data-region={regionOf.get(part)?.region}
+                  data-tint={regionOf.get(part)?.n}
+                  d={d}
+                />
+              ))}
+            </svg>
+            {rows.map(({ region }, i) => (
+              <span class="body-mark" data-region={region} style={`left:${pct(MARK_AT[region][0], 200)}%;top:${pct(MARK_AT[region][1], 410)}%`}>{i + 1}</span>
             ))}
-          </svg>
+          </div>
           <dl class="body-legend">
-            {rows.map(({ region, nodes }) => (
-              <><dt>{t(lang, `body.region.${region}`)}</dt><dd>{nodes.map(nm).join(', ')}</dd></>
+            {rows.map(({ region, nodes }, i) => (
+              <><dt data-region={region}><span class="body-mark" aria-hidden="true">{i + 1}</span> {t(lang, `body.region.${region}`)}</dt><dd>{nodes.map(nm).join(', ')}</dd></>
             ))}
           </dl>
         </figure>
