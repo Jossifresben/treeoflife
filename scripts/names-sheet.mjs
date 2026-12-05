@@ -11,12 +11,27 @@ const ES_I18N = 'src/i18n/es.json';
 const noNiqqud = (s) => s.replace(/[֑-ׇ]/g, '');
 const cell = (s) => String(s ?? '').replace(/\|/g, '\\|');
 
-/** The map's era labels as "key: label", read from the "era.*" keys of the Spanish i18n file. */
-function eraLabels(files) {
-  if (!files[ES_I18N]) return [];
-  return Object.entries(JSON.parse(files[ES_I18N]))
-    .filter(([k]) => k.startsWith('era.'))
-    .map(([k, v]) => ({ name: `${k}: ${v}`, text: String(v) }));
+const I18N = { es: 'src/i18n/es.json', en: 'src/i18n/en.json' };
+const parse = (files, p) => { try { return JSON.parse(files[p] ?? '{}'); } catch { return {}; } };
+
+/** One line per era label: key, ES and EN values, files that use the key (literal, dynamic or via an "era" field). */
+function eraLines(files) {
+  const es = parse(files, I18N.es);
+  const en = parse(files, I18N.en);
+  const keys = Object.keys(es).filter((k) => k.startsWith('era.'));
+  if (!keys.length) return [`- **era labels**: ${NOT_FOUND}`];
+  const code = Object.keys(files).filter((p) => !Object.values(I18N).includes(p)).sort();
+  const dynamic = code.filter((p) => /era\.\$\{/.test(files[p]));
+  return keys.map((k) => {
+    const id = k.slice(4);
+    const literal = code.filter((p) => files[p].includes(k));
+    const field = code.filter((p) => new RegExp(`"era"\\s*:\\s*"${id}"`).test(files[p]));
+    const parts = [];
+    if (literal.length) parts.push(`key used in ${literal.map((p) => `\`${p}\``).join(', ')}`);
+    if (dynamic.length) parts.push(`built dynamically (\`era.\${\u2026}\`) in ${dynamic.map((p) => `\`${p}\``).join(', ')}`);
+    if (field.length) parts.push(`era id "${id}" set in ${field.map((p) => `\`${p}\``).join(', ')}`);
+    return `- **${k}** (ES: ${es[k]}; EN: ${en[k] ?? 'MISSING in en.json'}): ${parts.length ? parts.join('; ') : NOT_FOUND}`;
+  });
 }
 
 const hits = (files, text) => Object.keys(files).filter((p) => files[p].includes(text)).sort();
@@ -27,20 +42,19 @@ export function namesSheet(names, sefirot, letters, files = {}) {
   const items = [...sefirot.map((s) => ({ id: s.id, he: s.he })), ...letters.map((l) => ({ id: l.id, he: l.glyph }))];
   const out = [
     '# Names review sheet', '',
-    'Approve each transliteration, meaning and slug, in Spanish and English, before the content publishes.', '',
+    'Approve each transliteration and slug, in Spanish and English, before the content publishes. Meanings are not in this sheet: they arrive later as `meaning` facts on the Cabalá-lens sefirah pages, and Jossi approves them with those pages.', '',
     '| id | Hebrew | ES name | ES slug | EN name | EN slug |',
     '|---|---|---|---|---|---|',
   ];
   for (const { id, he } of items) {
-    const n = names[id] ?? {};
+    const n = names[id];
+    if (!n) { out.push(`| \`${id}\` | ${noNiqqud(he)} | MISSING in names.json | | MISSING in names.json | |`); continue; }
     out.push(`| \`${id}\` | ${noNiqqud(he)} | ${cell(n.es?.name)} | ${cell(n.es?.slug)} | ${cell(n.en?.name)} | ${cell(n.en?.slug)} |`);
   }
   out.push('', '## Flagged Spanish terms', '', 'Each term with every file under `src/` where it appears.', '');
   for (const t of FLAGGED) out.push(line(t, hits(files, t)));
   out.push('', '### Map era labels', '');
-  const eras = eraLabels(files);
-  if (!eras.length) out.push(`- **era labels**: ${NOT_FOUND}`);
-  for (const e of eras) out.push(line(e.name, hits(files, e.text)));
+  out.push(...eraLines(files));
   return out.join('\n') + '\n';
 }
 
