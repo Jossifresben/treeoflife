@@ -21,3 +21,7 @@ export function fill(s: string, v: Record<string, string | number>): string {
 }
 
 export const otherLang = (l: Lang): Lang => (l === 'es' ? 'en' : 'es');
+
+export const LICENCE_NAME = 'CC BY-SA 4.0';
+export const licenceUrl = (l: Lang): string =>
+  `https://creativecommons.org/licenses/by-sa/4.0/${l === 'es' ? 'deed.es' : ''}`;

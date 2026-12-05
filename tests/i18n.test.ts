@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import es from '../src/i18n/es.json';
 import en from '../src/i18n/en.json';
-import { fill, LANGS, otherLang, t } from '../src/lib/i18n';
+import { fill, LANGS, licenceUrl, otherLang, t } from '../src/lib/i18n';
 import { chapterUrl, homeUrl, nodeUrl } from '../src/lib/routes';
 
 test('es and en have the same keys', () => expect(Object.keys(es).sort()).toEqual(Object.keys(en).sort()));
@@ -31,4 +31,8 @@ test('nodeUrl', () => {
   expect(nodeUrl('en', 'chesed', 'jewish')).toBe('/en/tree/chesed/');
   expect(nodeUrl('en', 'aleph', 'western')).toBe('/en/tree/aleph/hermetic/');
   expect(nodeUrl('es', 'alef', 'western')).toBe('/es/arbol/alef/hermetica/');
+});
+test('licenceUrl', () => {
+  expect(licenceUrl('en')).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
+  expect(licenceUrl('es')).toBe('https://creativecommons.org/licenses/by-sa/4.0/deed.es');
 });

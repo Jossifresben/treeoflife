@@ -1,0 +1,10 @@
+---
+// A string that names "CC BY-SA 4.0", with that name linking to the licence (the licence asks for its URI when the
+// text is shared). One place, so the footer and the Zohar block cannot differ.
+import { licenceUrl, LICENCE_NAME, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; text: string }
+const { lang, text } = Astro.props;
+const [before, ...rest] = text.split(LICENCE_NAME);
+if (!rest.length) throw new Error(`"${text}" does not name ${LICENCE_NAME}`);
+---
+{before}<a href={licenceUrl(lang)} rel="license">{LICENCE_NAME}</a>{rest.join(LICENCE_NAME)}

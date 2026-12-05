@@ -1,5 +1,6 @@
 ---
 import zohar from '../data/zohar/zohar.json';
+import Licensed from './Licensed.astro';
 import { t, type Lang } from '../lib/i18n';
 interface Props { lang: Lang; id: string }
 const { lang, id } = Astro.props;
@@ -28,6 +29,6 @@ const interp = p ? p[`interp_${lang}`] : undefined;
         <p lang={lang}>{interp}</p>
       </>
     )}
-    <p class="zohar-note">{t(lang, 'zohar.source')}</p>
+    <p class="zohar-note"><Licensed lang={lang} text={t(lang, 'zohar.source')} /></p>
   </section>
 )}

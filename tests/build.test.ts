@@ -486,6 +486,15 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(h).toMatch(/20f2897c/);
     expect(read(m, 'es/fuentes/index.html')).toContain('Pardes Rimonim');
   });
+  test('the licence name links to the licence in the footer and the Zohar block, in both languages', () => {
+    const en = 'href="https://creativecommons.org/licenses/by-sa/4.0/"';
+    const es = 'href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"';
+    for (const [file, href] of [['en/sources', en], ['en/tree/chesed', en], ['es/fuentes', es], ['es/arbol/jesed', es]] as const)
+      expect(read(m, `${file}/index.html`), file).toMatch(new RegExp(`<a ${href.replace(/[.]/g, '\\.')}[^>]*>CC BY-SA 4\\.0</a>`));
+    const zoharNote = (h: string) => h.match(/<p class="zohar-note">[\s\S]*?<\/p>/)![0];
+    expect(zoharNote(read(m, 'en/tree/chesed/index.html'))).toContain(`<a ${en}`);
+    expect(zoharNote(read(m, 'es/arbol/jesed/index.html'))).toContain(`<a ${es}`);
+  });
   test('the sources page also lists the works its data files cite, once each', () => {
     const h = read(m, 'en/sources/index.html');
     expect(h.match(/Athanasius Kircher, Oedipus Aegyptiacus II \(1653\)/g)).toHaveLength(1);
@@ -499,8 +508,8 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     for (const f of ['en/sources', 'es/fuentes']) expect(read(m, `${f}/index.html`)).toMatch(/<code[^>]*>20f2897cc62cb23ee1f7839e7372dff5a803c243<\/code>/);
   });
   test('every page carries the licence line and a Sources link; About is linked where published', () => {
-    expect(read(m, 'en/sources/index.html')).toMatch(/CC BY-SA 4\.0, except where noted/);
-    expect(read(m, 'es/fuentes/index.html')).toMatch(/CC BY-SA 4\.0, salvo indicaci/);
+    expect(read(m, 'en/sources/index.html')).toMatch(/CC BY-SA 4\.0<\/a>, except where noted/);
+    expect(read(m, 'es/fuentes/index.html')).toMatch(/CC BY-SA 4\.0<\/a>, salvo indicaci/);
     expect(read(m, 'en/index.html')).toContain('href="/en/sources/"');
     expect(read(m, 'en/index.html')).toContain('href="/en/about/"');
   });
