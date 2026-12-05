@@ -879,21 +879,22 @@ describe('bad input fails the build', () => {
     expect(r.out).toMatch(/chochma/);
   }, 120_000);
 
+  // Kircher's tree has no channel to Da'at (the Gra's has four), so a path to it there is a wrong wiring.
   test('a layout with a wrong wiring names its file and what is wrong', () => {
     const r = buildWith((_, layouts) => {
-      const f = join(layouts, 'gra.json');
+      const f = join(layouts, 'kircher.json');
       const l = JSON.parse(readFileSync(f, 'utf8'));
       l.paths.find((p: { letter: string }) => p.letter === 'aleph').to = 'daat';
       writeFileSync(f, JSON.stringify(l));
     });
     expect(r.status).not.toBe(0);
-    expect(r.out).toMatch(/gra\.json/);
+    expect(r.out).toMatch(/kircher\.json/);
     expect(r.out).toMatch(/aleph: endpoint daat/);
   }, 120_000);
 });
 
 // The real content directory (src/content/pages), in preview mode, with no TOL_CONTENT_DIR or TOL_LAYOUTS_DIR:
-// it builds (with no gra.json, preview falls back to Kircher's layout), and every primary citation in it has an excerpt.
+// it builds, and every primary citation in it has an excerpt.
 describe('the real content', () => {
   const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true, recursive: true }).filter((e) => e.isFile() && e.name.endsWith('.md')).map((e) => join(e.parentPath, e.name));
   type Front = { kind?: string; lang?: string; lens?: string; chapter?: string; id?: string; order?: number; label?: string; period?: string; soul_power?: string; sources?: Array<{ work: string; locus?: string }> };

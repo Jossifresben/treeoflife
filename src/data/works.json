@@ -25,6 +25,59 @@
     }
   },
   {
+    "id": "sefer-yetzirah-gra",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Séfer Yetsirá, versión del Gra",
+      "en": "Sefer Yetzirah, Gra Version"
+    },
+    "edition": "Sefaria, index \"Sefer Yetzirah Gra Version\", version \"Sefer Yetzirah, Warsaw 1884\" (its source: National Library of Israel, NNL_ALEPH001310968). Sefaria's index of the Gra's commentary names this text as its base text (https://www.sefaria.org/api/v2/raw/index/HaGra_on_Sefer_Yetzirah_Gra_Version)",
+    "licence": "Sefaria lists the version \"Sefer Yetzirah, Warsaw 1884\" as Public Domain",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Sefer Yetzirah Gra Version",
+      "version": "hebrew|Sefer Yetzirah, Warsaw 1884"
+    }
+  },
+  {
+    "id": "gra-on-sefer-yetzirah",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Comentario del Gra al Séfer Yetsirá",
+      "en": "HaGra on Sefer Yetzirah"
+    },
+    "author": {
+      "es": "Eliyahu de Vilna, el Gra",
+      "en": "Elijah of Vilna, the Gra"
+    },
+    "edition": "Sefaria, index \"HaGra on Sefer Yetzirah Gra Version\", version \"Sefer Yetzirah, Warsaw 1884\" (its source: National Library of Israel, NNL_ALEPH001310968); Sefaria's index gives compDate 1730–1770, compPlace Vilna, pubDate 1806, pubPlace Grodno, Belarus (https://www.sefaria.org/api/v2/raw/index/HaGra_on_Sefer_Yetzirah_Gra_Version)",
+    "licence": "Sefaria lists the version \"Sefer Yetzirah, Warsaw 1884\" as Public Domain",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "HaGra on Sefer Yetzirah Gra Version",
+      "version": "hebrew|Sefer Yetzirah, Warsaw 1884"
+    }
+  },
+  {
+    "id": "sefer-yetzirah-gra-levin-epstein",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Séfer Yetsirá, con el comentario del Gra",
+      "en": "Sefer Yetzirah, with the Gra’s commentary"
+    },
+    "edition": "Jerusalem, Levin-Epstein. The title page reads «ספר יצירה מסודר בשלימות על פי נוסח הקדוש האר\"י אשכנזי עם פירוש הגר\"א מהגאון ר' אליהו מווילנא ז\"ל … בהוספת ביאורים והגהות מתלמידו המקובל מוהרמ\"ש ז\"ל», with Pri Yitzhak, and «הוצאת ספרים \"לוין־אפשטין\" בע\"מ ירושלים»; it gives no year. Pages are those of the HebrewBooks.org PDF (book 14435)",
+    "licence": "The scan is Judaica Image Otzrot HaTorah's, given to HebrewBooks.org for individual use only, with no permission to distribute it (its notice on PDF p. 2). The site cites its pages and does not show the scan",
+    "retrieve": {
+      "route": "scan",
+      "url": "https://hebrewbooks.org/14435",
+      "pdf_url": "https://www.hebrewbooks.org/pdfpager.aspx?req=14435",
+      "pdf_sha256": "f1ce12c48ea20be6f2fd14fcb6dd054b7fd15994198f90dc738ca0c3b1bf0d5e"
+    }
+  },
+  {
     "id": "bahir",
     "kind": "primary",
     "tradition": "jewish",

@@ -15,6 +15,10 @@ export type Layout = {
   source: { work: string; locus?: string };
   /** Who the attributions and tarot come from, when not the plate's author. */
   attributions_source?: { work: string; locus?: string };
+  /** The passages the wiring and the attributions rest on, each with its excerpt, and what each one supports. */
+  supports?: Array<{ work: string; locus: string; what: string }>;
+  /** How the source was read, for whoever reuses the file. */
+  note?: string;
   /** Normalised [x, y] fractions of the 600 × 800 grid. */
   nodes: Record<SefirahId, [x: number, y: number]>;
   paths: Array<{ letter: LetterId; from: SefirahId; to: SefirahId; attribution: string; tarot?: string }>;
@@ -28,6 +32,10 @@ const KIND_NAME = { mother: 'an element', double: 'a planet', simple: 'a sign' }
 
 const classOf = new Map(letters.map((l) => [l.id, l.class as keyof typeof KIND]));
 const SEFIRAH_IDS = sefirot.map((s) => s.id);
+// The layouts whose source counts Da'at among the channels' ends. The Gra's figure does: his student's note on it
+// (HebrewBooks 14435, p. 52) reads it «בהחשב גם הדעת», counting Da'at too. Kircher's plate does not, so there a path
+// to Da'at is a wrong wiring.
+const DAAT_ENDS: readonly LayoutId[] = ['gra'];
 
 // A layout is checked as it is read, so a hand-made file with a wrong wiring fails the build, naming the file.
 export function loadLayout(id: LayoutId): Layout | null {
@@ -48,6 +56,10 @@ export function validateLayout(l: Layout): string[] {
     if (key === 'source' && !w?.trim()) errors.push('source.work is empty');
     else if (w !== undefined && w.trim() && !hasWork(w)) errors.push(`${key}.work "${w}" is not a work id (see src/data/works.json)`);
   }
+  (l.supports ?? []).forEach((s, i) => {
+    if (!hasWork(s.work)) errors.push(`supports[${i}].work "${s.work}" is not a work id (see src/data/works.json)`);
+    if (!s.locus?.trim()) errors.push(`supports[${i}] has no locus`);
+  });
   for (const id of SEFIRAH_IDS) {
     const c = l.nodes?.[id as SefirahId];
     if (!Array.isArray(c) || c.length !== 2 || !c.every(Number.isFinite)) errors.push(`node ${id} has no coordinates`);
@@ -60,7 +72,7 @@ export function validateLayout(l: Layout): string[] {
     if (seenLetters.has(p.letter)) errors.push(`letter ${p.letter} appears twice`);
     seenLetters.add(p.letter);
     for (const end of [p.from, p.to])
-      if (end === 'daat' || !SEFIRAH_IDS.includes(end)) errors.push(`${p.letter}: endpoint ${end} is not a valid path endpoint`);
+      if ((end === 'daat' && !DAAT_ENDS.includes(l.id)) || !SEFIRAH_IDS.includes(end)) errors.push(`${p.letter}: endpoint ${end} is not a valid path endpoint`);
     const pair = [p.from, p.to].sort().join('–');
     if (seenPairs.has(pair)) errors.push(`${p.letter}: endpoint pair ${pair} is repeated`);
     seenPairs.add(pair);

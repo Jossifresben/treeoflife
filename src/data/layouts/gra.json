@@ -1,0 +1,213 @@
+{
+  "id": "gra",
+  "source": {
+    "work": "sefer-yetzirah-gra-levin-epstein",
+    "locus": "p. 52"
+  },
+  "attributions_source": {
+    "work": "sefer-yetzirah-gra"
+  },
+  "supports": [
+    {
+      "work": "gra-on-sefer-yetzirah",
+      "locus": "5:2:4",
+      "what": "22 channels among the sefirot: three across (Hokhmah–Binah, the head; Hesed–Gevurah, the body; Netzah–Hod, the belly), seven straight down (Keter–Tiferet, Hokhmah–Hesed, Hesed–Netzah, Binah–Gevurah, Gevurah–Hod, Tiferet–Yesod, Yesod–Malkhut) and twelve diagonals, with «ועיין בציור שציירתי», see the drawing I drew"
+    },
+    {
+      "work": "sefer-yetzirah-gra",
+      "locus": "3:6-9",
+      "what": "the head made from fire, the belly from water, the body from air; א made king over air and the body, מ over water and the belly, ש over fire and the head. With 5:2:4 this puts ש on Hokhmah–Binah, א on Hesed–Gevurah and מ on Netzah–Hod, and gives the mothers their elements"
+    },
+    {
+      "work": "sefer-yetzirah-gra",
+      "locus": "4:8-14",
+      "what": "the doubles' planets: ב Moon, ג Mars, ד Sun, כ Venus, פ Mercury, ר Saturn, ת Jupiter"
+    },
+    {
+      "work": "sefer-yetzirah-gra",
+      "locus": "5:7-10",
+      "what": "the simples' signs, from ה Aries to ק Pisces"
+    }
+  ],
+  "note": "The Gra's figure of the 22 letters (the source, PDF p. 52) names no sefirah. This file reads it with Da'at counted, as the student's note on the same page says («בהחשב גם הדעת»), and with Keter–Tiferet as one straight channel through Da'at that carries ב: 22 channels, one letter each. Hokhmah, Hesed and Netzah are on the viewer's right; the page does not say which side they are on. ת, printed under the bottom circle on no line, is read as the letter of the stem, Yesod–Malkhut. The figure also has a second מ beside the stem, left unexplained. The supporting texts state where the three mothers lie and which seven channels run straight down; which double and which simple lies on which channel is read from the figure. The attributions are Sefer Yetzirah's (Gra Version), as the supports cite them; there is no tarot.",
+  "nodes": {
+    "keter": [
+      0.5,
+      0.08
+    ],
+    "hokhmah": [
+      0.78,
+      0.185
+    ],
+    "binah": [
+      0.22,
+      0.185
+    ],
+    "daat": [
+      0.5,
+      0.29
+    ],
+    "hesed": [
+      0.78,
+      0.395
+    ],
+    "gevurah": [
+      0.22,
+      0.395
+    ],
+    "tiferet": [
+      0.5,
+      0.5
+    ],
+    "netzah": [
+      0.78,
+      0.605
+    ],
+    "hod": [
+      0.22,
+      0.605
+    ],
+    "yesod": [
+      0.5,
+      0.71
+    ],
+    "malkhut": [
+      0.5,
+      0.92
+    ]
+  },
+  "paths": [
+    {
+      "letter": "aleph",
+      "from": "hesed",
+      "to": "gevurah",
+      "attribution": "air"
+    },
+    {
+      "letter": "bet",
+      "from": "keter",
+      "to": "tiferet",
+      "attribution": "moon"
+    },
+    {
+      "letter": "gimel",
+      "from": "hokhmah",
+      "to": "hesed",
+      "attribution": "mars"
+    },
+    {
+      "letter": "dalet",
+      "from": "binah",
+      "to": "gevurah",
+      "attribution": "sun"
+    },
+    {
+      "letter": "he",
+      "from": "keter",
+      "to": "hokhmah",
+      "attribution": "aries"
+    },
+    {
+      "letter": "vav",
+      "from": "keter",
+      "to": "binah",
+      "attribution": "taurus"
+    },
+    {
+      "letter": "zayin",
+      "from": "hokhmah",
+      "to": "daat",
+      "attribution": "gemini"
+    },
+    {
+      "letter": "het",
+      "from": "binah",
+      "to": "daat",
+      "attribution": "cancer"
+    },
+    {
+      "letter": "tet",
+      "from": "daat",
+      "to": "hesed",
+      "attribution": "leo"
+    },
+    {
+      "letter": "yod",
+      "from": "daat",
+      "to": "gevurah",
+      "attribution": "virgo"
+    },
+    {
+      "letter": "kaf",
+      "from": "hesed",
+      "to": "netzah",
+      "attribution": "venus"
+    },
+    {
+      "letter": "lamed",
+      "from": "hesed",
+      "to": "tiferet",
+      "attribution": "libra"
+    },
+    {
+      "letter": "mem",
+      "from": "netzah",
+      "to": "hod",
+      "attribution": "water"
+    },
+    {
+      "letter": "nun",
+      "from": "gevurah",
+      "to": "tiferet",
+      "attribution": "scorpio"
+    },
+    {
+      "letter": "samekh",
+      "from": "tiferet",
+      "to": "netzah",
+      "attribution": "sagittarius"
+    },
+    {
+      "letter": "ayin",
+      "from": "tiferet",
+      "to": "hod",
+      "attribution": "capricorn"
+    },
+    {
+      "letter": "pe",
+      "from": "gevurah",
+      "to": "hod",
+      "attribution": "mercury"
+    },
+    {
+      "letter": "tsadi",
+      "from": "netzah",
+      "to": "yesod",
+      "attribution": "aquarius"
+    },
+    {
+      "letter": "qof",
+      "from": "hod",
+      "to": "yesod",
+      "attribution": "pisces"
+    },
+    {
+      "letter": "resh",
+      "from": "tiferet",
+      "to": "yesod",
+      "attribution": "saturn"
+    },
+    {
+      "letter": "shin",
+      "from": "hokhmah",
+      "to": "binah",
+      "attribution": "fire"
+    },
+    {
+      "letter": "tav",
+      "from": "yesod",
+      "to": "malkhut",
+      "attribution": "jupiter"
+    }
+  ]
+}

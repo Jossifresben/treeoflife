@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
@@ -8,6 +8,8 @@ import names from '../src/data/names.json';
 import sefirot from '../src/data/sefirot.json';
 import letters from '../src/data/letters.json';
 import { t } from '../src/lib/i18n';
+import { excerptPath, type Excerpt } from '../src/lib/excerpts';
+import { workById } from '../src/lib/works';
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 const realKircher = readJson('src/data/layouts/kircher.json') as Layout;
@@ -135,6 +137,16 @@ describe('validateLayout', () => {
     const l = clone(); path(l, 'aleph').to = 'daat';
     expect(validateLayout(l)).not.toEqual([]);
   });
+  // The Gra's figure counts Da'at among the channel ends (the student's note on HebrewBooks 14435, p. 52); Kircher's does not.
+  test('a path to daat is allowed on the Gra’s tree only', () => {
+    const l = { ...clone(), id: 'gra' as const }; path(l, 'aleph').to = 'daat';
+    expect(validateLayout(l)).toEqual([]);
+  });
+  test('each supporting passage names a registry work and a locus', () => {
+    expect(validateLayout({ ...kircher, supports: [{ work: 'sefer-yetzirah', locus: '1:2', what: 'x' }] })).toEqual([]);
+    expect(validateLayout({ ...kircher, supports: [{ work: 'Sefer Yetzirah', locus: '1:2', what: 'x' }] })).toContainEqual(expect.stringMatching(/supports\[0\]\.work "Sefer Yetzirah" is not a work id/));
+    expect(validateLayout({ ...kircher, supports: [{ work: 'sefer-yetzirah', locus: ' ', what: 'x' }] })).toContainEqual(expect.stringMatching(/supports\[0\] has no locus/));
+  });
   test('repeated endpoint pair, in either direction', () => {
     const l = clone(); const b = path(l, 'bet'); b.from = 'hokhmah'; b.to = 'keter';
     expect(validateLayout(l)).toContainEqual(expect.stringMatching(/pair|twice|repeat/i));
@@ -198,5 +210,116 @@ describe('data', () => {
       expect(t(lang, `attr.${p.attribution}`)).toBeTruthy();
       expect(t(lang, `tarot.${p.tarot}`)).toBeTruthy();
     }
+  });
+});
+
+// Task 4 of Plan 2a, rulings R28–R30: the Gra's tree, read from his figure of the 22 letters (HebrewBooks 14435, p. 52).
+describe('the Gra’s tree', () => {
+  const gra = loadLayout('gra')!;
+  const excerpt = (work: string, locus: string) => JSON.parse(readFileSync(excerptPath(work, locus), 'utf8')) as Excerpt;
+  const cited = () => [gra.source, ...(gra.supports ?? [])] as Array<{ work: string; locus?: string }>;
+  const support = (work: string, locus: string) => {
+    expect(gra.supports, `${work} ${locus} is among the layout's supports`).toContainEqual(expect.objectContaining({ work, locus }));
+    return excerpt(work, locus).text;
+  };
+  const glyphOf = new Map(letters.map((l) => [l.glyph, l.id]));
+  const pair = (a: string, b: string) => [a, b].sort().join('–');
+
+  test('is shipped and passes validateLayout', () => {
+    expect(gra).not.toBeNull();
+    expect(validateLayout(gra)).toEqual([]);
+  });
+  test('its source is a primary work in the registry, cited at the figure’s page', () => {
+    expect(workById(gra.source.work).kind).toBe('primary');
+    expect(gra.source.locus).toBe('p. 52');
+  });
+  test('every letter appears once', () => {
+    expect(gra.paths.map((p) => p.letter).sort()).toEqual(letters.map((l) => l.id).sort());
+  });
+  test('every passage it cites has an excerpt', () => {
+    for (const s of cited()) {
+      expect(s.locus, s.work).toBeTruthy();
+      expect(existsSync(excerptPath(s.work, s.locus!)), `${s.work} ${s.locus}`).toBe(true);
+    }
+    // The attributions' work is cited, by locus, among the supports.
+    expect(cited().map((s) => s.work)).toContain(gra.attributions_source!.work);
+  });
+  test('the figure’s excerpt is the model’s transcription of the registry’s PDF, page 52', () => {
+    const e = excerpt(gra.source.work, gra.source.locus!);
+    const route = workById(gra.source.work).retrieve;
+    expect(route?.route).toBe('scan');
+    expect(e).toMatchObject({ page: 52, url: (route as { url: string }).url, pdf_url: (route as { pdf_url: string }).pdf_url, pdf_sha256: (route as { pdf_sha256: string }).pdf_sha256 });
+    expect(e.transcription).toEqual({ by: 'model' });
+    expect(e.text).toContain('איך הם בקוי הספירות ואלכסונם');
+    expect(e.text).toContain('בהחשב גם הדעת');
+  });
+  // Ruling R29: the figure read as A2 (Keter–Tiferet one channel through Da'at), Hokhmah on the viewer's right,
+  // ת on the stem (docs/superpowers/review/gra-reading.md §5.2, the viewer's-right column).
+  test('the wiring is the figure’s, as ruled', () => {
+    const R29: Array<[LetterId, SefirahId, SefirahId]> = [
+      ['shin', 'hokhmah', 'binah'], ['aleph', 'hesed', 'gevurah'], ['mem', 'netzah', 'hod'],
+      ['bet', 'keter', 'tiferet'], ['resh', 'tiferet', 'yesod'], ['tav', 'yesod', 'malkhut'],
+      ['he', 'keter', 'hokhmah'], ['vav', 'keter', 'binah'], ['gimel', 'hokhmah', 'hesed'], ['dalet', 'binah', 'gevurah'],
+      ['zayin', 'hokhmah', 'daat'], ['het', 'binah', 'daat'], ['tet', 'daat', 'hesed'], ['yod', 'daat', 'gevurah'],
+      ['kaf', 'hesed', 'netzah'], ['pe', 'gevurah', 'hod'], ['lamed', 'hesed', 'tiferet'], ['nun', 'gevurah', 'tiferet'],
+      ['samekh', 'tiferet', 'netzah'], ['ayin', 'tiferet', 'hod'], ['tsadi', 'netzah', 'yesod'], ['qof', 'hod', 'yesod'],
+    ];
+    expect(Object.fromEntries(gra.paths.map((p) => [p.letter, pair(p.from, p.to)])))
+      .toEqual(Object.fromEntries(R29.map(([l, a, b]) => [l, pair(a, b)])));
+  });
+  test('the figure’s second מ, beside the stem, is recorded as unexplained', () => expect(gra.note).toMatch(/second מ[\s\S]*unexplained/));
+
+  // The Hebrew of the texts, as the tests read it. Sefirot as the Gra's commentary names them.
+  const SEFIRAH_HE: Record<string, SefirahId> = {
+    'כתר': 'keter', 'חכמה': 'hokhmah', 'בינה': 'binah', 'חסד': 'hesed', 'גבורה': 'gevurah', 'ת"ת': 'tiferet',
+    'נצח': 'netzah', 'הוד': 'hod', 'יסוד': 'yesod', 'מלכות': 'malkhut',
+  };
+  const ATTR_HE: Record<string, string> = {
+    'רוח': 'air', 'מים': 'water', 'אש': 'fire',
+    'לבנה': 'moon', 'מאדים': 'mars', 'חמה': 'sun', 'נוגה': 'venus', 'כוכב': 'mercury', 'שבתאי': 'saturn', 'צדק': 'jupiter',
+    'טלה': 'aries', 'שור': 'taurus', 'תאומים': 'gemini', 'סרטן': 'cancer', 'אריה': 'leo', 'בתולה': 'virgo',
+    'מאזנים': 'libra', 'עקרב': 'scorpio', 'קשת': 'sagittarius', 'גדי': 'capricorn', 'דלי': 'aquarius', 'דגים': 'pisces',
+  };
+  const hagra = () => support('gra-on-sefer-yetzirah', '5:2:4');
+
+  test('the three mothers lie on the three horizontals, as HaGra 5:2:4 and Sefer Yetzirah 3:6–3:9 state', () => {
+    // HaGra 5:2:4: "one from Hokhmah to Binah, and it is the head; one from Hesed to Gevurah, the body; one from Netzah to Hod, the belly".
+    const across = Object.fromEntries([...hagra().matchAll(/(?:^|\s)ו?מ(\S+) ל(\S+) והוא ה(ראש|גויה|בטן)/g)]
+      .map(([, a, b, part]) => [part, pair(SEFIRAH_HE[a], SEFIRAH_HE[b])]));
+    expect(Object.keys(across).sort()).toEqual(['בטן', 'גויה', 'ראש']);
+    // Sefer Yetzirah 3:7–3:9: each mother made king and formed into a part of the body (א the body, מ the belly, ש the head).
+    const sy = support('sefer-yetzirah-gra', '3:6-9');
+    const mothers = [...sy.matchAll(/המליך אות (\S)'[^:]*?ו(ראש|בטן|גויה) בנפש/g)];
+    expect(mothers).toHaveLength(3);
+    for (const [, glyph, part] of mothers) {
+      const p = path(gra, glyphOf.get(glyph) as LetterId);
+      expect(pair(p.from, p.to), glyph).toBe(across[part]);
+    }
+  });
+  test('the seven doubles lie on the seven straight channels HaGra 5:2:4 lists', () => {
+    const text = hagra();
+    const straight = text.slice(text.indexOf('באורך ביושר'), text.indexOf('והמקבלין'));
+    const channels = [...straight.matchAll(/(?:^|\s)ו?מ(\S+) ל(\S+)/g)].map(([, a, b]) => pair(SEFIRAH_HE[a], SEFIRAH_HE[b]));
+    expect(channels).toHaveLength(7);
+    const doubles = gra.paths.filter((p) => letters.find((l) => l.id === p.letter)!.class === 'double');
+    expect(doubles.map((p) => pair(p.from, p.to)).sort()).toEqual(channels.sort());
+  });
+  test('each attribution is the one Sefer Yetzirah (Gra Version) gives its letter', () => {
+    expect(workById(gra.attributions_source!.work).retrieve).toMatchObject({ route: 'sefaria', index: 'Sefer Yetzirah Gra Version' });
+    const found = new Map<string, string>();
+    // Mothers (3:7–3:9): "he made the letter א king over spirit (air)", over water, over fire.
+    for (const [, glyph, el] of support('sefer-yetzirah-gra', '3:6-9').matchAll(/המליך אות (\S)' ב(רוח|מים|אש)/g)) found.set(glyphOf.get(glyph)!, ATTR_HE[el]);
+    // Doubles (4:8–4:14) and simples (5:7–5:10): "… and formed with them <planet or sign> in the world".
+    for (const locus of ['4:8-14', '5:7-10'])
+      for (const [, glyph, name] of support('sefer-yetzirah-gra', locus).matchAll(/המליך אות (\S)'[^:]*?וצר בהם (\S+) בעולם/g)) found.set(glyphOf.get(glyph)!, ATTR_HE[name]);
+    expect(found.size).toBe(22);
+    expect(Object.fromEntries(gra.paths.map((p) => [p.letter, p.attribution]))).toEqual(Object.fromEntries(found));
+    expect(gra.paths.every((p) => p.tarot === undefined)).toBe(true);
+  });
+  test('its nodes are Kircher’s, so a change of tree moves only paths; Da’at lies on the Keter–Tiferet line', () => {
+    expect(gra.nodes).toEqual(realKircher.nodes);
+    const [[kx, ky], [dx, dy], [tx, ty]] = [gra.nodes.keter, gra.nodes.daat, gra.nodes.tiferet];
+    expect((dx - kx) * (ty - ky) - (dy - ky) * (tx - kx)).toBe(0);
+    expect(ky < dy && dy < ty).toBe(true);
   });
 });

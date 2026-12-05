@@ -1,5 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { excerptPath, findQuote, missingExcerpts } from '../src/lib/excerpts';
 import { buildExcerpt, joinHyphens, hebrewNumeral, versesDiffer, wikisourceHeTitle, wikisourceEsPage, USER_AGENT } from '../scripts/excerpt-lib.mjs';
@@ -203,4 +206,17 @@ test('scan route: refuses without a local copy, a page or a transcription', asyn
 test('scan route: a --quote must be in the transcription', async () => {
   await expect(buildExcerpt({ work: scanWork, locus: 'p. 52', quote: 'not there', fetch: noNetwork().f, now: NOW, scan: { pdf: PDF, page: 52, text: TRANSCRIPTION } }))
     .rejects.toThrow(/quote not found/i);
+});
+test('the CLI exits 1 and writes nothing when the local PDF is not the registry’s (the Gra’s figure)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tol-scan-'));
+  try {
+    const pdf = join(dir, 'not-the-book.pdf');
+    writeFileSync(pdf, PDF);
+    const stored = excerptPath('sefer-yetzirah-gra-levin-epstein', 'p. 52');
+    const before = readFileSync(stored, 'utf8');
+    const r = spawnSync('node', ['scripts/fetch-excerpt.mjs', 'sefer-yetzirah-gra-levin-epstein', 'p. 52', '--pdf', pdf, '--page', '52', '--text', 'x'], { encoding: 'utf8' });
+    expect(r.status).toBe(1);
+    expect(r.stderr).toMatch(/sha256/);
+    expect(readFileSync(stored, 'utf8')).toBe(before);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

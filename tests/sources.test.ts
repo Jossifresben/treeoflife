@@ -23,6 +23,9 @@ describe('works cited in data files', () => {
     expect(dataWorks([], body, [section('es', 'body')], 'en')).toEqual([]);
     expect(dataWorks([], body, [section('en', 'body')], 'en')).toEqual(['tikkunei-zohar', 'steiner-ga-353']);
   });
+  test('a layout’s supporting passages are listed too', () =>
+    expect(dataWorks([{ source: { work: 'w-src' }, attributions_source: { work: 'w-attr' }, supports: [{ work: 'w-attr' }, { work: 'w-sup' }] }], null, [], 'en'))
+      .toEqual(['w-src', 'w-attr', 'w-attr', 'w-sup']));
   test('collectWorks merges them with the front matter’s, once each', () =>
     expect(collectWorks([e('en', 'zohar', 'kircher-oedipus')], 'en', ['kircher-oedipus', 'steiner-ga-353'])).toEqual(['kircher-oedipus', 'steiner-ga-353', 'zohar']));
 });
