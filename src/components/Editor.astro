@@ -1,0 +1,9 @@
+---
+// The site's editor, with his ORCID iD (shown as the full https URL, as ORCID asks): in every footer and on the
+// Sources page.
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const orcid = 'https://orcid.org/0009-0000-2026-0836';
+---
+<span class="editor">{t(lang, 'site.editor')}: Jossi Fresco · ORCID <a href={orcid}>{orcid}</a></span>

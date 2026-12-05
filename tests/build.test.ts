@@ -761,6 +761,21 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(zoharNote(read(m, 'en/tree/chesed/index.html'))).toContain(`<a ${en}`);
     expect(zoharNote(read(m, 'es/arbol/jesed/index.html'))).toContain(`<a ${es}`);
   });
+  test('the site editor and his ORCID iD appear in every footer and on the sources page, in both languages', () => {
+    const orcid = '<a href="https://orcid.org/0009-0000-2026-0836">https://orcid.org/0009-0000-2026-0836</a>';
+    const footer = (h: string) => h.match(/<footer>[\s\S]*?<\/footer>/)![0];
+    const main = (h: string) => h.match(/<main[\s\S]*?<\/main>/)![0];
+    for (const [file, label] of [['en/tree/chesed', 'Site editor'], ['en/sources', 'Site editor'], ['es/arbol/jesed', 'Editor del sitio'], ['es/fuentes', 'Editor del sitio']] as const) {
+      const f = footer(read(m, `${file}/index.html`));
+      expect(f, file).toContain(`${label}: Jossi Fresco`);
+      expect(f, file).toContain(orcid);
+    }
+    for (const [file, label] of [['en/sources', 'Site editor'], ['es/fuentes', 'Editor del sitio']] as const) {
+      const h = main(read(m, `${file}/index.html`));
+      expect(h, file).toContain(`${label}: Jossi Fresco`);
+      expect(h, file).toContain(orcid);
+    }
+  });
   test('the sources page also lists the works its data files cite, once each', () => {
     const h = read(m, 'en/sources/index.html');
     // Registry titles, not ids; Kircher's plate cites both layouts, so he appears once. The Crowley attributions are listed too.
