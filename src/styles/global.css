@@ -84,6 +84,7 @@ body {
 }
 
 main {
+  overflow-wrap: anywhere;
   max-width: var(--measure);
   margin-inline: auto;
   padding: var(--space-6) var(--space-4) var(--space-12);
@@ -289,3 +290,6 @@ footer {
 footer p { margin: 0; }
 footer nav { display: flex; gap: var(--space-4); }
 footer a { color: var(--ink-2); }
+
+/* Code (the Zohar snapshot commit): monospace, and a long hash may break anywhere rather than widen the page. */
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }

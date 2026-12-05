@@ -4,11 +4,13 @@ import LangSwitch from './LangSwitch.astro';
 interface Props { lang: Lang; works: string[]; snapshot: { commit: string; date: string }; alt: string }
 const { lang, works, snapshot, alt } = Astro.props;
 const fixed = [
-  { key: 'zohar', href: 'https://zohar.digital/', text: fill(t(lang, 'sources.zohar.text'), snapshot) },
+  { key: 'zohar', href: 'https://zohar.digital/', text: '' },
   { key: 'wikisource', href: 'https://he.wikisource.org/', text: t(lang, 'sources.wikisource.text') },
   { key: 'wikidata', href: 'https://www.wikidata.org/', text: t(lang, 'sources.wikidata.text') },
   { key: 'naturalearth', href: 'https://www.naturalearthdata.com/', text: t(lang, 'sources.naturalearth.text') },
 ];
+// The commit goes in <code> so the long hash can wrap on a narrow screen.
+const [zoharBefore, zoharAfter] = fill(t(lang, 'sources.zohar.text'), { commit: '\u0000', date: snapshot.date }).split('\u0000');
 ---
 <LangSwitch lang={lang} href={alt} />
 <h1>{t(lang, 'sources.title')}</h1>
@@ -17,5 +19,5 @@ const fixed = [
 {works.length > 0 && <ul>{works.map((w) => <li>{w}</li>)}</ul>}
 <h2>{t(lang, 'sources.other')}</h2>
 <ul>
-  {fixed.map((f) => <li><strong><a href={f.href}>{t(lang, `sources.${f.key}.name`)}</a></strong>. {f.text}</li>)}
+  {fixed.map((f) => <li><strong><a href={f.href}>{t(lang, `sources.${f.key}.name`)}</a></strong>. {f.key === 'zohar' ? <>{zoharBefore}<code>{snapshot.commit}</code>{zoharAfter}</> : f.text}</li>)}
 </ul>

@@ -464,6 +464,9 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(h).toMatch(/20f2897c/);
     expect(read(m, 'es/fuentes/index.html')).toContain('Pardes Rimonim');
   });
+  test('the sources page wraps the full snapshot commit in <code>, in both languages', () => {
+    for (const f of ['en/sources', 'es/fuentes']) expect(read(m, `${f}/index.html`)).toMatch(/<code[^>]*>20f2897cc62cb23ee1f7839e7372dff5a803c243<\/code>/);
+  });
   test('every page carries the licence line and a Sources link; About is linked where published', () => {
     expect(read(m, 'en/sources/index.html')).toMatch(/CC BY-SA 4\.0, except where noted/);
     expect(read(m, 'es/fuentes/index.html')).toMatch(/CC BY-SA 4\.0, salvo indicaci/);
