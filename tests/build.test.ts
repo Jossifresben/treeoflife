@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -866,14 +866,31 @@ describe('bad input fails the build', () => {
 // it builds (with no ari.json, preview falls back to Kircher's layout), and every primary citation in it has an excerpt.
 describe('the real content', () => {
   const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true, recursive: true }).filter((e) => e.isFile() && e.name.endsWith('.md')).map((e) => join(e.parentPath, e.name));
-  test('builds in preview mode, and every primary citation in it has an excerpt', () => {
-    const outDir = mkTmp();
+  type Front = { kind?: string; lang?: string; chapter?: string; id?: string; order?: number; sources?: Array<{ work: string; locus?: string }> };
+  const entries = () => walk('src/content/pages').map((f) => parseYaml(/^---\n([\s\S]*?)\n---/.exec(readFileSync(f, 'utf8'))?.[1] ?? '') as Front);
+  const outDir = mkTmp();
+  let r: SpawnSyncReturns<string>;
+  beforeAll(() => {
     const env: NodeJS.ProcessEnv = { ...process.env, TOL_MODE: 'preview', TOL_OUT_DIR: outDir };
     delete env.TOL_CONTENT_DIR;
     delete env.TOL_LAYOUTS_DIR;
-    const r = spawnSync('npx', ['astro', 'build'], { encoding: 'utf8', env });
-    expect(r.status, `${r.stderr}\n${r.stdout}`).toBe(0);
-    const entries = walk('src/content/pages').map((f) => parseYaml(/^---\n([\s\S]*?)\n---/.exec(readFileSync(f, 'utf8'))?.[1] ?? '') as { sources?: Array<{ work: string; locus?: string }> });
-    expect(missingExcerpts(entries.map((e) => ({ sources: e?.sources ?? [] })), (p) => existsSync(p))).toEqual([]);
+    r = spawnSync('npx', ['astro', 'build'], { encoding: 'utf8', env });
   }, 180_000);
+
+  test('builds in preview mode, and every primary citation in it has an excerpt', () => {
+    expect(r.status, `${r.stderr}\n${r.stdout}`).toBe(0);
+    expect(missingExcerpts(entries().map((e) => ({ sources: e?.sources ?? [] })), (p) => existsSync(p))).toEqual([]);
+  });
+
+  // Chapter 1 (Task 5 of Plan 2a): its page exists and lists its sections by their `order`, read from the files.
+  test('es/camino/antes-del-arbol/ lists its sections in order', () => {
+    const page = join(outDir, 'es/camino/antes-del-arbol/index.html');
+    expect(existsSync(page)).toBe(true);
+    const expected = entries()
+      .filter((e) => e?.kind === 'section' && e.lang === 'es' && e.chapter === 'before-the-tree')
+      .sort((a, b) => a.order! - b.order!)
+      .map((e) => e.id);
+    expect(expected.length).toBeGreaterThanOrEqual(3);
+    expect(order(readFileSync(page, 'utf8'))).toEqual(expected);
+  });
 });
