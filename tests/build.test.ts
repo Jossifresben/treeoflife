@@ -455,11 +455,18 @@ describe('first-visit redirect', () => {
   });
 });
 
-describe.each(['production', 'preview'] as const)('no script in %s', (m) => {
-  test('every sefirah, letter, about and sources page is script-free', () => {
+describe.each(['production', 'preview'] as const)('scripts on content pages in %s', (m) => {
+  test('every sefirah, letter, about and sources page carries no inline script, and only the header’s module script', () => {
     const files = nodeAndAboutPages(m);
     expect(files.length).toBeGreaterThanOrEqual(m === 'production' ? 8 : 12);
-    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/<script/i);
+    for (const f of files) {
+      const h = readFileSync(f, 'utf8');
+      const scripts = [...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+      expect(scripts, f).toHaveLength(1);
+      expect(scripts[0][1], f).toMatch(/type="module"/);
+      expect(scripts[0][1], f).toMatch(/src="\/_astro\/[^"]+"/);
+      expect(scripts[0][2].trim(), f).toBe('');
+    }
   });
 });
 
@@ -500,6 +507,45 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(h).toMatch(/20f2897c/);
     expect(read(m, 'es/fuentes/index.html')).toContain('Pardes Rimonim');
   });
+  test('every page has a header with the title linking home and the main links, in its language', () => {
+    const header = (p: string) => read(m, p).match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] ?? '';
+    const cases: Array<[string, string, string, string[]]> = [
+      ['en/tree/chesed', '/en/', 'Tree of Life', ['Tree', 'Walk', 'Sources', 'About']],
+      ['en/sources', '/en/', 'Tree of Life', ['Tree', 'Walk', 'Sources', 'About']],
+      ['en/walk/walk-1', '/en/', 'Tree of Life', ['Tree', 'Walk', 'Sources', 'About']],
+      ['es/arbol/jesed', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Fuentes', 'Acerca']],
+      ['es/fuentes', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Fuentes', 'Acerca']],
+      ['es/camino/walk-1', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Fuentes', 'Acerca']],
+    ];
+    for (const [page, home, title, names] of cases) {
+      const h = header(`${page}/index.html`);
+      expect(h, page).toMatch(new RegExp(`<a class="site-title" href="${home}"[^>]*>${title}</a>`));
+      expect([...h.matchAll(/<nav[^>]*>([\s\S]*?)<\/nav>/g)][0][1].match(/<a [^>]*>([^<]*)<\/a>/g)!.map((a) => a.replace(/<[^>]+>/g, '')), page).toEqual(names);
+      expect(h, page).toMatch(new RegExp(`<a href="${home}" data-home[^>]*>${names[0]}</a>`));
+    }
+  });
+  test('the header’s Walk link goes to chapter 1, Sources and About to their pages', () => {
+    const h = read(m, 'en/tree/chesed/index.html').match(/<header[\s\S]*?<\/header>/)![0];
+    expect(h).toContain('href="/en/walk/walk-1/"');
+    expect(h).toContain('href="/en/sources/"');
+    expect(h).toContain('href="/en/about/"');
+    expect(read(m, 'es/arbol/jesed/index.html').match(/<header[\s\S]*?<\/header>/)![0]).toContain('href="/es/camino/walk-1/"');
+  });
+  test('the header marks the current section, and the home links carry data-home', () => {
+    const cur = (p: string) => read(m, p).match(/<header[\s\S]*?<\/header>/)![0].match(/<a [^>]*aria-current="page"[^>]*>([^<]*)</)?.[1];
+    expect(cur('en/tree/chesed/index.html')).toBe('Tree');
+    expect(cur('en/walk/walk-1/index.html')).toBe('Walk');
+    expect(cur('en/sources/index.html')).toBe('Sources');
+    expect(cur('en/about/index.html')).toBe('About');
+    expect(read(m, 'en/index.html').match(/<header[\s\S]*?<\/header>/)![0].match(/data-home/g)).toHaveLength(2);
+    expect(read(m, 'en/tree/chesed/index.html')).toMatch(/data-walk-total="1"|data-walk-total="2"/);
+  });
+  test('the footer nav has its own label, apart from the header’s', () => {
+    const h = read(m, 'en/tree/chesed/index.html');
+    expect(h).toMatch(/<footer>[\s\S]*<nav aria-label="About and sources">/);
+    expect(h).toMatch(/<header[\s\S]*<nav aria-label="Main">/);
+    expect(read(m, 'es/arbol/jesed/index.html')).toMatch(/<footer>[\s\S]*<nav aria-label="Acerca y fuentes">/);
+  });
   test('the licence name links to the licence in the footer and the Zohar block, in both languages', () => {
     const en = 'href="https://creativecommons.org/licenses/by-sa/4.0/"';
     const es = 'href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"';
@@ -536,16 +582,16 @@ const mkTmp = () => { const d = mkdtempSync(join(tmpdir(), 'tol-err-')); dirs.pu
 afterAll(() => { for (const d of dirs) rmSync(d, { recursive: true, force: true }); });
 
 /** Builds the fixtures site (preview mode) with the given changes to its content or layouts; returns the output. */
-function buildWith(change: (content: string, layouts: string) => void): { status: number | null; out: string } {
+function buildWith(change: (content: string, layouts: string) => void, mode: 'production' | 'preview' = 'preview'): { status: number | null; out: string; outDir: string } {
   const [content, layouts, outDir] = [mkTmp(), mkTmp(), mkTmp()];
   cpSync('tests/fixtures/content', content, { recursive: true });
   cpSync('tests/fixtures/layouts', layouts, { recursive: true });
   change(content, layouts);
   const r = spawnSync('npx', ['astro', 'build'], {
     encoding: 'utf8',
-    env: { ...process.env, TOL_CONTENT_DIR: content, TOL_LAYOUTS_DIR: layouts, TOL_MODE: 'preview', TOL_OUT_DIR: outDir },
+    env: { ...process.env, TOL_CONTENT_DIR: content, TOL_LAYOUTS_DIR: layouts, TOL_MODE: mode, TOL_OUT_DIR: outDir },
   });
-  return { status: r.status, out: `${r.stderr}\n${r.stdout}` };
+  return { status: r.status, out: `${r.stderr}\n${r.stdout}`, outDir };
 }
 
 describe('hand-written content builds', () => {
@@ -556,6 +602,22 @@ describe('hand-written content builds', () => {
     });
     expect(r.out).not.toMatch(/drafted_on/);
     expect(r.status).toBe(0);
+  }, 120_000);
+});
+
+describe('the header with About unpublished', () => {
+  test('there is no About link in the header or the footer, and the other links remain', () => {
+    const r = buildWith((content) => {
+      const f = join(content, 'en/pages/about.md');
+      writeFileSync(f, readFileSync(f, 'utf8').replace('status: approved', 'status: draft'));
+    }, 'production');
+    expect(r.status).toBe(0);
+    for (const [page, about] of [['en/tree/chesed', '/en/about/'], ['es/arbol/jesed', '/es/acerca/']]) {
+      const h = readFileSync(join(r.outDir, page, 'index.html'), 'utf8');
+      expect(h, page).not.toContain(`href="${about}"`);
+      expect(h, page).toMatch(/<header[\s\S]*<a class="site-title"/);
+      expect(h, page).toContain('/sources/'.replace('/sources/', page.startsWith('en') ? '/en/sources/' : '/es/fuentes/'));
+    }
   }, 120_000);
 });
 

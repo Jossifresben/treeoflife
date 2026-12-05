@@ -293,3 +293,37 @@ footer a { color: var(--ink-2); }
 
 /* Code (the Zohar snapshot commit): monospace, and a long hash may break anywhere rather than widen the page. */
 code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+
+/* Header: the site title and the main links, a rule beneath (Museo). The nav wraps under the title on a phone. */
+.site-header { border-bottom: 1px solid var(--rule); }
+.site-header-inner {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-6);
+}
+.site-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+.site-header nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: var(--space-2) 0;
+}
+.site-header nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-header nav a[aria-current='page'] { color: var(--ink); font-weight: 500; }

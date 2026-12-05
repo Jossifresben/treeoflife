@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
+import Header from '../components/Header.astro';
 import Licensed from '../components/Licensed.astro';
 import { t, type Lang } from '../lib/i18n';
 import { mode } from '../lib/mode';
 import { published } from '../lib/publish';
-import { SEGMENTS } from '../lib/routes';
+import { allRoutes, SEGMENTS, walkOf } from '../lib/routes';
 import '../styles/global.css';
 // title: the page's own title, shown before the site's (omit on the home page). wide: a page-wide <main> (home, walk).
 // Slot "head": what must run before the page draws (home's first-visit redirect).
@@ -13,6 +14,7 @@ const { lang, title, wide } = Astro.props;
 // The About link shows only where an About page is published, so no page ever links to nothing.
 const pages = published((await getCollection('pages')).map((e) => e.data), mode());
 const about = pages.find((d) => d.kind === 'page' && d.id === 'about' && d.lang === lang);
+const walk = walkOf(await allRoutes(), lang);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -23,12 +25,13 @@ const about = pages.find((d) => d.kind === 'page' && d.id === 'about' && d.lang 
     <slot name="head" />
   </head>
   <body>
+    <Header lang={lang} aboutHref={about && about.kind === 'page' ? `/${lang}/${about.slug}/` : undefined} walk={walk} />
     <main class:list={[{ wide }]}>
       <slot />
     </main>
     <footer>
       <p><Licensed lang={lang} text={t(lang, 'footer.licence')} /></p>
-      <nav aria-label={t(lang, 'site.title')}>
+      <nav aria-label={t(lang, 'nav.footer')}>
         {about && about.kind === 'page' && <a href={`/${lang}/${about.slug}/`}>{t(lang, 'footer.about')}</a>}
         <a href={`/${lang}/${SEGMENTS[lang].sources}/`}>{t(lang, 'footer.sources')}</a>
       </nav>

@@ -1,0 +1,32 @@
+---
+// The site header on every page that uses Base: the site title (home) and the main links. The tree is the hub, so
+// every page has a way back to it. The language switch stays where each page puts it. About shows only where an
+// About page is published, like the footer's link. The script keeps a first-time visitor on the tree they asked for.
+import { t, type Lang } from '../lib/i18n';
+import { homeUrl, SEGMENTS, type WalkStop } from '../lib/routes';
+interface Props { lang: Lang; aboutHref?: string; walk: WalkStop[] }
+const { lang, aboutHref, walk } = Astro.props;
+const here = Astro.url.pathname;
+const home = homeUrl(lang);
+const links = [
+  { key: 'tree', href: home, home: true, current: here === home || here.startsWith(`/${lang}/${SEGMENTS[lang].tree}/`) },
+  walk[0] && { key: 'walk', href: walk[0].url, current: here.startsWith(`/${lang}/${SEGMENTS[lang].walk}/`) },
+  { key: 'sources', href: `/${lang}/${SEGMENTS[lang].sources}/`, current: here === `/${lang}/${SEGMENTS[lang].sources}/` },
+  aboutHref && { key: 'about', href: aboutHref, current: here === aboutHref },
+].filter((l): l is { key: string; href: string; home?: boolean; current: boolean } => !!l);
+---
+<header class="site-header" data-site-header data-walk-total={walk.length}>
+  <div class="site-header-inner">
+    <a class="site-title" href={home} data-home>{t(lang, 'site.title')}</a>
+    <nav aria-label={t(lang, 'nav.main')}>
+      {links.map((l) => <a href={l.href} data-home={l.home ? '' : undefined} aria-current={l.current ? 'page' : undefined}>{t(lang, `nav.${l.key}`)}</a>)}
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { browserStorage } from './tree';
+  import { mountHeader } from './header';
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) mountHeader(header, browserStorage());
+</script>
