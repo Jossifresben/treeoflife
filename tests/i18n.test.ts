@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import es from '../src/i18n/es.json';
 import en from '../src/i18n/en.json';
@@ -35,4 +36,18 @@ test('nodeUrl', () => {
 test('licenceUrl', () => {
   expect(licenceUrl('en')).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
   expect(licenceUrl('es')).toBe('https://creativecommons.org/licenses/by-sa/4.0/deed.es');
+});
+test('the provenance labels read as the spec names them', () => {
+  expect([t('en', 'label.later'), t('en', 'label.modern'), t('en', 'label.authorial')]).toEqual(['Later development', 'Modern reading', 'Jossi Fresco\'s reading']);
+  expect([t('es', 'label.later'), t('es', 'label.modern'), t('es', 'label.authorial')]).toEqual(['Desarrollo posterior', 'Lectura moderna', 'Lectura de Jossi Fresco']);
+});
+test('no Spanish string carries the English name "Hebrew Wikisource"', () => {
+  for (const v of Object.values(es)) expect(v).not.toMatch(/Hebrew Wikisource/);
+});
+test('the READMEs name the lenses as the site does', () => {
+  const read = (f: string) => readFileSync(f, 'utf8').split('\n')[4];
+  expect(read('README.md')).toContain('Kabbalah, Inner, Hermetic');
+  expect(read('README.es.md')).toContain('Cabalá, Interior, Hermética');
+  expect(read('README.md')).not.toMatch(/Jewish/);
+  expect(read('README.es.md')).not.toMatch(/judía/);
 });

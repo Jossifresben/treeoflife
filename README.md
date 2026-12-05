@@ -2,7 +2,7 @@
 
 [Español](README.es.md)
 
-A bilingual (Spanish and English) guide to the Kabbalistic Tree of Life for curious readers who are not scholars. It is a static site: an interactive tree, a guided walk through its history, and a page for each sefirah and letter, each seen through up to three lenses (Jewish, inner, Hermetic). Every text carries its provenance: a label for the tradition it comes from and the works it rests on.
+A bilingual (Spanish and English) guide to the Kabbalistic Tree of Life for curious readers who are not scholars. It is a static site: an interactive tree, a guided walk through its history, and a page for each sefirah and letter, each seen through up to three lenses (Kabbalah, Inner, Hermetic). Every text carries its provenance: a label for the tradition it comes from and the works it rests on.
 
 The site is open source and open access.
 

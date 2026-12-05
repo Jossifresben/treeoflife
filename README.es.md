@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Una guía bilingüe (español e inglés) del Árbol de la Vida de la Cábala para lectores curiosos que no son académicos. Es un sitio estático: un árbol interactivo, un recorrido guiado por su historia y una página para cada sefirá y cada letra, vistas desde hasta tres lentes (judía, interior, hermética). Cada texto lleva su procedencia: una etiqueta con la tradición de la que viene y las obras en que se apoya.
+Una guía bilingüe (español e inglés) del Árbol de la Vida de la Cábala para lectores curiosos que no son académicos. Es un sitio estático: un árbol interactivo, un recorrido guiado por su historia y una página para cada sefirá y cada letra, vistas desde hasta tres lentes (Cabalá, Interior, Hermética). Cada texto lleva su procedencia: una etiqueta con la tradición de la que viene y las obras en que se apoya.
 
 El sitio es de código abierto y de acceso abierto.
 
