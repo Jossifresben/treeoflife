@@ -5,7 +5,7 @@ lens: inner
 title: Hod
 lang: es
 label: later
-period: Shneur Zalman de Liadi (jasidismo), 1786–1796; Yosef Gikatilla, 1260–1300; Tikunei ha-Zohar
+period: Shneur Zalman de Liadi (jasidismo), que vivió de 1745 a 1812; Yosef Gikatilla, 1260–1300; Tikunei ha-Zohar
 sources:
   - work: tanya
     locus: "Part IV; Iggeret HaKodesh 15:11-12"
@@ -39,4 +39,4 @@ Al dar, explica, hay que tomar consejo sobre cómo dar, para que quien recibe pu
 
 A los dos se les llama también «muelas de molino», que «muelen maná para los justos». Quien muele trigo lo deshace en partes muy finas. Así, dice, el padre tiene que achicar la sabiduría que quiere darle al hijo, partirla en muchas partes y decírsela poco a poco.
 
-Ya en la segunda mitad de la carta, Shneur Zalman habla de postrarse ante Dios y de *lehodot* (<span lang="he" dir="rtl">להודות</span>), que es reconocerlo y darle gracias. Según la carta, Dios da vida y ser a todo, y todo es nada ante Él. No alcanzamos a entender cómo, dice, y aun así lo reconocemos con un reconocimiento verdadero. Entra también ahí darle gracias por todo el bien que nos hizo, y no ser desagradecido; y reconocer sus alabanzas, que son hermosas y dignas de Él. Esto último, escribe, es del lenguaje de *hod ve-hadar* (<span lang="he" dir="rtl">הוד והדר</span>), honor y esplendor.
+Ya en la segunda mitad de la carta, Shneur Zalman habla de postrarse ante Dios y de *lehodot* (<span lang="he" dir="rtl">להודות</span>), que es reconocerlo y darle gracias. Según la carta, Dios da vida y ser a todo, y todo es nada ante Él. No alcanzamos a entender cómo, dice, y aun así lo reconocemos con un reconocimiento verdadero. En ese reconocimiento entran también, añade, dar gracias a Dios por todo el bien que hizo, sin ser desagradecido, y reconocer sus alabanzas, que son hermosas y dignas de Él. Y esto, escribe, es del lenguaje de *hod ve-hadar* (<span lang="he" dir="rtl">הוד והדר</span>), honor y esplendor.

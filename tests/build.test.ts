@@ -896,7 +896,7 @@ describe('bad input fails the build', () => {
 // it builds (with no ari.json, preview falls back to Kircher's layout), and every primary citation in it has an excerpt.
 describe('the real content', () => {
   const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true, recursive: true }).filter((e) => e.isFile() && e.name.endsWith('.md')).map((e) => join(e.parentPath, e.name));
-  type Front = { kind?: string; lang?: string; lens?: string; chapter?: string; id?: string; order?: number; label?: string; soul_power?: string; sources?: Array<{ work: string; locus?: string }> };
+  type Front = { kind?: string; lang?: string; lens?: string; chapter?: string; id?: string; order?: number; label?: string; period?: string; soul_power?: string; sources?: Array<{ work: string; locus?: string }> };
   const entries = () => walk('src/content/pages').map((f) => parseYaml(/^---\n([\s\S]*?)\n---/.exec(readFileSync(f, 'utf8'))?.[1] ?? '') as Front);
   const outDir = mkTmp();
   let r: SpawnSyncReturns<string>;
@@ -972,32 +972,46 @@ describe('the real content', () => {
   });
 
   // Task 8 of Plan 2a: each of the eleven sefirot has its Jasidismo page in Spanish, built at the URL nodeUrl gives for
-  // the inner lens (/es/arbol/<slug>/jasidismo/). A page whose front matter gives a power of the soul shows it in its
-  // facts; a page without one shows no such fact. Each page's provenance line shows the label its front matter gives.
-  test('each of the eleven sefirot has its Jasidismo page, with its power of the soul and its label', () => {
+  // the inner lens (/es/arbol/<slug>/jasidismo/). Every page gives a power of the soul and shows it in its facts. Its
+  // provenance line shows the label `later` and the period its front matter gives, which names Hasidism (ruling R25).
+  // Ruling R27: Sefaria dates the Tanya as a whole, not its Part IV (Iggeret HaKodesh), so a page whose power of the soul
+  // rests on Part IV gives the author's years from the registry instead of the book's date; the others give the book's.
+  test('each of the eleven sefirot has its Jasidismo page, with its power of the soul, its label and its period', () => {
     expect(sefirot).toHaveLength(11);
     const es = names as Record<string, Record<'es' | 'en', { name: string; slug: string }>>;
     const inner = new Map(entries().filter((e) => e?.kind === 'sefirah' && e.lang === 'es' && e.lens === 'inner').map((e) => [e.id!, e]));
     expect([...inner.keys()].sort()).toEqual(sefirot.map((s) => s.id).sort());
     const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const fact = esc(t('es', 'fact.soul_power'));
+    const edition = workById('tanya').edition ?? '';
+    const book = /compDate (\d{4}–\d{4})/.exec(edition)?.[1];
+    const life = /birthYear (\d{4}), deathYear (\d{4})/.exec(edition);
+    expect(book, 'the registry gives no date for the Tanya').toBeDefined();
+    expect(life, "the registry gives no author's years for the Tanya").not.toBeNull();
+    const partIV = new Set(['keter', 'tiferet', 'netzah', 'hod', 'yesod', 'malkhut']);
     for (const { id } of sefirot) {
       const front = inner.get(id)!;
       const url = nodeUrl('es', es[id].es.slug, 'inner');
       const page = join(outDir, url, 'index.html');
       expect(existsSync(page), `${id}: no page at ${url}`).toBe(true);
       const h = readFileSync(page, 'utf8');
-      if (front.soul_power) {
-        expect(h, `${id}: ${url} does not show its power of the soul`)
-          .toMatch(new RegExp(`<dt[^>]*>${fact}</dt>\\s*<dd[^>]*>${esc(front.soul_power)}</dd>`));
-      } else {
-        expect(h, `${id}: ${url} shows a power of the soul its front matter does not give`).not.toMatch(new RegExp(`<dt[^>]*>${fact}</dt>`));
-      }
-      expect(front.label, `${id}: no label`).toBeTruthy();
+      expect(front.soul_power?.trim(), `${id}: no power of the soul in its front matter`).toBeTruthy();
+      expect(h, `${id}: ${url} does not show its power of the soul`)
+        .toMatch(new RegExp(`<dt[^>]*>${fact}</dt>\\s*<dd[^>]*>${esc(front.soul_power!)}</dd>`));
+      expect(front.label, `${id}: the label is not later`).toBe('later');
       const provenance = h.match(/<aside class="provenance"[\s\S]*?<\/aside>/)?.[0];
       expect(provenance, `${id}: ${url} has no provenance line`).toBeDefined();
       expect(provenance, `${id}: ${url} does not show its label`)
-        .toMatch(new RegExp(`<span[^>]*data-label="${esc(front.label!)}"[^>]*>${esc(t('es', `label.${front.label}`))}</span>`));
+        .toMatch(new RegExp(`<span[^>]*data-label="later"[^>]*>${esc(t('es', 'label.later'))}</span>`));
+      expect(provenance, `${id}: ${url} does not show its period`).toContain(`<span class="period">${front.period}</span>`);
+      expect(front.period, `${id}: the period does not name Hasidism`).toContain('(jasidismo)');
+      if (partIV.has(id)) {
+        expect(front.sources?.some((s) => s.work === 'tanya' && s.locus?.startsWith('Part IV;')), `${id}: cites no Part IV`).toBe(true);
+        expect(front.period, `${id}: rests on Part IV but carries the whole Tanya's date`).not.toContain(book!);
+        expect(front.period, `${id}: rests on Part IV but does not give the author's years`).toContain(`de ${life![1]} a ${life![2]}`);
+      } else {
+        expect(front.period, `${id}: does not carry the Tanya's date`).toContain(book!);
+      }
     }
   });
 

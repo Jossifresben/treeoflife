@@ -5,7 +5,7 @@ lens: inner
 title: Yesod
 lang: es
 label: later
-period: Shneur Zalman de Liadi (jasidismo), 1786–1796; Yosef Gikatilla, 1260–1300; Tikunei ha-Zohar
+period: Shneur Zalman de Liadi (jasidismo), que vivió de 1745 a 1812; Yosef Gikatilla, 1260–1300; Tikunei ha-Zohar
 sources:
   - work: tanya
     locus: "Part IV; Iggeret HaKodesh 15:15-16"
@@ -33,6 +33,6 @@ Shneur Zalman de Liadi explica la diferencia que hace ese vínculo. Sin él, el 
 
 Y cuanto mayores son el deseo y el deleite, sigue, más se da y más se enseña: el hijo puede recibir más y el padre da más, porque con el deseo y el deleite su intelecto crece y se multiplica. Pone un ejemplo de lo físico: la simiente abunda cuando abundan el deseo y el deleite. Por eso, añade, los sabios de la verdad lo compararon con la unión física.
 
-Las *midot* (<span lang="he" dir="rtl">מדות</span>) que la carta acaba de explicar son, según ella, lo de fuera del alma. Por dentro llevan vestidas otras, el amor y el temor: el padre da a su hijo por amor, y deja de darle por pavor y temor a que tropiece.
+Las *midot* (<span lang="he" dir="rtl">מדות</span>) que la carta acaba de explicar son, según ella, lo de fuera del alma, y llevan vestidas por dentro otras, el amor y el temor; en la parábola, el padre da a su hijo por amor, y deja de darle por pavor y temor a que tropiece.
 
 La palabra *yesod* vuelve a salir en la misma carta, dentro de la frase «el justo es fundamento del mundo». Ahí la carta pide que el alma esté atada a Dios, «la vida de las vidas», y que se apegue a Él con apego y anhelo, con un deseo y un deleite maravillosos.

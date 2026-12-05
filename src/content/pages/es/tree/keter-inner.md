@@ -5,7 +5,7 @@ lens: inner
 title: Kéter
 lang: es
 label: later
-period: "Shneur Zalman de Liadi (jasidismo): Tanya, 1786–1796; Likutei Torá, 1796–1812; Yosef Gikatilla, 1260–1300; Tikunei ha-Zohar"
+period: "Shneur Zalman de Liadi (jasidismo), que vivió de 1745 a 1812: Tanya; Likutei Torá, 1796–1812; Yosef Gikatilla, 1260–1300; Tikunei ha-Zohar"
 sources:
   - work: tanya
     locus: "Part IV; Iggeret HaKodesh 29:10-14"

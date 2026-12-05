@@ -119,7 +119,7 @@
       "es": "Shneur Zalman de Liadi",
       "en": "Shneur Zalman of Liadi"
     },
-    "edition": "Sefaria, version \"Kehot Publication Society\", the only Hebrew version Sefaria has; Sefaria's index files it under the categories Chasidut, Chabad, and gives compDate 1786–1796 (with an error margin), compPlace Liozna, pubDate 1796, pubPlace Slavuta (https://www.sefaria.org/api/v2/raw/index/Tanya)",
+    "edition": "Sefaria, version \"Kehot Publication Society\", the only Hebrew version Sefaria has; Sefaria's index files it under the categories Chasidut, Chabad, and gives compDate 1786–1796 (with an error margin), compPlace Liozna, pubDate 1796, pubPlace Slavuta (https://www.sefaria.org/api/v2/raw/index/Tanya). That date is the whole book's; neither the index nor Wikidata (Q2572924) dates Part IV (Iggeret HaKodesh) alone, so the pages that rest on Part IV give the author's years instead, from Sefaria's author record: birthYear 1745, deathYear 1812 (https://www.sefaria.org/api/v2/topics/shneur-zalman-of-liadi)",
     "licence": "Sefaria lists its only Hebrew version (Kehot Publication Society) as CC-BY-NC",
     "retrieve": {
       "route": "sefaria",
