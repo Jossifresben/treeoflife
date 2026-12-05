@@ -120,12 +120,35 @@ describe('production', () => {
     expect(exists('es/camino/walk-2/index.html')).toBe(false);
     expect(exists('en/walk/walk-2/index.html')).toBe(false);
   });
-  test('chapter lists published sections in order', () => expect(order(html('es/camino/walk-1/index.html'))).toEqual(['w1-a', 'w1-b']));
+  test('chapter lists published sections in order', () => expect(order(html('es/camino/walk-1/index.html'))).toEqual(['w1-a', 'w1-b', 'w1-c']));
   test('each section carries its visual as JSON, or null', () => {
     const h = html('en/walk/walk-1/index.html');
     expect(visualOf(h, 'w1-a')).toEqual({ kind: 'tree', show: ['keter', 'hokhmah', 'binah', 'aleph'], highlight: ['hokhmah'], layout: 'kircher' });
     expect(visualOf(h, 'w1-b')).toEqual({ kind: 'scene', scene: 'map' });
     expect(h).toMatch(/<div data-visual="null">/);
+  });
+  test('the chapter and each section carry the provenance line: label, period, sources', () => {
+    for (const [file, lang, where] of [['en/walk/walk-1', 'en', 'Where this comes from:'], ['es/camino/walk-1', 'es', 'De dónde viene esto:']] as const) {
+      const h = html(`${file}/index.html`);
+      expect(h.match(/<aside class="provenance">/g), file).toHaveLength(4); // the chapter and its three sections
+      expect(h.match(new RegExp(`${where} Zohar`, 'g')), file).toHaveLength(4);
+      expect(h, file).toContain(`>${t(lang, 'label.tradition')}</span> <span class="period">Medieval`);
+      const chapter = h.slice(0, h.indexOf('data-section="w1-a"'));
+      expect(chapter, file).toMatch(/Body of chapter walk-1[\s\S]*<aside class="provenance">/);
+    }
+  });
+  test('an authorial section is a set-apart card with the signature and its label; others are not', () => {
+    for (const [file, lang] of [['en/walk/walk-1', 'en'], ['es/camino/walk-1', 'es']] as const) {
+      const h = html(`${file}/index.html`);
+      const sections = Object.fromEntries([...h.matchAll(/<section\b([^>]*data-section="([^"]+)"[^>]*)>([\s\S]*?)<\/section>/g)].map((m) => [m[2], { attrs: m[1], body: m[3] }]));
+      expect(sections['w1-c'].attrs, file).toMatch(/class="is-authorial"/);
+      expect(sections['w1-c'].body, file).toContain('<p class="signature">— Jossi Fresco</p>');
+      expect(decode(sections['w1-c'].body), file).toContain(`data-label="authorial">${t(lang, 'label.authorial')}</span>`);
+      for (const id of ['w1-a', 'w1-b']) {
+        expect(sections[id].attrs, id).not.toMatch(/is-authorial/);
+        expect(sections[id].body, id).not.toContain('signature');
+      }
+    }
   });
   test('scenes render without JS', () => expect(html('es/camino/walk-1/index.html')).toMatch(/data-scene="map"[\s\S]*<svg/));
   test('the pane holds the tree, then only the scenes the chapter uses, none hidden', () => {

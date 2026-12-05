@@ -42,6 +42,16 @@
 /* The text */
 .walk-text, .walk-nav { max-width: var(--measure); margin-inline: auto; }
 .walk-text > section { margin-top: var(--space-12); }
+/* Jossi's own reading, set apart from the text about tradition: a card with a rule, like the Zohar block, and signed. */
+.walk-text > section.is-authorial {
+  padding: var(--space-4) var(--space-6) var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-inline-start: 3px solid var(--label-authorial-ink);
+  border-radius: var(--radius);
+}
+.walk-text > section.is-authorial h2 { margin-top: var(--space-2); }
+.walk-text .signature { text-align: end; font-style: italic; }
 [data-walk-end] { height: 1px; }
 /* Live, room after the last section, more than the reading line's distance from the bottom (40%, walk.ts), so the last
    section reaches the line and sets the pane however short it and the page are. Without JS there is no line. */
