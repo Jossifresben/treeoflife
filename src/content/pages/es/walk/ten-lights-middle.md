@@ -9,8 +9,8 @@ visual:
   highlight: [keter, tiferet, yesod, malkhut]
 title: La línea del medio
 lang: es
-label: tradition
-period: Yosef Gikatilla, 1260–1300; Séfer ha-Bahir; Moisés Cordovero, 1548
+label: later
+period: Moisés Cordovero, 1548; Yosef Gikatilla, 1260–1300; Séfer ha-Bahir
 sources:
   - work: pardes-rimonim
     locus: "6:1:13"

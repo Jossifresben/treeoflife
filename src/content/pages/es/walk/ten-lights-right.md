@@ -10,7 +10,7 @@ visual:
 title: La derecha
 lang: es
 label: later
-period: Moisés Cordovero, 1548
+period: Moisés Cordovero, 1548; Séfer ha-Bahir
 sources:
   - work: pardes-rimonim
     locus: "6:1:4"
