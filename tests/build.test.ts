@@ -55,8 +55,8 @@ describe('production', () => {
   test('lens routes exist; missing lens does not', () => {
     expect(exists('es/arbol/jesed/interior/index.html')).toBe(true);
     expect(exists('en/tree/chesed/inner/index.html')).toBe(true);
-    expect(exists('en/tree/aleph/western/index.html')).toBe(true);
-    expect(exists('es/arbol/jesed/occidental/index.html')).toBe(false);
+    expect(exists('en/tree/aleph/hermetic/index.html')).toBe(true);
+    expect(exists('es/arbol/jesed/hermetica/index.html')).toBe(false);
   });
   test('es and en chapters with the same slug both build', () => {
     expect(html('es/camino/walk-1/index.html')).toContain('Chapter walk-1 es');
@@ -89,12 +89,12 @@ describe('production', () => {
   test('hesed has jewish and inner pages, no western', () => {
     expect(exists('es/arbol/jesed/index.html')).toBe(true);
     expect(exists('es/arbol/jesed/interior/index.html')).toBe(true);
-    expect(exists('es/arbol/jesed/occidental/index.html')).toBe(false);
+    expect(exists('es/arbol/jesed/hermetica/index.html')).toBe(false);
   });
   test('tabs show only published lenses', () => {
     const h = html('es/arbol/jesed/index.html');
     expect(h).toContain('/es/arbol/jesed/interior/');
-    expect(h).not.toContain('/es/arbol/jesed/occidental/');
+    expect(h).not.toContain('/es/arbol/jesed/hermetica/');
     expect(h).toMatch(/<a[^>]*aria-current="page"[^>]*>/);
   });
   test('provenance lists sources', () => {
@@ -134,21 +134,21 @@ describe('production', () => {
     expect(h).toMatch(/<[^>]*lang="he"[^>]*dir="rtl"[^>]*>[\u0590-\u05FF ]+</);
   });
   test('aleph western shows the tarot name, jewish does not', () => {
-    expect(html('en/tree/aleph/western/index.html')).toContain('The Fool');
+    expect(html('en/tree/aleph/hermetic/index.html')).toContain('The Fool');
     expect(html('en/tree/aleph/index.html')).not.toContain('The Fool');
   });
   test('letter page: glyph, class, connections from layouts', () => {
     const h = html('en/tree/aleph/index.html');
     expect(h).toContain('א');
     expect(h).toContain('Mother letter');
-    expect(h).toMatch(/In the Jewish tree it joins Keter and Chokhmah/);
-    expect(h).toMatch(/In the Western tree it joins Keter and Chokhmah/);
+    expect(h).toMatch(/In Luria’s tree it joins Keter and Chokhmah/);
+    expect(h).toMatch(/In Kircher’s tree it joins Keter and Chokhmah/);
     expect(h).toContain('Air');
-    expect(html('es/arbol/alef/occidental/index.html')).toMatch(/En el árbol occidental une Kéter y Jojmá/);
+    expect(html('es/arbol/alef/hermetica/index.html')).toMatch(/En el árbol de Kircher une Kéter y Jojmá/);
   });
   test('letters have no inner tab', () => {
     const h = html('en/tree/aleph/index.html');
-    expect(h).toContain('/en/tree/aleph/western/');
+    expect(h).toContain('/en/tree/aleph/hermetic/');
     expect(h).not.toContain('/inner/');
   });
   test('hebrew name is rtl', () =>

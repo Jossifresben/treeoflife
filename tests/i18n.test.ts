@@ -26,6 +26,6 @@ test('homeUrl and chapterUrl', () => {
 test('nodeUrl', () => {
   expect(nodeUrl('es', 'jesed', 'inner')).toBe('/es/arbol/jesed/interior/');
   expect(nodeUrl('en', 'chesed', 'jewish')).toBe('/en/tree/chesed/');
-  expect(nodeUrl('en', 'aleph', 'western')).toBe('/en/tree/aleph/western/');
-  expect(nodeUrl('es', 'alef', 'western')).toBe('/es/arbol/alef/occidental/');
+  expect(nodeUrl('en', 'aleph', 'western')).toBe('/en/tree/aleph/hermetic/');
+  expect(nodeUrl('es', 'alef', 'western')).toBe('/es/arbol/alef/hermetica/');
 });
