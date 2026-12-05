@@ -84,13 +84,19 @@ The Zohar text comes from Hebrew Wikisource (Sefer ha-Zohar, Mantua pagination),
 `;
 }
 
+/** Computes the snapshot and its SNAPSHOT.md first, and only then writes both, so a failed git call never leaves a new zohar.json beside an old SNAPSHOT.md. */
+export function writeSnapshot(dir, out) {
+  const z = buildSnapshot(dir);
+  const md = snapshotMd(dir, z);
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, 'zohar.json'), JSON.stringify(z, null, 2) + '\n');
+  writeFileSync(join(out, 'SNAPSHOT.md'), md);
+  return z;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const dir = resolve(root, process.env.ZOHAR_SYMBOLS_DIR ?? '../zohar-symbols');
-  const z = buildSnapshot(dir);
-  const out = join(root, 'src/data/zohar');
-  mkdirSync(out, { recursive: true });
-  writeFileSync(join(out, 'zohar.json'), JSON.stringify(z, null, 2) + '\n');
-  writeFileSync(join(out, 'SNAPSHOT.md'), snapshotMd(dir, z));
+  const z = writeSnapshot(dir, join(root, 'src/data/zohar'));
   for (const [n, v] of Object.entries(z.by_node)) console.log(n.padEnd(8), `${v.symbols.length} symbols`, v.passage ? v.passage.id : 'no passage');
 }

@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 // @ts-expect-error plain ESM script
-import { buildSnapshot } from '../scripts/import-zohar.mjs';
+import { buildSnapshot, writeSnapshot } from '../scripts/import-zohar.mjs';
 
 const fixture = 'tests/fixtures/zohar';
 const run = (dir: string) => buildSnapshot(dir);
@@ -48,5 +50,20 @@ describe('real snapshot', () => {
   test('no node has more than 3 symbols', () => {
     const z = readJson('src/data/zohar/zohar.json');
     for (const n of Object.values(z.by_node) as { symbols: unknown[] }[]) expect(n.symbols.length).toBeLessThanOrEqual(3);
+  });
+});
+
+describe('writeSnapshot', () => {
+  test('a failed git call leaves both existing files exactly as they were', () => {
+    const [out, src] = [mkdtempSync(join(tmpdir(), 'tol-zohar-')), mkdtempSync(join(tmpdir(), 'tol-zohar-src-'))];
+    cpSync(fixture, src, { recursive: true }); // a copy outside this repository, so it is no git checkout
+    try {
+      writeFileSync(join(out, 'zohar.json'), 'OLD JSON');
+      writeFileSync(join(out, 'SNAPSHOT.md'), 'OLD SNAPSHOT');
+      // Reading the commit fails after the data has been read.
+      expect(() => writeSnapshot(src, out)).toThrow();
+      expect(readFileSync(join(out, 'zohar.json'), 'utf8')).toBe('OLD JSON');
+      expect(readFileSync(join(out, 'SNAPSHOT.md'), 'utf8')).toBe('OLD SNAPSHOT');
+    } finally { rmSync(out, { recursive: true, force: true }); rmSync(src, { recursive: true, force: true }); }
   });
 });
