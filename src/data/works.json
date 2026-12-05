@@ -187,7 +187,8 @@
     "licence": "Public domain (1653); the scan on the Internet Archive is a public-domain reproduction",
     "retrieve": {
       "route": "url",
-      "url": "https://archive.org/details/AthanasiiKircheriOedipusAegyptiacusVolII1653"
+      "url": "https://archive.org/details/AthanasiiKircheriOedipusAegyptiacusVolII1653",
+      "text_url": "https://archive.org/download/AthanasiiKircheriOedipusAegyptiacusVolII1653/Athanasii%20Kircheri%20-%20Oedipus%20Aegyptiacus%20Vol%20II%201653_djvu.txt"
     }
   },
   {
@@ -206,7 +207,8 @@
     "licence": "Only the 1909 text (777) is used; the 1955 additions are not quoted. Published in 1909, it is public domain in the US; Crowley died in 1947, so it has been public domain in the EU and UK since 2018",
     "retrieve": {
       "route": "url",
-      "url": "https://archive.org/details/Liber777Revised"
+      "url": "https://archive.org/details/Liber777Revised",
+      "text_url": "https://archive.org/download/Liber777Revised/Liber777revised_djvu.txt"
     }
   },
   {
@@ -225,7 +227,8 @@
     "licence": "Public domain (1887; author died 1918)",
     "retrieve": {
       "route": "url",
-      "url": "https://archive.org/details/mathers-s.-l.-mac-gregor-the-kabbalah-unveiled-1887"
+      "url": "https://archive.org/details/mathers-s.-l.-mac-gregor-the-kabbalah-unveiled-1887",
+      "text_url": "https://archive.org/download/mathers-s.-l.-mac-gregor-the-kabbalah-unveiled-1887/Mathers%2C%20S.%20L.%20MacGregor%20-%20The%20Kabbalah%20Unveiled%20%281887%29_djvu.txt"
     }
   },
   {
@@ -244,7 +247,8 @@
     "licence": "Public domain (19th century; author died 1875)",
     "retrieve": {
       "route": "url",
-      "url": "https://archive.org/details/dogmeetrituelde00lvgoog"
+      "url": "https://archive.org/details/dogmeetrituelde00lvgoog",
+      "text_url": "https://archive.org/download/dogmeetrituelde00lvgoog/dogmeetrituelde00lvgoog_djvu.txt"
     }
   },
   {

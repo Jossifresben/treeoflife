@@ -14,7 +14,8 @@ export type Work = {
     | { route: 'sefaria'; index: string; version?: string }
     // A Bible book on Wikisource: `verses` names the deterministic mapper from a locus ("Genesis 2:9") to its page.
     | { route: 'wikisource'; lang: 'he' | 'es'; verses: 'he' | 'rv1909' }
-    | { route: 'url'; url: string };
+    // `url` is the citation page; `text_url` is the plain-text file the excerpt CLI fetches.
+    | { route: 'url'; url: string; text_url?: string };
 };
 
 const ALL = works as Work[];

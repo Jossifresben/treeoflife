@@ -28,6 +28,12 @@ const inlineText = (html) => squash(decodeEntities(html.replace(/<br\s*\/?>/gi, 
 
 const flatten = (t) => (Array.isArray(t) ? t.flatMap(flatten) : typeof t === 'string' ? [t] : []);
 
+/** OCR line-end hyphens joined: a letter, "-", the line end, a letter become the two letters ("con-\ntraries" is "contraries"). */
+export const joinHyphens = (t) => t.replace(/(\p{L})-[ \t]*\r?\n[ \t]*(\p{L})/gu, '$1$2');
+
+/** Plain text to paragraphs: blank lines split, whitespace squashed. */
+export const textParagraphs = (t) => t.split(/\n\s*\n/).map(squash).filter(Boolean);
+
 /** A web page to paragraphs: block boundaries split, scripts and styles dropped, tags stripped, whitespace squashed. */
 export function paragraphs(html) {
   const body = html
@@ -133,7 +139,7 @@ const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now }) {
   const r = work.retrieve;
   if (!r) throw new Error(`Work "${work.id}" has no retrieve route in src/data/works.json`);
-  let text, url, licence = work.licence, version;
+  let text, url, textUrl, licence = work.licence, version;
 
   if (r.route === 'sefaria') {
     const api = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(`${r.index}.${locus}`)}?version=${encodeURIComponent(r.version ?? 'hebrew')}`;
@@ -159,16 +165,18 @@ export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now }) 
     version = 'Reina-Valera 1909';
   } else if (r.route === 'url') {
     if (!quote) throw new Error(`Work "${work.id}" is a url route: pass --quote "<exact span>" so the excerpt is the passage you checked`);
-    const paras = paragraphs(await getText(fetchFn, r.url));
+    if (!r.text_url) throw new Error(`Work "${work.id}" has no text_url in src/data/works.json: the url route needs the plain-text file of the item`);
+    const paras = textParagraphs(joinHyphens(await getText(fetchFn, r.text_url)));
     const hit = paras.find((p) => findQuote(p, quote) >= 0);
-    if (!hit) throw new Error(`Quote not found on ${r.url}: "${quote}"`);
+    if (!hit) throw new Error(`Quote not found in ${r.text_url}: "${quote}"`);
     text = hit;
     url = r.url;
+    textUrl = r.text_url;
   } else {
     throw new Error(`Work "${work.id}": unknown retrieve route ${JSON.stringify(r)}`);
   }
 
   if (!text) throw new Error(`The ${r.route} route returned no text for ${work.id} ${locus}`);
   if (quote && findQuote(text, quote) < 0) throw new Error(`Quote not found in the text fetched for ${work.id} ${locus}: "${quote}"`);
-  return { work: work.id, locus, url, retrieved: now, licence, ...(version ? { version } : {}), text, sha256: sha256(text) };
+  return { work: work.id, locus, url, ...(textUrl ? { text_url: textUrl } : {}), retrieved: now, licence, ...(version ? { version } : {}), text, sha256: sha256(text) };
 }

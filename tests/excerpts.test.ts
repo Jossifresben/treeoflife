@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { expect, test } from 'vitest';
 import { excerptPath, findQuote, missingExcerpts } from '../src/lib/excerpts';
-import { buildExcerpt, hebrewNumeral, wikisourceHeTitle, wikisourceEsPage, USER_AGENT } from '../scripts/excerpt-lib.mjs';
+import { buildExcerpt, joinHyphens, hebrewNumeral, wikisourceHeTitle, wikisourceEsPage, USER_AGENT } from '../scripts/excerpt-lib.mjs';
 
 const rec = (f: string) => readFileSync(`tests/fixtures/excerpts/${f}`, 'utf8');
 const sha = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
@@ -91,18 +91,37 @@ test('wikisource es: a verse that is not there refuses', async () => {
   await expect(buildExcerpt({ work, locus: 'Genesis 2:99', fetch: fakeFetch(rec('wikisource-es-genesis-2.json')).f, now: NOW })).rejects.toThrow(/no text/i);
 });
 
-const urlWork = { id: 'liber-777', retrieve: { route: 'url', url: 'https://archive.org/details/Liber777Revised' } };
+const TEXT_URL = 'https://archive.org/download/mathers/mathers_djvu.txt';
+const urlWork = { id: 'mathers-kabbalah-unveiled', retrieve: { route: 'url', url: 'https://archive.org/details/mathers', text_url: TEXT_URL } };
 test('url route refuses when the quote is absent', async () => {
-  await expect(buildExcerpt({ work: urlWork, locus: '1', quote: 'This sentence is not on the page', fetch: fakeFetch(rec('url-liber777.html')).f, now: NOW })).rejects.toThrow(/quote not found/i);
+  await expect(buildExcerpt({ work: urlWork, locus: '1', quote: 'This sentence is not in the book', fetch: fakeFetch(rec('url-mathers-djvu.txt')).f, now: NOW })).rejects.toThrow(/quote not found/i);
 });
 test('url route refuses without a quote', async () => {
-  await expect(buildExcerpt({ work: urlWork, locus: '1', fetch: fakeFetch(rec('url-liber777.html')).f, now: NOW })).rejects.toThrow(/--quote/);
+  await expect(buildExcerpt({ work: urlWork, locus: '1', fetch: fakeFetch(rec('url-mathers-djvu.txt')).f, now: NOW })).rejects.toThrow(/--quote/);
 });
-test('url route stores the enclosing paragraph and the url', async () => {
-  const e = await buildExcerpt({ work: urlWork, locus: '1', quote: 'as a trusted citation', fetch: fakeFetch(rec('url-liber777.html')).f, now: NOW });
-  expect(e.text).toBe('Capture a web page as it appears now for use as a trusted citation in the future.');
-  expect(e.url).toBe('https://archive.org/details/Liber777Revised');
+test('url route refuses a work with no text_url, naming it', async () => {
+  const w = { id: 'x', retrieve: { route: 'url', url: 'https://example.org/' } };
+  await expect(buildExcerpt({ work: w, locus: '1', quote: 'q', fetch: fakeFetch('').f, now: NOW })).rejects.toThrow(/text_url/);
+});
+test('url route fetches the text file and stores the enclosing paragraph, with both urls', async () => {
+  const { f, calls } = fakeFetch(rec('url-mathers-djvu.txt'));
+  const e = await buildExcerpt({ work: urlWork, locus: '1', quote: 'the analogy of contraries, it is the dead centre', fetch: f, now: NOW });
+  expect(calls[0].url).toBe(TEXT_URL);
+  expect(calls[0].ua).toBe(USER_AGENT);
+  expect(e.text.startsWith('words: ')).toBe(true);
+  expect(e.text).not.toContain('\n');
+  expect(e.text).toContain('analogy of contraries, it is the dead centre');
+  expect(e.text).not.toMatch(/con- ?traries/);
+  expect(e.url).toBe('https://archive.org/details/mathers');
+  expect(e.text_url).toBe(TEXT_URL);
   expect(e.sha256).toBe(sha(e.text));
+});
+test('a quote that spans a line-end hyphen is found; the hyphen is joined', async () => {
+  const e = await buildExcerpt({ work: urlWork, locus: '2', quote: 'nameless One, whom we', fetch: fakeFetch(rec('url-mathers-djvu.txt')).f, now: NOW });
+  expect(e.text).toContain('unknowable and nameless One');
+});
+test('joinHyphens joins letter-hyphen-newline-letter only', () => {
+  expect(joinHyphens('con- \ntraries; 1-\n2; well-known')).toBe('contraries; 1-\n2; well-known');
 });
 test('a work with no retrieve route is refused', async () => {
   await expect(buildExcerpt({ work: { id: 'steiner-ga-353' }, locus: '1', fetch: fakeFetch('').f, now: NOW })).rejects.toThrow(/no retrieve route/);

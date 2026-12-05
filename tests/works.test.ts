@@ -42,3 +42,6 @@ test('the two Wikisource works name their verse mapper', () => {
   expect(workById('tanakh-he').retrieve).toEqual({ route: 'wikisource', lang: 'he', verses: 'he' });
   expect(workById('rv1909').retrieve).toEqual({ route: 'wikisource', lang: 'es', verses: 'rv1909' });
 });
+test('every url-route work has a text_url that is a plain-text archive.org download', () => {
+  for (const x of loadWorks()) if (x.retrieve?.route === 'url') expect(x.retrieve.text_url, x.id).toMatch(/^https:\/\/archive\.org\/download\/.+_djvu\.txt$/);
+});

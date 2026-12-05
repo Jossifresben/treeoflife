@@ -9,6 +9,7 @@ export type Excerpt = {
   work: string;
   locus: string;
   url: string;
+  text_url?: string;
   retrieved: string;
   licence: string;
   version?: string;
