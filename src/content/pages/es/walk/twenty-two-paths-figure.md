@@ -29,6 +29,6 @@ Más tarde dio con ella en otros escritos del maestro, junto con la explicación
 
 Cuatro de las doce diagonales del dibujo llegan a Dáat.
 
-La figura no escribe los nombres de las sefirot, y no todas sus letras caen sobre una línea. Ponerla sobre este árbol, con Jojmá a la derecha de quien mira, y dar a cada letra su línea es una decisión del sitio.
+La figura no escribe los nombres de las sefirot y, según nuestra lectura de la imagen, no todas sus letras caen sobre una línea. Ponerla sobre este árbol, con Jojmá a la derecha de quien mira, y dar a cada letra su línea es una decisión del sitio.
 
 La lente Hermética usa otro árbol, y en él las letras se reparten de otra manera.
