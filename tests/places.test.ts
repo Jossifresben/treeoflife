@@ -4,9 +4,10 @@ import { placesFrom, trimResponse } from '../scripts/fetch-places.mjs';
 import places from '../src/data/places.json';
 import src from '../src/data/places.src.json';
 import { eraIndex } from '../src/lib/eras';
-import { BOX, LAND, labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../src/lib/map';
+import { BOX, LAND, labelAnchor, project, STRETCH, VIEW, VIEWBOX, type LabelAnchor } from '../src/lib/map';
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
+type Place = { qid: string; era: string; lat: number; lon: number; label?: Partial<LabelAnchor> & { named?: false } };
 // A saved wbgetentities response, trimmed to what placesFrom reads (scripts/fetch-places.mjs writes it beside places.json).
 const wikidataFixture = readJson('tests/fixtures/wikidata/places.json');
 const qids = Object.keys(wikidataFixture.entities);
@@ -29,6 +30,11 @@ describe('placesFrom', () => {
     const out = placesFrom(wikidataFixture, [...named].reverse());
     expect(out.map((p: { qid: string }) => p.qid)).toEqual([...qids].reverse());
     expect(out[0]).toEqual({ ...named.at(-1), lat: coords(qids.at(-1)!).latitude, lon: coords(qids.at(-1)!).longitude });
+  });
+  test('a label set in the source list is carried over as it is; a place without one gets none', () => {
+    const out = placesFrom(wikidataFixture, [{ ...named[0], label: { side: 'left' } }, named[1]]);
+    expect(out[0].label).toEqual({ side: 'left' });
+    expect(out[1]).not.toHaveProperty('label');
   });
   test('a place with no P625 is an error, not a guess', () => expect(() => placesFrom(noCoordFixture, named)).toThrow(/Q\d+.*P625/));
   test('a place the response does not hold is an error', () =>
@@ -145,16 +151,41 @@ describe('place labels', () => {
     expect(labelAnchor([10, VIEW.height - 5]).level).toBe('above');
     expect(labelAnchor([10, VIEW.height / 2]).level).toBe('middle');
   });
+  test('a place may set its label’s side or level; what it leaves unset comes from where it stands', () => {
+    expect(labelAnchor([VIEW.width * 0.1, VIEW.height / 2], { side: 'left' })).toEqual({ side: 'left', level: 'middle' });
+    expect(labelAnchor([VIEW.width * 0.9, 5], { level: 'above' })).toEqual({ side: 'left', level: 'above' });
+    expect(labelAnchor([VIEW.width * 0.9, 5], {})).toEqual(labelAnchor([VIEW.width * 0.9, 5]));
+  });
+  test('a label set by hand names only a side (left, right), a level (below, middle, above), or that the dot goes unnamed', () => {
+    for (const p of src as Array<{ qid: string; label?: Record<string, unknown> }>) {
+      if (!p.label) continue;
+      for (const [k, v] of Object.entries(p.label))
+        expect([...(k === 'side' ? ['left', 'right'] : k === 'level' ? ['below', 'middle', 'above'] : k === 'named' ? [false] : [])], `${p.qid} ${k}`).toContain(v);
+    }
+  });
+  // Only the era the text has reached is named on the map (map.ts), so names collide only within an era. Two of its
+  // places within 24 px of each other on the smallest map (288 px wide) must be named on different sides or levels, or
+  // one of them go unnamed (its name kept for screen readers).
+  test('two places of one era that stand close on the smallest map are never named from the same anchor', () => {
+    const near = 24 * (VIEW.width / 288);
+    const marks = (places as Place[]).filter((p) => p.label?.named !== false)
+      .map((p) => ({ p, at: project(p.lon, p.lat), a: labelAnchor(project(p.lon, p.lat), p.label) }));
+    const clashes = marks.flatMap((x, i) => marks.slice(i + 1)
+      .filter((y) => y.p.era === x.p.era && Math.hypot(x.at[0] - y.at[0], x.at[1] - y.at[1]) < near && x.a.side === y.a.side && x.a.level === y.a.level)
+      .map((y) => `${x.p.qid} and ${y.p.qid}: both ${x.a.side}, ${x.a.level}`));
+    expect(clashes).toEqual([]);
+  });
   test('every place’s name stays inside the map, even on the smallest map', () => {
     // The smallest map is 288 px wide (a 320 px phone). As scenes.css draws it: the dot 8 px across, centred on the
-    // place, then a 4 px gap and the name, at most 112 × 32 px (two lines of UI type). In map units:
+    // place, then a 4 px gap and the name, at most 112 × 32 px (two lines of UI type); a name below its dot starts at the
+    // dot's bottom, one above it ends at the dot's top. In map units:
     const px = VIEW.width / 288;
     const [w, h, r, gap] = [112 * px, 32 * px, 4 * px, 4 * px];
-    for (const p of places) {
+    for (const p of (places as Place[]).filter((x) => x.label?.named !== false)) {
       const [x, y] = project(p.lon, p.lat);
-      const a = labelAnchor([x, y]);
+      const a = labelAnchor([x, y], p.label);
       const left = a.side === 'right' ? x + r + gap : x - r - gap - w;
-      const top = a.level === 'middle' ? y - h / 2 : a.level === 'below' ? y - r : y + r - h;
+      const top = a.level === 'middle' ? y - h / 2 : a.level === 'below' ? y + r : y - r - h;
       expect(left, p.qid).toBeGreaterThanOrEqual(0);
       expect(left + w, p.qid).toBeLessThanOrEqual(VIEW.width);
       expect(top, p.qid).toBeGreaterThanOrEqual(0);

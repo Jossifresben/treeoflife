@@ -26,6 +26,9 @@
       "en": "Posquières"
     },
     "era": "provence",
+    "label": {
+      "level": "below"
+    },
     "lat": 43.693333333333,
     "lon": 4.2761111111111
   },
@@ -36,6 +39,9 @@
       "en": "Lunel"
     },
     "era": "provence",
+    "label": {
+      "level": "above"
+    },
     "lat": 43.676944444444,
     "lon": 4.1352777777778
   },
@@ -56,6 +62,9 @@
       "en": "Guadalajara"
     },
     "era": "castile",
+    "label": {
+      "level": "below"
+    },
     "lat": 40.633333333333,
     "lon": -3.1666666666667
   },
@@ -66,6 +75,9 @@
       "en": "Medinaceli"
     },
     "era": "castile",
+    "label": {
+      "named": false
+    },
     "lat": 41.172222222222224,
     "lon": -2.435277777777778
   },
@@ -76,6 +88,9 @@
       "en": "Zaragoza"
     },
     "era": "castile",
+    "label": {
+      "level": "above"
+    },
     "lat": 41.65,
     "lon": -0.88333333333333
   },
@@ -106,6 +121,9 @@
       "en": "Florence"
     },
     "era": "christian-cabala",
+    "label": {
+      "level": "above"
+    },
     "lat": 43.771388888889,
     "lon": 11.254166666667
   },
@@ -126,6 +144,9 @@
       "en": "Rome"
     },
     "era": "christian-cabala",
+    "label": {
+      "level": "below"
+    },
     "lat": 41.893055555556,
     "lon": 12.482777777778
   },
@@ -156,6 +177,9 @@
       "en": "Paris"
     },
     "era": "golden-dawn",
+    "label": {
+      "level": "below"
+    },
     "lat": 48.85666666666667,
     "lon": 2.352222222222222
   },

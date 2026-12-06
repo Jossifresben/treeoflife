@@ -95,8 +95,12 @@
   text-shadow: 0 0 2px var(--bg), 0 0 4px var(--bg);
 }
 .map-places li[data-side='left'] { --tx: calc(-100% + 4px); flex-direction: row-reverse; text-align: end; }
+/* Below or above, the name clears its dot (it starts at the dot's bottom, or ends at its top), so two places of one era
+   that stand close can be named one above the other without a dot over a name. */
 .map-places li[data-level='below'] { --ty: -4px; align-items: flex-start; }
+.map-places li[data-level='below'] .map-name { margin-top: 8px; }
 .map-places li[data-level='above'] { --ty: calc(-100% + 4px); align-items: flex-end; }
+.map-places li[data-level='above'] .map-name { margin-bottom: 8px; }
 .map-places li::before {
   content: '';
   flex: none;

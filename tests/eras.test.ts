@@ -2,7 +2,7 @@
 // record, never typed (ruling R45), and the map's places follow the era the text has reached.
 import { describe, expect, test } from 'vitest';
 import { dateLabel, ERAS, eraDateLabel, eraIndex } from '../src/lib/eras';
-import { placeState } from '../src/components/scenes/map';
+import { mountMap, placeState } from '../src/components/scenes/map';
 
 const at = (time: string, precision: number) => ({ time, precision });
 
@@ -53,5 +53,50 @@ describe('placeState', () => {
   test('with no step (the scene’s final state, as without JS) every place is now', () => {
     expect(placeState(4, undefined)).toBe('now');
     expect(placeState(0, undefined)).toBe('now');
+  });
+});
+
+// A phone's era strip is one scrolling line, and a hidden map measures nothing: the walk sets the map's step while the pane
+// still shows an image, so the strip can only be scrolled once the map is shown again (found reading chapter 5 at 375 px).
+function fakeMap(eras: number) {
+  const view = { hidden: true };
+  const items: Array<Record<string, unknown>> = [];
+  const strip = {
+    scrollLeft: 0,
+    get clientWidth() { return view.hidden ? 0 : 300; },
+    get scrollWidth() { return view.hidden ? 0 : eras * 100; },
+    getBoundingClientRect: () => ({ left: 0 }),
+    querySelector: () => items.find((i) => (i.attrs as Record<string, string>)['aria-current']) ?? null,
+  };
+  for (let i = 0; i < eras; i++) {
+    const attrs: Record<string, string> = {};
+    items.push({
+      attrs, dataset: { era: String(i) },
+      setAttribute: (k: string, v: string) => { attrs[k] = v; },
+      removeAttribute: (k: string) => { delete attrs[k]; },
+      closest: (sel: string) => (sel === '.map-eras' ? strip : null),
+      get offsetWidth() { return view.hidden ? 0 : 100; },
+      getBoundingClientRect: () => ({ left: view.hidden ? 0 : i * 100 - strip.scrollLeft }),
+    });
+  }
+  const root = { querySelectorAll: () => items, querySelector: (sel: string) => (sel === '.map-eras' ? strip : null) };
+  return { root: root as unknown as HTMLElement, strip, view };
+}
+
+describe('the era strip on a phone', () => {
+  test('a visible map brings the era reached to the middle of the strip', () => {
+    const { root, strip, view } = fakeMap(11);
+    view.hidden = false;
+    mountMap(root).setStep(5);
+    expect(strip.scrollLeft).toBe(5 * 100 - (300 - 100) / 2);
+  });
+  test('a step set while the map is hidden is centered once the map is shown', () => {
+    const { root, strip, view } = fakeMap(11);
+    const map = mountMap(root);
+    map.setStep(8);
+    expect(strip.scrollLeft).toBe(0);
+    view.hidden = false;
+    map.shown();
+    expect(strip.scrollLeft).toBe(8 * 100 - (300 - 100) / 2);
   });
 });

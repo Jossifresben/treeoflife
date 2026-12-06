@@ -1,6 +1,7 @@
 // The places on the walk's map. Pure placesFrom() + a CLI that reads src/data/places.src.json
-// ([{ qid, name: { es, en }, era }]), asks Wikidata for those items (wbgetentities) and writes:
-//   src/data/places.json                 [{ qid, name, era, lat, lon }]: coordinates from P625 and nowhere else
+// ([{ qid, name: { es, en }, era, label? }]), asks Wikidata for those items (wbgetentities) and writes:
+//   src/data/places.json                 [{ qid, name, era, label?, lat, lon }]: coordinates from P625 and nowhere else;
+//                                        label (the side and level the map names it from) as the source list sets it
 //   tests/fixtures/wikidata/places.json  the response, trimmed to what placesFrom reads (ruling R25): per entity only
 //                                        id, labels and claims.P625, each P625 claim whole (id, rank, references)
 // Usage: npm run fetch:places
@@ -20,12 +21,12 @@ function bestCoordinates(claims = []) {
 
 /** Each place in `src`, in its order, with lat and lon from P625 in the wbgetentities `response`. Throws rather than guess. */
 export function placesFrom(response, src) {
-  return src.map(({ qid, name, era }) => {
+  return src.map(({ qid, name, era, label }) => {
     const entity = response.entities?.[qid];
     if (!entity || 'missing' in entity) throw new Error(`${qid}: not in the Wikidata response`);
     const v = bestCoordinates(entity.claims?.P625);
     if (!Number.isFinite(v?.latitude) || !Number.isFinite(v?.longitude)) throw new Error(`${qid}: no usable coordinates (P625) in the Wikidata response`);
-    return { qid, name, era, lat: v.latitude, lon: v.longitude };
+    return { qid, name, era, ...(label && { label }), lat: v.latitude, lon: v.longitude };
   });
 }
 

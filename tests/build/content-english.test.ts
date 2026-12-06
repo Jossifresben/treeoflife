@@ -42,7 +42,7 @@ describe('the English twins on the real preview build', () => {
   test('the real preview build succeeds', () => expect(b.status, b.output).toBe(0));
 
   test('every English page is built, its language link goes to its Spanish twin, and the twin’s comes back', () => {
-    expect(en).toHaveLength(101); // 56, the 22 Hermetic and the 22 Kabbalah letter entries, and the About page (2026-12-06)
+    expect(en).toHaveLength(117); // 56, the 22 Hermetic and the 22 Kabbalah letter entries, the About page and chapter 5’s 16 (2026-12-06)
     const problems = en.flatMap((p) => {
       const twin = twinOf(p, es);
       if (!twin) return [`${p.file}: no Spanish twin`];
