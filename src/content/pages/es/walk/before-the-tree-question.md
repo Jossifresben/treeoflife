@@ -9,18 +9,22 @@ visual:
 title: La pregunta
 lang: es
 label: later
-period: Jaim Vital, 1570–1590
+period: Isaac Luria, según Jaim Vital, 1570–1590
 sources:
   - work: etz-chaim
     locus: "1:2:1"
   - work: sefer-yetzirah
     locus: "1:2"
   - work: zohar
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:11"
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:12"
 status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
-Esa distancia es la pregunta: ¿cómo llega lo infinito a ser un mundo? Vital la plantea en el Ets Jaim, al hablar de Ein Sof: cómo empezaron los mundos a salir de él. Para la Cabalá, Dios no tiene límite. Un jardín tiene bordes, y un árbol, y una persona. Algo tiene que llevar de lo uno a lo otro.
+Esa distancia es la pregunta: ¿cómo llega lo infinito a ser un mundo? Vital la plantea en el Ets Jaim, al hablar de Ein Sof: cómo empezaron los mundos a salir de él. Para Vital, la luz de Ein Sof no tiene límite. Un jardín tiene bordes, y un árbol, y una persona. Algo tiene que llevar de lo uno a lo otro.
 
 En el dibujo, la respuesta tiene forma de árbol. Arriba, justo debajo del resplandor, está el primer círculo: Kéter (<span lang="he" dir="rtl">כתר</span>). Es el más alto. Desde ahí el árbol baja, círculo a círculo, hasta el más bajo, que el Zohar, otro libro de la Cabalá, vincula con la tierra.
 

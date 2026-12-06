@@ -5,7 +5,7 @@ lens: jewish
 title: Dáat
 lang: es
 label: later
-period: Moisés Cordovero, 1548; Jaim Vital, 1570–1590
+period: Moisés Cordovero, 1548; Isaac Luria, según Jaim Vital, 1570–1590
 sources:
   - work: tanakh-he
     locus: Isaiah 11:2
@@ -27,6 +27,10 @@ sources:
     locus: Genesis 4:1
   - work: rv1909
     locus: Genesis 4:1
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:11"
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:12"
 meaning: Conocimiento
 status: draft
 drafted_by: claude-opus-5-5

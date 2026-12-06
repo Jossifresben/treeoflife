@@ -110,6 +110,18 @@ describe('the real content', () => {
     }
   });
 
+  // Ruling R46 (final review I3): an Ets Jaim passage has one "who" line across the site, «Isaac Luria, según Jaim Vital».
+  // A period line that names Vital names him so, and a page that names Luria, in its period line or its text, cites the
+  // two passages of Sha'ar HaHakdamot (Introductions 1:11-12) in which Vital names his master and his book.
+  test('Vital is credited «Isaac Luria, según Jaim Vital», and a page that names Luria cites where Vital names him', () => {
+    const pages = contentFiles('src/content/pages').map((f) => ({ f, text: readFileSync(f, 'utf8') })).map((p) => ({ ...p, front: frontOf(p.text) }));
+    expect(pages.filter(({ front }) => /Vital/.test(front.period ?? '') && !/Isaac Luria, según Jaim Vital/.test(front.period ?? '')).map(({ f }) => f)).toEqual([]);
+    const cites = (front: (typeof pages)[number]['front'], locus: string) => !!front.sources?.some((s) => s.work === 'shaar-hahakdamot' && s.locus === locus);
+    const naming = pages.filter(({ text }) => /Luria/.test(text));
+    expect(naming.length).toBeGreaterThan(0);
+    expect(naming.filter(({ front }) => !cites(front, 'Introductions 1:11') || !cites(front, 'Introductions 1:12')).map(({ f }) => f)).toEqual([]);
+  });
+
   // Each Bible work is cited under its own locus. Where the Hebrew and the Reina-Valera number a chapter differently,
   // a page that cites both under one locus quotes two different verses: refuse it.
   test('no page cites the Hebrew and the Reina-Valera under one locus where their numbering differs', () => {

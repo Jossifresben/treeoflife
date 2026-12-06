@@ -16,6 +16,10 @@ sources:
     locus: "8:4:1"
   - work: etz-chaim
     locus: "9:1:1"
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:11"
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:12"
 status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"

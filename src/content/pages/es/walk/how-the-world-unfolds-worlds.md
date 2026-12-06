@@ -26,6 +26,10 @@ sources:
     locus: Isaiah 43:7
   - work: etz-chaim
     locus: "1:2:4"
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:11"
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:12"
 status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"

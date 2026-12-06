@@ -18,6 +18,10 @@ sources:
     locus: "5:2:4"
   - work: sefer-yetzirah-gra-levin-epstein
     locus: p. 52
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:11"
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:12"
 status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
