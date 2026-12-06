@@ -34,14 +34,19 @@ export function writeProgress(s: Storage | null, p: Progress): void {
 
 export const shouldRedirectToWalk = (p: Progress | null): boolean => p === null;
 
-/** The chapter "Continue the walk" leads back to, if the reader left midway. */
-export function continueTarget(p: Progress | null): number | null {
-  return p && p.chapter < p.total && !p.done ? p.chapter : null;
+/**
+ * The chapter "Continue the walk" leads back to: the one the reader left midway, or, when the walk has grown since they
+ * finished it (`total`, the published walk's length now, is more than the one stored), its first new chapter.
+ */
+export function continueTarget(p: Progress | null, total = p?.total ?? 0): number | null {
+  if (!p) return null;
+  if (p.done) return p.total < total ? p.total + 1 : null;
+  return p.chapter < total ? p.chapter : null;
 }
 
-/** What to record on arriving at a chapter: a finished walk stays finished, a skip is forgotten. */
+/** What to record on arriving at a chapter: a finished walk stays finished while it keeps its length; a skip is forgotten. */
 export function visit(prev: Progress | null, chapter: number, total: number): Progress {
-  return prev?.done ? { chapter, total, done: true } : { chapter, total };
+  return prev?.done && prev.total === total ? { chapter, total, done: true } : { chapter, total };
 }
 
 // Storage that can both keep progress and give it back. Sending a reader to the walk without it would send them

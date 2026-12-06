@@ -74,11 +74,12 @@ export function mountWalk(page: HTMLElement, lang: Lang): void {
   page.toggleAttribute('data-live', true); // the island runs: on phones the pane may now hold its place (walk.css)
 }
 
-/** Home: turn "Take the walk" into "Continue the walk (n/total)" when the reader left midway. */
+/** Home: turn "Take the walk" into "Continue the walk (n/total)" when the reader left midway, or the walk grew after they finished it. */
 export function mountContinue(slot: HTMLElement): void {
   const link = slot.querySelector<HTMLAnchorElement>(':scope > a');
-  const n = continueTarget(readProgress(browserStorage()));
-  const stop = n && (JSON.parse(slot.dataset.continue!) as Array<{ href: string; text: string }>)[n - 1];
+  const stops = JSON.parse(slot.dataset.continue!) as Array<{ href: string; text: string }>;
+  const n = continueTarget(readProgress(browserStorage()), stops.length);
+  const stop = n && stops[n - 1];
   if (!link || !stop) return;
   link.href = stop.href;
   link.textContent = stop.text;

@@ -54,6 +54,17 @@ describe('home', () => {
   test('done midway offers nothing', () => expect(continueTarget({ chapter: 2, total: 6, done: true })).toBeNull());
   test('the last chapter offers nothing', () => expect(continueTarget({ chapter: 6, total: 6 })).toBeNull());
   test('no progress offers nothing', () => expect(continueTarget(null)).toBeNull());
+
+  // Chapter 5 (2026-12-06): the walk grows. A reader who finished the shorter walk is offered the first new chapter,
+  // and one who left in what was the last chapter is offered it back, now that it is no longer the last.
+  test('a walk finished before it grew offers its first new chapter', () =>
+    expect(continueTarget({ chapter: 4, total: 4, done: true }, 5)).toBe(5));
+  test('a walk finished at its current length offers nothing', () =>
+    expect(continueTarget({ chapter: 4, total: 4, done: true }, 4)).toBeNull());
+  test('a walk left midway offers its chapter, whatever its length now', () =>
+    expect(continueTarget({ chapter: 2, total: 4 }, 5)).toBe(2));
+  test('a walk left in what was its last chapter offers it once the walk grows', () =>
+    expect(continueTarget({ chapter: 4, total: 4 }, 5)).toBe(4));
 });
 
 describe('arriving at a chapter', () => {
@@ -61,6 +72,10 @@ describe('arriving at a chapter', () => {
   test('a skip is forgotten', () => expect(visit({ chapter: 2, total: 6, skipped: true }, 4, 6)).toEqual({ chapter: 4, total: 6 }));
   test('a finished walk stays finished', () =>
     expect(visit({ chapter: 6, total: 6, done: true }, 2, 6)).toEqual({ chapter: 2, total: 6, done: true }));
+  test('a finished walk that has grown is no longer finished', () =>
+    expect(visit({ chapter: 4, total: 4, done: true }, 5, 5)).toEqual({ chapter: 5, total: 5 }));
+  test('a finished walk of the same length stays finished', () =>
+    expect(visit({ chapter: 3, total: 5, done: true }, 4, 5)).toEqual({ chapter: 4, total: 5, done: true }));
 });
 
 describe('cameFromSite', () => {
