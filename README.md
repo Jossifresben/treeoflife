@@ -1,42 +1,143 @@
 # Tree of Life
 
-[Español](README.es.md)
+[Español](README.es.md) · **Live site: [etzhachaim.netlify.app](https://etzhachaim.netlify.app)**
 
-A bilingual (Spanish and English) guide to the Kabbalistic Tree of Life for curious readers who are not scholars. It is a static site: an interactive tree, a guided walk through its history, and a page for each sefirah and letter, each seen through up to three lenses (Kabbalah, Inner, Hermetic). Every text carries its provenance: a label for the tradition it comes from and the works it rests on.
+A bilingual (Spanish and English) guide to the Kabbalistic Tree of Life, written for curious readers who are not
+scholars. It shows the tree, walks through where it comes from, and gives each sefirah a page seen through three
+traditions, Kabbalah, Hasidism and the Hermetic tradition. Every claim rests on a cited source the reader can check.
 
-The site is open source and open access.
+![The home page: the tree drawn after the Gra, the lens buttons, the list of sefirot and a historical image](docs/screenshots/home-en.png)
+
+## What is on the site
+
+### The tree
+
+The home page draws the ten sefirot, the hidden Da’at and the twenty-two paths. Three buttons switch the **lens**:
+
+| Lens | The tree it draws | What its pages read from |
+|---|---|---|
+| **Kabbalah** | The Gra’s tree, as printed with his commentary on Sefer Yetzirah | Gikatilla’s *Sha’arei Orah*, the *Tikkunei ha-Zohar*, Cordovero’s *Pardes Rimonim* |
+| **Hasidism** | The same tree | The *Tanya* and *Likkutei Torah*: each sefirah as a power of the soul |
+| **Hermetic** | Kircher’s tree (*Oedipus Aegyptiacus*) | Lévi, Mathers’ *Kabbalah Unveiled*, Crowley’s *777* |
+
+When the lens changes, the circles and lines move to the other tree, and every link and caption changes with them.
+The lens buttons stay at the top of the window as you scroll. Below the tree come the sefirot, then the **historical
+images** for the current lens: plates from Cordovero, Ricius, Kircher, Fludd and others, each with its own credit and
+licence. Beside the Kabbalah lens, images from the Jewish tradition are never outnumbered by the rest.
+
+### The walk
+
+A guided reading in four chapters. The text scrolls on one side, and the tree on the other changes with it:
+
+1. **Before the tree:** the garden, the tree of life in Genesis, and the light before anything was made (Luria, through
+   Chaim Vital’s *Etz Chaim*).
+2. **Ten lights:** the tree builds up sefirah by sefirah, right, left and middle, and ends with the hidden Da’at.
+3. **Twenty-two paths:** Sefer Yetzirah’s thirty-two paths, the three mothers, seven doubles and twelve simples, each
+   letter drawn on its line, and the Gra’s own figure.
+4. **How the world unfolds:** an animated scene, from Ein Sof’s light to the four worlds.
+
+![The walk in Spanish: «La figura del Gra», with the Hebrew letter of each path on the tree](docs/screenshots/walk-es.png)
+
+### A page for each sefirah, in each lens
+
+Each page gives the sefirah’s Hebrew name, its meaning, divine name and place in the body (in Hasidism, its power of
+the soul), a short text built from the sources, and the Zohar’s own symbols for it with a passage from the Zohar.
+
+### Sources
+
+One page lists every work the site cites, with its edition, its licence and where the quoted text was taken from.
+
+## How it is made
+
+- **Provenance on every text.** Each section carries a label for where its content comes from (Tradition, Later
+  development, Christian Cabala, Western esoteric, Modern reading, or Jossi Fresco’s reading), the period, and the
+  works and passages it rests on.
+- **Quotations come from stored excerpts.** Every primary citation points to an excerpt kept in the repository
+  (`src/data/excerpts/`), fetched from Sefaria, Wikisource, another online text or a checked scan, never typed from
+  memory. Bible verses
+  quote the Hebrew Tanakh, the Reina-Valera 1909 and the JPS 1917. Other quoted lines carry a translation made by a
+  language model from the original, which the site’s editor checks before a page is published.
+- **Numbers come from records.** A date the site shows comes from a retrieved record (Sefaria, Wikidata, Wikimedia
+  Commons) stored in `src/data/records/`. The tests check every page’s dates against those records, and the build
+  refuses an image whose text shows a number no record holds.
+- **Spanish first, both languages always.** Each page is written in Spanish and adapted into English. A page ships
+  only when both versions are approved; one language alone never ships.
+- **Images are approved one by one.** An image ships only after an `approve: images (<id>)` commit, and the tests read
+  the git history to check it.
+- **Nothing from other hosts.** The fonts (Source Serif 4, Inter, Frank Ruhl Libre) are self-hosted. There are no
+  analytics, no trackers and no third-party requests, and the tests check every built page for them.
+- **It works without JavaScript.** Without it, the tree is still drawn and listed as links, and every image group shows.
+  Light and dark themes follow the system, with a switch in the header.
 
 ## Run it
 
 ```
 npm install
-npm run dev            # dev server, in preview mode
-npm test               # the test suite (it also builds the fixtures site twice)
+npm run dev            # dev server, in preview mode (drafts shown, marked)
+npm test               # the test suite: unit tests and four full builds
+npm run build          # the production build, into dist/
 npm run build:preview  # a full build that includes drafts
 ```
+
+Node 22.23.4 or later. `npx astro check` type-checks the project.
 
 ## Modes and approval
 
 `TOL_MODE` sets what ships.
 
-- `preview` builds every entry, drafts included, each marked as a draft. `npm run dev` and `npm run build:preview` use it.
-- `production` (the default, and what `npm run build` uses) builds only entries whose Spanish and English versions are both approved. A chapter ships only if all its sections do. One approved language alone never ships.
+- `preview` builds every entry, drafts included, each marked as a draft. `npm run dev` and `npm run build:preview`
+  use it.
+- `production` (the default, and what `npm run build` uses) builds only entries whose Spanish and English versions are
+  both approved, and only approved images. A chapter ships only if all its sections do.
 
-A production build of the real site needs `src/data/layouts/gra.json`, the Gra's tree; without it `npm run build` fails on purpose.
+A production build of the real site needs `src/data/layouts/gra.json`, the Gra’s tree; without it `npm run build`
+fails on purpose.
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `src/content/pages/{es,en}/` | The texts: `tree/` (sefirah pages, one per lens) and `walk/` (chapters and their sections), Markdown with front matter |
+| `src/data/layouts/` | The two trees (the Gra’s and Kircher’s): node positions and the wiring of the 22 paths |
+| `src/data/works.json` | The registry of every cited work: edition, licence, where its text is retrieved from |
+| `src/data/excerpts/` | The stored excerpts every citation points to |
+| `src/data/records/` | Retrieved records behind every date and number |
+| `src/data/images/` | The historical images: a data file and the hosted copy for each |
+| `src/data/zohar/` | The Zohar passages and symbols, imported from zohar-symbols |
+| `src/components/`, `src/lib/` | The Astro components, and the logic they share |
+| `scripts/` | The data scripts (below) |
+| `tests/` | Vitest: unit tests, and build tests that read the built HTML |
 
 ## Data scripts
 
 These fetch data once and write files that are committed, so the site build itself never touches the network.
 
-- `npm run import:zohar` reads a local checkout of zohar-symbols (`ZOHAR_SYMBOLS_DIR`, default `../zohar-symbols`) and writes `src/data/zohar/zohar.json` and `SNAPSHOT.md`, the Zohar passages and interpretations the site shows.
-- `npm run fetch:places` asks Wikidata for the coordinates of the places on the walk's map and writes `src/data/places.json`.
-- `npm run build:basemap` downloads Natural Earth land data and draws the map's land into `src/data/map/land.svg`.
+- `npm run fetch:excerpt -- <work> <locus>` stores the passage a page cites, from the work’s source (or from a local
+  scan whose hash matches the registry).
+- `npm run fetch:records` stores the Sefaria index record of each cited Sefaria work.
+- `npm run fetch:first-published -- <work> <qid>` stores when a work first appeared, from Wikidata.
+- `npm run fetch:image-record -- commons|wikidata …` stores the record behind a historical image.
+- `npm run host:image -- <id> …` hosts an image’s copy and writes its size and hash into its data file.
+- `npm run import:zohar` reads a local checkout of zohar-symbols (`ZOHAR_SYMBOLS_DIR`, default `../zohar-symbols`) and
+  writes `src/data/zohar/zohar.json` and `SNAPSHOT.md`.
+- `npm run fetch:places` asks Wikidata for the coordinates of the places on the walk’s map.
+- `npm run build:basemap` draws the map’s land from Natural Earth into `src/data/map/land.svg`.
+- `npm run og:images` draws the link-preview images (`public/og/`) with headless Chrome.
+- `npm run readme:screenshots` takes this README’s screenshots from the live site.
+
+## Deploying
+
+`netlify.toml` builds with `npm run build` and publishes `dist/` on Node 24; `render.yaml` does the same on Render.
+Link previews use the address Netlify gives the build (`URL`), else `https://etzhachaim.netlify.app`.
 
 ## Licences and credits
 
 - Code: MIT (`LICENSE`).
 - Text: CC BY-SA 4.0 (`LICENSE-CONTENT.md`).
-- The Zohar text is from Hebrew Wikisource (CC BY-SA 4.0) through zohar-symbols and zohar.digital. Its translations and interpretations are model-generated and not reviewed by specialists.
+- Each historical image keeps its own licence and credit, shown beside it. All are in the public domain, from
+  Wikimedia Commons and a scan of Crowley’s *777*.
+- The Zohar text is from Hebrew Wikisource (CC BY-SA 4.0) through zohar-symbols and zohar.digital. Its translations and
+  interpretations are model-generated and not reviewed by specialists.
 - Place coordinates: Wikidata (CC0). Basemap: Natural Earth (public domain).
 - Fonts (Source Serif 4, Inter, Frank Ruhl Libre): SIL OFL 1.1, with their licence files in `public/fonts`.
 
