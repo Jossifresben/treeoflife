@@ -21,6 +21,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**Los Enamorados (6).** Zain une Biná con Tiféret. Waite pinta a un hombre y una mujer bajo una gran figura alada, «como Adán y Eva cuando ocuparon por primera vez el paraíso del cuerpo terrenal», con el Árbol de la Vida detrás de él y el del Conocimiento detrás de ella. «Esta es, con toda sencillez, la carta del amor humano».
+**Los Enamorados (VI).** Zain une Biná con Tiféret. Waite pinta a un hombre y una mujer bajo una gran figura alada, «como Adán y Eva cuando ocuparon por primera vez el paraíso del cuerpo terrenal», con el Árbol de la Vida detrás de él y el del Conocimiento detrás de ella. «Esta es, con toda sencillez, la carta del amor humano».
 
 **Géminis.** Zain es una de las doce simples, y el *777* le da Géminis, los gemelos: una pareja, como las dos figuras de la carta.

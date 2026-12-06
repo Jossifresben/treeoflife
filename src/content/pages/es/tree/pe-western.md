@@ -23,6 +23,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**La Torre (16).** Pe cruza el árbol de Nétsaj a Hod. La carta es la ruina, y Waite no se detiene en ello, porque «lo muestra a simple vista». Con Grand Orient, la lee como «la ruina de la Casa de la Vida, cuando el mal ha prevalecido en ella», y sobre todo como el desgarro de una Casa de Doctrina, que es una casa de falsedad: «si el Señor no edifica la casa, en vano trabajan los que la edifican».
+**La Torre (XVI).** Pe cruza el árbol de Nétsaj a Hod. La carta es la ruina, y Waite no se detiene en ello, porque «lo muestra a simple vista». Con Grand Orient, la lee como «la ruina de la Casa de la Vida, cuando el mal ha prevalecido en ella», y sobre todo como el desgarro de una Casa de Doctrina, que es una casa de falsedad: «si el Señor no edifica la casa, en vano trabajan los que la edifican».
 
 **Marte.** Pe es una de las siete dobles, y el *777* le da Marte. Su tabla llama a la carta la Casa de Dios. Su metal, en la columna de los metales del *777*, es el hierro.

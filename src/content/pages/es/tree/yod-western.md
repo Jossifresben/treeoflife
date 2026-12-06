@@ -21,6 +21,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**El Ermitaño (9).** Yod une Jésed con Tiféret. Aquí Waite discute con Éliphas Lévi, a quien atribuye la lectura de la carta como aislamiento oculto, protección del magnetismo personal: «Esta es una de las interpretaciones frívolas que debemos a Éliphas Lévi». Para Waite, la carta dice otra cosa: que «los Misterios Divinos se protegen por sí mismos de quienes no están preparados».
+**El Ermitaño (IX).** Yod une Jésed con Tiféret. Aquí Waite discute con Éliphas Lévi, a quien atribuye la lectura de la carta como aislamiento oculto, protección del magnetismo personal: «Esta es una de las interpretaciones frívolas que debemos a Éliphas Lévi». Para Waite, la carta dice otra cosa: que «los Misterios Divinos se protegen por sí mismos de quienes no están preparados».
 
 **Virgo.** Yod es una de las doce simples, y el *777* le da Virgo.

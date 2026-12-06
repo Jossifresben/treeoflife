@@ -23,6 +23,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**Wheel of Fortune (10).** Kaf joins Chesed to Netzach. For this card Waite follows Éliphas Lévi’s reconstruction, with the four Living Creatures of Ezekiel in the corners of the card. It stands “for the perpetual motion of a fluidic universe and for the flux of human life,” and “The Sphinx is the equilibrium therein.”
+**Wheel of Fortune (X).** Kaf joins Chesed to Netzach. For this card Waite follows Éliphas Lévi’s reconstruction, with the four Living Creatures of Ezekiel in the corners of the card. It stands “for the perpetual motion of a fluidic universe and for the flux of human life,” and “The Sphinx is the equilibrium therein.”
 
 **Jupiter.** Kaf is one of the seven doubles, and *777* gives it Jupiter. Its metal, in *777*’s column of metals, is tin.

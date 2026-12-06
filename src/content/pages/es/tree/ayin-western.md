@@ -21,6 +21,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**El Diablo (15).** Áyin une Tiféret con Hod. El Diablo de Waite es «El Macho Cabrío Astado de Mendes, con alas como las de un murciélago», de pie sobre un altar, con la mano derecha alzada al revés de la bendición del Hierofante. Ante él hay dos figuras encadenadas, «como si fueran Adán y Eva después de la Caída». Aquí está «la cadena y la fatalidad de la vida material».
+**El Diablo (XV).** Áyin une Tiféret con Hod. El Diablo de Waite es «El Macho Cabrío Astado de Mendes, con alas como las de un murciélago», de pie sobre un altar, con la mano derecha alzada al revés de la bendición del Hierofante. Ante él hay dos figuras encadenadas, «como si fueran Adán y Eva después de la Caída». Aquí está «la cadena y la fatalidad de la vida material».
 
 **Capricornio.** Áyin es una de las doce simples, y el *777* le da Capricornio (*Capricornus*), un macho cabrío como el de la carta.

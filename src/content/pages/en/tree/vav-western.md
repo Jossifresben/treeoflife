@@ -21,6 +21,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**The Hierophant (5).** Vav joins Chokhmah to Chesed. Waite’s Hierophant wears the triple crown, with the crossed keys at his feet; he is the Pope of the old decks. “He is the ruling power of external religion, as the High Priestess is the prevailing genius of the esoteric, withdrawn power.”
+**The Hierophant (V).** Vav joins Chokhmah to Chesed. Waite’s Hierophant wears the triple crown, with the crossed keys at his feet; he is the Pope of the old decks. “He is the ruling power of external religion, as the High Priestess is the prevailing genius of the esoteric, withdrawn power.”
 
 **Taurus.** Vav is one of the twelve simples, and *777* gives it Taurus.

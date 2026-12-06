@@ -21,6 +21,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**The Lovers (6).** Zayin joins Binah to Tiferet. Waite paints a man and a woman under a great winged figure, “as if Adam and Eve when they first occupied the paradise of the earthly body,” with the Tree of Life behind him and the Tree of Knowledge behind her. “This is in all simplicity the card of human love.”
+**The Lovers (VI).** Zayin joins Binah to Tiferet. Waite paints a man and a woman under a great winged figure, “as if Adam and Eve when they first occupied the paradise of the earthly body,” with the Tree of Life behind him and the Tree of Knowledge behind her. “This is in all simplicity the card of human love.”
 
 **Gemini.** Zayin is one of the twelve simples, and *777* gives it Gemini, the twins: a pair, like the two figures of the card.

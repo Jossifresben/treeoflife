@@ -23,6 +23,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**La Rueda de la Fortuna (10).** Kaf une Jésed con Nétsaj. Para esta carta Waite sigue la reconstrucción de Éliphas Lévi, con los cuatro Seres Vivientes de Ezequiel en los ángulos de la carta. Representa «el movimiento perpetuo de un universo fluido y el flujo de la vida humana», y «La Esfinge es el equilibrio en él».
+**La Rueda de la Fortuna (X).** Kaf une Jésed con Nétsaj. Para esta carta Waite sigue la reconstrucción de Éliphas Lévi, con los cuatro Seres Vivientes de Ezequiel en los ángulos de la carta. Representa «el movimiento perpetuo de un universo fluido y el flujo de la vida humana», y «La Esfinge es el equilibrio en él».
 
 **Júpiter.** Kaf es una de las siete dobles, y el *777* le da Júpiter. Su metal, en la columna de los metales del *777*, es el estaño.

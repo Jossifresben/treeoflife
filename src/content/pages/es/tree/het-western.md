@@ -21,6 +21,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**El Carro (7).** Jet une Biná con Guevurá. El auriga de Waite lleva una espada desenvainada, y dos esfinges tiran de su carro, un detalle que toma de Éliphas Lévi. «Es ante todo el triunfo en la mente»: «es la conquista en todos los planos», en la ciencia y en las pruebas de la iniciación.
+**El Carro (VII).** Jet une Biná con Guevurá. El auriga de Waite lleva una espada desenvainada, y dos esfinges tiran de su carro, un detalle que toma de Éliphas Lévi. «Es ante todo el triunfo en la mente»: «es la conquista en todos los planos», en la ciencia y en las pruebas de la iniciación.
 
 **Cáncer.** Jet es una de las doce simples, y el *777* le da Cáncer.

@@ -23,6 +23,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**La Emperatriz (3).** Dálet es el travesaño alto del árbol, de Jojmá a Biná. La Emperatriz de Waite se sienta con ropas regias junto a un campo de trigo que madura, y «El símbolo de Venus está en el escudo que descansa junto a ella». Es el Paraíso Terrenal, «la fecundidad universal y el sentido exterior de la Palabra».
+**La Emperatriz (III).** Dálet es el travesaño alto del árbol, de Jojmá a Biná. La Emperatriz de Waite se sienta con ropas regias junto a un campo de trigo que madura, y «El símbolo de Venus está en el escudo que descansa junto a ella». Es el Paraíso Terrenal, «la fecundidad universal y el sentido exterior de la Palabra».
 
 **Venus.** Dálet es una de las siete dobles, y el *777* le da Venus. Aquí el dibujo de Waite y la tabla de Crowley dicen lo mismo. Su metal, en la columna de los metales del *777*, es el cobre.

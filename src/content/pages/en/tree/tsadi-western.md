@@ -23,6 +23,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**The Star (17).** Tsadi joins Netzach to Yesod. A naked woman rests one knee on the land and one foot on the water: “She pours Water of Life from two great ewers.” Above her shines a great star of eight rays. Waite gives her a Kabbalistic place of his own, and it is not this path: in reality, he writes, she is “the Great Mother in the Kabalistic Sephira Binah.”
+**The Star (XVII).** Tsadi joins Netzach to Yesod. A naked woman rests one knee on the land and one foot on the water: “She pours Water of Life from two great ewers.” Above her shines a great star of eight rays. Waite gives her a Kabbalistic place of his own, and it is not this path: in reality, he writes, she is “the Great Mother in the Kabalistic Sephira Binah.”
 
 **Aquarius.** Tsadi is one of the twelve simples, and *777* gives it Aquarius, the water-bearer, like the woman of the card.

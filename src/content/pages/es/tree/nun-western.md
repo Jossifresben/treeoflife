@@ -21,6 +21,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**La Muerte (13).** Nun une Tiféret con Nétsaj. Waite sustituye al esqueleto segador por un jinete del Apocalipsis, con un estandarte negro blasonado con la Rosa Mística, que significa la vida. La carta habla del «cambio, la transformación y el paso de lo inferior a lo superior», y detrás de ella está «todo el mundo del ascenso en el espíritu».
+**La Muerte (XIII).** Nun une Tiféret con Nétsaj. Waite sustituye al esqueleto segador por un jinete del Apocalipsis, con un estandarte negro blasonado con la Rosa Mística, que significa la vida. La carta habla del «cambio, la transformación y el paso de lo inferior a lo superior», y detrás de ella está «todo el mundo del ascenso en el espíritu».
 
 **Escorpio.** Nun es una de las doce simples, y el *777* le da Escorpio.

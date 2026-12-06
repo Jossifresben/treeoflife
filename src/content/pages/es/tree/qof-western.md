@@ -21,6 +21,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**La Luna (18).** Kof baja de Nétsaj a Maljut. Bajo una luna creciente, un sendero sale entre dos torres, vigilado por un perro y un lobo. «La carta representa la vida de la imaginación separada de la vida del espíritu», y los dos animales son «los temores de la mente natural» ante lo desconocido, cuando solo hay luz reflejada para guiarla.
+**La Luna (XVIII).** Kof baja de Nétsaj a Maljut. Bajo una luna creciente, un sendero sale entre dos torres, vigilado por un perro y un lobo. «La carta representa la vida de la imaginación separada de la vida del espíritu», y los dos animales son «los temores de la mente natural» ante lo desconocido, cuando solo hay luz reflejada para guiarla.
 
 **Piscis.** Kof es una de las doce simples, y el *777* le da Piscis.

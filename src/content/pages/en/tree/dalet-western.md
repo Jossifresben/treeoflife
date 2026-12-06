@@ -23,6 +23,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**The Empress (3).** Dalet is the top crossbar of the tree, from Chokhmah to Binah. Waite’s Empress sits in royal robes beside a field of ripening corn, and “The symbol of Venus is on the shield which rests near her.” She is the Earthly Paradise, “universal fecundity and the outer sense of the Word.”
+**The Empress (III).** Dalet is the top crossbar of the tree, from Chokhmah to Binah. Waite’s Empress sits in royal robes beside a field of ripening corn, and “The symbol of Venus is on the shield which rests near her.” She is the Earthly Paradise, “universal fecundity and the outer sense of the Word.”
 
 **Venus.** Dalet is one of the seven doubles, and *777* gives it Venus. Here Waite’s picture and Crowley’s table say the same thing. Its metal, in *777*’s column of metals, is copper.

@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { buildExcerpt, joinPageBreaks, wikisourceBookPage } from '../scripts/excerpt-lib.mjs';
 import { entryFor } from '../src/components/path-dialog';
+import kircher from '../src/data/layouts/kircher.json';
 import letters from '../src/data/letters.json';
 import { excerptPath, findQuote, type Excerpt } from '../src/lib/excerpts';
 import { workById } from '../src/lib/works';
@@ -84,6 +85,21 @@ describe('the 22 Hermetic letter entries', () => {
       ];
     });
     expect(problems).toEqual([]);
+  });
+
+  // An entry opens on its card, numbered as the card's window numbers it (src/data/images/waite-smith-*.json): in roman,
+  // as the cards print it; the Fool, with no roman zero, keeps 0 (Jossi, 2026-12-06: «the arcana number is usually in
+  // roman, we have the roman numerals on the popup but not in the page text»).
+  test.each(['es', 'en'] as const)('every %s entry opens on its card with the number its window gives, in roman', (lang) => {
+    const bad = kircher.paths.flatMap(({ letter, tarot }) => {
+      const locus = (JSON.parse(readFileSync(`src/data/images/waite-smith-${tarot}.json`, 'utf8')) as { locus: Record<string, string> }).locus[lang];
+      const n = locus.split(' ').pop();
+      const want = n === 'cero' || n === 'zero' ? '0' : n;
+      const body = readFileSync(file(lang, letter), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
+      const got = /^\*\*[^*(]+ \(([^)]+)\)\.\*\*/.exec(body)?.[1];
+      return got === want ? [] : [`${letter}: (${got}), the window says «${locus}»`];
+    });
+    expect(bad).toEqual([]);
   });
 
   // The entries read the cards as Waite describes them (his Part II), not as he tells fortunes with them (Part III). Jossi,

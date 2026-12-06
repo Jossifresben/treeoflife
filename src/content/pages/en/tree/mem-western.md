@@ -21,6 +21,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**The Hanged Man (12).** Mem joins Gevurah to Hod. Waite’s man hangs from a living tree, his face entranced, not suffering: the figure suggests “life in suspension, but life and not death.” Waite dismisses the usual readings (martyrdom, prudence, the Great Work) and says simply that the card “expresses the relation, in one of its aspects, between the Divine and the Universe.”
+**The Hanged Man (XII).** Mem joins Gevurah to Hod. Waite’s man hangs from a living tree, his face entranced, not suffering: the figure suggests “life in suspension, but life and not death.” Waite dismisses the usual readings (martyrdom, prudence, the Great Work) and says simply that the card “expresses the relation, in one of its aspects, between the Divine and the Universe.”
 
 **Water.** Mem is one of Sefer Yetzirah’s three mothers, the silent one, and *777* gives it water.

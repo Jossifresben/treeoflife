@@ -23,6 +23,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**El Sol (19).** Resh une Hod con Yesod. En la carta, un niño cabalga bajo el sol. Para Waite, «El sol es el de la conciencia en el espíritu: la luz directa como antítesis de la reflejada», la que la carta de la Luna solo reflejaba. El niño es la humanidad vuelta sencilla, «un niño en el sentido de la sencillez y de la inocencia en el sentido de la sabiduría».
+**El Sol (XIX).** Resh une Hod con Yesod. En la carta, un niño cabalga bajo el sol. Para Waite, «El sol es el de la conciencia en el espíritu: la luz directa como antítesis de la reflejada», la que la carta de la Luna solo reflejaba. El niño es la humanidad vuelta sencilla, «un niño en el sentido de la sencillez y de la inocencia en el sentido de la sabiduría».
 
 **El Sol.** Resh es una de las siete dobles, y el *777* le da el Sol (*Sol*): aquí la carta y el planeta llevan el mismo nombre. Su metal, en la columna de los metales del *777*, es el oro.

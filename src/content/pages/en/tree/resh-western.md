@@ -23,6 +23,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**The Sun (19).** Resh joins Hod to Yesod. On the card a child rides beneath the sun. For Waite “The sun is that of consciousness in the spirit—the direct as the antithesis of the reflected light,” the light the Moon’s card only reflected. The child is humanity made simple again, “a child in the sense of simplicity and innocence in the sense of wisdom.”
+**The Sun (XIX).** Resh joins Hod to Yesod. On the card a child rides beneath the sun. For Waite “The sun is that of consciousness in the spirit—the direct as the antithesis of the reflected light,” the light the Moon’s card only reflected. The child is humanity made simple again, “a child in the sense of simplicity and innocence in the sense of wisdom.”
 
 **The Sun.** Resh is one of the seven doubles, and *777* gives it the Sun (*Sol*): here card and planet share one name. Its metal, in *777*’s column of metals, is gold.

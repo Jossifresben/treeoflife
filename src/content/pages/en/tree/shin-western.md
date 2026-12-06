@@ -23,6 +23,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**Judgement (20).** Shin joins Hod to Malkhut. An angel blows a trumpet and the dead rise from their tombs, a woman, a man and their child. Waite reads the card as “the accomplishment of the great work of transformation in answer to the summons of the Supernal,” a summons “heard and answered from within.”
+**Judgement (XX).** Shin joins Hod to Malkhut. An angel blows a trumpet and the dead rise from their tombs, a woman, a man and their child. Waite reads the card as “the accomplishment of the great work of transformation in answer to the summons of the Supernal,” a summons “heard and answered from within.”
 
 **Fire.** Shin is one of Sefer Yetzirah’s three mothers, the one that hisses, and *777* gives it fire. In Waite’s book the unnumbered Fool comes after this card and before the World; *777* puts it on Aleph.

@@ -21,6 +21,6 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**Temperance (14).** Samekh runs down the middle, from Tiferet to Yesod. Waite’s angel pours the essences of life from chalice to chalice. “It has one foot upon the earth and one upon waters,” and on the horizon a path climbs towards a great light with a crown in it. Here, he writes, is “some part of the Secret of Eternal Life.”
+**Temperance (XIV).** Samekh runs down the middle, from Tiferet to Yesod. Waite’s angel pours the essences of life from chalice to chalice. “It has one foot upon the earth and one upon waters,” and on the horizon a path climbs towards a great light with a crown in it. Here, he writes, is “some part of the Secret of Eternal Life.”
 
 **Sagittarius.** Samekh is one of the twelve simples, and *777* gives it Sagittarius.
