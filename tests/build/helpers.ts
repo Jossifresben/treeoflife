@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, inject } from 'vitest';
 
-export type BuildName = 'fixtures-production' | 'fixtures-preview' | 'real-preview';
+export type BuildName = 'fixtures-production' | 'fixtures-preview' | 'real-preview' | 'real-production';
 export type Build = { dir: string; status: number | null; output: string };
 
 declare module 'vitest' {

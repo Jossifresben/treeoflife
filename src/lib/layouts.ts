@@ -4,6 +4,7 @@ import letters from '../data/letters.json';
 import sefirot from '../data/sefirot.json';
 import en from '../i18n/en.json';
 import es from '../i18n/es.json';
+import { mode } from './mode';
 import { hasWork } from './works';
 
 export type SefirahId = 'keter' | 'hokhmah' | 'binah' | 'daat' | 'hesed' | 'gevurah' | 'tiferet' | 'netzah' | 'hod' | 'yesod' | 'malkhut';
@@ -12,6 +13,11 @@ export type LayoutId = 'gra' | 'kircher';
 
 export type Layout = {
   id: LayoutId;
+  /**
+   * Ruling R44: a layout that rests on a reading the site's editor has not confirmed is a `draft`. Production does not
+   * draw a draft layout (loadLayout treats it as absent); preview does. An `approve:` commit flips it to `approved`.
+   */
+  status: 'draft' | 'approved';
   source: { work: string; locus?: string };
   /** Who the attributions and tarot come from, when not the plate's author. */
   attributions_source?: { work: string; locus?: string };
@@ -37,9 +43,12 @@ const SEFIRAH_IDS = sefirot.map((s) => s.id);
 // שהוא בהחשב גם הדעת»). Kircher's plate does not, so there a path to Da'at is a wrong wiring.
 const DAAT_ENDS: readonly LayoutId[] = ['gra'];
 
-// A layout is checked as it is read, so a hand-made file with a wrong wiring fails the build, naming the file.
-export function loadLayout(id: LayoutId): Layout | null {
-  const file = join(process.env.TOL_LAYOUTS_DIR ?? 'src/data/layouts', `${id}.json`);
+const layoutFile = (id: LayoutId) => join(process.env.TOL_LAYOUTS_DIR ?? 'src/data/layouts', `${id}.json`);
+
+/** The layout file as it stands, whatever its status, or null when there is none. It is checked as it is read, so a
+ * hand-made file with a wrong wiring fails the build, naming the file. */
+export function readLayout(id: LayoutId): Layout | null {
+  const file = layoutFile(id);
   if (!existsSync(file)) return null;
   let layout: Layout;
   try { layout = JSON.parse(readFileSync(file, 'utf8')) as Layout; }
@@ -49,8 +58,24 @@ export function loadLayout(id: LayoutId): Layout | null {
   return layout;
 }
 
+/** The layout this build may draw: in production a draft layout counts as absent (ruling R44); preview draws it. */
+export function loadLayout(id: LayoutId): Layout | null {
+  const layout = readLayout(id);
+  return layout && (layout.status === 'approved' || mode() === 'preview') ? layout : null;
+}
+
+/** The layout this build must draw. Throws when it cannot, naming the file: it is missing, or in production a draft. */
+export function requireLayout(id: LayoutId): Layout {
+  const layout = loadLayout(id);
+  if (layout) return layout;
+  const file = layoutFile(id);
+  if (!readLayout(id)) throw new Error(`${file} missing (Plan 2)`);
+  throw new Error(`${file} is a draft (status: draft): the ${id} layout awaits approval, and production does not draw a draft layout (ruling R44)`);
+}
+
 export function validateLayout(l: Layout): string[] {
   const errors: string[] = [];
+  if (l.status !== 'draft' && l.status !== 'approved') errors.push(`status is ${JSON.stringify(l.status)}, not "draft" or "approved"`);
   for (const key of ['source', 'attributions_source'] as const) {
     const w = l[key]?.work;
     if (key === 'source' && !w?.trim()) errors.push('source.work is empty');

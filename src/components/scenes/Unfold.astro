@@ -6,13 +6,13 @@
 import '../../styles/scenes.css';
 import sefirot from '../../data/sefirot.json';
 import { t, type Lang } from '../../lib/i18n';
-import { loadLayout, type SefirahId } from '../../lib/layouts';
+import { requireLayout, type SefirahId } from '../../lib/layouts';
 import { DAAT_R, GRID, NODE_R, point } from '../../lib/tree-geometry';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
-const gra = loadLayout('gra');
-if (!gra) throw new Error('The unfold scene draws the vessels on the Gra’s tree, and its layout (gra.json) is missing');
+// The vessels sit on the Gra's tree: without its layout, or in production while it is a draft (R44), this throws.
+const gra = requireLayout('gra');
 
 const HE = ['אין סוף', 'צמצום', 'קו', 'כלים', 'שבירת הכלים', 'תיקון', null];
 // Asiyá as Pardes Rimonim 16:1:9 spells it, the form chapter 4 quotes (ruling R41).

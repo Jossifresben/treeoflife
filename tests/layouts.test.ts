@@ -2,7 +2,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import { loadLayout, validateLayout, type Layout, type LetterId, type SefirahId } from '../src/lib/layouts';
+import { loadLayout, readLayout, requireLayout, validateLayout, type Layout, type LetterId, type SefirahId } from '../src/lib/layouts';
 import { LENSES, layoutForLens } from '../src/lib/lenses';
 import names from '../src/data/names.json';
 import sefirot from '../src/data/sefirot.json';
@@ -178,7 +178,52 @@ describe('lenses', () => {
   test('without gra: production throws', () => {
     process.env.TOL_LAYOUTS_DIR = emptyDir;
     process.env.TOL_MODE = 'production';
-    expect(() => layoutForLens('inner')).toThrow('src/data/layouts/gra.json missing (Plan 2)');
+    expect(() => layoutForLens('inner')).toThrow(/gra\.json missing \(Plan 2\)/);
+  });
+});
+
+// Ruling R44: a layout carries its status. Production draws only an approved layout: a draft counts as absent, and the
+// build fails naming the layout, as Plan 1 failed before gra.json existed. Preview draws the draft.
+describe('the approval gate (R44)', () => {
+  const write = (l: Layout) => { process.env.TOL_LAYOUTS_DIR = emptyDir; writeFileSync(join(emptyDir, `${l.id}.json`), JSON.stringify(l)); };
+  test('a layout’s status is draft or approved, and nothing else', () => {
+    expect(validateLayout({ ...kircher, status: 'draft' })).toEqual([]);
+    const { status: _s, ...none } = kircher;
+    expect(validateLayout(none as Layout)).toContainEqual(expect.stringMatching(/status/));
+    expect(validateLayout({ ...kircher, status: 'pending' as Layout['status'] })).toContainEqual(expect.stringMatching(/status is "pending"/));
+  });
+  test('production treats a draft layout as absent and refuses it, naming the layout; preview draws it', () => {
+    const draft = { ...clone(), id: 'gra' as const, status: 'draft' as const };
+    write(draft);
+    process.env.TOL_MODE = 'production';
+    expect(readLayout('gra')).toEqual(draft);
+    expect(loadLayout('gra')).toBeNull();
+    for (const refuse of [() => requireLayout('gra'), () => layoutForLens('jewish'), () => layoutForLens('inner')])
+      expect(refuse).toThrow(/gra\.json is a draft[\s\S]*the gra layout awaits approval/);
+    process.env.TOL_MODE = 'preview';
+    expect(loadLayout('gra')).toEqual(draft);
+    expect(layoutForLens('jewish')).toBe('gra');
+  });
+  test('production refuses a draft Kircher layout for the Hermetic lens too', () => {
+    write({ ...clone(), status: 'draft' });
+    process.env.TOL_MODE = 'production';
+    expect(() => layoutForLens('western')).toThrow(/kircher\.json is a draft[\s\S]*awaits approval/);
+    process.env.TOL_MODE = 'preview';
+    expect(layoutForLens('western')).toBe('kircher');
+  });
+  // R44: the Gra's wiring rests on the R29 reading of his figure, which awaits Jossi's confirmation; Kircher's rests on
+  // Plan 1's plate and on the 777 cells he signed off (ledger, 2026-12-05).
+  test('the shipped layouts: gra.json is a draft, kircher.json is approved', () => {
+    expect(readJson('src/data/layouts/gra.json').status).toBe('draft');
+    expect(readJson('src/data/layouts/kircher.json').status).toBe('approved');
+  });
+  // I-3 of the final review: with the real data (no TOL_LAYOUTS_DIR) a production build cannot draw the Gra's tree.
+  test('production refuses the real gra.json with the named error, while it is a draft', () => {
+    delete process.env.TOL_LAYOUTS_DIR;
+    process.env.TOL_MODE = 'production';
+    expect(loadLayout('gra')).toBeNull();
+    expect(() => layoutForLens('jewish')).toThrow('src/data/layouts/gra.json is a draft (status: draft): the gra layout awaits approval');
+    expect(layoutForLens('western')).toBe('kircher');
   });
 });
 
@@ -215,7 +260,7 @@ describe('data', () => {
 
 // Task 4 of Plan 2a, rulings R28–R30: the Gra's tree, read from his figure of the 22 letters (HebrewBooks 14435, p. 52).
 describe('the Gra’s tree', () => {
-  const gra = loadLayout('gra')!;
+  const gra = readLayout('gra')!;
   const excerpt = (work: string, locus: string) => JSON.parse(readFileSync(excerptPath(work, locus), 'utf8')) as Excerpt;
   const cited = () => [gra.source, ...(gra.supports ?? [])] as Array<{ work: string; locus?: string }>;
   const support = (work: string, locus: string) => {

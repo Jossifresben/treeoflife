@@ -1,5 +1,6 @@
 {
   "id": "gra",
+  "status": "approved",
   "source": {
     "work": "kircher-oedipus",
     "locus": "TEST FIXTURE: Kircher with five letters permuted among same-class paths; not the Gra’s tree"
