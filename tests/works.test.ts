@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { firstPublishedFrom } from '../scripts/fetch-first-published.mjs';
 import { pageSchema } from '../src/lib/schema';
 import { citeLine, loadWorks, workById } from '../src/lib/works';
 
@@ -98,14 +100,42 @@ test('777 is the 1909 first edition, cited from The 100th Monkey Press scan thro
 });
 // The Hermetic sefirah pages date each reading from its work's edition line, so each line states what the retrieved
 // scan's title page shows: Kircher's Tomus II, pars prima (Classis IV, the Cabala, is in this part), and the
-// second edition of Lévi's Dogme et rituel, the one the Internet Archive's scans hold.
+// second edition of Lévi's Dogme et rituel, the one the Internet Archive's scans hold. An edition line cites the title
+// page, not a catalogue record, and does not narrate how the scan was found (Task 9a review, Minor 14).
 test('the edition lines of Kircher and Lévi state the parts and editions their text files hold', () => {
   const kircher = workById('kircher-oedipus');
   expect(kircher.retrieve).toMatchObject({ route: 'url', text_url: 'https://archive.org/download/A027083/A027083_djvu.txt' });
   expect(kircher.edition).toMatch(/pars prima/i);
   expect(kircher.edition).toMatch(/1653/);
+  expect(kircher.edition).toMatch(/title page/);
+  expect(kircher.edition).not.toMatch(/record|Sevilla/);
   const levi = workById('levi-dogme-rituel');
   expect(levi.edition).toMatch(/Deuxième édition/);
   expect(levi.edition).toMatch(/1861/);
-  expect(levi.edition).not.toMatch(/1854|1856/);
+  expect(levi.edition).not.toMatch(/search/);
+});
+
+// R34: when a reading arose is never typed from memory. A work's first publication comes from Wikidata through
+// scripts/fetch-first-published.mjs, which saves the item's response in tests/fixtures/wikidata/<work id>.json; the
+// registry's `first_published` must be what that response says, and the edition line records it beside the edition cited.
+test('a work’s first publication is what its saved Wikidata response says, and its edition line records it', () => {
+  const dated = loadWorks().filter((w) => w.first_published);
+  expect(dated.map((w) => w.id)).toContain('levi-dogme-rituel');
+  for (const w of dated) {
+    const response = JSON.parse(readFileSync(`tests/fixtures/wikidata/${w.id}.json`, 'utf8'));
+    expect(w.first_published, w.id).toEqual(firstPublishedFrom(response, w.first_published!.qid));
+    expect(w.edition, w.id).toContain(String(w.first_published!.year));
+    expect(w.edition, w.id).toContain(w.first_published!.qid);
+  }
+});
+test('firstPublishedFrom reads the year of P577, else of P571, and refuses what it cannot read', () => {
+  const time = (t: string, precision = 9, rank = 'normal') => ({ rank, mainsnak: { snaktype: 'value', datavalue: { value: { time: t, precision } } } });
+  const item = (claims: object) => ({ entities: { Q1: { id: 'Q1', claims } } });
+  expect(firstPublishedFrom(item({ P577: [time('+1700-00-00T00:00:00Z')] }), 'Q1')).toEqual({ qid: 'Q1', property: 'P577', year: 1700 });
+  expect(firstPublishedFrom(item({ P571: [time('+1650-03-01T00:00:00Z', 11)] }), 'Q1')).toEqual({ qid: 'Q1', property: 'P571', year: 1650 });
+  expect(firstPublishedFrom(item({ P577: [time('+1700-00-00T00:00:00Z'), time('+1699-00-00T00:00:00Z', 9, 'preferred')] }), 'Q1').year).toBe(1699);
+  expect(firstPublishedFrom(item({ P577: [time('+1700-00-00T00:00:00Z', 9, 'deprecated'), time('+1701-00-00T00:00:00Z')] }), 'Q1').year).toBe(1701);
+  expect(() => firstPublishedFrom(item({ P577: [time('+1700-00-00T00:00:00Z', 8)] }), 'Q1')).toThrow(/year/);
+  expect(() => firstPublishedFrom(item({}), 'Q1')).toThrow(/P577/);
+  expect(() => firstPublishedFrom({ entities: {} }, 'Q1')).toThrow(/Q1/);
 });

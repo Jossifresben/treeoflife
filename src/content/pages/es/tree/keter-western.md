@@ -5,10 +5,12 @@ lens: western
 title: Kéter
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 1861; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed., 1861; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Keter
+  - work: levi-dogme-rituel
+    locus: Dogme, ch. X («Mais Géburah et Chesed…»)
   - work: levi-dogme-rituel
     locus: Dogme, ch. X («Au-dessus de Géburah…»)
   - work: mathers-kabbalah-unveiled
@@ -30,22 +32,20 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-<!-- CONFLICT: the spec dates Lévi's Dogme et rituel to 1856. The only scan found, on the Internet Archive, is the second edition (Paris, Germer Baillière, 1861), and French Wikisource does not have the book; this page cites and dates the 1861 text. -->
+Esta es la Kéter del esoterismo occidental, en tres autores. Éliphas Lévi publicó su *Dogme* por primera vez en 1854, según Wikidata; aquí se cita la segunda edición (1861), aumentada. S. L. MacGregor Mathers sacó *The Kabbalah Unveiled* en Londres, en 1887, y Aleister Crowley imprimió en 1909 las tablas de *777*.
 
-La lectura de esta página es la del esoterismo occidental. Viene de tres libros: el *Dogme* de Éliphas Lévi, citado aquí en su segunda edición, impresa en París en 1861; *The Kabbalah Unveiled*, que S. L. MacGregor Mathers publicó en Londres en 1887; y *777*, el libro de tablas que Aleister Crowley sacó en 1909.
-
-En el capítulo X del *Dogme*, Lévi dedica una línea a cada sefirá. A Kéter (<span lang="he" dir="rtl">כתר</span>), la primera, le da esta:
+La línea que Lévi le dedica a Kéter (<span lang="he" dir="rtl">כתר</span>) en el capítulo X de su libro dice así:
 
 <blockquote lang="fr">La Couronne, le pouvoir équilibrant.</blockquote>
 
 > La Corona, el poder que equilibra.
 
-El mismo capítulo dice qué equilibra. Más abajo están Guevurá y Jésed, dos sefirot que el dibujo pone una frente a otra. Por encima de ellas, escribe Lévi, «reside la corona suprema, el poder que equilibra», principio de un mundo en equilibrio.
+Lo que la corona equilibra son Guevurá y Jésed. En ese capítulo, Lévi los presenta como dos principios «mantenidos en equilibrio, arriba por la corona y abajo por el reino». Sobre ellos, escribe, «reside la corona suprema».
 
-Mathers entra por los números. Kéter es para él el uno, «la Mónada de Pitágoras», y dentro de ella están escondidos los otros nueve. No se divide ni se multiplica: uno entre uno da uno, y uno por uno, también. Por eso, dice, es buena imagen del «gran Padre inmutable de todo».
+Mathers parte del número. Kéter es el uno, «la Mónada de Pitágoras», que guarda escondidos a los otros nueve. Ni se divide ni se multiplica: uno entre uno da uno, y uno por uno, también. Por eso, dice, representa bien al «gran Padre inmutable de todo».
 
-Le atribuye además un nombre de Dios, Ehyé, que la tabla de Crowley escribe en hebreo: <span lang="he" dir="rtl">אהיה</span>. Del nombre, Mathers dice una sola cosa: que «significa existencia».
+El nombre divino que se le atribuye, recoge Mathers, es Ehyé, que la tabla de Crowley escribe <span lang="he" dir="rtl">אהיה</span>. Lo llama el nombre del Padre, y explica que «significa existencia».
 
-En *777*, Kéter ocupa la fila 1. Sus casillas la llaman *Crown*, corona, y le dan ese mismo nombre divino. Su cielo es la esfera del *Primum Mobile*, el primer móvil. En la columna del tarot le tocan los cuatro ases, y en la de «las diez divisiones del cuerpo de Dios», el *Cranium*: el cráneo.
+En *777*, Kéter tiene la primera fila. Allí, en la columna de «las diez divisiones del cuerpo de Dios», le corresponde el *Cranium*, el cráneo. Su cielo es la esfera del *Primum Mobile*, el primer móvil, y sus cartas, los cuatro ases. En la columna de los nombres en inglés se lee *Crown*, corona.
 
-Ni la mónada de Pitágoras ni las cartas del tarot aparecen en los textos judíos de la lente Cabalá. Son lo que esta tradición pone en el árbol.
+Ni la mónada ni los ases están en las páginas judías de Kéter.

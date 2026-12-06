@@ -8,6 +8,8 @@ label: western-esoteric
 period: S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
 sources:
   - work: mathers-kabbalah-unveiled
+    locus: Title page
+  - work: mathers-kabbalah-unveiled
     locus: Preface
   - work: mathers-kabbalah-unveiled
     locus: Greater Holy Assembly §562
@@ -26,18 +28,18 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Lo que esta lente dice de Dáat (<span lang="he" dir="rtl">דעת</span>) sale de un solo libro del esoterismo occidental: *The Kabbalah Unveiled*, que S. L. MacGregor Mathers publicó en Londres en 1887. Mathers presentaba ahí «la primera traducción inglesa» de tres libros del Zohar, con una larga introducción y notas suyas. En las tablas de *777*, que Aleister Crowley publicó en 1909, Dáat no tiene fila.
+Casi todo lo que esta lente dice de Dáat (<span lang="he" dir="rtl">דעת</span>) viene de *The Kabbalah Unveiled*, el libro con que S. L. MacGregor Mathers puso en inglés, en Londres y en 1887, tres libros del Zohar: el Libro del Misterio Oculto, la Asamblea Santa Mayor y la Asamblea Santa Menor. Era, dice en el prefacio, «la primera traducción inglesa» de esos libros, con una introducción larga y notas suyas. Es un libro del esoterismo occidental. La otra fuente de la página, la tabla *777* que Aleister Crowley publicó en 1909, no tiene fila para Dáat.
 
-Uno de esos libros, la Asamblea Santa Mayor, habla de un cráneo con tres cavidades, en las que está contenido el cerebro. De la tercera, en la traducción de Mathers:
+La Asamblea Santa Mayor habla de un cráneo con tres cavidades, en las que está contenido el cerebro. De la tercera, en la versión de Mathers:
 
 <blockquote lang="en">From the third cavity there go forth a thousand times a thousand conclaves and assemblies, wherein […] Daath, Knowledge, is contained and dwelleth.</blockquote>
 
 > De la tercera cavidad salen mil veces mil cónclaves y asambleas, en los que […] Dáat, el Conocimiento, está contenido y mora.
 
-Al pie de esa línea, Mathers pone una nota. Según el «Libro del Misterio Oculto», recuerda, Dáat es «la conjunción de la segunda y la tercera sefirot»: Sabiduría y Entendimiento, que son Jojmá y Biná, el Padre y la Madre de arriba. También son la I y la H de IHVH, como Mathers escribe el nombre de cuatro letras, <span lang="he" dir="rtl">יהוה</span>. La I es la primera letra; la H, la segunda.
+Mathers añade una nota al pie. Según el «Libro del Misterio Oculto», recuerda, Dáat es «la conjunción de la segunda y la tercera sefirot»: Sabiduría y Entendimiento, es decir, Jojmá y Biná, Padre y Madre superiores. Son también la I y la H de IHVH, transcripción de Mathers para <span lang="he" dir="rtl">יהוה</span>, el nombre divino de cuatro letras: su primera letra y su segunda.
 
-La Asamblea Santa Menor, otro de los tres libros, da el nombre a un Hijo que toma los símbolos de su Padre y de su Madre. Se llama Dáat, Conocimiento, «porque es el testimonio de ambos».
+La Asamblea Santa Menor da ese nombre a un Hijo que toma los símbolos de su Padre y de su Madre. Se llama Dáat, Conocimiento, «porque es el testimonio de ambos».
 
-Las diez filas de la tabla de Crowley van de Kéter, la 1, a Maljut, la 10. Ninguna es Dáat, así que esta página no le da nombre divino ni carta del tarot.
+En *777*, las filas de las sefirot, de la 1 a la 10, van de Kéter a Maljut, y ninguna es Dáat. Por eso esta página no le pone nombre divino ni carta del tarot.
 
-En el dibujo de esta lente, el árbol de Kircher, Dáat es un círculo de línea discontinua al que no llega ningún sendero. En el árbol del Gra, el que dibuja la lente Cabalá, sí llegan senderos hasta él.
+En el dibujo de esta lente, que sigue el árbol de Kircher, Dáat es un círculo de línea discontinua al que no llega ningún sendero. En el árbol del Gra, el de la lente Cabalá, sí hay senderos que llegan a él.

@@ -284,7 +284,7 @@
       "es": "Athanasius Kircher",
       "en": "Athanasius Kircher"
     },
-    "edition": "Tomus II, pars prima, «complectens sex priores classes» (its Classis IV is the Cabala Hebraeorum); Rome, Ex Typographia Vitalis Mascardi, 1653, as the Internet Archive's record of item A027083 gives it (copy of the Biblioteca de la Universidad de Sevilla)",
+    "edition": "Tomus Secundus, Pars Prima, «Complectens Sex priores Classes» (its Classis IV is the Cabala Hebraeorum); Romae, Ex Typographia Vitalis Mascardi, Anno MDCLIII (1653), as the title page of the scan (Internet Archive item A027083) reads",
     "licence": "Public domain (1653); the Internet Archive item carries the Public Domain Mark 1.0",
     "retrieve": {
       "route": "url",
@@ -345,7 +345,8 @@
       "es": "Éliphas Lévi",
       "en": "Éliphas Lévi"
     },
-    "edition": "Deuxième édition très augmentée, tome premier: Dogme; Paris, Germer Baillière, 1861 (the title page of this Internet Archive scan; a title search of the Archive on 2026-12-06 found no scan of the first edition)",
+    "edition": "First published 1854 (Wikidata Q3501457, publication date P577). The text cited is the Deuxième édition très augmentée, tome premier: Dogme; Paris, Germer Baillière, 1861, as the title page of the scan reads",
+    "first_published": { "qid": "Q3501457", "property": "P577", "year": 1854 },
     "licence": "Public domain (19th century; author died 1875)",
     "retrieve": {
       "route": "url",

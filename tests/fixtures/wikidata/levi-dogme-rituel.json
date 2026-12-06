@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "Q3501457": {
+      "id": "Q3501457",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "The Doctrine and Ritual of High Magic"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Dogme et Rituel de la Haute Magie"
+        }
+      },
+      "claims": {
+        "P577": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P577",
+              "hash": "e6fa935894b485b4c27fbc261066516e950babf6",
+              "datavalue": {
+                "value": {
+                  "time": "+1854-00-00T00:00:00Z",
+                  "timezone": 0,
+                  "before": 0,
+                  "after": 0,
+                  "precision": 9,
+                  "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                },
+                "type": "time"
+              },
+              "datatype": "time"
+            },
+            "type": "statement",
+            "id": "Q3501457$69620f53-497a-350d-e00a-6b13fff3ce03",
+            "rank": "normal"
+          }
+        ]
+      }
+    }
+  },
+  "success": 1
+}

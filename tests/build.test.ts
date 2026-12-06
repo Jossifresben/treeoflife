@@ -1044,11 +1044,34 @@ describe('the real content', () => {
       expect(provenance, `${id}: ${url} does not show its period`).toContain(`<span class="period">${front!.period}</span>`);
       const cited = (front!.sources ?? []).filter((s) => workById(s.work).tradition === 'western' && s.locus && existsSync(excerptPath(s.work, s.locus)));
       expect(cited.length, `${id}: cites no western work at a locus with an excerpt`).toBeGreaterThan(0);
+      // R34: the text of Lévi's Dogme on file is its second edition, so a page that cites it says so, in its period line
+      // and in its first paragraph, rather than giving 1861 as the year the reading arose.
+      if ((front!.sources ?? []).some((s) => s.work === 'levi-dogme-rituel')) {
+        expect(front!.period, `${id}: the period line does not name Lévi's second edition`).toContain('Éliphas Lévi, 2.ª ed., 1861');
+        const first = readFileSync(`src/content/pages/es/tree/${id}-western.md`, 'utf8').split(/^---$/m)[2].replace(/<!--[\s\S]*?-->/g, '').trim().split(/\n\s*\n/)[0];
+        expect(first, `${id}: the first paragraph does not name Lévi's second edition`).toContain('segunda edición (1861)');
+      }
       // The page's own text: <main> up to the Zohar block, whose passage (a blockquote in the reader's language) is not a quote.
       const body = (h.match(/<main[\s\S]*?<\/main>/)?.[0] ?? h).split('<div data-zohar-slot>')[0];
       for (const m of body.matchAll(/<blockquote lang="(\w+)"[^>]*>[\s\S]*?<\/blockquote>\s*(<\w+)/g))
         expect(m[2], `${id}: the ${m[1]} quote is not followed at once by its translation`).toBe('<blockquote');
     }
+  });
+
+  // A `<!-- CONFLICT: … -->` comment marks a draft whose retrieved text contradicts the spec (Plan 2a, «Contradictions»).
+  // It never ships: a page whose status is not draft carries none. The check is run on a page made to fail, then on the content.
+  test('a page whose status is not draft carries no CONFLICT comment', () => {
+    const conflictsOutsideDrafts = (dir: string) => walk(dir).filter((f) => {
+      const text = readFileSync(f, 'utf8');
+      const front = parseYaml(/^---\n([\s\S]*?)\n---/.exec(text)?.[1] ?? '') as { status?: string };
+      return front?.status !== 'draft' && text.includes('<!-- CONFLICT');
+    });
+    const probe = mkTmp();
+    const page = (status: string) => `---\nstatus: ${status}\n---\n<!-- CONFLICT: the spec says one thing, the source another. -->\n\nText.\n`;
+    writeFileSync(join(probe, 'draft.md'), page('draft'));
+    writeFileSync(join(probe, 'approved.md'), page('approved'));
+    expect(conflictsOutsideDrafts(probe)).toEqual([join(probe, 'approved.md')]);
+    expect(conflictsOutsideDrafts('src/content/pages')).toEqual([]);
   });
 
   // Each Bible work is cited under its own locus. Where the Hebrew and the Reina-Valera number a chapter differently,

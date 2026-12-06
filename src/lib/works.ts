@@ -10,6 +10,9 @@ export type Work = {
   title: { es: string; en: string };
   author?: { es: string; en: string };
   edition?: string;
+  // When the work first appeared, as Wikidata gives it (spec §4, ruling R34): the item, the property read (publication
+  // date P577, else inception P571) and its year. Written by scripts/fetch-first-published.mjs, never by hand.
+  first_published?: { qid: string; property: 'P577' | 'P571'; year: number };
   licence: string;
   retrieve?:
     | { route: 'sefaria'; index: string; version?: string }

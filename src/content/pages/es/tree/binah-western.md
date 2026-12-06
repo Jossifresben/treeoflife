@@ -5,7 +5,7 @@ lens: western
 title: Biná
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 1861; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed., 1861; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
 sources:
   - work: mathers-kabbalah-unveiled
     locus: Introduction §44, p. 24
@@ -30,11 +30,9 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-<!-- CONFLICT: the spec dates Lévi's Dogme et rituel to 1856. The only scan found, on the Internet Archive, is the second edition (Paris, Germer Baillière, 1861), and French Wikisource does not have the book; this page cites and dates the 1861 text. -->
+Dos rectas no encierran ningún espacio. Con esa imagen explica la tercera sefirá S. L. MacGregor Mathers en un libro de 1887 impreso en Londres, *The Kabbalah Unveiled*: Jojmá, el dos, es como dos líneas rectas, y nada puede hasta que el tres cierra el triángulo. Ese tres es Biná (<span lang="he" dir="rtl">בינה</span>), *the Understanding*, el entendimiento. Mathers es un autor del esoterismo occidental, igual que Éliphas Lévi, citado aquí por la segunda edición (1861) de su *Dogme*, y que Aleister Crowley, que publicó *777* en 1909.
 
-Dos rectas no encierran ningún espacio. Con esa imagen explica la tercera sefirá S. L. MacGregor Mathers en *The Kabbalah Unveiled*, un libro del esoterismo occidental publicado en Londres en 1887. Jojmá, el dos, es como dos líneas rectas, y nada puede hasta que el tres cierra el triángulo. Ese tres es Biná (<span lang="he" dir="rtl">בינה</span>), que Mathers traduce *the Understanding*, el entendimiento. Junto a él hablan aquí Éliphas Lévi, en la edición de 1861 de su *Dogme*, y Aleister Crowley, en las tablas de *777* (1909).
-
-Con Biná, dice Mathers, la «Trinidad superior» queda completa y a la vista. La llama Ama, Madre, y Aima, «la gran Madre fecunda», unida para siempre a AB, el Padre. Entre sus nombres divinos está Elohim. Y la describe así:
+Con Biná, dice Mathers, la «Trinidad superior» queda completa y a la vista. Se la llama también Ama, Madre, y Aima, «la gran Madre fecunda», unida para siempre a AB, el Padre. Entre sus nombres divinos, Mathers recoge Elohim, y la describe así:
 
 <blockquote lang="en">the great feminine form of God, the Elohim, in whose image man and woman are created, according to the teaching of the Qabalah, equal before God.</blockquote>
 
@@ -42,6 +40,6 @@ Con Biná, dice Mathers, la «Trinidad superior» queda completa y a la vista. L
 
 Y añade que la mujer es igual al hombre, y no inferior, por mucho que se hayan empeñado en lo contrario «los llamados cristianos».
 
-La fila 3 de *777* es la de Biná. Su nombre divino es el que Mathers escribe IHVH ALHIM: el nombre de cuatro letras seguido de Elohim, <span lang="he" dir="rtl">יהוה אלהים</span>. Le corresponde «la esfera de Saturno», y la tabla da el nombre hebreo del planeta, Shabbatai (<span lang="he" dir="rtl">שבתאי</span>), que Mathers traduce «descanso». Sus cartas son los cuatro treses y las «reinas». Del cuerpo de Dios le toca el *Cerebrum sinistrum*, el lado izquierdo del cerebro.
+La tabla de Crowley le asigna el nombre que Mathers transcribe IHVH ALHIM, el tetragrama unido a Elohim: <span lang="he" dir="rtl">יהוה אלהים</span>. Su planeta es Saturno; en hebreo, Shabbatai (<span lang="he" dir="rtl">שבתאי</span>), que Mathers glosa «descanso». Le tocan los cuatro treses y las «reinas», y del cuerpo de Dios, el *Cerebrum sinistrum*, la mitad izquierda del cerebro.
 
-Lévi arma con las tres primeras sefirot otro triángulo. «Necesidad, libertad y razón», escribe, forman «el gran y supremo triángulo de los cabalistas»: Kéter es la razón, Jojmá la necesidad, y Biná la libertad. En los textos judíos de la lente Cabalá, ese reparto no aparece.
+Lévi, por su parte, cuenta que los cabalistas tienen su propio triángulo. «Necesidad, libertad y razón», escribe, forman «el gran y supremo triángulo de los cabalistas», que llaman a la razón Kéter, a la necesidad Jojmá y a la libertad Biná. Ese triángulo no aparece en la Biná de la lente Cabalá.
