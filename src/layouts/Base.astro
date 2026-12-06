@@ -47,7 +47,7 @@ const fullTitle = `${title ? `${title} · ` : ''}${t(lang, 'site.title')}`;
     </main>
     <footer>
       <p><Licensed lang={lang} text={t(lang, 'footer.licence')} /></p>
-      <p><Editor lang={lang} /></p>
+      <p><Editor /></p>
       <p><DoiBadge lang={lang} /></p>
       <nav aria-label={t(lang, 'nav.footer')}>
         {about && about.kind === 'page' && <a href={`/${lang}/${about.slug}/`}>{t(lang, 'footer.about')}</a>}
