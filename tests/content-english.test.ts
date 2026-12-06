@@ -44,12 +44,18 @@ describe('jps1917', () => {
   });
 });
 
+// The Hebrew and RV numbering differ in two cited Psalms; every other pair has the same locus.
+const KNOWN_PAIRS = new Set(['Psalms 22:29|Psalms 22:28', 'Psalms 42:3|Psalms 42:2']);
+
 describe('every Spanish rv1909 citation', () => {
   test('every Spanish rv1909 citation sits right after its tanakh-he citation', () => {
     const bad: string[] = [];
     for (const p of readPages('es')) {
       (p.front.sources ?? []).forEach((s, i) => {
-        if (s.work === 'rv1909' && p.front.sources?.[i - 1]?.work !== 'tanakh-he') bad.push(`${p.file}: rv1909 ${s.locus}`);
+        const prev = p.front.sources?.[i - 1];
+        if (s.work !== 'rv1909') return;
+        if (prev?.work !== 'tanakh-he') bad.push(`${p.file}: rv1909 ${s.locus}`);
+        else if (!KNOWN_PAIRS.has(`${prev.locus}|${s.locus}`) && String(prev.locus) !== String(s.locus)) bad.push(`${p.file}: tanakh-he ${prev.locus} is paired with rv1909 ${s.locus}`);
       });
     }
     expect(bad).toEqual([]);
@@ -99,6 +105,13 @@ describe('twinProblems', () => {
     expect(got).toHaveLength(1);
     expect(got[0]).toMatch(/sources/);
   });
+  test('rv1909 with no tanakh-he before it in the Spanish sources', () => {
+    const lone = { ...es, front: { ...es.front, sources: [{ work: 'rv1909', locus: 'Genesis 31:53' }] } };
+    const got = twinProblems(lone, { ...en, front: { ...en.front, sources: [{ work: 'jps1917', locus: 'Genesis 31:53' }] } });
+    expect(got).toHaveLength(1);
+    expect(got[0]).toMatch(/sources.*no tanakh-he/);
+    expect(got[0]).not.toMatch(/undefined/);
+  });
   test('a paragraph added', () => only({ ...en, body: `${enBody}\n\nOne more paragraph.` }, /paragraphs: 6 vs 7/));
   test('a Hebrew span dropped', () => only({ ...en, body: enBody.replace(' (<span lang="he" dir="rtl">חסד</span>)', '') }, /hebrew/));
   test('a Spanish name in the body', () => only({ ...en, body: enBody.replace('Chesed (', 'Jésed (') }, /Spanish/));
@@ -145,6 +158,13 @@ describe('quoteProblems', () => {
   test('a quote found in no cited excerpt is one problem, and a quote with no translation under it is another', () => {
     expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', '<blockquote lang="fr">Une autre phrase.</blockquote>\n\n> Another sentence.'), read)).toHaveLength(1);
     expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', `${fr}\n\nA paragraph.`), read)).toHaveLength(1);
+    const spaced = quoteProblems(page('levi-dogme-rituel', 'Chapter 1', `${fr}\n\n\n> The Crown, the balancing power.`), read);
+    expect(spaced).toHaveLength(1);
+    expect(spaced[0]).toContain('src/content/pages/en/tree/x.md');
+    expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', `${fr}\n\nA paragraph.\n\n> The Crown, the balancing power.`), read)).toHaveLength(1);
+  });
+  test('a quote made only of elisions is not found', () => {
+    expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', '<blockquote lang="fr">[…]</blockquote>\n\n> […]'), read)).toHaveLength(1);
   });
 });
 

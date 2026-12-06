@@ -57,9 +57,12 @@ export function twinProblems(es: Page, en: Page): string[] {
   if (en.front.lang !== 'en') out.push(`${en.file}: lang is ${JSON.stringify(en.front.lang)}, not "en"`);
   if (en.front.status !== 'draft') out.push(`${en.file}: status is ${JSON.stringify(en.front.status)}; an English page stays draft until the editor approves it`);
 
-  const want = expectedSources(es.front.sources ?? []);
+  const esSources = es.front.sources ?? [];
+  const orphan = esSources.findIndex((x, i) => x.work === 'rv1909' && esSources[i - 1]?.work !== 'tanakh-he');
+  const want = expectedSources(esSources);
   const got = en.front.sources ?? [];
-  if (showSources(want) !== showSources(got)) out.push(`${en.file}: sources are [${showSources(got)}], expected [${showSources(want)}] (each rv1909 becomes jps1917 at the Hebrew locus before it)`);
+  if (orphan >= 0) out.push(`${en.file}: sources: the Spanish twin cites rv1909 ${esSources[orphan].locus} with no tanakh-he entry right before it, so there is no Hebrew locus for jps1917`);
+  else if (showSources(want) !== showSources(got)) out.push(`${en.file}: sources are [${showSources(got)}], expected [${showSources(want)}] (each rv1909 becomes jps1917 at the Hebrew locus before it)`);
 
   const pe = paragraphs(es.body).length;
   const pn = paragraphs(en.body).length;
@@ -93,7 +96,7 @@ const ENTITIES: Record<string, string> = { '&quot;': '"', '&amp;': '&', '&lt;': 
 const decode = (s: string) => s.replace(/&(?:quot|amp|lt|gt|apos|#39);/g, (m) => ENTITIES[m]);
 /** A quote with elisions ("[…]", "…") is the parts around them; each must be in the text on its own. */
 const parts = (q: string) => decode(q).split(/\s*(?:\[\s*(?:…|\.\.\.)\s*\]|…|\.\.\.)\s*/).map((p) => p.trim()).filter(Boolean);
-const foundIn = (text: string, quote: string) => parts(quote).every((p) => findQuote(text, p) >= 0);
+const foundIn = (text: string, quote: string) => { const ps = parts(quote); return ps.length > 0 && ps.every((p) => findQuote(text, p) >= 0); };
 const short = (s: string) => (s.length > 48 ? `${s.slice(0, 48)}…` : s);
 
 /** Each quoted blockquote is in an excerpt the page cites; the translation block right after it is that excerpt's, verbatim. */
