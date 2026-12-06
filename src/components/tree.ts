@@ -4,9 +4,10 @@
 import type { Lang } from '../lib/i18n';
 import type { Layout, LayoutId, SefirahId } from '../lib/layouts';
 import type { Lens } from '../lib/lenses';
-import { interpolate, point, rewirePlan, type P } from '../lib/tree-geometry';
+import { glyphPoints, interpolate, point, rewirePlan, type P } from '../lib/tree-geometry';
 
-export type TreeState = { show?: string[]; highlight?: string[]; layout?: LayoutId };
+// letters: draw each path's Hebrew letter on its line (the twenty-two paths chapter).
+export type TreeState = { show?: string[]; highlight?: string[]; layout?: LayoutId; letters?: boolean };
 export type TreeController = { setLens(l: Lens): void; setState(s: TreeState): void };
 
 type LensTable = { layout: LayoutId; links: Record<string, string | null> };
@@ -66,7 +67,11 @@ export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens }): 
 
   function move(from: Layout, to: Layout, animate: boolean) {
     cancelAnimationFrame(frame);
-    const paths = rewirePlan(from, to).map((r) => ({ ...r, lines: svg.querySelectorAll(`.path[data-id="${r.letter}"] line`) }));
+    const [ga, gb] = [glyphPoints(from), glyphPoints(to)];
+    const paths = rewirePlan(from, to).map((r) => ({
+      ...r, lines: svg.querySelectorAll(`.path[data-id="${r.letter}"] line`),
+      glyph: svg.querySelector(`.path[data-id="${r.letter}"] .glyph`), ga: ga[r.letter], gb: gb[r.letter],
+    }));
     const nodes = (Object.keys(to.nodes) as SefirahId[]).map((id) => ({ id, a: point(from, id), b: point(to, id) }));
     const step = (t: number) => {
       for (const p of paths) {
@@ -75,6 +80,8 @@ export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens }): 
           line.setAttribute('x1', fmt(s[0])); line.setAttribute('y1', fmt(s[1]));
           line.setAttribute('x2', fmt(e[0])); line.setAttribute('y2', fmt(e[1]));
         }
+        const [gx, gy] = interpolate(p.ga, p.gb, t);
+        p.glyph?.setAttribute('x', fmt(gx)); p.glyph?.setAttribute('y', fmt(gy));
       }
       for (const n of nodes) {
         const [x, y] = interpolate(n.a, n.b, t);
@@ -94,6 +101,7 @@ export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens }): 
   function render(animate: boolean) {
     const target = state.layout && layouts[state.layout] ? state.layout : lenses[lens].layout;
     root.dataset.lens = lens;
+    root.toggleAttribute('data-letters', !!state.letters);
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.lens === lens));
     for (const el of root.querySelectorAll('svg [data-id], [data-tree-list] [data-id]'))
       retarget(el, lenses[lens].links[el.getAttribute('data-id')!] ?? null);

@@ -6,6 +6,7 @@ order: 2
 visual:
   kind: tree
   layout: gra
+  letters: true
   show: [keter, hokhmah, binah, daat, hesed, gevurah, tiferet, netzah, hod, yesod, malkhut, aleph, mem, shin]
   highlight: [aleph, mem, shin]
 title: The three mothers

@@ -6,7 +6,7 @@ order: 1
 visual:
   kind: tree
   layout: gra
-  show: [keter, hokhmah, binah, daat, hesed, gevurah, tiferet, netzah, hod, yesod, malkhut]
+  letters: true
   highlight: [keter, hokhmah, binah, hesed, gevurah, tiferet, netzah, hod, yesod, malkhut]
 title: Thirty-two
 lang: en
@@ -19,6 +19,8 @@ sources:
     locus: "1:2"
   - work: gra-on-sefer-yetzirah
     locus: "1:2:1"
+  - work: sefer-yetzirah-gra-levin-epstein
+    locus: p. 52
 status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"

@@ -5,7 +5,6 @@ chapter: ten-lights
 order: 5
 visual:
   kind: tree
-  show: [keter, malkhut, hokhmah, hesed, netzah, binah, gevurah, hod, tiferet, yesod, daat]
   highlight: [daat, hokhmah, binah, tiferet]
 title: The hidden one
 lang: en

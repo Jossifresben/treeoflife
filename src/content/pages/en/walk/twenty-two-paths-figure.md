@@ -6,6 +6,7 @@ order: 5
 visual:
   kind: tree
   layout: gra
+  letters: true
   show: [keter, hokhmah, binah, daat, hesed, gevurah, tiferet, netzah, hod, yesod, malkhut, aleph, mem, shin, bet, gimel, dalet, kaf, pe, resh, tav, he, vav, zayin, het, tet, yod, lamed, nun, samekh, ayin, tsadi, qof]
   highlight: [daat, zayin, het, tet, yod]
 title: The Gra’s figure

@@ -24,6 +24,25 @@
 .tree-svg a.path:is(:hover, :focus-visible) .stroke,
 .tree-svg .path.is-highlighted .stroke { stroke: var(--accent); stroke-width: 4.5; }
 
+/* Each path's Hebrew letter on its line (Tree.astro, placed by glyphPoints), shown only when a walk section asks
+   (data-letters on the tree's root); a ground-coloured halo keeps it legible over the line. */
+.tree-svg .path .glyph {
+  display: none;
+  font-family: var(--font-hebrew);
+  font-size: 26px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 8px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+[data-tree][data-letters] .tree-svg .path .glyph { display: inline; }
+.tree-svg .path.is-highlighted .glyph { fill: var(--accent); font-weight: 700; }
+
 /* Sefirot: Hebrew inside the circle, the page-language name below it */
 .tree-svg .node circle { fill: var(--node-fill); stroke: var(--node-stroke); stroke-width: 1.6; }
 .tree-svg .node text { text-anchor: middle; }
@@ -45,7 +64,7 @@
 .tree-svg a.node:is(:hover, :focus-visible) circle { stroke: var(--accent); stroke-width: 4; }
 .tree-svg a.node:is(:hover, :focus-visible) .name { fill: var(--ink); }
 
-/* Da'at, the hidden one: a dashed outline, no paths of its own */
+/* Da'at, the hidden one: a dashed outline, kept when the walk highlights it (then in the lens colour, unfilled) */
 .tree-svg .node.daat circle { fill: none; stroke-dasharray: 6 5; pointer-events: all; }
 .tree-svg .node.daat .he {
   fill: var(--ink-2);
@@ -58,6 +77,8 @@
 /* State the walk sets */
 .tree-svg .node.is-highlighted circle { fill: var(--accent); stroke: var(--accent); }
 .tree-svg .node.is-highlighted .he { fill: var(--on-lens); stroke: none; }
+.tree-svg .node.daat.is-highlighted circle { fill: none; stroke: var(--accent); stroke-width: 3.5; }
+.tree-svg .node.daat.is-highlighted .he { fill: var(--accent); stroke: var(--bg); }
 .tree-svg .is-hidden { visibility: hidden; }
 
 /* Text alternative: the same links as the diagram */

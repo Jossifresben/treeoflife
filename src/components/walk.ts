@@ -18,7 +18,7 @@ export const READING_LINE = '-55% 0px -40% 0px';
 
 /** The tree a section's visual asks for. A scene, like no visual, leaves the full tree (behind the scene). */
 export function stateFor(v: Visual | null): TreeState {
-  return v?.kind === 'tree' ? { show: v.show, highlight: v.highlight, layout: v.layout } : {};
+  return v?.kind === 'tree' ? { show: v.show, highlight: v.highlight, layout: v.layout, letters: v.letters } : {};
 }
 
 /** The scene a section's visual shows in place of the tree, at its step (none: the scene's last); null keeps the tree. */

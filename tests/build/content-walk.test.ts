@@ -8,6 +8,8 @@ import letters from '../../src/data/letters.json';
 import sefirot from '../../src/data/sefirot.json';
 import { excerptPath, missingExcerpts } from '../../src/lib/excerpts';
 import { workById } from '../../src/lib/works';
+import type { Layout } from '../../src/lib/layouts';
+import { glyphPoints } from '../../src/lib/tree-geometry';
 import { entries } from '../helpers/content';
 import { builds, expectDaatWhereChannelsMeet, order, scenes, visualOf } from './helpers';
 
@@ -38,12 +40,19 @@ describe('the real content: the walk', () => {
   });
 
   // Chapter 2 builds the tree up: each section's `show` keeps every sefirah the one before it showed and adds more.
-  // It names sefirot only, so the paths stay hidden (they come in chapter 3); it starts from Kéter and Maljut and ends with Dáat.
-  test('es/camino/diez-luces/ shows the tree growing, sefirot only, from Kéter and Maljut to Dáat', () => {
+  // It names sefirot only, so the paths stay hidden; it starts from Kéter and Maljut and ends with every sefirah but Dáat.
+  // The last section, the hidden one, then shows the whole tree, paths and Dáat (Jossi, 2026-12-06: «we should show the
+  // paths between the sephirots, and showing the hidden Da'at»): no `show`, and Dáat highlighted.
+  test('es/camino/diez-luces/ shows the tree growing, sefirot only, from Kéter and Maljut, then the whole tree with Dáat', () => {
     const h = readFileSync(join(outDir, 'es/camino/diez-luces/index.html'), 'utf8');
     const ids = sefirot.map((s) => s.id);
-    const shows = order(h).map((id) => visualOf(h, id).show as string[] | undefined);
-    expect(shows.length).toBeGreaterThanOrEqual(4);
+    const sections = order(h);
+    const last = visualOf(h, sections.at(-1)!) as { show?: string[]; highlight?: string[] };
+    expect(sections.at(-1)).toBe('ten-lights-daat');
+    expect(last.show).toBeUndefined();
+    expect(last.highlight).toContain('daat');
+    const shows = sections.slice(0, -1).map((id) => visualOf(h, id).show as string[] | undefined);
+    expect(shows.length).toBeGreaterThanOrEqual(3);
     shows.forEach((s, i) => {
       expect(s, `section ${i + 1} has no show list`).toBeDefined();
       for (const id of s!) expect(ids, `section ${i + 1} shows "${id}", not a sefirah`).toContain(id);
@@ -53,13 +62,15 @@ describe('the real content: the walk', () => {
       }
     });
     expect([...shows[0]!].sort()).toEqual(['keter', 'malkhut']);
-    expect([...shows.at(-1)!].sort()).toEqual([...ids].sort());
+    expect([...shows.at(-1)!].sort()).toEqual(ids.filter((id) => id !== 'daat').sort());
   });
 
   // Chapter 3 lights the paths as it names them, on the Gra's tree. Every section's visual is a tree on the Gra's layout
   // whose ids are sefirot or letters; it shows what it highlights; each path it shows joins two circles it shows, by
-  // gra.json's wiring. The paths shown only grow, and end with all 22. Each of Sefer Yetzirah's three classes (letters.json)
-  // is lit on its own in some section: the three mothers, the seven doubles, the twelve simples.
+  // gra.json's wiring. The first section, «Treinta y dos», shows the whole tree (Jossi, 2026-12-06: «the diagram of the tree
+  // needs to have the lines connecting the sephirots»); from the mothers on, the paths shown only grow, and end with all 22.
+  // Each of Sefer Yetzirah's three classes (letters.json) is lit on its own in some section: the three mothers, the seven
+  // doubles, the twelve simples. Every section draws each shown path's letter on its line (Jossi, 2026-12-06).
   test('es/camino/veintidos-senderos/ lights the paths as it names them: mothers, doubles, simples, then all 22', () => {
     const h = readFileSync(join(outDir, 'es/camino/veintidos-senderos/index.html'), 'utf8');
     const sefirotIds = sefirot.map((s) => s.id);
@@ -67,16 +78,18 @@ describe('the real content: the walk', () => {
     const ends = new Map(gra.paths.map((p) => [p.letter, [p.from, p.to]]));
     const visuals = order(h).map((id) => ({ id, v: visualOf(h, id) as { kind: string; show?: string[]; highlight?: string[]; layout?: string } }));
     expect(visuals.length).toBeGreaterThanOrEqual(3);
+    expect(visuals[0].v.show, `${visuals[0].id} hides part of the tree`).toBeUndefined();
     let before: string[] = [];
-    for (const { id, v } of visuals) {
+    for (const [i, { id, v }] of visuals.entries()) {
       expect(v.kind, id).toBe('tree');
+      expect((v as { letters?: boolean }).letters, `${id} does not draw the letters`).toBe(true);
       expect(v.layout ?? 'gra', `${id} draws another tree`).toBe('gra');
       const show = v.show ?? [...sefirotIds, ...letterIds];
       for (const x of [...show, ...(v.highlight ?? [])]) expect([...sefirotIds, ...letterIds], `${id}: "${x}"`).toContain(x);
       for (const x of v.highlight ?? []) expect(show, `${id} highlights "${x}" but hides it`).toContain(x);
       const paths = show.filter((x) => letterIds.includes(x));
       for (const l of paths) for (const end of ends.get(l)!) expect(show, `${id} shows ${l} without ${end}`).toContain(end);
-      expect(paths, `${id} drops a path`).toEqual(expect.arrayContaining(before));
+      if (i > 1) expect(paths, `${id} drops a path`).toEqual(expect.arrayContaining(before));
       before = paths;
     }
     expect([...before].sort()).toEqual([...letterIds].sort());
@@ -84,6 +97,22 @@ describe('the real content: the walk', () => {
       const members = letters.filter((l) => l.class === cls).map((l) => l.id).sort();
       const lit = visuals.some(({ v }) => JSON.stringify((v.highlight ?? []).filter((x) => letterIds.includes(x)).sort()) === JSON.stringify(members));
       expect(lit, `no section lights the ${cls} letters on their own`).toBe(true);
+    }
+  });
+
+  // Chapter 3 draws the letters: the tree's SVG carries each path's Hebrew letter (letters.json) on its line, at the spot
+  // glyphPoints gives on the Gra's layout, the one the chapter draws.
+  test('es/camino/veintidos-senderos/ carries each path\u2019s letter on its line', () => {
+    const h = readFileSync(join(outDir, 'es/camino/veintidos-senderos/index.html'), 'utf8');
+    const svg = h.match(/<svg class="tree-svg"[\s\S]*?<\/svg>/)![0];
+    const at = glyphPoints(gra as Layout);
+    for (const l of letters) {
+      const path = svg.match(new RegExp(`<(?:a|g) class="path" data-id="${l.id}"[\\s\\S]*?</(?:a|g)>`));
+      expect(path, l.id).not.toBeNull();
+      const text = path![0].match(/<text class="glyph" lang="he" aria-hidden="true" x="([^"]+)" y="([^"]+)">([^<]+)<\/text>/);
+      expect(text, `${l.id} has no letter`).not.toBeNull();
+      expect(text![3]).toBe(l.glyph);
+      expect([Number(text![1]), Number(text![2])].map((v) => Math.round(v))).toEqual(at[l.id as keyof typeof at].map((v) => Math.round(v)));
     }
   });
 

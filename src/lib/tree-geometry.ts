@@ -34,3 +34,42 @@ export function rewirePlan(from: Layout, to: Layout): Array<{ letter: LetterId; 
 export function interpolate(p: P, q: P, t: number): P {
   return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
 }
+
+const dist = (p: P, q: P) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+/** Where along a path its letter may sit, in the order tried: the middle first. */
+const SPOTS = [0.5, 0.42, 0.58, 0.34, 0.66, 0.27, 0.73] as const;
+// The room a letter needs: from a circle's edge, from a sefirah's name (a box under its circle), from another letter.
+const CLEAR = { node: 22, name: 16, glyph: 40 } as const;
+const NAME = { dy: 56, halfW: 48, halfH: 12 } as const;
+
+/**
+ * Where each path's letter is drawn: on its line, at the first spot that clears every circle, every sefirah's name and
+ * the letters already placed, or failing that the spot with the most room. Shorter lines are placed first, as they have
+ * the fewest spots (ties in the layout's path order). A line that runs through another circle (in Gra, Keter to Tiferet
+ * passes Da'at) or crosses another at its middle has its letter moved along it.
+ */
+export function glyphPoints(l: Layout): Record<LetterId, P> {
+  const nodes = (Object.keys(l.nodes) as SefirahId[]).map((id) => point(l, id));
+  const placed: P[] = [];
+  const out = {} as Record<LetterId, P>;
+  const room = (q: P) => Math.min(
+    ...nodes.map((n) => dist(n, q) - NODE_R - CLEAR.node),
+    ...nodes.map(([x, y]) => Math.hypot(Math.max(Math.abs(q[0] - x) - NAME.halfW, 0), Math.max(Math.abs(q[1] - y - NAME.dy) - NAME.halfH, 0)) - CLEAR.name),
+    ...placed.map((g) => dist(g, q) - CLEAR.glyph),
+  );
+  const length = (p: Layout['paths'][number]) => dist(point(l, p.from), point(l, p.to));
+  for (const p of [...l.paths].sort((x, y) => length(x) - length(y))) {
+    const [a, b] = [point(l, p.from), point(l, p.to)];
+    let best = interpolate(a, b, SPOTS[0]);
+    let most = room(best);
+    for (const t of SPOTS.slice(1)) {
+      if (most >= 0) break;
+      const q = interpolate(a, b, t);
+      const r = room(q);
+      if (r > most) [best, most] = [q, r];
+    }
+    placed.push(best);
+    out[p.letter] = best;
+  }
+  return out;
+}

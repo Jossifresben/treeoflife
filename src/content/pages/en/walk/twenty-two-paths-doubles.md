@@ -6,6 +6,7 @@ order: 3
 visual:
   kind: tree
   layout: gra
+  letters: true
   show: [keter, hokhmah, binah, daat, hesed, gevurah, tiferet, netzah, hod, yesod, malkhut, aleph, mem, shin, bet, gimel, dalet, kaf, pe, resh, tav]
   highlight: [bet, gimel, dalet, kaf, pe, resh, tav]
 title: The seven doubles

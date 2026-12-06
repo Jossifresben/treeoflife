@@ -16,7 +16,7 @@ import { LENSES, layoutForLens, type Lens } from '../lib/lenses';
 import { mode } from '../lib/mode';
 import { published } from '../lib/publish';
 import { urlOf } from '../lib/routes';
-import { DAAT_R, NODE_R, point } from '../lib/tree-geometry';
+import { DAAT_R, glyphPoints, NODE_R, point } from '../lib/tree-geometry';
 interface Props { lang: Lang; class?: string; variant?: 'home' | 'pane' }
 const { lang, class: className, variant = 'home' } = Astro.props;
 const home = variant === 'home';
@@ -53,6 +53,9 @@ const texts = Object.fromEntries(LENSES.map((lens) => [lens, Object.fromEntries(
 }))]))])) as Record<Lens, Record<LayoutId, Record<string, { title: string; line: string }>>>;
 
 const shown = layouts[lenses.jewish.layout]!;
+// Each path's letter, drawn on its line; hidden until a walk section asks for the letters (data-letters, tree.css).
+const glyphAt = glyphPoints(shown);
+const glyphOf = Object.fromEntries(letters.map((l) => [l.id, l.glyph]));
 const links = lenses.jewish.links;
 ---
 <div class:list={['tree', className]} data-tree data-tree-mount={home ? undefined : 'manual'} data-lens="jewish"
@@ -80,6 +83,7 @@ const links = lenses.jewish.links;
           <title>{texts.jewish[shown.id][p.letter].title}</title>
           <line class="hit" {...xy} />
           <line class="stroke" {...xy} />
+          <text class="glyph" lang="he" aria-hidden="true" x={f(glyphAt[p.letter][0])} y={f(glyphAt[p.letter][1])}>{glyphOf[p.letter]}</text>
         </Tag>
       );
     })}
