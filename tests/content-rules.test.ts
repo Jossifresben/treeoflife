@@ -157,6 +157,13 @@ describe('the real content', () => {
     for (const f of pages) expect(readFileSync(f, 'utf8'), f).not.toMatch(/pavor/);
   });
 
+  // Fix wave, item 3: the Tanya's פחד is «temor» on every page, told apart from yirá where both stand, so no page says
+  // «pavor». Today every «pavor» the pages had translated פחד (Tanya I 3:7, I 41:8, IV 15:17, IV 15:31).
+  test('no page renders pájad as «pavor»', () => {
+    const on = contentFiles('src/content/pages').filter((f) => /pavor/i.test(readFileSync(f, 'utf8')));
+    expect(on).toEqual([]);
+  });
+
   // Each Bible work is cited under its own locus. Where the Hebrew and the Reina-Valera number a chapter differently,
   // a page that cites both under one locus quotes two different verses: refuse it.
   test('no page cites the Hebrew and the Reina-Valera under one locus where their numbering differs', () => {

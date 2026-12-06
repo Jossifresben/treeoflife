@@ -19,6 +19,10 @@ sources:
     locus: Second Gate, Ninth Sefirah 2
   - work: tikkunei-zohar
     locus: 17a:9-17b:6
+  - work: tanakh-he
+    locus: Genesis 31:53
+  - work: rv1909
+    locus: Genesis 31:53
 meaning: Fundamento
 divine_name: 'אל חי'
 body: Remate del cuerpo
@@ -33,6 +37,6 @@ Shneur Zalman de Liadi explica la diferencia que hace ese vínculo. Sin él, el 
 
 Y cuanto mayores son el deseo y el deleite, sigue, más se da y más se enseña: el hijo puede recibir más y el padre da más, porque con el deseo y el deleite su intelecto crece y se multiplica. Pone un ejemplo de lo físico: la simiente abunda cuando abundan el deseo y el deleite. Por eso, añade, los sabios de la verdad lo compararon con la unión física.
 
-Las *midot* (<span lang="he" dir="rtl">מדות</span>) que la carta acaba de explicar son, según ella, lo de fuera del alma, y llevan vestidas por dentro otras, el amor y el temor; en la parábola, el padre da a su hijo por amor, y deja de darle por pavor y temor a que tropiece.
+Las *midot* (<span lang="he" dir="rtl">מדות</span>) que la carta acaba de explicar son, según ella, lo de fuera del alma, y llevan vestidas por dentro otras, el amor y la *yirá* (<span lang="he" dir="rtl">יראה</span>), el temor. En la parábola, el padre da a su hijo por amor, y deja de darle por temor a que tropiece: por su *pájad* (<span lang="he" dir="rtl">פחד</span>) y su yirá, dice la carta, dos palabras hebreas del temor. Por *pájad* pone «temor» la Reina-Valera en Génesis 31:53.
 
 La palabra *yesod* vuelve a salir en la misma carta, dentro de la frase «el justo es fundamento del mundo». Ahí la carta pide que el alma esté atada a Dios, «la vida de las vidas», y que se apegue a Él con apego y anhelo, con un deseo y un deleite maravillosos.

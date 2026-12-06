@@ -23,6 +23,10 @@ sources:
     locus: Eight Gate, Third Sefirah 2
   - work: tikkunei-zohar
     locus: 17a:9-17b:6
+  - work: tanakh-he
+    locus: Genesis 31:53
+  - work: rv1909
+    locus: Genesis 31:53
 meaning: Inteligencia
 divine_name: 'נכתב יהו"ה ונקרא אלהים'
 body: Corazón
@@ -35,7 +39,7 @@ Entender una cosa en su verdad y en su hondura: eso es Biná (<span lang="he" di
 
 La describe así en el capítulo 3. Alguien tiene ya en el intelecto algo de *jojmá*, de sabiduría, algo concebido. Entonces pasa de la potencia al acto y medita sobre ello con el intelecto hasta entenderlo bien, hasta el fondo. Eso se llama biná.
 
-Jojmá y Biná, escribe a continuación, son el «padre» y la «madre». De ellas nacen el amor a Dios, el temor y el pavor ante Él. Y explica cómo nace el temor. El intelecto medita y ahonda mucho en la grandeza de Dios: en cómo Él «llena todos los mundos» y «rodea todos los mundos», y en que «todo ante Él se tiene por nada». De esa meditación honda nace el temor.
+Jojmá y Biná, escribe a continuación, son el «padre» y la «madre». De ellas nacen el amor a Dios, la *yirá* (<span lang="he" dir="rtl">יראה</span>) y el *pájad* (<span lang="he" dir="rtl">פחד</span>), dos palabras hebreas para el temor ante Él; la Reina-Valera vierte *pájad* como «temor» en Génesis 31:53. Y explica cómo nace el temor. El intelecto medita y ahonda mucho en la grandeza de Dios: en cómo Él «llena todos los mundos» y «rodea todos los mundos», y en que «todo ante Él se tiene por nada». De esa meditación honda nace el temor.
 
 Más adelante en el Tanya, vuelve a Biná por otro camino, el del deleite. Al alcanzar una sabiduría y entenderla bien, dice, uno siente también el deleite que viene vestido en ella.
 
