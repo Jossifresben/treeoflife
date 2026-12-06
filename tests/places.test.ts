@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { placesFrom, trimResponse } from '../scripts/fetch-places.mjs';
 import places from '../src/data/places.json';
 import src from '../src/data/places.src.json';
-import { t } from '../src/lib/i18n';
+import { eraIndex } from '../src/lib/eras';
 import { BOX, LAND, labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../src/lib/map';
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
@@ -57,12 +57,15 @@ describe('the saved response', () => {
       expect(Object.keys(e.claims)).toEqual(['P625']);
     }
   });
-  test('keeps each P625 claim whole: its id, rank and references', () => {
+  // Wikidata leaves out a claim's `references` when it has none (Augsburg's P625, 2026-12-06): whole means as it came.
+  test('keeps each P625 claim whole: its id, rank, value, and its references when it has any', () => {
     for (const q of qids) for (const c of wikidataFixture.entities[q].claims.P625) {
       expect(c.id, q).toMatch(new RegExp(`^${q}\\$`, 'i'));
       expect(c.rank, q).toMatch(/^(preferred|normal|deprecated)$/);
-      expect(c, q).toHaveProperty('references');
+      expect(c.mainsnak?.datavalue?.value, q).toHaveProperty('latitude');
+      if ('references' in c) expect(Array.isArray(c.references), q).toBe(true);
     }
+    expect(qids.some((q) => wikidataFixture.entities[q].claims.P625.some((c: object) => 'references' in c))).toBe(true);
   });
   test('trimResponse drops everything else and leaves the P625 claims as they came', () => {
     const full = structuredClone(wikidataFixture);
@@ -73,7 +76,9 @@ describe('the saved response', () => {
 });
 
 describe('the map', () => {
-  test('the box is the one the brief fixes', () => expect(BOX).toEqual({ west: -10, east: 36, south: 28, north: 52 }));
+  // Chapter 5 (2026-12-06): east to 46°E for Babylon, north to 56°N for Berlin and Liadi; 20 units a degree.
+  test('the box is the one chapter 5 fixes', () => expect(BOX).toEqual({ west: -10, east: 46, south: 28, north: 56 }));
+  test('land.svg is drawn at 20 units a degree', () => expect(LAND).toEqual({ width: 1120, height: 560 }));
   test('a degree of longitude is cos 40° of a degree of latitude: the standard parallel is 40°N', () => {
     const [[x0, y0], [x1], [, y1]] = [project(0, 40), project(1, 40), project(0, 41)];
     expect((x1 - x0) / (y0 - y1)).toBeCloseTo(Math.cos((40 * Math.PI) / 180), 12);
@@ -86,6 +91,15 @@ describe('the map', () => {
     expect(project(BOX.east, BOX.south)).toEqual([VIEW.width, VIEW.height]);
   });
   test('the viewBox is the map frame', () => expect(VIEWBOX).toBe(`0 0 ${+VIEW.width.toFixed(2)} ${VIEW.height}`));
+  // The Natural Earth download is pinned (an open follow-up of Plan 1, closed in chapter 5): build-basemap.sh records the
+  // zip's address, its sha256 and the day it was downloaded, and refuses a zip with another hash.
+  test('land.source.json pins the Natural Earth zip land.svg is drawn from', () => {
+    const src = JSON.parse(readFileSync('src/data/map/land.source.json', 'utf8'));
+    expect(src.url).toBe('https://naciscdn.org/naturalearth/50m/physical/ne_50m_land.zip');
+    expect(src.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(src.retrieved).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(readFileSync('scripts/build-basemap.sh', 'utf8')).toContain('pins $PINNED');
+  });
   test('land.svg is plain lon/lat in its own frame, and fills it', () => {
     const svg = readFileSync('src/data/map/land.svg', 'utf8');
     expect(svg).toMatch(new RegExp(`viewBox="0 0 ${LAND.width} ${LAND.height}"`));
@@ -108,7 +122,7 @@ describe('the map', () => {
       expect(py).toBeCloseTo(y, 9);
     }
   });
-  test('every place is inside the box, its era named in both languages', () => {
+  test('every place is inside the box, and belongs to one of chapter 5’s eras', () => {
     expect(places.length).toBeGreaterThan(0);
     for (const p of places) {
       const [x, y] = project(p.lon, p.lat);
@@ -116,8 +130,7 @@ describe('the map', () => {
       expect(x, p.qid).toBeLessThan(VIEW.width);
       expect(y, p.qid).toBeGreaterThan(0);
       expect(y, p.qid).toBeLessThan(VIEW.height);
-      expect(t('es', `era.${p.era}`)).toBeTruthy();
-      expect(t('en', `era.${p.era}`)).toBeTruthy();
+      expect(() => eraIndex(p.era), p.qid).not.toThrow();
     }
   });
 });

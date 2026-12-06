@@ -1,11 +1,15 @@
 ---
 // Where Kabbalah grew: a static map. The land is Natural Earth's (scripts/build-basemap.sh); the places come from
-// places.json, their coordinates from Wikidata (scripts/fetch-places.mjs), set on the land by project(). land.svg is plain
+// places.json, their coordinates from Wikidata (scripts/fetch-places.mjs), set on the land by project(). Under the map, the
+// eras of chapter 5 in walk order, each with the date its record gives (src/lib/eras.ts); each place carries its era's
+// index, and the walk island (map.ts) lights the era the text has reached. land.svg is plain
 // lon/lat; scale(STRETCH 1) narrows it to the map's projection, equirectangular at 40°N (src/lib/map.ts).
-// Place names are HTML over the drawing, so they keep their type size however small the map is drawn. No JS.
+// Place names are HTML over the drawing, so they keep their type size however small the map is drawn. Without JS every
+// place is lit and no era is marked: the scene's final state.
 import '../../styles/scenes.css';
 import land from '../../data/map/land.svg?raw';
 import places from '../../data/places.json';
+import { ERAS, eraDateLabel, eraIndex } from '../../lib/eras';
 import { t, type Lang } from '../../lib/i18n';
 import { labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../../lib/map';
 interface Props { lang: Lang }
@@ -16,7 +20,7 @@ const pct = (v: number, of: number) => +((v / of) * 100).toFixed(2);
 // labelAnchor() says on which side of its dot, and at what height, a place's name stays on the map.
 const marks = places.map((p) => {
   const point = project(p.lon, p.lat);
-  return { ...p, ...labelAnchor(point), left: pct(point[0], VIEW.width), top: pct(point[1], VIEW.height) };
+  return { ...p, era: eraIndex(p.era), ...labelAnchor(point), left: pct(point[0], VIEW.width), top: pct(point[1], VIEW.height) };
 });
 ---
 <div class="scene map-scene" data-scene="map">
@@ -26,11 +30,16 @@ const marks = places.map((p) => {
     </svg>
     <ol class="map-places">
       {marks.map((p) => (
-        <li data-qid={p.qid} data-side={p.side} data-level={p.level} style={`left:${p.left}%;top:${p.top}%`}>
-          <span><span class="map-name">{p.name[lang]}</span> <span class="map-era">{t(lang, `era.${p.era}`)}</span></span>
+        <li data-qid={p.qid} data-era={p.era} data-side={p.side} data-level={p.level} style={`left:${p.left}%;top:${p.top}%`}>
+          <span class="map-name">{p.name[lang]}</span>
         </li>
       ))}
     </ol>
   </div>
+  <ol class="map-eras" aria-label={t(lang, 'map.eras')}>
+    {ERAS.map((e, i) => { const date = eraDateLabel(e.id, lang); return (
+      <li data-era={i}><span class="map-era-name">{e.name[lang]}</span>{date && <> <span class="map-era-date">{date}</span></>}</li>
+    ); })}
+  </ol>
   <p class="scene-caption">{t(lang, 'map.credit')}</p>
 </div>

@@ -5,6 +5,7 @@
 import type { Lang } from '../lib/i18n';
 import type { PageData } from '../lib/schema';
 import { continueTarget, readProgress, visit, writeProgress, type Progress } from '../lib/walk-progress';
+import { mountMap } from './scenes/map';
 import { mountUnfold } from './scenes/unfold';
 import { browserStorage, mountTree, type TreeState } from './tree';
 
@@ -41,10 +42,13 @@ export function mountWalk(page: HTMLElement, lang: Lang): void {
     const scenes = [...page.querySelectorAll<HTMLElement>('[data-scene]')];
     const unfoldRoot = scenes.find((el) => el.dataset.scene === 'unfold');
     const unfold = unfoldRoot && mountUnfold(unfoldRoot);
-    // One visual in the pane at a time. The unfold step is set before the scene shows, so it appears without a fade.
+    const mapRoot = scenes.find((el) => el.dataset.scene === 'map');
+    const map = mapRoot && mountMap(mapRoot);
+    // One visual in the pane at a time. A scene's step (unfold, map) is set before it shows, so it appears without a fade.
     const show = (v: Visual | null) => {
       const s = sceneFor(v);
       if (s?.scene === 'unfold') unfold?.setStep(s.step);
+      if (s?.scene === 'map') map?.setStep(s.step);
       tree.setState(stateFor(v));
       for (const el of scenes) el.hidden = el.dataset.scene !== s?.scene;
       treeRoot.hidden = scenes.some((el) => !el.hidden);

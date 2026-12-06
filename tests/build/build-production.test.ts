@@ -1,5 +1,6 @@
 // The fixtures site built in production mode (setup.ts): only approved pairs publish, and what each page carries.
 import { readFileSync } from 'node:fs';
+import { ERAS, eraDateLabel, eraIndex } from '../../src/lib/eras';
 import { describe, expect, test } from 'vitest';
 import places from '../../src/data/places.json';
 import { t } from '../../src/lib/i18n';
@@ -99,12 +100,32 @@ describe('production', () => {
       expect(li, p.qid).toContain(`top:${y}%`);
       expect(li, p.qid).toContain(`data-side="${side}" data-level="${level}"`);
       expect(li, p.qid).toContain(p.name.en);
-      expect(li, p.qid).toContain(t('en', `era.${p.era}`));
+      expect(li, p.qid).toContain(`data-era="${eraIndex(p.era)}"`);
       expect(es, p.qid).toContain(p.name.es);
-      expect(es, p.qid).toContain(t('es', `era.${p.era}`));
     }
     expect(en).toContain('Map: Natural Earth');
     expect(es).toContain('Mapa: Natural Earth');
+  });
+  // Chapter 5 (2026-12-06): under the map, the eras in walk order, each with its name and the date its record gives.
+  test('the map: the eras strip, in order, with names and dates in the page language; no place has a state without JS', () => {
+    for (const [lang, file] of [['en', 'en/walk/walk-1/index.html'], ['es', 'es/camino/walk-1/index.html']] as const) {
+      const h = html(file);
+      const strip = h.match(/<ol class="map-eras"[^>]*>([\s\S]*?)<\/ol>/)?.[1] ?? '';
+      const items = [...strip.matchAll(/<li data-era="(\d+)"[^>]*>([\s\S]*?)<\/li>/g)];
+      expect(items.map((m) => Number(m[1])), lang).toEqual(ERAS.map((_, i) => i));
+      ERAS.forEach((e, i) => {
+        expect(decode(items[i][2]), `${lang} ${e.id}`).toContain(e.name[lang]);
+        const d = eraDateLabel(e.id, lang);
+        if (d) expect(decode(items[i][2]), `${lang} ${e.id}`).toContain(d);
+      });
+      expect(h, lang).not.toMatch(/data-state=/);
+      expect(h, lang).not.toMatch(/aria-current="step"/);
+    }
+  });
+  test('the eras strip stays inside the pane on a phone: it wraps or scrolls', () => {
+    const css = filesWith(outs.production, '.css').map((f) => readFileSync(f, 'utf8')).join('\n');
+    const rule = css.match(/\.map-eras\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(rule).toMatch(/flex-wrap:\s*wrap|overflow-x:\s*auto/);
   });
   test('live, the text leaves room after the last section, more than the reading line’s distance from the bottom', () => {
     const css = filesWith(outs.production, '.css').map((f) => readFileSync(f, 'utf8')).join('\n');

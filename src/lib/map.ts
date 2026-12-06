@@ -3,14 +3,14 @@
 // scripts/build-basemap.sh draws src/data/map/land.svg in plain lon/lat (LAND, 20 units a degree, north up); the scene
 // narrows it by STRETCH into VIEW, the frame project() places the places in. tests/places.test.ts checks they agree.
 
-/** The map's box in degrees: Ireland to the Levant, the Sahara's edge to the North German plain. */
-export const BOX = { west: -10, east: 36, south: 28, north: 52 } as const;
+/** The map's box in degrees: Ireland to Mesopotamia, the Sahara's edge to the Baltic (chapter 5: Babylon, Berlin, Liadi). */
+export const BOX = { west: -10, east: 46, south: 28, north: 56 } as const;
 /** The standard parallel, in degrees north. */
 export const PARALLEL = 40;
 /** How much plain lon/lat is narrowed: cos 40°. */
 export const STRETCH = Math.cos((PARALLEL * Math.PI) / 180);
 /** land.svg's frame: plain lon/lat, viewBox="0 0 width height". */
-export const LAND = { width: 920, height: 480 } as const;
+export const LAND = { width: 1120, height: 560 } as const;
 /** The map's frame: land.svg narrowed by STRETCH. */
 export const VIEW = { width: LAND.width * STRETCH, height: LAND.height } as const;
 export const VIEWBOX = `0 0 ${+VIEW.width.toFixed(2)} ${VIEW.height}`;

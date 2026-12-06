@@ -73,7 +73,10 @@
 
 /* Map: the frame keeps the map's proportions (--map-ratio, set from src/lib/map.ts) and fits the pane; each place is a
    dot with its name. The dot's centre is the place; the name goes where labelAnchor() puts it (data-side, data-level). */
-.map-frame { position: relative; width: min(100%, (100cqh - 2.5rem) * var(--map-ratio)); aspect-ratio: var(--map-ratio); }
+/* --map-below: room under the frame for the eras strip and the credit (chapter 5): one scrolling line on a phone, a few
+   wrapped lines beside the text from 64rem. */
+.map-scene { --map-below: 3.75rem; }
+.map-frame { position: relative; width: min(100%, (100cqh - var(--map-below)) * var(--map-ratio)); aspect-ratio: var(--map-ratio); }
 .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; border: 1px solid var(--rule); }
 .map-land path { fill: var(--rule); }
 .map-places { list-style: none; margin: 0; padding: 0; }
@@ -104,7 +107,35 @@
   box-shadow: 0 0 0 2px var(--bg);
 }
 .map-name { display: block; font-size: var(--text-sm); font-weight: 500; color: var(--ink); }
-.map-era { display: block; font-size: var(--text-xs); color: var(--ink-2); }
+/* Stepping by era (map.ts): earlier places stay as muted dots without names; later ones are not yet drawn. */
+.map-places li[data-state='past'] .map-name { display: none; }
+.map-places li[data-state='past']::before { background: var(--ink-2); opacity: 0.6; }
+.map-places li[data-state='later'] { display: none; }
+
+/* The eras strip under the map. On a phone, where the pane is short, one line that scrolls sideways (map.ts brings the
+   era reached into view) and never widens the page; from 64rem, beside the text, it wraps. The era reached is bold,
+   later ones dim. */
+.map-eras {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 0 var(--space-3);
+  max-width: 100%;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.map-eras li { white-space: nowrap; }
+.map-eras li[aria-current] { color: var(--ink); font-weight: 600; }
+.map-eras li[data-state='later'] { opacity: 0.55; }
+.map-era-date { color: var(--ink-2); font-weight: 400; }
+@media (min-width: 64rem) {
+  .map-scene { --map-below: 8rem; }
+  .map-eras { flex-wrap: wrap; overflow-x: visible; }
+}
 
 /* Body maps: phones stack the two figures, each a row (figure, then its list); from 64rem they stand side by side. */
 .body-figures { display: grid; gap: var(--space-2); width: 100%; }

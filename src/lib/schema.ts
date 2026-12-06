@@ -1,6 +1,7 @@
 import { z } from 'astro/zod';
 import letters from '../data/letters.json';
 import sefirot from '../data/sefirot.json';
+import { ERAS } from './eras';
 import { hasWork, workById } from './works';
 
 const slug = z.string().regex(/^[a-z0-9-]+$/);
@@ -47,6 +48,9 @@ export const pageSchema = entries.superRefine((d, ctx) => {
     ctx.addIssue({ code: 'custom', path, message: `"${id}" is not ${among}` });
   if (d.kind === 'sefirah' && !SEFIROT.includes(d.id)) bad(['id'], d.id, 'a sefirah id (see src/data/sefirot.json)');
   if (d.kind === 'letter' && !LETTERS.includes(d.id)) bad(['id'], d.id, 'a letter id (see src/data/letters.json)');
+  // Chapter 5: the map steps by era, so its step must name one.
+  if (d.kind === 'section' && d.visual?.kind === 'scene' && d.visual.scene === 'map' && d.visual.step !== undefined && d.visual.step >= ERAS.length)
+    ctx.addIssue({ code: 'custom', path: ['visual', 'step'], message: `map step ${d.visual.step} is past the last era: there are ${ERAS.length} eras (see src/data/eras.json)` });
   if (d.kind === 'section' && d.visual?.kind === 'tree')
     for (const key of ['show', 'highlight'] as const)
       d.visual[key]?.forEach((id, i) => {

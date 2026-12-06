@@ -1,5 +1,45 @@
 [
   {
+    "qid": "Q87",
+    "name": {
+      "es": "Alejandría",
+      "en": "Alexandria"
+    },
+    "era": "roots",
+    "lat": 31.1975,
+    "lon": 29.8925
+  },
+  {
+    "qid": "Q5684",
+    "name": {
+      "es": "Babilonia",
+      "en": "Babylon"
+    },
+    "era": "roots",
+    "lat": 32.5425,
+    "lon": 44.42111111111111
+  },
+  {
+    "qid": "Q268025",
+    "name": {
+      "es": "Posquières",
+      "en": "Posquières"
+    },
+    "era": "provence",
+    "lat": 43.693333333333,
+    "lon": 4.2761111111111
+  },
+  {
+    "qid": "Q318082",
+    "name": {
+      "es": "Lunel",
+      "en": "Lunel"
+    },
+    "era": "provence",
+    "lat": 43.676944444444,
+    "lon": 4.1352777777778
+  },
+  {
     "qid": "Q7038",
     "name": {
       "es": "Gerona",
@@ -10,6 +50,46 @@
     "lon": 2.8166666666667
   },
   {
+    "qid": "Q11953",
+    "name": {
+      "es": "Guadalajara",
+      "en": "Guadalajara"
+    },
+    "era": "castile",
+    "lat": 40.633333333333,
+    "lon": -3.1666666666667
+  },
+  {
+    "qid": "Q484628",
+    "name": {
+      "es": "Medinaceli",
+      "en": "Medinaceli"
+    },
+    "era": "castile",
+    "lat": 41.172222222222224,
+    "lon": -2.435277777777778
+  },
+  {
+    "qid": "Q10305",
+    "name": {
+      "es": "Zaragoza",
+      "en": "Zaragoza"
+    },
+    "era": "castile",
+    "lat": 41.65,
+    "lon": -0.88333333333333
+  },
+  {
+    "qid": "Q8810",
+    "name": {
+      "es": "Granada",
+      "en": "Granada"
+    },
+    "era": "expulsion",
+    "lat": 37.175,
+    "lon": -3.6
+  },
+  {
     "qid": "Q188336",
     "name": {
       "es": "Safed",
@@ -18,5 +98,105 @@
     "era": "safed",
     "lat": 32.965833333333,
     "lon": 35.498333333333
+  },
+  {
+    "qid": "Q2044",
+    "name": {
+      "es": "Florencia",
+      "en": "Florence"
+    },
+    "era": "christian-cabala",
+    "lat": 43.771388888889,
+    "lon": 11.254166666667
+  },
+  {
+    "qid": "Q2749",
+    "name": {
+      "es": "Augsburgo",
+      "en": "Augsburg"
+    },
+    "era": "christian-cabala",
+    "lat": 48.36888888888889,
+    "lon": 10.897777777777778
+  },
+  {
+    "qid": "Q220",
+    "name": {
+      "es": "Roma",
+      "en": "Rome"
+    },
+    "era": "christian-cabala",
+    "lat": 41.893055555556,
+    "lon": 12.482777777778
+  },
+  {
+    "qid": "Q1022485",
+    "name": {
+      "es": "Medzhybizh",
+      "en": "Medzhybizh"
+    },
+    "era": "hasidism",
+    "lat": 49.436,
+    "lon": 27.395
+  },
+  {
+    "qid": "Q4272559",
+    "name": {
+      "es": "Liadi",
+      "en": "Liadi"
+    },
+    "era": "hasidism",
+    "lat": 54.60138888888889,
+    "lon": 31.169722222222223
+  },
+  {
+    "qid": "Q90",
+    "name": {
+      "es": "París",
+      "en": "Paris"
+    },
+    "era": "golden-dawn",
+    "lat": 48.85666666666667,
+    "lon": 2.352222222222222
+  },
+  {
+    "qid": "Q84",
+    "name": {
+      "es": "Londres",
+      "en": "London"
+    },
+    "era": "golden-dawn",
+    "lat": 51.507222222222,
+    "lon": -0.1275
+  },
+  {
+    "qid": "Q64",
+    "name": {
+      "es": "Berlín",
+      "en": "Berlin"
+    },
+    "era": "theosophy",
+    "lat": 52.516666666667,
+    "lon": 13.383333333333
+  },
+  {
+    "qid": "Q64694",
+    "name": {
+      "es": "Dornach",
+      "en": "Dornach"
+    },
+    "era": "theosophy",
+    "lat": 47.47888888888889,
+    "lon": 7.618055555555555
+  },
+  {
+    "qid": "Q1218",
+    "name": {
+      "es": "Jerusalén",
+      "en": "Jerusalem"
+    },
+    "era": "today",
+    "lat": 31.776679,
+    "lon": 35.234156
   }
 ]

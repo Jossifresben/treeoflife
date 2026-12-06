@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { ERAS } from '../src/lib/eras';
 import { pageSchema } from '../src/lib/schema';
 
 const common = {
@@ -13,6 +14,13 @@ test('accepts a valid sefirah', () => expect(pageSchema.safeParse(validSefirah).
 test('rejects a page with no sources', () => expect(pageSchema.safeParse({ ...validSefirah, sources: [] }).success).toBe(false));
 test('rejects an inner lens on a letter', () => expect(pageSchema.safeParse({ ...validLetter, lens: 'inner' }).success).toBe(false));
 test('accepts a section with a scene visual', () => expect(pageSchema.safeParse({ ...validSection, visual: { kind: 'scene', scene: 'map' } }).success).toBe(true));
+// Chapter 5: the map steps by era, so a step past the last era is a typo the build must catch.
+test('a map step is an era: the last is accepted, one past it refused, naming the count', () => {
+  expect(pageSchema.safeParse({ ...validSection, visual: { kind: 'scene', scene: 'map', step: ERAS.length - 1 } }).success).toBe(true);
+  const r = pageSchema.safeParse({ ...validSection, visual: { kind: 'scene', scene: 'map', step: ERAS.length } });
+  expect(r.success).toBe(false);
+  expect(JSON.stringify(r.error?.issues)).toContain(`${ERAS.length} eras`);
+});
 test('rejects a malformed drafted_on date', () => expect(pageSchema.safeParse({ ...validSefirah, drafted_on: '5/12/2026' }).success).toBe(false));
 
 const treeSection = (visual: object) => ({ ...validSection, visual: { kind: 'tree', ...visual } });

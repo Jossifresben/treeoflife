@@ -1,4 +1,22 @@
 [
+  { "qid": "Q87", "name": { "es": "Alejandría", "en": "Alexandria" }, "era": "roots" },
+  { "qid": "Q5684", "name": { "es": "Babilonia", "en": "Babylon" }, "era": "roots" },
+  { "qid": "Q268025", "name": { "es": "Posquières", "en": "Posquières" }, "era": "provence" },
+  { "qid": "Q318082", "name": { "es": "Lunel", "en": "Lunel" }, "era": "provence" },
   { "qid": "Q7038", "name": { "es": "Gerona", "en": "Girona" }, "era": "gerona" },
-  { "qid": "Q188336", "name": { "es": "Safed", "en": "Safed" }, "era": "safed" }
+  { "qid": "Q11953", "name": { "es": "Guadalajara", "en": "Guadalajara" }, "era": "castile" },
+  { "qid": "Q484628", "name": { "es": "Medinaceli", "en": "Medinaceli" }, "era": "castile" },
+  { "qid": "Q10305", "name": { "es": "Zaragoza", "en": "Zaragoza" }, "era": "castile" },
+  { "qid": "Q8810", "name": { "es": "Granada", "en": "Granada" }, "era": "expulsion" },
+  { "qid": "Q188336", "name": { "es": "Safed", "en": "Safed" }, "era": "safed" },
+  { "qid": "Q2044", "name": { "es": "Florencia", "en": "Florence" }, "era": "christian-cabala" },
+  { "qid": "Q2749", "name": { "es": "Augsburgo", "en": "Augsburg" }, "era": "christian-cabala" },
+  { "qid": "Q220", "name": { "es": "Roma", "en": "Rome" }, "era": "christian-cabala" },
+  { "qid": "Q1022485", "name": { "es": "Medzhybizh", "en": "Medzhybizh" }, "era": "hasidism" },
+  { "qid": "Q4272559", "name": { "es": "Liadi", "en": "Liadi" }, "era": "hasidism" },
+  { "qid": "Q90", "name": { "es": "París", "en": "Paris" }, "era": "golden-dawn" },
+  { "qid": "Q84", "name": { "es": "Londres", "en": "London" }, "era": "golden-dawn" },
+  { "qid": "Q64", "name": { "es": "Berlín", "en": "Berlin" }, "era": "theosophy" },
+  { "qid": "Q64694", "name": { "es": "Dornach", "en": "Dornach" }, "era": "theosophy" },
+  { "qid": "Q1218", "name": { "es": "Jerusalén", "en": "Jerusalem" }, "era": "today" }
 ]
