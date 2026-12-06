@@ -90,7 +90,7 @@
   "tree.paths": "The 22 paths",
   "images.heading": "Historical images · {lens}",
   "images.role.source": "This lens draws its tree after this plate.",
-  "images.role.example": "An example: this lens does not take its layout from this image.",
+  "images.role.example": "This lens draws {tree}; this image is shown as an example.",
   "images.draft": "Draft: this image has not been approved yet.",
   "images.terms": "Each image carries its own licence and credit; the text’s CC BY-SA 4.0 licence does not cover them.",
   "walk.signature": "— Jossi Fresco",

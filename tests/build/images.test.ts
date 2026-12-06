@@ -28,6 +28,7 @@ function groups(h: string) {
         draft: /data-draft/.test(f),
         img: /<img\b[^>]*>/.exec(f)![0],
         text: f.replace(/<[^>]+>/g, ''),
+        role: /<p class="image-role">([^<]*)<\/p>/.exec(f)?.[1],
         html: f,
       })),
     };
@@ -69,7 +70,7 @@ describe('fixtures, preview: drafts too, marked', () => {
       ['jewish', [['fixture-jewish-tree', true]]],
       ['western', [['fixture-kircher-plate', false]]],
     ]);
-    expect(g[0].figures[0].text).toContain(lang === 'es' ? 'Un ejemplo: esta lente no toma su trazado de esta imagen.' : 'An example: this lens does not take its layout from this image.');
+    expect(g[0].figures[0].text).toContain(lang === 'es' ? 'Esta lente dibuja el árbol del Gra; esta imagen se muestra como ejemplo.' : 'This lens draws the Gra’s tree; this image is shown as an example.');
     expect(g[0].figures[0].text).toContain(lang === 'es' ? 'Borrador: esta imagen aún no ha sido aprobada.' : 'Draft: this image has not been approved yet.');
   });
   test('the build writes both copies', () => {
@@ -109,5 +110,25 @@ describe('the real images', () => {
       for (const t of [CROWLEY.caption[lang], CROWLEY.credit[lang], CROWLEY.licence[lang]]) expect(f.text).toContain(t);
     }
     expect(sha256(join(b.dir, 'images/crowley-777-tree-1909.png'))).toBe(CROWLEY.file.sha256);
+  });
+});
+
+// The role lines on the real site (Jossi, 2026-12-06: the «An example…» line under every image was noise). Beside the
+// Hermetic lens, Kircher's plate says the lens draws its tree after it and the other images carry no role line; beside
+// the Kabbalah lens, whose drawing comes from no image shown, Cordovero's figure names the Gra's tree and is an example.
+describe('the role lines on the real site', () => {
+  test.each(['es', 'en'] as const)('/%s/ marks the source plate, leaves the Hermetic examples bare, and names the Gra beside Kabbalah', (lang) => {
+    const b = builds['real-production'];
+    expect(b.status, b.output).toBe(0);
+    const g = groups(readFileSync(join(b.dir, lang, 'index.html'), 'utf8'));
+    const western = g.find((x) => x.lens === 'western')!;
+    const jewish = g.find((x) => x.lens === 'jewish')!;
+    expect(western.figures.find((f) => f.id === 'kircher-systema-sephiroticum')!.role)
+      .toBe(lang === 'es' ? 'Esta lente dibuja su árbol según esta lámina.' : 'This lens draws its tree after this plate.');
+    const bare = western.figures.filter((f) => f.id !== 'kircher-systema-sephiroticum');
+    expect(bare.length).toBeGreaterThanOrEqual(5);
+    for (const f of bare) expect(f.role, f.id).toBeUndefined();
+    expect(jewish.figures.map((f) => [f.id, f.role])).toEqual([['pardes-rimonim-aleph-figure',
+      lang === 'es' ? 'Esta lente dibuja el árbol del Gra; esta imagen se muestra como ejemplo.' : 'This lens draws the Gra’s tree; this image is shown as an example.']]);
   });
 });

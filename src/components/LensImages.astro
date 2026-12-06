@@ -7,16 +7,23 @@
 import Licensed from './Licensed.astro';
 import { fill, t, type Lang } from '../lib/i18n';
 import { imagesForLens, imageUrl, loadImages } from '../lib/images';
-import { LENSES } from '../lib/lenses';
+import { LENSES, layoutForLens } from '../lib/lenses';
 import { workById } from '../lib/works';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const all = loadImages();
-const groups = LENSES.map((lens) => ({ lens, images: imagesForLens(all, lens) })).filter((g) => g.images.length);
+// The role line (§5.2, §11): the image the lens's drawing comes from says so. In a group with no such image, each image
+// names the tree the lens draws and says it is shown as an example; beside the source, the examples need no line
+// (Jossi, 2026-12-06).
+const groups = LENSES.map((lens) => ({ lens, images: imagesForLens(all, lens) })).filter((g) => g.images.length)
+  .map((g) => {
+    const tree = layoutForLens(g.lens);
+    return { ...g, tree, hasSource: g.images.some((i) => i.layout === tree) };
+  });
 ---
 {groups.length > 0 && (
   <div class="lens-images-all">
-    {groups.map(({ lens, images }) => (
+    {groups.map(({ lens, images, tree, hasSource }) => (
       <section class="lens-images" data-images-lens={lens} aria-labelledby={`images-${lens}`}>
         <h2 id={`images-${lens}`}>{fill(t(lang, 'images.heading'), { lens: t(lang, `lens.${lens}`) })}</h2>
         {images.map((img) => {
@@ -33,7 +40,9 @@ const groups = LENSES.map((lens) => ({ lens, images: imagesForLens(all, lens) })
                   {w.author && `${w.author[lang]}, `}<cite>{w.title[lang]}</cite>, {img.locus[lang]}
                 </p>
                 <p>{img.caption[lang]}</p>
-                <p class="image-role">{t(lang, img.layout ? 'images.role.source' : 'images.role.example')}</p>
+                {img.layout === tree
+                  ? <p class="image-role">{t(lang, 'images.role.source')}</p>
+                  : !hasSource && <p class="image-role">{fill(t(lang, 'images.role.example'), { tree: t(lang, `layout.${tree}`) })}</p>}
                 <p class="image-credit">
                   {img.credit[lang]}.{' '}
                   {img.licence.url ? <a href={img.licence.url} rel="license">{img.licence[lang]}</a> : img.licence[lang]}.
