@@ -1,0 +1,39 @@
+{
+  "kind": "wikidata",
+  "person": "mathers",
+  "qid": "Q705702",
+  "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q557405%7CQ927296%7CQ355455%7CQ456758%7CQ323448%7CQ1704663%7CQ733598%7CQ339509%7CQ2302424%7CQ182128%7CQ61067%7CQ84770%7CQ76738%7CQ63484%7CQ319062%7CQ279359%7CQ547033%7CQ274681%7CQ189454%7CQ540538%7CQ705702%7CQ553124%7CQ78484%7CQ172684%7CQ138850%7CQ953339%7CQ112562212&props=claims%7Clabels%7Csitelinks&languages=es%7Cen&format=json&sitefilter=eswiki%7Cenwiki",
+  "retrieved": "2026-12-06",
+  "labels": {
+    "es": "Samuel Liddell MacGregor Mathers",
+    "en": "Samuel Liddell MacGregor Mathers"
+  },
+  "born": {
+    "time": "+1854-01-08T00:00:00Z",
+    "precision": 11,
+    "circa": false
+  },
+  "died": {
+    "time": "+1918-11-05T00:00:00Z",
+    "precision": 11,
+    "circa": false
+  },
+  "birthplace": {
+    "qid": "Q84",
+    "labels": {
+      "es": "Londres",
+      "en": "London"
+    }
+  },
+  "deathplace": {
+    "qid": "Q90",
+    "labels": {
+      "es": "París",
+      "en": "Paris"
+    }
+  },
+  "wiki": {
+    "es": "Samuel Liddell MacGregor Mathers",
+    "en": "Samuel Liddell MacGregor Mathers"
+  }
+}

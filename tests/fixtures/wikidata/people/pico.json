@@ -1,0 +1,722 @@
+{
+  "person": {
+    "entities": {
+      "Q182128": {
+        "id": "Q182128",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Giovanni Pico della Mirandola"
+          },
+          "es": {
+            "language": "es",
+            "value": "Giovanni Pico della Mirandola"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "e76f34a2e9769516523f589df6d733b363e87a40",
+                "datavalue": {
+                  "value": {
+                    "time": "+1463-02-24T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985786"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "q182128$00C58C5C-80A6-4A1C-B44F-BBC3FA124B57",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "bb07715198ba6bd1dcd468c50505ae88977becdc",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 19938912,
+                            "id": "Q19938912"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "cced9cbf9f85ee7da86ace67b72c0ce8e936340a",
+                        "datavalue": {
+                          "value": "12128375p",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "d6162a1716489623c6e595e448b17f8dca4fb2e8",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-10T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "2693bcc2882f6426543034ed9b1174e7bfe4346f",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "65bf94067e6255ff8d61c9c9535d98794a309a4c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 746368,
+                            "id": "Q746368"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4342": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4342",
+                        "hash": "4b8f4c424aa9f1c148a5a840e7fe77b94c03c1c3",
+                        "datavalue": {
+                          "value": "Giovanni_Pico_della_Mirandola",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "fd038ea588037d2156b347f496aefbe36a200452",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-17T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4342",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "f5bb95fa24a4ba95e7966595fe8b9df2bc987bca",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "69299389a9d996309dfd0fc9baab81dcff51212f",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 136450325,
+                            "id": "Q136450325"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8313": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8313",
+                        "hash": "ddfcc8825a8d5483be13e58097c3306d028198f8",
+                        "datavalue": {
+                          "value": "Giovanni_Pico_della_Mirandola",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "1243d11e23bf210573755b9c23d4a2400d681a06",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-11-27T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8313",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "a4eb4a41a018636f93dc652f11899c52e1be65e2",
+                "datavalue": {
+                  "value": {
+                    "time": "+1494-11-17T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985786"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "q182128$3D43409D-2484-48FF-BABE-2F03FCFF4A44",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "bb07715198ba6bd1dcd468c50505ae88977becdc",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 19938912,
+                            "id": "Q19938912"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "cced9cbf9f85ee7da86ace67b72c0ce8e936340a",
+                        "datavalue": {
+                          "value": "12128375p",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "d6162a1716489623c6e595e448b17f8dca4fb2e8",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-10T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "f5bb95fa24a4ba95e7966595fe8b9df2bc987bca",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "69299389a9d996309dfd0fc9baab81dcff51212f",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 136450325,
+                            "id": "Q136450325"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8313": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8313",
+                        "hash": "ddfcc8825a8d5483be13e58097c3306d028198f8",
+                        "datavalue": {
+                          "value": "Giovanni_Pico_della_Mirandola",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "1243d11e23bf210573755b9c23d4a2400d681a06",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-11-27T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8313",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "221cc7d26579dacb77ba488a7bcdf23c8296dfee",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 100065,
+                    "id": "Q100065"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "q182128$780A3653-9548-41C0-ABCF-2C2C2EC81758",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "2a6f43741726616e548636e345c036dcd343aa2e",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "6ff2cf2f32fe6bf566da4c3c6e2d0ae639ecef93",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 17378135,
+                            "id": "Q17378135"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P958": [
+                      {
+                        "snaktype": "value",
+                        "property": "P958",
+                        "hash": "8e51e73f9b0b7f0005eb867b1548dd263a32c1be",
+                        "datavalue": {
+                          "value": "Пико делла Мирандола Джованни",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "257d05ea12cb52ad821eebdba59a493d541a923f",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-09-28T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P958",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "2693bcc2882f6426543034ed9b1174e7bfe4346f",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "65bf94067e6255ff8d61c9c9535d98794a309a4c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 746368,
+                            "id": "Q746368"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4342": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4342",
+                        "hash": "4b8f4c424aa9f1c148a5a840e7fe77b94c03c1c3",
+                        "datavalue": {
+                          "value": "Giovanni_Pico_della_Mirandola",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "fd038ea588037d2156b347f496aefbe36a200452",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-17T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4342",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P20": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P20",
+                "hash": "07d27fe913ca37f7e907033b3cb643f889305351",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 2044,
+                    "id": "Q2044"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "q182128$0F0A9D51-FC99-4598-AFE7-3D40E41FA8AE",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "82136f8a98a4982f31e232ee983777c369136231",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "5bb1825fa6a2acf3fb7ed45a0e331f26365737ed",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2014-12-31T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "2693bcc2882f6426543034ed9b1174e7bfe4346f",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "65bf94067e6255ff8d61c9c9535d98794a309a4c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 746368,
+                            "id": "Q746368"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4342": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4342",
+                        "hash": "4b8f4c424aa9f1c148a5a840e7fe77b94c03c1c3",
+                        "datavalue": {
+                          "value": "Giovanni_Pico_della_Mirandola",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "fd038ea588037d2156b347f496aefbe36a200452",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-17T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4342",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "f5bb95fa24a4ba95e7966595fe8b9df2bc987bca",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "69299389a9d996309dfd0fc9baab81dcff51212f",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 136450325,
+                            "id": "Q136450325"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8313": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8313",
+                        "hash": "ddfcc8825a8d5483be13e58097c3306d028198f8",
+                        "datavalue": {
+                          "value": "Giovanni_Pico_della_Mirandola",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "1243d11e23bf210573755b9c23d4a2400d681a06",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-11-27T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8313",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Giovanni Pico della Mirandola",
+            "badges": []
+          },
+          "eswiki": {
+            "site": "eswiki",
+            "title": "Giovanni Pico della Mirandola",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q100065": {
+        "id": "Q100065",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Mirandola"
+          },
+          "es": {
+            "language": "es",
+            "value": "Mirandola"
+          }
+        }
+      },
+      "Q2044": {
+        "id": "Q2044",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Florence"
+          },
+          "es": {
+            "language": "es",
+            "value": "Florencia"
+          },
+          "mul": {
+            "language": "mul",
+            "value": "Firenze"
+          }
+        }
+      }
+    }
+  }
+}

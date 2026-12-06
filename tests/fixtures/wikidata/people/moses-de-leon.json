@@ -1,0 +1,1237 @@
+{
+  "person": {
+    "entities": {
+      "Q456758": {
+        "id": "Q456758",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Moshé de León"
+          },
+          "es": {
+            "language": "es",
+            "value": "Moshé ben Sem Tob de León"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "59b658476b36c5f904b5c9df1d15d347855e117b",
+                "datavalue": {
+                  "value": {
+                    "time": "+1250-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P31": [
+                  {
+                    "snaktype": "value",
+                    "property": "P31",
+                    "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 26961029,
+                        "id": "Q26961029"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P1480": [
+                  {
+                    "snaktype": "value",
+                    "property": "P1480",
+                    "hash": "cb40f2027a88b8d23735681aaccba1069a574f54",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 5727902,
+                        "id": "Q5727902"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P31",
+                "P1480"
+              ],
+              "id": "Q456758$ED939F9E-DAC0-4B35-BAE4-8174F38ECC23",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "ec6235be62875fedc838710a22714b4e6eabb726",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f98ec89708e8eab9511c049702ef59df0721d652",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 29861311,
+                            "id": "Q29861311"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3430": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3430",
+                        "hash": "14a140dbff95bb8926ba42a61016d98eaf17ca85",
+                        "datavalue": {
+                          "value": "w6m61qcg",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "71ecf8a9f6ca6ef77e759b96955b450b13f47cb4",
+                        "datavalue": {
+                          "value": "Moses de León",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3430",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "32b446a1b660f9da1cc6270dbb69ad3187cb20e5",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "d1d1b10a05a8f3fc5d26bb4aeb6849617ad81fc7",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 5375741,
+                            "id": "Q5375741"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1417": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1417",
+                        "hash": "5d489c9a1dc880a4b59f3ce7222c492982b94f4b",
+                        "datavalue": {
+                          "value": "biography/Moses-de-Leon",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "d1a4987e65184d967fcdb3cb69e30c0d5712c06a",
+                        "datavalue": {
+                          "value": "Moses De Leon",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1417",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "65de19b5b165b09276d5546f349616a5a554c7a7",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f28a9304d55e82ae25cafad8c74e5c351bcd2732",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 3294867,
+                            "id": "Q3294867"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P2163": [
+                      {
+                        "snaktype": "value",
+                        "property": "P2163",
+                        "hash": "93e43a9e11c0816ab1bb4ee1eaa254b265d61f1d",
+                        "datavalue": {
+                          "value": "1898753",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "3ceef4c9fccc4becfd5b77d24e71426c41785a58",
+                        "datavalue": {
+                          "value": "de Leon Moses ben Shem Tov",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P2163",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "7f258376ac80f668b38006722fb5e39aecef18de",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "2a43f6ee27502b6db355adb6c2ff55df59f70009",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 41705771,
+                            "id": "Q41705771"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4459": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4459",
+                        "hash": "887ed7a363a405e557e2a62442a6dbb487b93b81",
+                        "datavalue": {
+                          "value": "17218/ben-sem-tob-de-leon-mose",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "3802a61cc20f3d0ac79d486c8ae826185a15e462",
+                        "datavalue": {
+                          "value": "Mosé Ben-Sem Tob de León",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4459",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "24fa8725b7fc0d27ffe23594d30db7eb854b051d",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "6fd43f79d25c8d0ce60c481d3001424f564bcbc9",
+                        "datavalue": {
+                          "value": "https://historia-hispanica.rah.es/biografias/32232",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P1476": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1476",
+                        "hash": "1ab38dd2455eacd1083b5d5c0ff240f3b707b4d8",
+                        "datavalue": {
+                          "value": {
+                            "text": "Historia Hispánica",
+                            "language": "es"
+                          },
+                          "type": "monolingualtext"
+                        },
+                        "datatype": "monolingualtext"
+                      }
+                    ],
+                    "P407": [
+                      {
+                        "snaktype": "value",
+                        "property": "P407",
+                        "hash": "ffe70325d10cfc55f0dca807ed80ca0b5b97c472",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 1321,
+                            "id": "Q1321"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "b8400335ec1cae229de2d9e85f655a0c59506035",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2025-07-14T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ],
+                    "P2093": [
+                      {
+                        "snaktype": "value",
+                        "property": "P2093",
+                        "hash": "f1ad32b7c1feffd49ae46653591b82d6e21cb693",
+                        "datavalue": {
+                          "value": "HI Iberia Ingeniería y Proyectos",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854",
+                    "P1476",
+                    "P407",
+                    "P813",
+                    "P2093"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "f51297f56b0d1f843966c60a169e3150ce6a6619",
+                "datavalue": {
+                  "value": {
+                    "time": "+1240-00-00T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985786"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P1480": [
+                  {
+                    "snaktype": "value",
+                    "property": "P1480",
+                    "hash": "cb40f2027a88b8d23735681aaccba1069a574f54",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 5727902,
+                        "id": "Q5727902"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P1480"
+              ],
+              "id": "Q456758$85e3b356-4cf5-a225-f6ca-a0327ba15530",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "dbf9657b163c9d7e88b36cd6113045b36f28fae0",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "c60393bde451005a8730d6fd52d6c7a91a02dd3d",
+                        "datavalue": {
+                          "value": "https://www.treccani.it/enciclopedia/mose-de-leon/",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P1476": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1476",
+                        "hash": "27983ef169a6d037c6337be0fb345307917210ca",
+                        "datavalue": {
+                          "value": {
+                            "text": "Mosè de león - Enciclopedia",
+                            "language": "it"
+                          },
+                          "type": "monolingualtext"
+                        },
+                        "datatype": "monolingualtext"
+                      }
+                    ],
+                    "P407": [
+                      {
+                        "snaktype": "value",
+                        "property": "P407",
+                        "hash": "2ab2e485ce235a18142330fa1873a5bba7115d23",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 652,
+                            "id": "Q652"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "b8400335ec1cae229de2d9e85f655a0c59506035",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2025-07-14T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854",
+                    "P1476",
+                    "P407",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "11d7e1047226058e4e40da01d376c87f3e1b9b73",
+                "datavalue": {
+                  "value": {
+                    "time": "+1305-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P31": [
+                  {
+                    "snaktype": "value",
+                    "property": "P31",
+                    "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 26961029,
+                        "id": "Q26961029"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P31"
+              ],
+              "id": "Q456758$1524D870-74D1-4034-ACE0-7DF633952BD5",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "0a0baddbfbb92e2fb0ca41edb34fb07599bcaf4c",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P227": [
+                      {
+                        "snaktype": "value",
+                        "property": "P227",
+                        "hash": "8d0aa9f9391d70a73b0f3d98e3a64de0d0878bb8",
+                        "datavalue": {
+                          "value": "102794510",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "7d88544e379fd3a42aa53f9da0fcac4c36bebed1",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-08-13T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P227",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "ec6235be62875fedc838710a22714b4e6eabb726",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f98ec89708e8eab9511c049702ef59df0721d652",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 29861311,
+                            "id": "Q29861311"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3430": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3430",
+                        "hash": "14a140dbff95bb8926ba42a61016d98eaf17ca85",
+                        "datavalue": {
+                          "value": "w6m61qcg",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "71ecf8a9f6ca6ef77e759b96955b450b13f47cb4",
+                        "datavalue": {
+                          "value": "Moses de León",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3430",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "32b446a1b660f9da1cc6270dbb69ad3187cb20e5",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "d1d1b10a05a8f3fc5d26bb4aeb6849617ad81fc7",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 5375741,
+                            "id": "Q5375741"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1417": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1417",
+                        "hash": "5d489c9a1dc880a4b59f3ce7222c492982b94f4b",
+                        "datavalue": {
+                          "value": "biography/Moses-de-Leon",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "d1a4987e65184d967fcdb3cb69e30c0d5712c06a",
+                        "datavalue": {
+                          "value": "Moses De Leon",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1417",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "65de19b5b165b09276d5546f349616a5a554c7a7",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f28a9304d55e82ae25cafad8c74e5c351bcd2732",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 3294867,
+                            "id": "Q3294867"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P2163": [
+                      {
+                        "snaktype": "value",
+                        "property": "P2163",
+                        "hash": "93e43a9e11c0816ab1bb4ee1eaa254b265d61f1d",
+                        "datavalue": {
+                          "value": "1898753",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "3ceef4c9fccc4becfd5b77d24e71426c41785a58",
+                        "datavalue": {
+                          "value": "de Leon Moses ben Shem Tov",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P2163",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "7f258376ac80f668b38006722fb5e39aecef18de",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "2a43f6ee27502b6db355adb6c2ff55df59f70009",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 41705771,
+                            "id": "Q41705771"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4459": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4459",
+                        "hash": "887ed7a363a405e557e2a62442a6dbb487b93b81",
+                        "datavalue": {
+                          "value": "17218/ben-sem-tob-de-leon-mose",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "3802a61cc20f3d0ac79d486c8ae826185a15e462",
+                        "datavalue": {
+                          "value": "Mosé Ben-Sem Tob de León",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4459",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "8a945435abd52ec6e720937c12c42f4a0b9d14bd",
+                  "snaks": {
+                    "P1315": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1315",
+                        "hash": "6899a409739bf60b5be7c14343052a0c7866ac40",
+                        "datavalue": {
+                          "value": "1506906",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "ee4c45d0ce19529e2aef952dd859ce63cf68c3e8",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 18609226,
+                            "id": "Q18609226"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "b903e0d1e725e7062fd875c5929e41f63b1e0bde",
+                        "datavalue": {
+                          "value": "Moses ben Shem Tov",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P1315",
+                    "P248",
+                    "P1810",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "c3a7947328ecf3863ef429b0e03e783e9d11e17a",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 11953,
+                    "id": "Q11953"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "q456758$442AA76D-65F7-4FA7-8F11-F540F16F38CA",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 48183,
+                            "id": "Q48183"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "7bd83f0650f26c21ed0d7c1a38b0c71cf9f6ee80",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 15699,
+                    "id": "Q15699"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q456758$7dddcab5-41a9-4936-9208-a4de44b242f1",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "cd63a8c0bd947656b4ba0a15bfea8942193f8ca7",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "80047f9d5b0d2daf06989e71bd5f4ba15b215fd6",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 13550863,
+                            "id": "Q13550863"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P691": [
+                      {
+                        "snaktype": "value",
+                        "property": "P691",
+                        "hash": "e849f37b03bcc38de2290058fcec3b5f5990a32f",
+                        "datavalue": {
+                          "value": "ola20231202600",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e6984c04b5d438d645d5643870dfea962eff90ea",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2023-10-12T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P691",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P20": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P20",
+                "hash": "d0f45d87f2db9b8d9c51defe288c90f01e26aef9",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 476793,
+                    "id": "Q476793"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "q456758$A1E06876-D892-4BE1-BA2D-8FC73A1C90EA",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "26a5a890717e19dbaf085a5a7b615723fb70528f",
+                  "snaks": {
+                    "P4656": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4656",
+                        "hash": "b326c5ae2f11e549835e523a600555a54c808042",
+                        "datavalue": {
+                          "value": "https://en.wikipedia.org/wiki/Moses_de_Le%C3%B3n",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P4656"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Moses de León",
+            "badges": []
+          },
+          "eswiki": {
+            "site": "eswiki",
+            "title": "Mosé ben Sem Tob de León",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q11953": {
+        "id": "Q11953",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Guadalajara"
+          },
+          "es": {
+            "language": "es",
+            "value": "Guadalajara"
+          },
+          "mul": {
+            "language": "mul",
+            "value": "Guadalajara"
+          }
+        }
+      },
+      "Q476793": {
+        "id": "Q476793",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "Arévalo"
+          },
+          "en": {
+            "language": "en",
+            "value": "Arévalo"
+          }
+        }
+      }
+    }
+  }
+}

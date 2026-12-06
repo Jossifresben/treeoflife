@@ -1,0 +1,1268 @@
+{
+  "person": {
+    "entities": {
+      "Q339509": {
+        "id": "Q339509",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Isaac Luria"
+          },
+          "es": {
+            "language": "es",
+            "value": "Isaac Luria"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "2268e6eabe61c989d52ee54aeab125273503468e",
+                "datavalue": {
+                  "value": {
+                    "time": "+1534-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P31": [
+                  {
+                    "snaktype": "value",
+                    "property": "P31",
+                    "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 26961029,
+                        "id": "Q26961029"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P31"
+              ],
+              "id": "Q339509$E41AB937-5C44-480D-8CC5-7237CEBC3790",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "484a91b710bab825290c41f089b4750a108387a9",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P227": [
+                      {
+                        "snaktype": "value",
+                        "property": "P227",
+                        "hash": "088bde4eab565fb7aad0908cc920993184b590c7",
+                        "datavalue": {
+                          "value": "119264528",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "d725f5a449709fcaa00d55c62793ac1447c9980f",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-08-14T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P227",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "efe49aa2377a554807cff4bf76c516b40d27bdb9",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "3b8ad30045b4d7d93be11d9baa00d5e6f49d11d0",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 1201876,
+                            "id": "Q1201876"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P648": [
+                      {
+                        "snaktype": "value",
+                        "property": "P648",
+                        "hash": "d3b1062480ac21f61085314ad6ea72cc978e75d1",
+                        "datavalue": {
+                          "value": "OL141895A",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "7a4834f697ec5289590317442e87f552c0e8a434",
+                        "datavalue": {
+                          "value": "Isaac ben Solomon Luria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P648",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "fbeeab9c3618e53e112b3ff7afe4e766134c4b46",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "d1d1b10a05a8f3fc5d26bb4aeb6849617ad81fc7",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 5375741,
+                            "id": "Q5375741"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1417": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1417",
+                        "hash": "d445e812c5799e1a5eff837f6fa31465be01c5f9",
+                        "datavalue": {
+                          "value": "biography/Isaac-ben-Solomon-Luria",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "7a4834f697ec5289590317442e87f552c0e8a434",
+                        "datavalue": {
+                          "value": "Isaac ben Solomon Luria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1417",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "279964a240f17b22ebc46ba52c0d484810aabe04",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f98ec89708e8eab9511c049702ef59df0721d652",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 29861311,
+                            "id": "Q29861311"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3430": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3430",
+                        "hash": "65ce18896ae21f882af959eab43d95792cd2e02b",
+                        "datavalue": {
+                          "value": "w6280cpq",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "eb636c0e44dffe0800b29a136ea5f68c1b522f36",
+                        "datavalue": {
+                          "value": "Isaac Luria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3430",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "b4973a55a37d7ad681401051bb950fc367695160",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f28a9304d55e82ae25cafad8c74e5c351bcd2732",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 3294867,
+                            "id": "Q3294867"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P2163": [
+                      {
+                        "snaktype": "value",
+                        "property": "P2163",
+                        "hash": "5eadcd5c9fca639640253525366b7e65ad6f0dd8",
+                        "datavalue": {
+                          "value": "58739",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "7a4834f697ec5289590317442e87f552c0e8a434",
+                        "datavalue": {
+                          "value": "Isaac ben Solomon Luria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P2163",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "b0201d108655007651dacc424a7bbdb435da8a31",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "a42e2ac47d31afd08e8c3789a21e595e1fe0b937",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 1340194,
+                            "id": "Q1340194"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3219": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3219",
+                        "hash": "7bbf7b64b78194b7fa1b914385d70568d2c01afb",
+                        "datavalue": {
+                          "value": "isaac-luria",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "6d8621bbccf971b91ccce0fd68d36b3b19716b8a",
+                        "datavalue": {
+                          "value": "LURIA ISAAC",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3219",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "e22ef82c12eec794faccab0efbece39c2ab55fcc",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f487c993a88b7e91732ae6e2ad2910710a462ad8",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 1798125,
+                            "id": "Q1798125"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P906": [
+                      {
+                        "snaktype": "value",
+                        "property": "P906",
+                        "hash": "eb1f64f56e40da4c0ff1b7687c6117a028cddd8b",
+                        "datavalue": {
+                          "value": "72873",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "7a4834f697ec5289590317442e87f552c0e8a434",
+                        "datavalue": {
+                          "value": "Isaac ben Solomon Luria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P906",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "dcb46fbccd463e4205f2033af24bc121e6b2edf3",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "e2a81dbf2f7dd02b332d6358ef65f622f82e8cc3",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 237227,
+                            "id": "Q237227"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P5019": [
+                      {
+                        "snaktype": "value",
+                        "property": "P5019",
+                        "hash": "afe35981b9d2221b7cfc847e078f1ac661980520",
+                        "datavalue": {
+                          "value": "luria-isaak",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "66e75e71327b4c1b59227d2352a114c562c430f7",
+                        "datavalue": {
+                          "value": "Isaak Luria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P5019",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "14ddbf032b249e9fd63fbdc14d189381c6e0215e",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "b4d19778bdd24573811b87fe0e9ba6579788b367",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 11789729,
+                            "id": "Q11789729"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1207": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1207",
+                        "hash": "8d75a6b6c4f5b57532c268a2d3facd4fe92a9126",
+                        "datavalue": {
+                          "value": "n2013077602",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "7a4834f697ec5289590317442e87f552c0e8a434",
+                        "datavalue": {
+                          "value": "Isaac ben Solomon Luria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1207",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "d16997bfe1e1dcfe061b3c687119f0f97c0f1a8a",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "52c431c41b8a73130ff729f9b7027b9d19fffcd5",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 2664168,
+                            "id": "Q2664168"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1296": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1296",
+                        "hash": "99698550592db623921f9cc529b756a0f724bd05",
+                        "datavalue": {
+                          "value": "0038779",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "5af875b0460964141f091c95f4d588326cae2bcf",
+                        "datavalue": {
+                          "value": "Iṣḥāq Lúria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1296",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "1fff388e46dbdf6c116d7f42d9baede2905e2543",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "91d47590779e83f1ecd244d6d11f1a1eb1d49d35",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 101207543,
+                            "id": "Q101207543"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8795": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8795",
+                        "hash": "4321a13e067a73d6ce4b9d919c9afa28b36e183d",
+                        "datavalue": {
+                          "value": "89365",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "1e681a39dd608c98e696e7a263ed665abc291e4d",
+                        "datavalue": {
+                          "value": "Isaac Louria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8795",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "1195450ba311e6fef13323add61c7e51eae64a9b",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "9e4f86b102fbff833ae1104f3f48ae488a71f860",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 84353965,
+                            "id": "Q84353965"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8034": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8034",
+                        "hash": "79860740d8d4092867e509c19d2f8119bda4bf53",
+                        "datavalue": {
+                          "value": "495/239723",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "a9637442e4fba2decc07d1faae56aa751a8227f5",
+                        "datavalue": {
+                          "value": "Isaac ben Salomon Loria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8034",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "c820a772de437626661aa5e80324ec33c7e23333",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "b053aa6d94cb0f1e7f46bc042c64395f1ee64fb4",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 63346450,
+                            "id": "Q63346450"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P6706": [
+                      {
+                        "snaktype": "value",
+                        "property": "P6706",
+                        "hash": "7a4f5de2e22ef9b669766025477056b91c39598c",
+                        "datavalue": {
+                          "value": "Luria,+Yiṣḥaq",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "5253a91b8d5869c58d869ef92578362f2e0f1a4f",
+                        "datavalue": {
+                          "value": "Yiṣḥaq Luria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P6706",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "43aed9bf7077d2367a23f9ce4b903879ec6970ea",
+                  "snaks": {
+                    "P7293": [
+                      {
+                        "snaktype": "value",
+                        "property": "P7293",
+                        "hash": "92fbfadb90fe3557399fc922c582f4b43becceb8",
+                        "datavalue": {
+                          "value": "9810675543605606",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "250e8f94fbcb533436da77e284d73e22e91765e6",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 105192847,
+                            "id": "Q105192847"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "5fc3a14f724817b7294f2d610dd7ff895eff206a",
+                        "datavalue": {
+                          "value": "Izaak Luria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P7293",
+                    "P248",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "7bba31624db05b7ee7837aac876862e5dfe69c5c",
+                  "snaks": {
+                    "P1315": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1315",
+                        "hash": "777f0304afeb0fe6e03c1cffd112d150028c2ca0",
+                        "datavalue": {
+                          "value": "1117922",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "ee4c45d0ce19529e2aef952dd859ce63cf68c3e8",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 18609226,
+                            "id": "Q18609226"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "7a4834f697ec5289590317442e87f552c0e8a434",
+                        "datavalue": {
+                          "value": "Isaac ben Solomon Luria",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P1315",
+                    "P248",
+                    "P1810",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "93a0f0cecfe193e20fe91a5131a957db7ed1c330",
+                "datavalue": {
+                  "value": {
+                    "time": "+1572-07-25T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985786"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P837": [
+                  {
+                    "snaktype": "value",
+                    "property": "P837",
+                    "hash": "6e8d7bd7994cb9413738404530f52fe3f87f2dca",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 2911604,
+                        "id": "Q2911604"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P837"
+              ],
+              "id": "q339509$353BE9B0-1B79-4D11-8F94-39C16ECA50ED",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 328,
+                            "id": "Q328"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "77f18901e563a9f6575fea52498f105869a985c4",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 1218,
+                    "id": "Q1218"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P131": [
+                  {
+                    "snaktype": "value",
+                    "property": "P131",
+                    "hash": "7c3f4ca1e6f19dc4ddc544cdcc5625e96e6bf894",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 3934822,
+                        "id": "Q3934822"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P17": [
+                  {
+                    "snaktype": "value",
+                    "property": "P17",
+                    "hash": "3b79e889bd8cc182dbdebb0b733e7907b7bee100",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 12560,
+                        "id": "Q12560"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P131",
+                "P17"
+              ],
+              "id": "q339509$3341E898-4CD0-4C41-A709-85168E390F40",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 48183,
+                            "id": "Q48183"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P20": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P20",
+                "hash": "5f567f06450b2aced12a68c3376efe2612d80c19",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 188336,
+                    "id": "Q188336"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P131": [
+                  {
+                    "snaktype": "value",
+                    "property": "P131",
+                    "hash": "7c3f4ca1e6f19dc4ddc544cdcc5625e96e6bf894",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 3934822,
+                        "id": "Q3934822"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P17": [
+                  {
+                    "snaktype": "value",
+                    "property": "P17",
+                    "hash": "3b79e889bd8cc182dbdebb0b733e7907b7bee100",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 12560,
+                        "id": "Q12560"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P131",
+                "P17"
+              ],
+              "id": "q339509$3057E5CC-C8D8-4C41-942A-2D6E285DC603",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "288ab581e7d2d02995a26dfa8b091d96e78457fc",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 206855,
+                            "id": "Q206855"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Isaac Luria",
+            "badges": []
+          },
+          "eswiki": {
+            "site": "eswiki",
+            "title": "Isaac Luria",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q1218": {
+        "id": "Q1218",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "Jerusalén"
+          },
+          "en": {
+            "language": "en",
+            "value": "Jerusalem"
+          }
+        }
+      },
+      "Q188336": {
+        "id": "Q188336",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "Safed"
+          },
+          "en": {
+            "language": "en",
+            "value": "Safed"
+          }
+        }
+      }
+    }
+  }
+}

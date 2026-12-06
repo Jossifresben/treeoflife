@@ -1,0 +1,429 @@
+{
+  "person": {
+    "entities": {
+      "Q547033": {
+        "id": "Q547033",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Shneur Zalman of Liadi"
+          },
+          "es": {
+            "language": "es",
+            "value": "Schneur Zalman de Liadí"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "afaf756a41c19b2a608bc3c8adb21b1519ff9f88",
+                "datavalue": {
+                  "value": {
+                    "time": "+1745-09-15T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P837": [
+                  {
+                    "snaktype": "value",
+                    "property": "P837",
+                    "hash": "67a22c4fdc0eab3eee84fad2ce430dec592e4e20",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 2909050,
+                        "id": "Q2909050"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P837"
+              ],
+              "id": "Q547033$71DB71D4-BD85-41CA-BBA9-255FAE2DD8A9",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "4ede33b126f4cb0eb0b266d65a44d50e6005153b",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "b9ce1bff039efe825d7c7ec793755ff78c4f1cd3",
+                        "datavalue": {
+                          "value": "http://toldot.ru/tora/rabbanim/rabbanim_2700.html",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854"
+                  ]
+                },
+                {
+                  "hash": "7bea5364de377a202a0d970687d16f63b02c10f1",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f98ec89708e8eab9511c049702ef59df0721d652",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 29861311,
+                            "id": "Q29861311"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3430": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3430",
+                        "hash": "0b5e2df94dd38eaea51e0a9fad5af9cc8ae4182a",
+                        "datavalue": {
+                          "value": "w6mm4bh0",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "b69923e5ea7226b30920be26395ea9806ed39041",
+                        "datavalue": {
+                          "value": "Shneur Zalman of Liadi",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3430",
+                    "P1810",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "8ce7ec4e043dcf4ecd711e85d54b3b97a83110f0",
+                "datavalue": {
+                  "value": {
+                    "time": "+1812-12-26T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P837": [
+                  {
+                    "snaktype": "value",
+                    "property": "P837",
+                    "hash": "822ddf5de9adb6731ce855b65e404b807291ef9e",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 6262512,
+                        "id": "Q6262512"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P837"
+              ],
+              "id": "Q547033$580F317A-DC94-466D-B225-3C9605BDCA8C",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "9d7285810ab57c976c3493a20efd2f714ec88414",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "5e09f9086462a345c199f3a75d76ebeeb73a49c2",
+                        "datavalue": {
+                          "value": "https://chabadlibrary.org/books/zz/igrot/2/1.htm",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "047394ebef72a3e6dada3b60e4244c6271cd19a1",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 1025872,
+                    "id": "Q1025872"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P131": [
+                  {
+                    "snaktype": "value",
+                    "property": "P131",
+                    "hash": "772b483d4adb905ace0fbf2a4f3aa0e15ef7f734",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 550403,
+                        "id": "Q550403"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  },
+                  {
+                    "snaktype": "value",
+                    "property": "P131",
+                    "hash": "0ecc6fdccf238d4ad49bcba07e527959bea86c42",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 49683,
+                        "id": "Q49683"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P17": [
+                  {
+                    "snaktype": "value",
+                    "property": "P17",
+                    "hash": "f39df4b2bbad0064058bd5c925204df0288dd747",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 172107,
+                        "id": "Q172107"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P131",
+                "P17"
+              ],
+              "id": "q547033$8EE72724-F7AC-4FB1-A5F7-F6365D063AC3",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 48183,
+                            "id": "Q48183"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P20": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P20",
+                "hash": "2694e12f81394c3a6ac30605e20ef1d081171ba0",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 19827003,
+                    "id": "Q19827003"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P131": [
+                  {
+                    "snaktype": "value",
+                    "property": "P131",
+                    "hash": "7d7da595eb89f97b37bb0e0fce66a3f1125472eb",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 2530893,
+                        "id": "Q2530893"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P17": [
+                  {
+                    "snaktype": "value",
+                    "property": "P17",
+                    "hash": "e64bc21e5649b2265a5047822c9b3f580989c9eb",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 34266,
+                        "id": "Q34266"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P131",
+                "P17"
+              ],
+              "id": "Q547033$72D5BE3A-BA85-4F40-A2A3-8FD772FFC802",
+              "rank": "normal"
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Shneur Zalman of Liadi",
+            "badges": []
+          },
+          "eswiki": {
+            "site": "eswiki",
+            "title": "Schneur Zalman de Liadí",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q1025872": {
+        "id": "Q1025872",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Liozna"
+          },
+          "es": {
+            "language": "es",
+            "value": "Liozna"
+          },
+          "mul": {
+            "language": "mul",
+            "value": "Liozna"
+          }
+        }
+      },
+      "Q19827003": {
+        "id": "Q19827003",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "Peny, Oblast de Kursk, Rusia"
+          },
+          "en": {
+            "language": "en",
+            "value": "Peny"
+          }
+        }
+      }
+    }
+  }
+}

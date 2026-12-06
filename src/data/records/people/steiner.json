@@ -1,0 +1,39 @@
+{
+  "kind": "wikidata",
+  "person": "steiner",
+  "qid": "Q78484",
+  "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q557405%7CQ927296%7CQ355455%7CQ456758%7CQ323448%7CQ1704663%7CQ733598%7CQ339509%7CQ2302424%7CQ182128%7CQ61067%7CQ84770%7CQ76738%7CQ63484%7CQ319062%7CQ279359%7CQ547033%7CQ274681%7CQ189454%7CQ540538%7CQ705702%7CQ553124%7CQ78484%7CQ172684%7CQ138850%7CQ953339%7CQ112562212&props=claims%7Clabels%7Csitelinks&languages=es%7Cen&format=json&sitefilter=eswiki%7Cenwiki",
+  "retrieved": "2026-12-06",
+  "labels": {
+    "es": "Rudolf Steiner",
+    "en": "Rudolf Steiner"
+  },
+  "born": {
+    "time": "+1861-02-27T00:00:00Z",
+    "precision": 11,
+    "circa": false
+  },
+  "died": {
+    "time": "+1925-03-30T00:00:00Z",
+    "precision": 11,
+    "circa": false
+  },
+  "birthplace": {
+    "qid": "Q746303",
+    "labels": {
+      "es": "Donji Kraljevec",
+      "en": "Donji Kraljevec"
+    }
+  },
+  "deathplace": {
+    "qid": "Q64694",
+    "labels": {
+      "es": "Dornach",
+      "en": "Dornach"
+    }
+  },
+  "wiki": {
+    "es": "Rudolf Steiner",
+    "en": "Rudolf Steiner"
+  }
+}

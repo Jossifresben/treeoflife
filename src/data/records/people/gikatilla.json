@@ -1,0 +1,39 @@
+{
+  "kind": "wikidata",
+  "person": "gikatilla",
+  "qid": "Q1704663",
+  "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q557405%7CQ927296%7CQ355455%7CQ456758%7CQ323448%7CQ1704663%7CQ733598%7CQ339509%7CQ2302424%7CQ182128%7CQ61067%7CQ84770%7CQ76738%7CQ63484%7CQ319062%7CQ279359%7CQ547033%7CQ274681%7CQ189454%7CQ540538%7CQ705702%7CQ553124%7CQ78484%7CQ172684%7CQ138850%7CQ953339%7CQ112562212&props=claims%7Clabels%7Csitelinks&languages=es%7Cen&format=json&sitefilter=eswiki%7Cenwiki",
+  "retrieved": "2026-12-06",
+  "labels": {
+    "es": "Joseph ben Abraham Gikatilla",
+    "en": "Joseph ben Abraham Gikatilla"
+  },
+  "born": {
+    "time": "+1248-01-01T00:00:00Z",
+    "precision": 9,
+    "circa": false
+  },
+  "died": {
+    "time": "+1325-00-00T00:00:00Z",
+    "precision": 9,
+    "circa": true
+  },
+  "birthplace": {
+    "qid": "Q484628",
+    "labels": {
+      "es": "Medinaceli",
+      "en": "Medinaceli"
+    }
+  },
+  "deathplace": {
+    "qid": "Q667682",
+    "labels": {
+      "es": "Peñafiel",
+      "en": "Peñafiel"
+    }
+  },
+  "wiki": {
+    "es": "Yosef ben Abraham Chicatella",
+    "en": "Joseph ben Abraham Gikatilla"
+  }
+}

@@ -1,0 +1,725 @@
+{
+  "person": {
+    "entities": {
+      "Q84770": {
+        "id": "Q84770",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Paolo Riccio"
+          },
+          "es": {
+            "language": "es",
+            "value": "Paolo Riccio"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "a2a189fb528a0a1cef99e8ae6c8e106d63f6f05f",
+                "datavalue": {
+                  "value": {
+                    "time": "+1480-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P31": [
+                  {
+                    "snaktype": "value",
+                    "property": "P31",
+                    "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 26961029,
+                        "id": "Q26961029"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P31"
+              ],
+              "id": "Q84770$18C7EBF2-50CB-4CEF-9002-E7D0EE56BF86",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "abc9457dcf728dd069b8ed5b2e1a86035cf2b679",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "7805df7373a5e95763e019b855686d24acee918e",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2014-04-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "de2e227da3eb15f0fc3249220b2a7c809ad395ca",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "9e4f86b102fbff833ae1104f3f48ae488a71f860",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 84353965,
+                            "id": "Q84353965"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8034": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8034",
+                        "hash": "745fa24f749887e633b3036551a3afc7ad66e1cb",
+                        "datavalue": {
+                          "value": "495/56749",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "33b0ddf5c778e0ab982f3a3d246d509ea8feb4a8",
+                        "datavalue": {
+                          "value": "Paolo Ricci",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8034",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "d79f8295c392bc8815aa882d64c685824a5c066e",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "b4d19778bdd24573811b87fe0e9ba6579788b367",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 11789729,
+                            "id": "Q11789729"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1207": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1207",
+                        "hash": "d8e061ef9135602cc74008d0bde99d7bd683cb74",
+                        "datavalue": {
+                          "value": "n2011214229",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "bb3f28fb417bf730432038218532b4814ee54d99",
+                        "datavalue": {
+                          "value": "Paulus Ricius",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1207",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "b3a57c140d239bd59570a98bf13db377b7068bdb",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "36652acb3b591d852e55294ce860131f9cd71787",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 63411600,
+                            "id": "Q63411600"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P9037": [
+                      {
+                        "snaktype": "value",
+                        "property": "P9037",
+                        "hash": "4b17e10da0ba462ffd90d62c1f2e53e2f9463adc",
+                        "datavalue": {
+                          "value": "a61b96d5-2480-4442-896f-00f41624756c",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "bb3f28fb417bf730432038218532b4814ee54d99",
+                        "datavalue": {
+                          "value": "Paulus Ricius",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P9037",
+                    "P1810"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "097865d277cc98e158cea2773e8d99b813630144",
+                "datavalue": {
+                  "value": {
+                    "time": "+1541-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P31": [
+                  {
+                    "snaktype": "value",
+                    "property": "P31",
+                    "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 26961029,
+                        "id": "Q26961029"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P31"
+              ],
+              "id": "Q84770$B7FA26D6-1A1A-47BE-B5F2-43F9D8696048",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "abc9457dcf728dd069b8ed5b2e1a86035cf2b679",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "7805df7373a5e95763e019b855686d24acee918e",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2014-04-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "a3a2046e12fb4510bed2da40e31a62eecac72b02",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 19938912,
+                            "id": "Q19938912"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "34abc13bf99b4249fa126631c2b64ba6e2b59ed9",
+                        "datavalue": {
+                          "value": "108734135",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "d6162a1716489623c6e595e448b17f8dca4fb2e8",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-10T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "de2e227da3eb15f0fc3249220b2a7c809ad395ca",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "9e4f86b102fbff833ae1104f3f48ae488a71f860",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 84353965,
+                            "id": "Q84353965"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8034": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8034",
+                        "hash": "745fa24f749887e633b3036551a3afc7ad66e1cb",
+                        "datavalue": {
+                          "value": "495/56749",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "33b0ddf5c778e0ab982f3a3d246d509ea8feb4a8",
+                        "datavalue": {
+                          "value": "Paolo Ricci",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8034",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "d79f8295c392bc8815aa882d64c685824a5c066e",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "b4d19778bdd24573811b87fe0e9ba6579788b367",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 11789729,
+                            "id": "Q11789729"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1207": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1207",
+                        "hash": "d8e061ef9135602cc74008d0bde99d7bd683cb74",
+                        "datavalue": {
+                          "value": "n2011214229",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "bb3f28fb417bf730432038218532b4814ee54d99",
+                        "datavalue": {
+                          "value": "Paulus Ricius",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1207",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "b3a57c140d239bd59570a98bf13db377b7068bdb",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "36652acb3b591d852e55294ce860131f9cd71787",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 63411600,
+                            "id": "Q63411600"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P9037": [
+                      {
+                        "snaktype": "value",
+                        "property": "P9037",
+                        "hash": "4b17e10da0ba462ffd90d62c1f2e53e2f9463adc",
+                        "datavalue": {
+                          "value": "a61b96d5-2480-4442-896f-00f41624756c",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "bb3f28fb417bf730432038218532b4814ee54d99",
+                        "datavalue": {
+                          "value": "Paulus Ricius",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P9037",
+                    "P1810"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "b3f5cead3ba559a282bb77c2ba51385ce0e879b5",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 3376,
+                    "id": "Q3376"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q84770$2B52BEE3-335A-486A-924C-C9734C6DB54A",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "2219567bf0292811d791fb531f98f76402ba8a0e",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 48183,
+                            "id": "Q48183"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4656": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4656",
+                        "hash": "a96a2675448355003a09b3e10ba981fa53ec4d96",
+                        "datavalue": {
+                          "value": "https://de.wikipedia.org/w/index.php?title=Paul_Ritz&oldid=207205722",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143",
+                    "P4656"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P20": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P20",
+                "hash": "933b625474c16b0e87cdbb2e82aec84c26034393",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 1735,
+                    "id": "Q1735"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q84770$C2CDF3D3-775A-45CD-8E1F-78CF61C7917A",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "2219567bf0292811d791fb531f98f76402ba8a0e",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 48183,
+                            "id": "Q48183"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4656": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4656",
+                        "hash": "a96a2675448355003a09b3e10ba981fa53ec4d96",
+                        "datavalue": {
+                          "value": "https://de.wikipedia.org/w/index.php?title=Paul_Ritz&oldid=207205722",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143",
+                    "P4656"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Paolo Riccio",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q3376": {
+        "id": "Q3376",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Trento"
+          },
+          "es": {
+            "language": "es",
+            "value": "Trento"
+          },
+          "mul": {
+            "language": "mul",
+            "value": "Trento"
+          }
+        }
+      },
+      "Q1735": {
+        "id": "Q1735",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Innsbruck"
+          },
+          "es": {
+            "language": "es",
+            "value": "Innsbruck"
+          },
+          "mul": {
+            "language": "mul",
+            "value": "Innsbruck"
+          }
+        }
+      }
+    }
+  }
+}

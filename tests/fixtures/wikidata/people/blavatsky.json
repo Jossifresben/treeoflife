@@ -1,0 +1,1504 @@
+{
+  "person": {
+    "entities": {
+      "Q189454": {
+        "id": "Q189454",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "Helena Blavatsky"
+          },
+          "en": {
+            "language": "en",
+            "value": "Helena Blavatsky"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "3452682899dff966095fe50b134a970447edca3e",
+                "datavalue": {
+                  "value": {
+                    "time": "+1831-08-12T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q189454$B78732C1-1845-4821-959E-E53AC8FCF5AA",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "0b05c993041ab2a63d23eb3051a74c412d1ea431",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 19938912,
+                            "id": "Q19938912"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "3e6a74f8b4d01ea8cb4d127337f56bb18c95aec1",
+                        "datavalue": {
+                          "value": "11892330s",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "d6162a1716489623c6e595e448b17f8dca4fb2e8",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-10T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "bebe2527dd0e18cb4c91cd8e48071bed84ef909c",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "e34b8b8b5653644b73f39ea7f8e550a584b91f6a",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 86999151,
+                            "id": "Q86999151"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "6700432b5f03a707a52a80b4623c8549c69564d6",
+                        "datavalue": {
+                          "value": "https://www.wechanged.ugent.be/wechanged-database/",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P854"
+                  ]
+                },
+                {
+                  "hash": "ad4798b14f8f3b542e68511bccc4bc0928631f2f",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "52c431c41b8a73130ff729f9b7027b9d19fffcd5",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 2664168,
+                            "id": "Q2664168"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1296": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1296",
+                        "hash": "28a232c64ce585053549b2c089de8526b4585bc3",
+                        "datavalue": {
+                          "value": "0010477",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "e21ef29ae0fdf26dcc16785fd3bbf4cb418c09c6",
+                        "datavalue": {
+                          "value": "Jelena Petrovna Blavatskij",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1296",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "c97aa6fc45a66474f6990e5d960508ac12759d54",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "0a32608aa08f3426db7556421893b00049eafc86",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 98769076,
+                            "id": "Q98769076"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8094": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8094",
+                        "hash": "691f9f8e548b887ef90c97ad0c32a249367e977a",
+                        "datavalue": {
+                          "value": "vonhelena",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "6b9759d2530dfa2686241cde18d3df3bd7b682a3",
+                        "datavalue": {
+                          "value": "Helena Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8094",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "03b4d75ddc82ad34415602fa2401d28ed4db430b",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "65bf94067e6255ff8d61c9c9535d98794a309a4c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 746368,
+                            "id": "Q746368"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4342": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4342",
+                        "hash": "f23c93feca43b3e05530b7068ea48f36e8e04983",
+                        "datavalue": {
+                          "value": "Helena_Petrovna_Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "fd038ea588037d2156b347f496aefbe36a200452",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-17T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4342",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "af7ce2c205911c40e7e357c9b6e242e6535c2821",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "69299389a9d996309dfd0fc9baab81dcff51212f",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 136450325,
+                            "id": "Q136450325"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8313": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8313",
+                        "hash": "05e3e6337d1371a3e83fceb9df76d1d81f34945e",
+                        "datavalue": {
+                          "value": "Helena_Petrovna_Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "f808e79e4acdb609ad474d9b083b905c64915341",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-12-03T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8313",
+                    "P813"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "a1d770a96ad407456daa2cdba0a00c3d3e41b5de",
+                "datavalue": {
+                  "value": {
+                    "time": "+1831-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q189454$570EEF6A-5688-4E9E-899C-86955176B2F4",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "a033d38980e62c73610ad612abf9d79bdf371099",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "523597ec0b41a95fd733973af07829e210cf4aca",
+                        "datavalue": {
+                          "value": "https://www.bartleby.com/library/bios/index2.html",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "0e61b0f972b482931ae01d47a7c82024ba4d2599",
+                "datavalue": {
+                  "value": {
+                    "time": "+1831-07-31T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985786"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q189454$3d781bd3-429e-4966-1c5e-1fa9b6d708c2",
+              "rank": "preferred",
+              "references": [
+                {
+                  "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 328,
+                            "id": "Q328"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "66233bcda205b7d1e4a42f46bb0e4b1ee4c2e844",
+                "datavalue": {
+                  "value": {
+                    "time": "+1891-04-26T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985786"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q189454$0B1D0E4A-4EAD-4459-9538-EAC2E7AC992D",
+              "rank": "preferred",
+              "references": [
+                {
+                  "hash": "0b05c993041ab2a63d23eb3051a74c412d1ea431",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 19938912,
+                            "id": "Q19938912"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "3e6a74f8b4d01ea8cb4d127337f56bb18c95aec1",
+                        "datavalue": {
+                          "value": "11892330s",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "d6162a1716489623c6e595e448b17f8dca4fb2e8",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-10T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "03b4d75ddc82ad34415602fa2401d28ed4db430b",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "65bf94067e6255ff8d61c9c9535d98794a309a4c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 746368,
+                            "id": "Q746368"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4342": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4342",
+                        "hash": "f23c93feca43b3e05530b7068ea48f36e8e04983",
+                        "datavalue": {
+                          "value": "Helena_Petrovna_Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "fd038ea588037d2156b347f496aefbe36a200452",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-17T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4342",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "af7ce2c205911c40e7e357c9b6e242e6535c2821",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "69299389a9d996309dfd0fc9baab81dcff51212f",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 136450325,
+                            "id": "Q136450325"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8313": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8313",
+                        "hash": "05e3e6337d1371a3e83fceb9df76d1d81f34945e",
+                        "datavalue": {
+                          "value": "Helena_Petrovna_Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "f808e79e4acdb609ad474d9b083b905c64915341",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-12-03T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8313",
+                    "P813"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "e13e2a1ea4db063d7ca4abda5147fd16940eac82",
+                "datavalue": {
+                  "value": {
+                    "time": "+1891-05-08T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q189454$c64b38db-093a-4343-ab63-1f70a50764bb",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "f8fed98e06545a53643dba7644a37147903c314f",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "b62f3fa8bab7eb5e1bfe16d03cda082d25315c85",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 63056,
+                            "id": "Q63056"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "bc1cc63f77a5fd8ad098ad3ee3b26559744ef7b0",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2019-08-30T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "49b5242e8f16ca67508a37f91b996726efc13dfd",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "871891c242389d06b23bf809fdc0301df1ed9c77",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 2629164,
+                            "id": "Q2629164"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1233": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1233",
+                        "hash": "67d3fdbfbe283e8e25194c7cde93054dbd8ec1cb",
+                        "datavalue": {
+                          "value": "19737",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "1f4e511d69d0e914976b6619879e40292676755e",
+                        "datavalue": {
+                          "value": "Helena P. Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1233",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "48e2229c9f7d030006505d57fcf7a20bfcfb0957",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "e2a81dbf2f7dd02b332d6358ef65f622f82e8cc3",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 237227,
+                            "id": "Q237227"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P5019": [
+                      {
+                        "snaktype": "value",
+                        "property": "P5019",
+                        "hash": "b58cd5452f6802339a279957d9b50e014b8f2336",
+                        "datavalue": {
+                          "value": "blavatsky-helena-petrowna",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "018c7a04440b939e4841223eaa161c4c1ea96b4c",
+                        "datavalue": {
+                          "value": "Helena Petrowna Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P5019",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "20db5347256ca256c0c82c5dc18bf75b65e92ef3",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 19938912,
+                            "id": "Q19938912"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "3e6a74f8b4d01ea8cb4d127337f56bb18c95aec1",
+                        "datavalue": {
+                          "value": "11892330s",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "2c55f79523f9b32894a8984c913773c004dd5546",
+                        "datavalue": {
+                          "value": "Helena Petrovna Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "bebe2527dd0e18cb4c91cd8e48071bed84ef909c",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "e34b8b8b5653644b73f39ea7f8e550a584b91f6a",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 86999151,
+                            "id": "Q86999151"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "6700432b5f03a707a52a80b4623c8549c69564d6",
+                        "datavalue": {
+                          "value": "https://www.wechanged.ugent.be/wechanged-database/",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P854"
+                  ]
+                },
+                {
+                  "hash": "85c989cc6700368fe2f6c45929958ee21877a46a",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "1276fef541b741cec556020ad14ea6b2287a1aae",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 23023088,
+                            "id": "Q23023088"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P2191": [
+                      {
+                        "snaktype": "value",
+                        "property": "P2191",
+                        "hash": "298f753393b6f504edd480d2cf516470d20c47d5",
+                        "datavalue": {
+                          "value": "24570",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "2c55f79523f9b32894a8984c913773c004dd5546",
+                        "datavalue": {
+                          "value": "Helena Petrovna Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P2191",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "ad4798b14f8f3b542e68511bccc4bc0928631f2f",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "52c431c41b8a73130ff729f9b7027b9d19fffcd5",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 2664168,
+                            "id": "Q2664168"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1296": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1296",
+                        "hash": "28a232c64ce585053549b2c089de8526b4585bc3",
+                        "datavalue": {
+                          "value": "0010477",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "e21ef29ae0fdf26dcc16785fd3bbf4cb418c09c6",
+                        "datavalue": {
+                          "value": "Jelena Petrovna Blavatskij",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1296",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "c97aa6fc45a66474f6990e5d960508ac12759d54",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "0a32608aa08f3426db7556421893b00049eafc86",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 98769076,
+                            "id": "Q98769076"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8094": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8094",
+                        "hash": "691f9f8e548b887ef90c97ad0c32a249367e977a",
+                        "datavalue": {
+                          "value": "vonhelena",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "6b9759d2530dfa2686241cde18d3df3bd7b682a3",
+                        "datavalue": {
+                          "value": "Helena Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8094",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "c4a3cc0b95acc887341eab2d3c80fd5fd0c00d57",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "155e1a7322c5a7febad55feba5ba4c3a2656b1c4",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 2877812,
+                            "id": "Q2877812"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3630": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3630",
+                        "hash": "0ae9511a1138f23fee3ec2bdba8ecb706db6bd7e",
+                        "datavalue": {
+                          "value": "141146",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "2c55f79523f9b32894a8984c913773c004dd5546",
+                        "datavalue": {
+                          "value": "Helena Petrovna Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3630",
+                    "P1810"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "8392b67cae975f8e80fe826bfc959ddbef394efc",
+                "datavalue": {
+                  "value": {
+                    "time": "+1891-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q189454$37D54C00-E50B-48E9-A1C4-BE3FB7332FFF",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "a033d38980e62c73610ad612abf9d79bdf371099",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "523597ec0b41a95fd733973af07829e210cf4aca",
+                        "datavalue": {
+                          "value": "https://www.bartleby.com/library/bios/index2.html",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "5631f2d21d8abc2097411b439f27cdf0ba19d188",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 48256,
+                    "id": "Q48256"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P131": [
+                  {
+                    "snaktype": "value",
+                    "property": "P131",
+                    "hash": "d9749b60670609f3a338f3d1bad1528486ec79eb",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 49518,
+                        "id": "Q49518"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P17": [
+                  {
+                    "snaktype": "value",
+                    "property": "P17",
+                    "hash": "e64bc21e5649b2265a5047822c9b3f580989c9eb",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 34266,
+                        "id": "Q34266"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P131",
+                "P17"
+              ],
+              "id": "q189454$25E04339-E77E-406B-BB63-B6EDFB1FDC4D",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "2974c7e67dfb9414d4bccf7b7571d0b76ba9b0b6",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "d257e42604861810e838f211e8259afd949dd449",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 15222191,
+                            "id": "Q15222191"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "3e6a74f8b4d01ea8cb4d127337f56bb18c95aec1",
+                        "datavalue": {
+                          "value": "11892330s",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "9b966fd5bdc3ef4e474c009b520d2ac40877f0a1",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2018-04-14T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P20": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P20",
+                "hash": "fa5d2d94a735557e557df0dc68c3480147d26d1a",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 84,
+                    "id": "Q84"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "q189454$8E67F247-8B5F-4D42-9774-0297C3E04956",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "2974c7e67dfb9414d4bccf7b7571d0b76ba9b0b6",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "d257e42604861810e838f211e8259afd949dd449",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 15222191,
+                            "id": "Q15222191"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "3e6a74f8b4d01ea8cb4d127337f56bb18c95aec1",
+                        "datavalue": {
+                          "value": "11892330s",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "9b966fd5bdc3ef4e474c009b520d2ac40877f0a1",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2018-04-14T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "b992b57b1c4a3e476109f89dfee7b3d0dcb5566a",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "98c20f959d0280d64c6b1ebfd32fc70b1d9334e1",
+                        "datavalue": {
+                          "value": "https://en.wikisource.org/wiki/Woman_of_the_Century/Helene_Petrovna_Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854"
+                  ]
+                },
+                {
+                  "hash": "03b4d75ddc82ad34415602fa2401d28ed4db430b",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "65bf94067e6255ff8d61c9c9535d98794a309a4c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 746368,
+                            "id": "Q746368"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4342": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4342",
+                        "hash": "f23c93feca43b3e05530b7068ea48f36e8e04983",
+                        "datavalue": {
+                          "value": "Helena_Petrovna_Blavatsky",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "fd038ea588037d2156b347f496aefbe36a200452",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-17T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4342",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Helena Blavatsky",
+            "badges": []
+          },
+          "eswiki": {
+            "site": "eswiki",
+            "title": "Helena Blavatsky",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q48256": {
+        "id": "Q48256",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "Dnipró"
+          },
+          "en": {
+            "language": "en",
+            "value": "Dnipro"
+          },
+          "mul": {
+            "language": "mul",
+            "value": "Дніпро"
+          }
+        }
+      },
+      "Q84": {
+        "id": "Q84",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "London"
+          },
+          "es": {
+            "language": "es",
+            "value": "Londres"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,584 @@
+{
+  "person": {
+    "entities": {
+      "Q319062": {
+        "id": "Q319062",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Baal Shem Tov"
+          },
+          "es": {
+            "language": "es",
+            "value": "Israel ben Eliezer"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "6aa6d3ad6c5641f4377dffb2470cae61b277f6ed",
+                "datavalue": {
+                  "value": {
+                    "time": "+1698-08-27T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "q319062$B0F34E51-FBFD-468B-8877-04623FD320F8",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "f7a42ddb7198710f25ead37c911dad282c3997ee",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "db8544772f7b809cf10945b596ef4bc12e5e91d3",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 6189807,
+                            "id": "Q6189807"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "6621909f957858113ebfdd8a8ef41422eb6a1098",
+                        "datavalue": {
+                          "value": "https://jewishcurrents.org/august-27-the-baal-shem-tov/",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "d0dbae43eb6d6c0428c51aee3de8fa5e6bc0c688",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2019-08-20T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P854",
+                    "P813"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "a62ca4077c5b917e1f57d98e918e1ea094e1546a",
+                "datavalue": {
+                  "value": {
+                    "time": "+1700-00-00T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P1013": [
+                  {
+                    "snaktype": "value",
+                    "property": "P1013",
+                    "hash": "eecb75a8357c2d9541357fcea3f9c53cfb775b2f",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 5727902,
+                        "id": "Q5727902"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P1013"
+              ],
+              "id": "Q319062$17391BAD-05BE-414A-AA4E-7F38990C9883",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "4cf3731cd549deb3b911686af8050f75280d3d01",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "39224a9c2e8ce5424defbd16603d25771956c7fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 1551807,
+                            "id": "Q1551807"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4656": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4656",
+                        "hash": "fe1af413f75b354553af745a3c82e44b399eefa3",
+                        "datavalue": {
+                          "value": "https://pl.wikipedia.org/w/index.php?title=Israel_Baal_Szem_Tow&oldid=62164339",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143",
+                    "P4656"
+                  ]
+                },
+                {
+                  "hash": "5f30eeb9d81fdbd9bc457bc086e723998ec667e1",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "69299389a9d996309dfd0fc9baab81dcff51212f",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 136450325,
+                            "id": "Q136450325"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8313": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8313",
+                        "hash": "dc81d757d03e88c63874cd90222170c054887924",
+                        "datavalue": {
+                          "value": "Baal_Shem_Tov",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "7959877b0ef59aba50e3a3f44bc0c30e9a9d017e",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-11-25T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8313",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "4f52ab51430f2c80ed9f16364833ec10e96ceabe",
+                "datavalue": {
+                  "value": {
+                    "time": "+1760-05-21T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P4241": [
+                  {
+                    "snaktype": "value",
+                    "property": "P4241",
+                    "hash": "48426173c08b23dabd68a2f8ae0f7961fc697ca1",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 2912740,
+                        "id": "Q2912740"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P4241"
+              ],
+              "id": "q319062$88B96771-2786-41FF-B316-2277234CCC52",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "7b5afba9bff6c4c48b3e3d5000a6a19625de339e",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "702034804dd3c1fa28ad419fffec12c4c15a5085",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 653922,
+                            "id": "Q653922"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "fdf16612d1c5052dc19859ec1f55620ad0183b9a",
+                        "datavalue": {
+                          "value": "http://www.jewishencyclopedia.com/articles/2252-ba-al-shem-tob-israel-b-eliezer",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "d0dbae43eb6d6c0428c51aee3de8fa5e6bc0c688",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2019-08-20T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P854",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "390e4d16809e515e3bae9dbb1f102867537a1122",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 2605020,
+                    "id": "Q2605020"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q319062$bd191e75-4845-66fc-7dc4-6ec6ffcafcda",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "288ab581e7d2d02995a26dfa8b091d96e78457fc",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 206855,
+                            "id": "Q206855"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "4aba69da0d09ba459d9e7c9e762b450cc494b573",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 10957559,
+                    "id": "Q10957559"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P3680": [
+                  {
+                    "snaktype": "value",
+                    "property": "P3680",
+                    "hash": "73a86d11e45bd666ce0ff90648949bc2348a5c6e",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 16342061,
+                        "id": "Q16342061"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  },
+                  {
+                    "snaktype": "value",
+                    "property": "P3680",
+                    "hash": "268e3336135b61f87bd4dfd50a0ddb1b18aec6d3",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 953339,
+                        "id": "Q953339"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P3680"
+              ],
+              "id": "Q319062$e01c012d-4afd-79ab-d7d2-542af2ae26a6",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "ed8bd3f9343e9a35e58b67284f26a67859f1808d",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "07596fc82d3ed4d248b85e5543852cc31e37dc8c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 199913,
+                            "id": "Q199913"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P20": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P20",
+                "hash": "d2c7fc3ff1dc7f11b108501b4e5962ef92f1511f",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 1022485,
+                    "id": "Q1022485"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P17": [
+                  {
+                    "snaktype": "value",
+                    "property": "P17",
+                    "hash": "f39df4b2bbad0064058bd5c925204df0288dd747",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 172107,
+                        "id": "Q172107"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P17"
+              ],
+              "id": "q319062$EB68CB07-3178-4E16-9560-A79576443856",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "288ab581e7d2d02995a26dfa8b091d96e78457fc",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 206855,
+                            "id": "Q206855"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Baal Shem Tov",
+            "badges": []
+          },
+          "eswiki": {
+            "site": "eswiki",
+            "title": "Israel ben Eliezer",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q2605020": {
+        "id": "Q2605020",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Okopy"
+          },
+          "es": {
+            "language": "es",
+            "value": "Okopi (Provincia de Ternópil)"
+          }
+        }
+      },
+      "Q1022485": {
+        "id": "Q1022485",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "Medzhybizh"
+          },
+          "en": {
+            "language": "en",
+            "value": "Medzhybizh"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "person": {
+    "entities": {
+      "Q927296": {
+        "id": "Q927296",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "Isaac el ciego"
+          },
+          "en": {
+            "language": "en",
+            "value": "Isaac the Blind"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "e26879ffe5650ef3e1ac46eb6db2df3d3f7ffd9c",
+                "datavalue": {
+                  "value": {
+                    "time": "+1160-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P31": [
+                  {
+                    "snaktype": "value",
+                    "property": "P31",
+                    "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 26961029,
+                        "id": "Q26961029"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P31"
+              ],
+              "id": "Q927296$EA6BF8FB-B3E2-4DB0-986F-FD0FAD64BF90",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "da61faee30ad4223fe2287bd6750ac2892ac4993",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "9d3601ea956c30ae02f2540021eff6d2a567aa94",
+                        "datavalue": {
+                          "value": "http://cantic.bnc.cat/registres/fitxa/284430",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "326229a1e8b166fbd5e5c4db05fcabac6e1674e1",
+                        "datavalue": {
+                          "value": "el Cec Isaac",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "b21cf97d16bfc1ed90f3f9f01dc6c87a9506bc30",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "7c2d49bda1b3d5bb6e940a55d351116ef3fa4afc",
+                        "datavalue": {
+                          "value": "http://cantic.bnc.cat/registres/fitxa/284432",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "326229a1e8b166fbd5e5c4db05fcabac6e1674e1",
+                        "datavalue": {
+                          "value": "el Cec Isaac",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854",
+                    "P1810"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "06bb94d3ff13c49478c8c4fe1fc83e29895f2727",
+                "datavalue": {
+                  "value": {
+                    "time": "+1235-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P31": [
+                  {
+                    "snaktype": "value",
+                    "property": "P31",
+                    "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 26961029,
+                        "id": "Q26961029"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P31"
+              ],
+              "id": "Q927296$543840D4-301E-48AE-9AAA-78DFBBFAD16B",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "da61faee30ad4223fe2287bd6750ac2892ac4993",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "9d3601ea956c30ae02f2540021eff6d2a567aa94",
+                        "datavalue": {
+                          "value": "http://cantic.bnc.cat/registres/fitxa/284430",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "326229a1e8b166fbd5e5c4db05fcabac6e1674e1",
+                        "datavalue": {
+                          "value": "el Cec Isaac",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "b21cf97d16bfc1ed90f3f9f01dc6c87a9506bc30",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "7c2d49bda1b3d5bb6e940a55d351116ef3fa4afc",
+                        "datavalue": {
+                          "value": "http://cantic.bnc.cat/registres/fitxa/284432",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "326229a1e8b166fbd5e5c4db05fcabac6e1674e1",
+                        "datavalue": {
+                          "value": "el Cec Isaac",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "ed702ff024863b55ddd4997926de0a2002206846",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "56ceb08382e03780b07bb465e468a83d6b59cef9",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 100539527,
+                            "id": "Q100539527"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8759": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8759",
+                        "hash": "4200be68121e5815a478bc8e3f05aff16a0cdd9a",
+                        "datavalue": {
+                          "value": "Izaak_Slepy",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "faa2d386618ae89e0f7ed077356da0a5bae16c34",
+                        "datavalue": {
+                          "value": "Izaak Ślepy",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8759",
+                    "P1810"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "3e29eb672a70e4b13564bd940421fa28f7c2b35e",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 101081,
+                    "id": "Q101081"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q927296$E3699C24-1C89-4D0E-893A-73AD2EFA75AA",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "d5847b9b6032aa8b13dae3c2dfd9ed5d114d21b3",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "5a343e7e758a4282a01316d3e959b6e653b767fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 11920,
+                            "id": "Q11920"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "f8842973f8fc9a0c7bc429e9b27cc62796e35635",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 268025,
+                    "id": "Q268025"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q927296$e7aa65ee-474e-353a-d8ed-83c72e6a8fc1",
+              "rank": "preferred",
+              "references": [
+                {
+                  "hash": "b3fd5e254143d8b52cd96cff43af9af5e3a82358",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "f13c99a16441677ec69fcea23f221d866f1fc98f",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 199693,
+                            "id": "Q199693"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Isaac the Blind",
+            "badges": []
+          },
+          "eswiki": {
+            "site": "eswiki",
+            "title": "Isaac el ciego",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q268025": {
+        "id": "Q268025",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "Vauvert"
+          },
+          "en": {
+            "language": "en",
+            "value": "Vauvert"
+          },
+          "mul": {
+            "language": "mul",
+            "value": "Vauvert"
+          }
+        }
+      }
+    }
+  }
+}

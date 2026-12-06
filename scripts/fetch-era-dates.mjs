@@ -9,6 +9,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { bestClaim } from './wikidata-lib.mjs';
 
 const API = 'https://www.wikidata.org/w/api.php';
 const USER_AGENT = 'treeoflife-site-build/0.1 (fetch-era-dates.mjs)';
@@ -18,12 +19,6 @@ export const ERA_PROPERTIES = ['P577', 'P571', 'P585', 'P569', 'P570'];
 
 export const eraRecordPath = (eraId) => `src/data/records/eras/${eraId}.json`;
 export const eraFixturePath = (eraId) => `tests/fixtures/wikidata/eras/${eraId}.json`;
-
-/** The claim to trust: the preferred one, else the first normal one; never a deprecated one or a no-value. */
-function bestClaim(claims = []) {
-  const usable = claims.filter((c) => c.rank !== 'deprecated' && c.mainsnak?.snaktype === 'value');
-  return usable.find((c) => c.rank === 'preferred') ?? usable[0];
-}
 
 /** { time, precision } of `property` on `qid` in the wbgetentities `response`, as Wikidata gives it. Throws rather than guess. */
 export function eraDateFrom(response, qid, property) {

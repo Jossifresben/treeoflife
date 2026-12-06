@@ -1,0 +1,642 @@
+{
+  "person": {
+    "entities": {
+      "Q953339": {
+        "id": "Q953339",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Moshe Idel"
+          },
+          "es": {
+            "language": "es",
+            "value": "Mosheh Idel"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "7371ec7eb809b6c34824ca86cf740956b3ec16cd",
+                "datavalue": {
+                  "value": {
+                    "time": "+1947-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q953339$74DC6065-7309-4985-99E6-EDF1C3C2D631",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "ce98eb0db4e737ac0a2618071e95a723eb52c773",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P227": [
+                      {
+                        "snaktype": "value",
+                        "property": "P227",
+                        "hash": "03c1f0d08df6496e2a581022040434064b6b9764",
+                        "datavalue": {
+                          "value": "123013054",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "b9f9c63c1e1f3828e9d7e85ac7718e19c2acf26b",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-17T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P227",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "29f7a911dcb1bbc3676a39dc5a4caab85d6d0e5f",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "8bda132a16dd26d7350c192ed2fb83fe63aced3e",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 252430,
+                            "id": "Q252430"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P2732": [
+                      {
+                        "snaktype": "value",
+                        "property": "P2732",
+                        "hash": "1db1e1abc7b529ab7d664eaa7f2e73c957411f5f",
+                        "datavalue": {
+                          "value": "286121",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "88972f174172a4f47b924e8c50fb13739f6dbd4c",
+                        "datavalue": {
+                          "value": "Moshe Idel",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P2732",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "dba3e22d8b54149abbfd0c1e5b4c7981aff525d0",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "ce2ad38458403bf82a1be374c1e0c4ed312c4d48",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 16744133,
+                            "id": "Q16744133"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1280": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1280",
+                        "hash": "99065f73e945d51e7258fd624de64a2ed8a0e103",
+                        "datavalue": {
+                          "value": "66122595",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "88972f174172a4f47b924e8c50fb13739f6dbd4c",
+                        "datavalue": {
+                          "value": "Moshe Idel",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1280",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "fec590c3e917d71941e49dcd4397043ccda83f93",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "985d7997fe83d856d84f0bfe37bd4665575a0700",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 96071920,
+                            "id": "Q96071920"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P5731": [
+                      {
+                        "snaktype": "value",
+                        "property": "P5731",
+                        "hash": "4568f91a040d53aea9859d08f06d77ae537e5fc9",
+                        "datavalue": {
+                          "value": "62222",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "88972f174172a4f47b924e8c50fb13739f6dbd4c",
+                        "datavalue": {
+                          "value": "Moshe Idel",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P5731",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "355796af536146429b6ad84d2619bc3b92a1d6fc",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "9e4f86b102fbff833ae1104f3f48ae488a71f860",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 84353965,
+                            "id": "Q84353965"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8034": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8034",
+                        "hash": "0cfab7a8c0092082d1dee3a2dc183d9f78053270",
+                        "datavalue": {
+                          "value": "495/290563",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "88972f174172a4f47b924e8c50fb13739f6dbd4c",
+                        "datavalue": {
+                          "value": "Moshe Idel",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8034",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "da1e249633e4a26b8c625ba044a38d9882964078",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "36652acb3b591d852e55294ce860131f9cd71787",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 63411600,
+                            "id": "Q63411600"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P9037": [
+                      {
+                        "snaktype": "value",
+                        "property": "P9037",
+                        "hash": "86e9f86e7525d63fa64198366f2ad5acc592f445",
+                        "datavalue": {
+                          "value": "060f29bd-d69e-4de4-b36e-b485d7c56745",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "7bcbaa50eb38a09d70f7835b902a3993cfacc4fc",
+                        "datavalue": {
+                          "value": "Moše Idel",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P9037",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "824cfa8ff047a1c997e0f418e13a2bacfca103e6",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "250e8f94fbcb533436da77e284d73e22e91765e6",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 105192847,
+                            "id": "Q105192847"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P7293": [
+                      {
+                        "snaktype": "value",
+                        "property": "P7293",
+                        "hash": "b1584caba76bcb07c6e80c5a2c4a53dd1f230400",
+                        "datavalue": {
+                          "value": "9810536945105606",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "88972f174172a4f47b924e8c50fb13739f6dbd4c",
+                        "datavalue": {
+                          "value": "Moshe Idel",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P7293",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "19189b5fee57d04adae8d5354697a9412da9c58d",
+                  "snaks": {
+                    "P950": [
+                      {
+                        "snaktype": "value",
+                        "property": "P950",
+                        "hash": "5cee91b88d60201f8a803255dc3d8381ebfc884f",
+                        "datavalue": {
+                          "value": "XX1097450",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "88972f174172a4f47b924e8c50fb13739f6dbd4c",
+                        "datavalue": {
+                          "value": "Moshe Idel",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "45037a2d1d89deebcdfc5840e9adbaa4b64cebc6",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 50358336,
+                            "id": "Q50358336"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P950",
+                    "P1810",
+                    "P248"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "b02eac44a3217cf7b61ec29de8623182519f209c",
+                "datavalue": {
+                  "value": {
+                    "time": "+1947-01-19T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q953339$9DF7E52E-97B2-465E-B00D-19FD04961224",
+              "rank": "preferred",
+              "references": [
+                {
+                  "hash": "a5bff02500ed460c60cff477986006871f9a190f",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 48183,
+                            "id": "Q48183"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4656": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4656",
+                        "hash": "2bacb1877d1931361d832a309f1360f3b06304c1",
+                        "datavalue": {
+                          "value": "https://de.wikipedia.org/w/index.php?oldid=260928906",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143",
+                    "P4656"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "3f35c4a52a51de38ee5858bfa5daf25de9c64512",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 756593,
+                    "id": "Q756593"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P131": [
+                  {
+                    "snaktype": "value",
+                    "property": "P131",
+                    "hash": "ee5455fcfbacf2acee1fc6d70a13dd54b24867a0",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 188661,
+                        "id": "Q188661"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P17": [
+                  {
+                    "snaktype": "value",
+                    "property": "P17",
+                    "hash": "027fcffab4bc8f95df95ba760a9a5b6134eb8b6d",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 2685298,
+                        "id": "Q2685298"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P131",
+                "P17"
+              ],
+              "id": "q953339$02065702-BC5A-4636-9D3D-6F07C79490C2",
+              "rank": "normal"
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Moshe Idel",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q756593": {
+        "id": "Q756593",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Târgu Neamț"
+          },
+          "es": {
+            "language": "es",
+            "value": "Târgu Neamț"
+          },
+          "mul": {
+            "language": "mul",
+            "value": "Târgu Neamț"
+          }
+        }
+      }
+    }
+  }
+}

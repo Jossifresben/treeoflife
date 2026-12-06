@@ -1,0 +1,2631 @@
+{
+  "person": {
+    "entities": {
+      "Q78484": {
+        "id": "Q78484",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Rudolf Steiner"
+          },
+          "es": {
+            "language": "es",
+            "value": "Rudolf Steiner"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "33e4bd4345c733c8fbe25962fc83ee411bfc8157",
+                "datavalue": {
+                  "value": {
+                    "time": "+1861-02-25T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "q78484$26AEFC89-7FBA-4073-9889-E85F901AF53C",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "6f59735db89da639b8cfd9964adc9e3a7ad83c8a",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "dee3022ec24970657a992a2a969fffdc1236fbfb",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 17299517,
+                            "id": "Q17299517"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P650": [
+                      {
+                        "snaktype": "value",
+                        "property": "P650",
+                        "hash": "41c3f5e3ef8087ab383d54e3c265f5f2f8cd1537",
+                        "datavalue": {
+                          "value": "113952",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1476": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1476",
+                        "hash": "48ac52631dfc24f8f3e2d5c5a365d01207d2f3c7",
+                        "datavalue": {
+                          "value": {
+                            "text": "Rudolf Steiner",
+                            "language": "en"
+                          },
+                          "type": "monolingualtext"
+                        },
+                        "datatype": "monolingualtext"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P650",
+                    "P1476"
+                  ]
+                },
+                {
+                  "hash": "102276e22d2097269d0c007578b4444774675809",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "d090d15da7d9e694e4007fa21232edb621e67ba3",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 107456632,
+                            "id": "Q107456632"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P6844": [
+                      {
+                        "snaktype": "value",
+                        "property": "P6844",
+                        "hash": "ccf1f61ba6f285e0598c25b285fe951cf58aea96",
+                        "datavalue": {
+                          "value": "14501",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "6f8f333cebfac92bb111b2fdd9fcbf7697285918",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2021-04-01T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P6844",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "6ee53ac9fa640d9630cff56740d943b119f0ebda",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "5b62765eab6592058de527cbb7953677851104d9",
+                        "datavalue": {
+                          "value": "https://collectie.nieuweinstituut.nl/detail/people/12172",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "cd2959c3ecc8c79b8bb21bc515b1a80f5d3c6ca3",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2025-11-05T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ],
+                    "P1184": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1184",
+                        "hash": "b2b105141c9c42e4cb1880fcc6f8fba282ba63a2",
+                        "datavalue": {
+                          "value": "21.12141/id/people.C60AD206-A593-4867-973B-086F9B21EF47",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "cb328d5b4bd43306c1594a228fa671f95d5bbe81",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 134972126,
+                            "id": "Q134972126"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854",
+                    "P813",
+                    "P1184",
+                    "P248",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "dd74011d7d99dfd8db78f953f690c13d8dc2f22d",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "65bf94067e6255ff8d61c9c9535d98794a309a4c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 746368,
+                            "id": "Q746368"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4342": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4342",
+                        "hash": "8dd62e8eef7a3470fb5460dc5992fce3898c1468",
+                        "datavalue": {
+                          "value": "Rudolf_Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "1df55e30e3de1b5d0ba45c11c463eebd3b0fb4a4",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-18T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4342",
+                    "P813"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "080debb0320ebcf53e136d8cdb29c3cfd46a2676",
+                "datavalue": {
+                  "value": {
+                    "time": "+1861-02-27T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q78484$E779E78D-D32D-4B64-BE26-DC0BB5E8990F",
+              "rank": "preferred",
+              "references": [
+                {
+                  "hash": "abc9457dcf728dd069b8ed5b2e1a86035cf2b679",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "7805df7373a5e95763e019b855686d24acee918e",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2014-04-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "8c0dd9c90a7b688ac8b11ed180e8cda43a631d2e",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 19938912,
+                            "id": "Q19938912"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "834c9580f48db008ab12c24cf83ab1b4bcbf331e",
+                        "datavalue": {
+                          "value": "11925493d",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "d6162a1716489623c6e595e448b17f8dca4fb2e8",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-10T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "eb6bede422b5bc907a063a6ec1d4a9e8c5e9ccde",
+                  "snaks": {
+                    "P3219": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3219",
+                        "hash": "a9941f94d288568bac4e18465e09d2c5501bbb21",
+                        "datavalue": {
+                          "value": "rudolf-steiner",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P3219"
+                  ]
+                },
+                {
+                  "hash": "4069dcaff54853cf6483d651c2ea619f17049bce",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "a58cf22cebf547a4ba960082af38f04e3b77bbf1",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 24255573,
+                            "id": "Q24255573"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P2843": [
+                      {
+                        "snaktype": "value",
+                        "property": "P2843",
+                        "hash": "91567f9837d61c6e58bd75fd3726171b3bd3a02e",
+                        "datavalue": {
+                          "value": "B00175203",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P2843",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "e2b1e5641af5440403895e40a27e1226a634327f",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "20387756241e7fe7159d28c3e04972abfc0e108f",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 683543,
+                            "id": "Q683543"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P781": [
+                      {
+                        "snaktype": "value",
+                        "property": "P781",
+                        "hash": "3dffba2bf5e99afd72901232e4d57566fa17687f",
+                        "datavalue": {
+                          "value": "13239575",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "1b3fc49b3a23a17a8a86c26dbacbd6fe8bef4a5a",
+                        "datavalue": {
+                          "value": "Steiner, Rudolf",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "68e69874c38cac711944e6d8e929e2563d4f6cf2",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2021-06-18T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P781",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "f9035714d66c3b89de16947583b88ef0b9d4608c",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "8d08d6e49732f4b2f10a5f1b3ed2f430f04d2cf1",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 642074,
+                            "id": "Q642074"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P902": [
+                      {
+                        "snaktype": "value",
+                        "property": "P902",
+                        "hash": "51a302e49e9701eb416b678344afd23f472674c7",
+                        "datavalue": {
+                          "value": "009079",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "bfd28bf1413ecb2fa7c9ce833b66314513d7d5cb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-24T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P902",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "a9db1654c6af862bb25eb4daf645783a80781c96",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "3c979eda03c2f7d2774921aec8cf62409e72081e",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 18029622,
+                            "id": "Q18029622"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P7842": [
+                      {
+                        "snaktype": "value",
+                        "property": "P7842",
+                        "hash": "246258cc2153b5e05d09497c97cf893718d6ed9c",
+                        "datavalue": {
+                          "value": "17200",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "7959877b0ef59aba50e3a3f44bc0c30e9a9d017e",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-11-25T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P7842",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "e53a1fbcfb2b743cc678fe8e58ae3246ddf97687",
+                "datavalue": {
+                  "value": {
+                    "time": "+1925-03-30T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "q78484$C9FF4C2F-C94D-4729-A1FF-75B787C6F4BC",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "abc9457dcf728dd069b8ed5b2e1a86035cf2b679",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "7805df7373a5e95763e019b855686d24acee918e",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2014-04-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "a32b2763b323f721bcbb3a3834d57f0892088067",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "6ff2cf2f32fe6bf566da4c3c6e2d0ae639ecef93",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 17378135,
+                            "id": "Q17378135"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P958": [
+                      {
+                        "snaktype": "value",
+                        "property": "P958",
+                        "hash": "635db6dcb3fe96e6ed9ea4beedee83097bc71bad",
+                        "datavalue": {
+                          "value": "Штейнер Рудольф",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "257d05ea12cb52ad821eebdba59a493d541a923f",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-09-28T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P958",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "8c0dd9c90a7b688ac8b11ed180e8cda43a631d2e",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 19938912,
+                            "id": "Q19938912"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "834c9580f48db008ab12c24cf83ab1b4bcbf331e",
+                        "datavalue": {
+                          "value": "11925493d",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "d6162a1716489623c6e595e448b17f8dca4fb2e8",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-10T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "6f59735db89da639b8cfd9964adc9e3a7ad83c8a",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "dee3022ec24970657a992a2a969fffdc1236fbfb",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 17299517,
+                            "id": "Q17299517"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P650": [
+                      {
+                        "snaktype": "value",
+                        "property": "P650",
+                        "hash": "41c3f5e3ef8087ab383d54e3c265f5f2f8cd1537",
+                        "datavalue": {
+                          "value": "113952",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1476": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1476",
+                        "hash": "48ac52631dfc24f8f3e2d5c5a365d01207d2f3c7",
+                        "datavalue": {
+                          "value": {
+                            "text": "Rudolf Steiner",
+                            "language": "en"
+                          },
+                          "type": "monolingualtext"
+                        },
+                        "datatype": "monolingualtext"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P650",
+                    "P1476"
+                  ]
+                },
+                {
+                  "hash": "7624fa4058c14e6d1fb3cbe75b0f3de7892a56d3",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "20387756241e7fe7159d28c3e04972abfc0e108f",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 683543,
+                            "id": "Q683543"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P781": [
+                      {
+                        "snaktype": "value",
+                        "property": "P781",
+                        "hash": "3dffba2bf5e99afd72901232e4d57566fa17687f",
+                        "datavalue": {
+                          "value": "13239575",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1476": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1476",
+                        "hash": "0aa4d35a0702e8355a8c849cc636d2f116db3f33",
+                        "datavalue": {
+                          "value": {
+                            "text": "Rudolf  [Steiner, Rudolf Joseph Lorenz] Steiner",
+                            "language": "en"
+                          },
+                          "type": "monolingualtext"
+                        },
+                        "datatype": "monolingualtext"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P781",
+                    "P1476"
+                  ]
+                },
+                {
+                  "hash": "4069dcaff54853cf6483d651c2ea619f17049bce",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "a58cf22cebf547a4ba960082af38f04e3b77bbf1",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 24255573,
+                            "id": "Q24255573"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P2843": [
+                      {
+                        "snaktype": "value",
+                        "property": "P2843",
+                        "hash": "91567f9837d61c6e58bd75fd3726171b3bd3a02e",
+                        "datavalue": {
+                          "value": "B00175203",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P2843",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "e30df0d0f29da6fb11d6357da11eaf4473faff87",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "d1d1b10a05a8f3fc5d26bb4aeb6849617ad81fc7",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 5375741,
+                            "id": "Q5375741"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1417": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1417",
+                        "hash": "e172f27b72755a1704c027b082842713baa1210d",
+                        "datavalue": {
+                          "value": "biography/Rudolf-Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1417",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "862abe2eb7c1edf59b367718741da617059cfe02",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f98ec89708e8eab9511c049702ef59df0721d652",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 29861311,
+                            "id": "Q29861311"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3430": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3430",
+                        "hash": "9918c438ff793e341e0984169ab066d5a1184dd6",
+                        "datavalue": {
+                          "value": "w6155x38",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3430",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "4ec6949db7c895df91963e194ede50f898ec0cfe",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "155e1a7322c5a7febad55feba5ba4c3a2656b1c4",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 2877812,
+                            "id": "Q2877812"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3630": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3630",
+                        "hash": "985fbad6b0bc6faff516d488e758db080f0006cd",
+                        "datavalue": {
+                          "value": "50776",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3630",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "4ba5d3a0f89294c8bb7ad7d2fb0e9177c27b8b95",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "6f6de580022886484e5ebca7ad69426361962aa4",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 6023365,
+                            "id": "Q6023365"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P863": [
+                      {
+                        "snaktype": "value",
+                        "property": "P863",
+                        "hash": "4cebf75d984def1e15eb5e0eb8d50e21fa8e0af3",
+                        "datavalue": {
+                          "value": "thinker/3950",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P863",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "f27ec493e6605a0b9028da21192a55d80df07d6f",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "04f794579dcd7006d59547a49ee880991ff7300b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 1061861,
+                            "id": "Q1061861"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P2418": [
+                      {
+                        "snaktype": "value",
+                        "property": "P2418",
+                        "hash": "3b949ceb76ad3bbd13ee66c9656bd942d8f89af3",
+                        "datavalue": {
+                          "value": "1007557",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P2418",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "019ae9926bfb7f5c14ffb74779f60b74da753f10",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "5a9870be62912ca1b63bd5032ee28a28979cfea4",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 2416247,
+                            "id": "Q2416247"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1362": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1362",
+                        "hash": "5e0256e239eb2abf2f8cb25915692b984aae722f",
+                        "datavalue": {
+                          "value": "Rudolf_Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1362",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "4c1722cf49a797c63190edb97f8271c42c775bd1",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "e2a81dbf2f7dd02b332d6358ef65f622f82e8cc3",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 237227,
+                            "id": "Q237227"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P5019": [
+                      {
+                        "snaktype": "value",
+                        "property": "P5019",
+                        "hash": "77cd5a24a34422c794e2a421fe17615372bf3d49",
+                        "datavalue": {
+                          "value": "steiner-rudolf",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P5019",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "da9d79406b57ffef28a507ee77f63688a1482698",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f8c59d4b0236e3906e304c12b28264762eb27fb9",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 103968407,
+                            "id": "Q103968407"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "102276e22d2097269d0c007578b4444774675809",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "d090d15da7d9e694e4007fa21232edb621e67ba3",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 107456632,
+                            "id": "Q107456632"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P6844": [
+                      {
+                        "snaktype": "value",
+                        "property": "P6844",
+                        "hash": "ccf1f61ba6f285e0598c25b285fe951cf58aea96",
+                        "datavalue": {
+                          "value": "14501",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "6f8f333cebfac92bb111b2fdd9fcbf7697285918",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2021-04-01T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P6844",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "8030a78e006a5053f5944d88cd64a048f3293971",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "055f82ef73ce123450780d681359ac6e9077e315",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 107343683,
+                            "id": "Q107343683"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1284": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1284",
+                        "hash": "e93981eaef97f48c72f4bfa17e934d819b913d88",
+                        "datavalue": {
+                          "value": "00000009300",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1284",
+                    "P813",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "6ee53ac9fa640d9630cff56740d943b119f0ebda",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "5b62765eab6592058de527cbb7953677851104d9",
+                        "datavalue": {
+                          "value": "https://collectie.nieuweinstituut.nl/detail/people/12172",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "cd2959c3ecc8c79b8bb21bc515b1a80f5d3c6ca3",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2025-11-05T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ],
+                    "P1184": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1184",
+                        "hash": "b2b105141c9c42e4cb1880fcc6f8fba282ba63a2",
+                        "datavalue": {
+                          "value": "21.12141/id/people.C60AD206-A593-4867-973B-086F9B21EF47",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "cb328d5b4bd43306c1594a228fa671f95d5bbe81",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 134972126,
+                            "id": "Q134972126"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854",
+                    "P813",
+                    "P1184",
+                    "P248",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "dd74011d7d99dfd8db78f953f690c13d8dc2f22d",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "65bf94067e6255ff8d61c9c9535d98794a309a4c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 746368,
+                            "id": "Q746368"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4342": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4342",
+                        "hash": "8dd62e8eef7a3470fb5460dc5992fce3898c1468",
+                        "datavalue": {
+                          "value": "Rudolf_Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "1df55e30e3de1b5d0ba45c11c463eebd3b0fb4a4",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-18T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4342",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "f9035714d66c3b89de16947583b88ef0b9d4608c",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "8d08d6e49732f4b2f10a5f1b3ed2f430f04d2cf1",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 642074,
+                            "id": "Q642074"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P902": [
+                      {
+                        "snaktype": "value",
+                        "property": "P902",
+                        "hash": "51a302e49e9701eb416b678344afd23f472674c7",
+                        "datavalue": {
+                          "value": "009079",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "bfd28bf1413ecb2fa7c9ce833b66314513d7d5cb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-24T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P902",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "a9db1654c6af862bb25eb4daf645783a80781c96",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "3c979eda03c2f7d2774921aec8cf62409e72081e",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 18029622,
+                            "id": "Q18029622"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P7842": [
+                      {
+                        "snaktype": "value",
+                        "property": "P7842",
+                        "hash": "246258cc2153b5e05d09497c97cf893718d6ed9c",
+                        "datavalue": {
+                          "value": "17200",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "7959877b0ef59aba50e3a3f44bc0c30e9a9d017e",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-11-25T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P7842",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "92e09badda0e365379b1a0048caab68b33f4536a",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 746303,
+                    "id": "Q746303"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P17": [
+                  {
+                    "snaktype": "value",
+                    "property": "P17",
+                    "hash": "70d93bd2f063d32bcdb294097b793e4254f636f0",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 131964,
+                        "id": "Q131964"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P131": [
+                  {
+                    "snaktype": "value",
+                    "property": "P131",
+                    "hash": "7ffb3af4a8bd0dea18a8f871d8930d7aa209776b",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 623573,
+                        "id": "Q623573"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P17",
+                "P131"
+              ],
+              "id": "q78484$E23120AE-1B67-4D99-9C48-B6CFA1546D62",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "6ee53ac9fa640d9630cff56740d943b119f0ebda",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "5b62765eab6592058de527cbb7953677851104d9",
+                        "datavalue": {
+                          "value": "https://collectie.nieuweinstituut.nl/detail/people/12172",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "cd2959c3ecc8c79b8bb21bc515b1a80f5d3c6ca3",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2025-11-05T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ],
+                    "P1184": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1184",
+                        "hash": "b2b105141c9c42e4cb1880fcc6f8fba282ba63a2",
+                        "datavalue": {
+                          "value": "21.12141/id/people.C60AD206-A593-4867-973B-086F9B21EF47",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "cb328d5b4bd43306c1594a228fa671f95d5bbe81",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 134972126,
+                            "id": "Q134972126"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854",
+                    "P813",
+                    "P1184",
+                    "P248",
+                    "P1810"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "1f4e2e3e677da5fe7c7a3cd1c52676b1fb0ac7c3",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 109566736,
+                    "id": "Q109566736"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q78484$C9F3EA40-BA09-4D21-BA96-3B76CA4BC8D0",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "eee43a13a06b3134e8c1f1ba8c6f4a9bcf2af159",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "65bf94067e6255ff8d61c9c9535d98794a309a4c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 746368,
+                            "id": "Q746368"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4342": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4342",
+                        "hash": "8dd62e8eef7a3470fb5460dc5992fce3898c1468",
+                        "datavalue": {
+                          "value": "Rudolf_Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "57edaf877015918bd95a248802cd934149840b69",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-11-26T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4342",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P20": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P20",
+                "hash": "0dc3d4963b9a16878acb8eeae1d161c0d0237e24",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 64694,
+                    "id": "Q64694"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P17": [
+                  {
+                    "snaktype": "value",
+                    "property": "P17",
+                    "hash": "72649de3bac2e56da4b2eca1af96de4a619af9bc",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 39,
+                        "id": "Q39"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P17"
+              ],
+              "id": "q78484$A2DC0174-0F6F-4D64-9E92-DBF638BCF3F9",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "503c8b8879ebe3e0e1614b921627708c0b8228ca",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "a5291b537a08b8087ccaaea3d6423b3ced6b8f48",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2014-12-30T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "a32b2763b323f721bcbb3a3834d57f0892088067",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "6ff2cf2f32fe6bf566da4c3c6e2d0ae639ecef93",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 17378135,
+                            "id": "Q17378135"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P958": [
+                      {
+                        "snaktype": "value",
+                        "property": "P958",
+                        "hash": "635db6dcb3fe96e6ed9ea4beedee83097bc71bad",
+                        "datavalue": {
+                          "value": "Штейнер Рудольф",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "257d05ea12cb52ad821eebdba59a493d541a923f",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-09-28T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P958",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "43f1bd31333c29e2a45345fdee484ec64c986a3c",
+                  "snaks": {
+                    "P227": [
+                      {
+                        "snaktype": "value",
+                        "property": "P227",
+                        "hash": "82e08b9295a94c6050b2f2e82f5cbcdd4bd95c0b",
+                        "datavalue": {
+                          "value": "118617443",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "61cfaea163998911779c4b634aba7f200ab3e0d0",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 23833686,
+                            "id": "Q23833686"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "b3dff5a92d3cc1dc3f36eda7f7d2a550405b876e",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2024-07-03T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P227",
+                    "P248",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "6ee53ac9fa640d9630cff56740d943b119f0ebda",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "5b62765eab6592058de527cbb7953677851104d9",
+                        "datavalue": {
+                          "value": "https://collectie.nieuweinstituut.nl/detail/people/12172",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "cd2959c3ecc8c79b8bb21bc515b1a80f5d3c6ca3",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2025-11-05T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ],
+                    "P1184": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1184",
+                        "hash": "b2b105141c9c42e4cb1880fcc6f8fba282ba63a2",
+                        "datavalue": {
+                          "value": "21.12141/id/people.C60AD206-A593-4867-973B-086F9B21EF47",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "cb328d5b4bd43306c1594a228fa671f95d5bbe81",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 134972126,
+                            "id": "Q134972126"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "f5028748464740b130df9e506a41ad96373e6a0e",
+                        "datavalue": {
+                          "value": "Rudolf Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854",
+                    "P813",
+                    "P1184",
+                    "P248",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "dd74011d7d99dfd8db78f953f690c13d8dc2f22d",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "65bf94067e6255ff8d61c9c9535d98794a309a4c",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 746368,
+                            "id": "Q746368"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4342": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4342",
+                        "hash": "8dd62e8eef7a3470fb5460dc5992fce3898c1468",
+                        "datavalue": {
+                          "value": "Rudolf_Steiner",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "1df55e30e3de1b5d0ba45c11c463eebd3b0fb4a4",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-18T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4342",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "f9035714d66c3b89de16947583b88ef0b9d4608c",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "8d08d6e49732f4b2f10a5f1b3ed2f430f04d2cf1",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 642074,
+                            "id": "Q642074"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P902": [
+                      {
+                        "snaktype": "value",
+                        "property": "P902",
+                        "hash": "51a302e49e9701eb416b678344afd23f472674c7",
+                        "datavalue": {
+                          "value": "009079",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "bfd28bf1413ecb2fa7c9ce833b66314513d7d5cb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-10-24T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P902",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Rudolf Steiner",
+            "badges": []
+          },
+          "eswiki": {
+            "site": "eswiki",
+            "title": "Rudolf Steiner",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q746303": {
+        "id": "Q746303",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Donji Kraljevec"
+          },
+          "es": {
+            "language": "es",
+            "value": "Donji Kraljevec"
+          }
+        }
+      },
+      "Q64694": {
+        "id": "Q64694",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "Dornach"
+          },
+          "en": {
+            "language": "en",
+            "value": "Dornach"
+          },
+          "mul": {
+            "language": "mul",
+            "value": "Donach"
+          }
+        }
+      }
+    }
+  }
+}

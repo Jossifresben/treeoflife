@@ -1,0 +1,257 @@
+{
+  "person": {
+    "entities": {
+      "Q705702": {
+        "id": "Q705702",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Samuel Liddell MacGregor Mathers"
+          },
+          "es": {
+            "language": "es",
+            "value": "Samuel Liddell MacGregor Mathers"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "03b536e2fcebcbcf508da859d7b17e6bf114c036",
+                "datavalue": {
+                  "value": {
+                    "time": "+1854-01-08T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q705702$C06A7AB2-2B7E-4927-BD6C-315B26D23DA1",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "af4c866e4cd079194d01f1708ee25b4e8e2163a7",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 19938912,
+                            "id": "Q19938912"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "471aa3d136136d85d245ae798b159f543f5c35b2",
+                        "datavalue": {
+                          "value": "17046628f",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "9949dc0c284cd12a6aff4799408a4415f5a3461b",
+                        "datavalue": {
+                          "value": "Samuel Liddell MacGregor Mathers",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P1810"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "1f3c101aa3e5d4b014bba44566004e06e451ca64",
+                "datavalue": {
+                  "value": {
+                    "time": "+1918-11-05T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 11,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q705702$B3586BE9-CD71-47EF-A9F5-5F7ED62E30D6",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "d5847b9b6032aa8b13dae3c2dfd9ed5d114d21b3",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "5a343e7e758a4282a01316d3e959b6e653b767fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 11920,
+                            "id": "Q11920"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "852d200368a32e692d3ab7e7da543989cea57093",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 84,
+                    "id": "Q84"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "q705702$CB622644-0FD9-4B77-BAC3-758B02EFB533",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 48183,
+                            "id": "Q48183"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P20": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P20",
+                "hash": "b2af99b1abd130dacec4a9ee9d3b1dda38cd9528",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 90,
+                    "id": "Q90"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "q705702$47CF365E-B5CD-4445-B989-1FAD89E483ED",
+              "rank": "normal"
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Samuel Liddell MacGregor Mathers",
+            "badges": []
+          },
+          "eswiki": {
+            "site": "eswiki",
+            "title": "Samuel Liddell MacGregor Mathers",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q84": {
+        "id": "Q84",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "London"
+          },
+          "es": {
+            "language": "es",
+            "value": "Londres"
+          }
+        }
+      },
+      "Q90": {
+        "id": "Q90",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "París"
+          },
+          "en": {
+            "language": "en",
+            "value": "Paris"
+          }
+        }
+      }
+    }
+  }
+}

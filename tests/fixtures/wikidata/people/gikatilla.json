@@ -1,0 +1,1022 @@
+{
+  "person": {
+    "entities": {
+      "Q1704663": {
+        "id": "Q1704663",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Joseph ben Abraham Gikatilla"
+          },
+          "es": {
+            "language": "es",
+            "value": "Joseph ben Abraham Gikatilla"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "39c46ac4f15d7c11f38b898825d020ed9893b9ce",
+                "datavalue": {
+                  "value": {
+                    "time": "+1248-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P31": [
+                  {
+                    "snaktype": "value",
+                    "property": "P31",
+                    "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 26961029,
+                        "id": "Q26961029"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P31"
+              ],
+              "id": "Q1704663$75da023b-4fcf-477f-3926-ec1c432cd35f",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "8183c27517ef341356cb0e618d9d41c2d5717753",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P227": [
+                      {
+                        "snaktype": "value",
+                        "property": "P227",
+                        "hash": "3f6916878aeb037b2716bfbdae733aa8d81b9376",
+                        "datavalue": {
+                          "value": "102470227",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "c507cf3b0f6015d6deb25b84295154633fc0a7ab",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-15T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P227",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "8fc71885a8a2460d4f23f7cd960458fb2e297882",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 19938912,
+                            "id": "Q19938912"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P268": [
+                      {
+                        "snaktype": "value",
+                        "property": "P268",
+                        "hash": "506357d8b94fef2a73549dc4472539119b64b1d8",
+                        "datavalue": {
+                          "value": "12414064j",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "d6162a1716489623c6e595e448b17f8dca4fb2e8",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-10T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P268",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "f06595df883675ec2c46749d24223349954f3486",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f98ec89708e8eab9511c049702ef59df0721d652",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 29861311,
+                            "id": "Q29861311"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3430": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3430",
+                        "hash": "49db84ed21825f97c0bccb1da613e032e61f4a79",
+                        "datavalue": {
+                          "value": "w6794927",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1476": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1476",
+                        "hash": "5a9f97cb8b219f0384c86f10b9ff06a72444e30c",
+                        "datavalue": {
+                          "value": {
+                            "text": "Joseph ben Abraham Gikatilla",
+                            "language": "en"
+                          },
+                          "type": "monolingualtext"
+                        },
+                        "datatype": "monolingualtext"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3430",
+                    "P1476"
+                  ]
+                },
+                {
+                  "hash": "435611c374279a775ac0101bc0cb14b161b8ba7a",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "a42e2ac47d31afd08e8c3789a21e595e1fe0b937",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 1340194,
+                            "id": "Q1340194"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3219": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3219",
+                        "hash": "afed67c1047bb5c8af3352138487dd5945cf9d08",
+                        "datavalue": {
+                          "value": "joseph-ibn-giqatilia",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "275d35e9d38aa058dc728a7cd2042e28d03a4857",
+                        "datavalue": {
+                          "value": "JOSEPH IBN GIQATILIA",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3219",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "3fd2b1ac8d067cfb888a424bec7bae3373273972",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "2a43f6ee27502b6db355adb6c2ff55df59f70009",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 41705771,
+                            "id": "Q41705771"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P4459": [
+                      {
+                        "snaktype": "value",
+                        "property": "P4459",
+                        "hash": "ed611e2c26013f0fd21765438fc1284767922d23",
+                        "datavalue": {
+                          "value": "17279/joseph-b-abraham-gikatilla",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "0fe35b6685640061cbf9ee79e6fba325ba62d691",
+                        "datavalue": {
+                          "value": "Joseph b. Abraham Gikatilla",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P4459",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "9fe949c03af0dd7367a85287647029292f6218a6",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "b4d19778bdd24573811b87fe0e9ba6579788b367",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 11789729,
+                            "id": "Q11789729"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1207": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1207",
+                        "hash": "17be0bace41c022eefc2fe0f1e55da671dbf0d2d",
+                        "datavalue": {
+                          "value": "n2012254355",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "03de42c0fe4bb5a96af3f39d461588a613995a74",
+                        "datavalue": {
+                          "value": "Joseph Gikatilla",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1207",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "2314d76c59dcbae25728150cf536e3bf008f147d",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "56ceb08382e03780b07bb465e468a83d6b59cef9",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 100539527,
+                            "id": "Q100539527"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P8759": [
+                      {
+                        "snaktype": "value",
+                        "property": "P8759",
+                        "hash": "9dc5da7c7830bd79fb37d3031986e21831ed1618",
+                        "datavalue": {
+                          "value": "Gikatilla_Josef_ben_Abraham",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "60c8b4ce7cbb1f26df8e2a415f08b92550422055",
+                        "datavalue": {
+                          "value": "Gikatilla Josef ben Abraham",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P8759",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "8f74f670bd2eaf95def778c3964be600f1a2a1db",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "b6067d1f9610c88660b5cf521f62ca61de64bf3b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 60909659,
+                            "id": "Q60909659"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1871": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1871",
+                        "hash": "033319616d71c38ceb3a77018c5943fed28ab67e",
+                        "datavalue": {
+                          "value": "cnp01879360",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "88cd020b90b91deb3d62ecaaaeb1d09b5eb5844f",
+                        "datavalue": {
+                          "value": "Yôsēf Ben-Avrāhām Ǧîqaṭîlā",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1871",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "2cc3dcf7506cb751d8e5b9ca66e1b66a7ad7f5c6",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "250e8f94fbcb533436da77e284d73e22e91765e6",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 105192847,
+                            "id": "Q105192847"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P7293": [
+                      {
+                        "snaktype": "value",
+                        "property": "P7293",
+                        "hash": "0bb7379be82f8a8e77d90201d117df83d2743a15",
+                        "datavalue": {
+                          "value": "9810568588305606",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "e0dd3eeecad9c7530c2edc98ed5461c8f4983694",
+                        "datavalue": {
+                          "value": "Yosef ben Abraham Gikatilla",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P7293",
+                    "P1810"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "7648b5781d122771e55746ce93beb4356dc8d230",
+                "datavalue": {
+                  "value": {
+                    "time": "+1325-00-00T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985786"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P31": [
+                  {
+                    "snaktype": "value",
+                    "property": "P31",
+                    "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 26961029,
+                        "id": "Q26961029"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P1480": [
+                  {
+                    "snaktype": "value",
+                    "property": "P1480",
+                    "hash": "cb40f2027a88b8d23735681aaccba1069a574f54",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 5727902,
+                        "id": "Q5727902"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P31",
+                "P1480"
+              ],
+              "id": "Q1704663$697f2d11-4ffe-606f-5a69-9b145907625c",
+              "rank": "normal"
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "06fbde5b0a40f262ab77d1b01504bc3c280945c4",
+                "datavalue": {
+                  "value": {
+                    "time": "+1325-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "id": "Q1704663$54EEF38B-0A75-4394-8039-B0E3B4510D5E",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "3308f350e10b09c98e3b1dffd980c8198e068fb7",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P227": [
+                      {
+                        "snaktype": "value",
+                        "property": "P227",
+                        "hash": "3f6916878aeb037b2716bfbdae733aa8d81b9376",
+                        "datavalue": {
+                          "value": "102470227",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "3d21605b87615535eaf0341ea79b513fb58aed39",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-05-04T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P227",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "6c2f9a3548b1dc9e7583136b48cd1bf84af11381",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 484628,
+                    "id": "Q484628"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "q1704663$CCE628ED-DB27-4F61-9247-5F9092967599",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+                  "snaks": {
+                    "P143": [
+                      {
+                        "snaktype": "value",
+                        "property": "P143",
+                        "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 48183,
+                            "id": "Q48183"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P143"
+                  ]
+                },
+                {
+                  "hash": "484f3c67250c73ff976a9eb9afef5e30be4acce4",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P227": [
+                      {
+                        "snaktype": "value",
+                        "property": "P227",
+                        "hash": "3f6916878aeb037b2716bfbdae733aa8d81b9376",
+                        "datavalue": {
+                          "value": "102470227",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "3d710139b78b87b5e83a6ff299d89f6619312b86",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-11-07T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P227",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P20": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P20",
+                "hash": "f066579331ad085fb9c5980d476c4e23605b0cb6",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 667682,
+                    "id": "Q667682"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "q1704663$BC82F6FF-24A1-4EDC-81AE-71262B1B96B2",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "484f3c67250c73ff976a9eb9afef5e30be4acce4",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P227": [
+                      {
+                        "snaktype": "value",
+                        "property": "P227",
+                        "hash": "3f6916878aeb037b2716bfbdae733aa8d81b9376",
+                        "datavalue": {
+                          "value": "102470227",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "3d710139b78b87b5e83a6ff299d89f6619312b86",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2026-11-07T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P227",
+                    "P813"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P20",
+                "hash": "68c21d09a986dd20f2f210558221462b5dc3bcd4",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 984656,
+                    "id": "Q984656"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q1704663$8296af6d-5e99-4be4-be77-ea0377477d01",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "741427a84db67c7e60b607640ecfa3c3f185bc61",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "80047f9d5b0d2daf06989e71bd5f4ba15b215fd6",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 13550863,
+                            "id": "Q13550863"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P691": [
+                      {
+                        "snaktype": "value",
+                        "property": "P691",
+                        "hash": "0e1b1e84a2ae3afd6799bbd22f1d109fe870369a",
+                        "datavalue": {
+                          "value": "ola20231202583",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e6984c04b5d438d645d5643870dfea962eff90ea",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2023-10-12T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P691",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Joseph ben Abraham Gikatilla",
+            "badges": []
+          },
+          "eswiki": {
+            "site": "eswiki",
+            "title": "Yosef ben Abraham Chicatella",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q484628": {
+        "id": "Q484628",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "Medinaceli"
+          },
+          "en": {
+            "language": "en",
+            "value": "Medinaceli"
+          }
+        }
+      },
+      "Q667682": {
+        "id": "Q667682",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Peñafiel"
+          },
+          "es": {
+            "language": "es",
+            "value": "Peñafiel"
+          }
+        }
+      }
+    }
+  }
+}
