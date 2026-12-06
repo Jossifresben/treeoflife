@@ -1,6 +1,6 @@
 {
   "adam_kadmon": {
-    "source": { "work": "tikkunei-zohar", "locus": "Second introduction (Petach Eliyahu), 17a" },
+    "source": { "work": "tikkunei-zohar", "locus": "17a:9-17b:6" },
     "regions": { "hesed": "right-arm", "gevurah": "left-arm", "tiferet": "trunk" }
   },
   "steiner": {
