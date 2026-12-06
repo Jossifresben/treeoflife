@@ -12,7 +12,7 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-This site is a guide to the Tree of Life of Kabbalah for anyone who wants to know it without being a specialist. There are two ways in: a walk in five chapters, and the tree, where each sefirah and each path has a page of its own. The tree is read from three traditions: Kabbalah, the Hermetic tradition and Hasidism, each through its own texts.
+This site is a guide to the Tree of Life of Kabbalah for anyone who wants to know it without being a specialist. There are two ways in: a story in five chapters, and the tree, where each sefirah and each path has a page of its own. The tree is read from three traditions: Kabbalah, the Hermetic tradition and Hasidism, each through its own texts.
 
 What the site says comes from a cited source. At the foot of each text, a line tells you which tradition it comes from, which period and which works. Each quotation from a primary text points to an excerpt stored in the site’s repository, and automated tests check that the quotation is in that excerpt word for word.
 

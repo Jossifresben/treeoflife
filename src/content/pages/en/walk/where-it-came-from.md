@@ -17,7 +17,7 @@ drafted_on: "2026-12-06"
 ---
 The tree was not drawn all at once. It has a history, and the links in that history do not bear the same weight. Some pass from teacher to student and from book to book. Others are likenesses that historians still argue over. Others came much later and leaned on the tree from outside.
 
-This chapter walks the chain era by era. The map lights the places of each one and leaves the earlier ones as faint dots, and below it a strip sets the eras in order with their dates.
+This chapter follows the chain era by era. The map lights the places of each one and leaves the earlier ones as faint dots, and below it a strip sets the eras in order with their dates.
 
 Under the title of each era, a tag says how it relates to what came before.
 

@@ -10,7 +10,7 @@ const section = (h: string, id: string) => h.match(new RegExp(`<section[^>]*data
 const strip = (s: string) => decode(s.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 describe('influences', () => {
-  test.each([['en', 'en/walk/walk-2/index.html', ['Neoplatonism', 'Sefer Yetzirah']], ['es', 'es/camino/walk-2/index.html', ['El neoplatonismo', 'El Séfer Yetsirá']]] as const)(
+  test.each([['en', 'en/story/walk-2/index.html', ['Neoplatonism', 'Sefer Yetzirah']], ['es', 'es/relato/walk-2/index.html', ['El neoplatonismo', 'El Séfer Yetsirá']]] as const)(
     'in %s, the tags sit right under the heading, in order, each naming the influence and its label', (lang, file, names) => {
       const s = section(htmlPreview(file), 'w2-d');
       expect(s).toMatch(new RegExp(`</h2>\\s*<ul class="influences" aria-label="${t(lang, 'influence.list')}">`));
@@ -19,7 +19,7 @@ describe('influences', () => {
       expect(strip(items[0][2])).toBe(`${names[0]} ${t(lang, 'influence.debated')}`);
       expect(strip(items[1][2])).toBe(`${names[1]} ${t(lang, 'influence.lineage')}`);
     });
-  test('a section without influences has no tags', () => expect(section(html('en/walk/walk-1/index.html'), 'w1-a')).not.toContain('class="influences"'));
+  test('a section without influences has no tags', () => expect(section(html('en/story/walk-1/index.html'), 'w1-a')).not.toContain('class="influences"'));
   test('the four labels read as the design names them', () => {
     expect(['lineage', 'debated', 'parallel', 'modern'].map((k) => t('es', `influence.${k}`)))
       .toEqual(['linaje', 'influencia discutida', 'solo un paralelo', 'añadido moderno']);
@@ -30,7 +30,7 @@ describe('influences', () => {
 
 describe('an image in the pane', () => {
   test('the pane holds the approved image a section shows, with its caption, credit and licence, not hidden', () => {
-    const h = htmlPreview('en/walk/walk-2/index.html');
+    const h = htmlPreview('en/story/walk-2/index.html');
     const pane = h.slice(h.indexOf('class="walk-pane"'), h.indexOf('class="walk-text"'));
     const fig = pane.match(/<figure[^>]*data-pane-image="fixture-kircher-plate"[\s\S]*?<\/figure>/)?.[0] ?? '';
     expect(fig).toContain('class="historical-image');
@@ -41,7 +41,7 @@ describe('an image in the pane', () => {
     expect(section(h, 'w2-d')).toContain('data-visual="{&quot;kind&quot;:&quot;image&quot;,&quot;id&quot;:&quot;fixture-kircher-plate&quot;}"');
   });
   test('preview shows the draft image, marked as a draft', () => {
-    const fig = htmlPreview('en/walk/walk-2/index.html').match(/<figure[^>]*data-pane-image="fixture-jewish-tree"[\s\S]*?<\/figure>/)?.[0] ?? '';
+    const fig = htmlPreview('en/story/walk-2/index.html').match(/<figure[^>]*data-pane-image="fixture-jewish-tree"[\s\S]*?<\/figure>/)?.[0] ?? '';
     expect(fig).toContain('data-status="draft"');
     expect(fig).toContain('data-draft');
   });

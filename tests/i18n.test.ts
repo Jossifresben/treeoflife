@@ -24,8 +24,8 @@ test('LANGS and otherLang', () => {
 });
 test('homeUrl and chapterUrl', () => {
   expect(homeUrl('es')).toBe('/es/');
-  expect(chapterUrl('en', 'walk-1')).toBe('/en/walk/walk-1/');
-  expect(chapterUrl('es', 'walk-1')).toBe('/es/camino/walk-1/');
+  expect(chapterUrl('en', 'walk-1')).toBe('/en/story/walk-1/');
+  expect(chapterUrl('es', 'walk-1')).toBe('/es/relato/walk-1/');
 });
 test('nodeUrl', () => {
   expect(nodeUrl('es', 'jesed', 'inner')).toBe('/es/arbol/jesed/jasidismo/');
@@ -59,4 +59,24 @@ test('CITATION.cff agrees with package.json on version, and names both licences'
   const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
   expect(cff.match(/^version:\s*"?([^"\n]+)"?/m)?.[1]).toBe(version);
   expect(cff).toMatch(/^license:\s*\n\s*- MIT\s*\n\s*- CC-BY-SA-4\.0/m);
+});
+// Jossi, 2026-12-06: the chapters are «El relato» / "The story", no longer «El camino» / "the walk". The old name
+// suggested walking the twenty-two paths (senderos), which the chapters don't do. Code keeps `walk` as its own name.
+test('the chapters are called the story, never the walk, wherever the reader meets the name', () => {
+  const old = { es: /\b(camino|recorrid[oa]|recorrer)\b/i, en: /\bwalk(s|ing)?\b/i };
+  for (const [k, v] of Object.entries(es)) expect(v, `es ${k}`).not.toMatch(old.es);
+  for (const [k, v] of Object.entries(en)) expect(v, `en ${k}`).not.toMatch(old.en);
+  expect([es['nav.walk'], es['walk.nav'], es['walk.take'], es['walk.continue']]).toEqual(['Relato', 'El relato', 'Leer el relato', 'Seguir el relato ({n}/{total})']);
+  expect([en['nav.walk'], en['walk.nav'], en['walk.take'], en['walk.continue']]).toEqual(['Story', 'The story', 'Read the story', 'Continue the story ({n}/{total})']);
+  // Where the site describes itself, in both languages, and in the files that describe the project.
+  const self = ['pages/about.md', 'walk/before-the-tree.md', 'walk/where-it-came-from.md'];
+  for (const f of self) {
+    expect(readFileSync(`src/content/pages/es/${f}`, 'utf8'), `es/${f}`).not.toMatch(old.es);
+    expect(readFileSync(`src/content/pages/en/${f}`, 'utf8'), `en/${f}`).not.toMatch(old.en);
+  }
+  for (const f of ['README.md', 'CITATION.cff', '.zenodo.json']) {
+    const prose = readFileSync(f, 'utf8').replace(/`[^`]*`|\([^)]*\.png\)/g, '');
+    expect(prose, f).not.toMatch(old.en);
+  }
+  expect(readFileSync('README.es.md', 'utf8').replace(/`[^`]*`|\([^)]*\.png\)/g, ''), 'README.es.md').not.toMatch(old.es);
 });

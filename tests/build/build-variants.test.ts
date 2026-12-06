@@ -24,7 +24,7 @@ describe('the unfold scene on the Gra’s tree', () => {
     const r = buildWith((_, layouts) => cpSync('src/data/layouts/gra.json', join(layouts, 'gra.json')));
     expect(r.status, r.out).toBe(0);
     out = r.outDir;
-    h = readFileSync(join(out, 'en/walk/walk-2/index.html'), 'utf8');
+    h = readFileSync(join(out, 'en/story/walk-2/index.html'), 'utf8');
   }, 120_000);
 
   test("draws Da'at's dashed circle at the repair step, where the Gra's channels meet", () => expectDaatWhereChannelsMeet(h, out));
@@ -127,7 +127,7 @@ describe('an image in the walk pane, in production', () => {
   test('production shows the approved image in the pane, and no draft image', () => {
     const r = buildWith((content) => { approve(content, 'w2-a'); both(content, 'w2-e').forEach((f) => rmSync(f)); }, 'production');
     expect(r.status, r.out).toBe(0);
-    const h = readFileSync(join(r.outDir, 'en/walk/walk-2/index.html'), 'utf8');
+    const h = readFileSync(join(r.outDir, 'en/story/walk-2/index.html'), 'utf8');
     expect(h).toMatch(/<figure[^>]*data-pane-image="fixture-kircher-plate"/);
     expect(h).not.toContain('data-pane-image="fixture-jewish-tree"');
   }, 120_000);

@@ -28,4 +28,4 @@ Hasidism inherited the Kabbalah of Safed and turned it inward. The sefirot still
 
 Shneur Zalman of Liadi, who taught in Liozna and in Liadi, set that reading in order in the *Tanya*, written between 1786 and 1796. His branch is called Chabad, from the initials of three sefirot: Chokhmah, Binah and Da’at, wisdom, understanding and knowledge. It is the reading of the site’s Hasidism lens.
 
-Scholem called Hasidism the last phase of Jewish mysticism. The tag is lineage: the books of Safed were studied in the houses of study of Podolia.
+Scholem called Hasidism the latest phase of Jewish mysticism. The tag is lineage: the books of Safed were studied in the houses of study of Podolia.

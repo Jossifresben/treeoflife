@@ -73,7 +73,7 @@ describe('the English twins on the real preview build', () => {
   test('the language links cross languages: Chesed (Hasidism) and the chapter Ten lights', () => {
     expect(languageLink(page('/en/tree/chesed/hasidism/'), 'es')).toBe('/es/arbol/jesed/jasidismo/');
     expect(languageLink(page('/es/arbol/jesed/jasidismo/'), 'en')).toBe('/en/tree/chesed/hasidism/');
-    expect(languageLink(page('/en/walk/ten-lights/'), 'es')).toBe('/es/camino/diez-luces/');
-    expect(languageLink(page('/es/camino/diez-luces/'), 'en')).toBe('/en/walk/ten-lights/');
+    expect(languageLink(page('/en/story/ten-lights/'), 'es')).toBe('/es/relato/diez-luces/');
+    expect(languageLink(page('/es/relato/diez-luces/'), 'en')).toBe('/en/story/ten-lights/');
   });
 });

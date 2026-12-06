@@ -16,25 +16,25 @@ describe('preview', () => {
     expect(existsPreview('en/tree/gevurah/index.html')).toBe(true);
   });
   test('chapter with a draft section is present and lists it', () => {
-    expect(htmlPreview('en/walk/walk-2/index.html')).toContain('Section w2-a en');
+    expect(htmlPreview('en/story/walk-2/index.html')).toContain('Section w2-a en');
   });
   test('the walk counts every chapter in the build; the last one ends on the tree', () => {
-    const one = htmlPreview('en/walk/walk-1/index.html');
-    const two = htmlPreview('en/walk/walk-2/index.html');
+    const one = htmlPreview('en/story/walk-1/index.html');
+    const two = htmlPreview('en/story/walk-2/index.html');
     expect(dots(one).map((d) => d.current)).toEqual([true, false]);
     expect(dots(two)).toEqual([
-      { href: '/en/walk/walk-1/', label: 'Chapter 1 of 2', current: false },
-      { href: '/en/walk/walk-2/', label: 'Chapter 2 of 2', current: true },
+      { href: '/en/story/walk-1/', label: 'Chapter 1 of 2', current: false },
+      { href: '/en/story/walk-2/', label: 'Chapter 2 of 2', current: true },
     ]);
-    expect(one).toMatch(/<a[^>]*rel="next"[^>]*href="\/en\/walk\/walk-2\/"/);
+    expect(one).toMatch(/<a[^>]*rel="next"[^>]*href="\/en\/story\/walk-2\/"/);
     expect(one).not.toMatch(END);
-    expect(two).toMatch(/<a[^>]*rel="prev"[^>]*href="\/en\/walk\/walk-1\/"/);
+    expect(two).toMatch(/<a[^>]*rel="prev"[^>]*href="\/en\/story\/walk-1\/"/);
     expect(two).toMatch(/<a[^>]*rel="next"[^>]*href="\/en\/"/);
     expect(two).toMatch(END);
   });
   test('the walk bar at the top carries the way on: previous, the dots, next and skip, before the text', () => {
-    const one = htmlPreview('en/walk/walk-1/index.html');
-    const two = htmlPreview('en/walk/walk-2/index.html');
+    const one = htmlPreview('en/story/walk-1/index.html');
+    const two = htmlPreview('en/story/walk-2/index.html');
     const bar = (h: string) => {
       const m = h.match(/<div class="walk-bar"[^>]*>([\s\S]*?)<div class="walk">/);
       if (!m) throw new Error('no walk bar before the text');
@@ -42,33 +42,33 @@ describe('preview', () => {
     };
     const b2 = bar(two);
     expect(b2).toMatch(/<nav[^>]*aria-label="Chapters"/);
-    expect(b2).toMatch(/<a[^>]*href="\/en\/walk\/walk-1\/"[^>]*aria-label="Previous chapter: Chapter walk-1 en"/);
+    expect(b2).toMatch(/<a[^>]*href="\/en\/story\/walk-1\/"[^>]*aria-label="Previous chapter: Chapter walk-1 en"/);
     expect(b2).toMatch(/<a[^>]*href="\/en\/"[^>]*aria-label="Next: the tree"/);
     expect(b2).toMatch(/<ol[^>]*class="walk-dots"/);
     expect(b2).toContain('Chapter 2 of 2');
     expect(b2).toMatch(/data-skip[^>]*href="\/en\/"/);
     const b1 = bar(one);
-    expect(b1).toMatch(/<a[^>]*href="\/en\/walk\/walk-2\/"[^>]*aria-label="Next chapter: Chapter walk-2 en"/);
+    expect(b1).toMatch(/<a[^>]*href="\/en\/story\/walk-2\/"[^>]*aria-label="Next chapter: Chapter walk-2 en"/);
     expect(b1).not.toMatch(/<a[^>]*aria-label="Previous chapter/);
-    expect(bar(htmlPreview('es/camino/walk-2/index.html'))).toMatch(/aria-label="Capítulo anterior: Chapter walk-1 es"/);
+    expect(bar(htmlPreview('es/relato/walk-2/index.html'))).toMatch(/aria-label="Capítulo anterior: Chapter walk-1 es"/);
     // One set of dots per page; the end of the chapter keeps previous and next with their titles.
     expect(two.match(/class="walk-dots"/g)).toHaveLength(1);
-    expect(two).toMatch(/<nav class="walk-nav"[\s\S]*rel="prev"[^>]*href="\/en\/walk\/walk-1\/"/);
+    expect(two).toMatch(/<nav class="walk-nav"[\s\S]*rel="prev"[^>]*href="\/en\/story\/walk-1\/"/);
   });
   test('a chapter with unfold and body sections carries those scenes, in that order', () =>
-    expect(scenes(htmlPreview('en/walk/walk-2/index.html'))).toEqual(['unfold', 'body']));
+    expect(scenes(htmlPreview('en/story/walk-2/index.html'))).toEqual(['unfold', 'body']));
   test('unfold: seven steps, the last one shown without JS, each labelled with its Hebrew term', () => {
-    const h = htmlPreview('en/walk/walk-2/index.html');
+    const h = htmlPreview('en/story/walk-2/index.html');
     const steps = [...h.matchAll(/<div class="unfold-step( is-current)?" data-step="(\d)"/g)].map((m) => [Number(m[2]), !!m[1]]);
     expect(steps).toEqual([0, 1, 2, 3, 4, 5, 6].map((n) => [n, n === 6]));
     expect(h).toMatch(/Tzimtzum, the withdrawal[\s\S]*?<span lang="he" dir="rtl">צמצום<\/span>/);
     expect(h).toMatch(/The breaking of the vessels, Shevirat ha-kelim[\s\S]*?<span lang="he" dir="rtl">שבירת הכלים<\/span>/);
     for (const he of ['אצילות', 'בריאה', 'יצירה', 'עשיה']) expect(h).toContain(`<span lang="he" dir="rtl">${he}</span>`);
-    expect(htmlPreview('es/camino/walk-2/index.html')).toContain('Los cuatro mundos');
+    expect(htmlPreview('es/relato/walk-2/index.html')).toContain('Los cuatro mundos');
   });
   test('body maps: two figures with their regions, sefirah names from names.json', () => {
-    const en = htmlPreview('en/walk/walk-2/index.html');
-    const es = htmlPreview('es/camino/walk-2/index.html');
+    const en = htmlPreview('en/story/walk-2/index.html');
+    const es = htmlPreview('es/relato/walk-2/index.html');
     const nm = (l: 'es' | 'en', id: string) => (names as Record<string, Record<string, { name: string }>>)[id][l].name;
     const figures = [...en.matchAll(/<figure class="body-figure"[\s\S]*?<\/figure>/g)].map((m) => m[0]);
     expect(figures).toHaveLength(2);
@@ -83,7 +83,7 @@ describe('preview', () => {
     expect(en).toContain('seen from behind');
   });
   test('body maps: each legend region is numbered, and the same number marks its shaded parts on the figure', () => {
-    for (const h of [htmlPreview('en/walk/walk-2/index.html'), htmlPreview('es/camino/walk-2/index.html')]) {
+    for (const h of [htmlPreview('en/story/walk-2/index.html'), htmlPreview('es/relato/walk-2/index.html')]) {
       const figures = [...h.matchAll(/<figure class="body-figure"[\s\S]*?<\/figure>/g)].map((m) => m[0]);
       const legends = figures.map((fig) => [...fig.matchAll(/<dt data-region="([a-z-]+)"><span class="body-mark"[^>]*>(\d+)<\/span>/g)]
         .map((m) => ({ region: m[1], n: Number(m[2]) })));
@@ -107,7 +107,7 @@ describe('preview', () => {
 
 describe.each(['production', 'preview'] as const)('walk in %s', (m) => {
   test('skip control on every chapter', () => {
-    const pages = (['es/camino', 'en/walk'] as const).flatMap((d) => htmlFiles(join(outs[m], d)));
+    const pages = (['es/relato', 'en/story'] as const).flatMap((d) => htmlFiles(join(outs[m], d)));
     expect(pages.length).toBe(m === 'production' ? 2 : 4);
     for (const f of pages) {
       const lang = f.slice(outs[m].length + 1, outs[m].length + 3);
@@ -131,7 +131,7 @@ describe('first-visit redirect', () => {
   const ORIGIN = 'https://tree.example';
   const progress = (p: object) => memStorage({ 'tol:walk': JSON.stringify(p) });
 
-  test('empty working storage goes to chapter 1', () => expect(run(() => memStorage())).toBe('/es/camino/walk-1/'));
+  test('empty working storage goes to chapter 1', () => expect(run(() => memStorage())).toBe('/es/relato/walk-1/'));
   test('stored progress stays on the tree', () => expect(run(() => progress({ chapter: 1, total: 1 }))).toBeNull());
   test('a localStorage getter that throws stays on the tree', () =>
     expect(run(() => { throw new Error('SecurityError'); })).toBeNull());
@@ -146,8 +146,8 @@ describe('first-visit redirect', () => {
       expect(() => cameFromSite(r, ORIGIN), name).not.toThrow();
     }
     expect(run(() => memStorage(), `${ORIGIN}/es/arbol/jesed/`)).toBeNull();
-    expect(run(() => memStorage(), `${ORIGIN}/`)).toBe('/es/camino/walk-1/');
-    expect(run(() => memStorage(), '')).toBe('/es/camino/walk-1/');
+    expect(run(() => memStorage(), `${ORIGIN}/`)).toBe('/es/relato/walk-1/');
+    expect(run(() => memStorage(), '')).toBe('/es/relato/walk-1/');
   });
   test('it decides exactly as homeShouldRedirect', () => {
     const cases: Array<[string, () => Storage | null]> = [
@@ -184,7 +184,7 @@ describe.each(['production', 'preview'] as const)('the last page read in %s', (m
   test('each page names itself, a tree page with its lens; the home and the 404 page do not', () => {
     expect(meta('en/tree/chesed/hasidism/index.html')).toBe('hesed inner en · Hasidism');
     expect(meta('es/arbol/jesed/index.html')).toBe('hesed jewish es · Cabalá');
-    expect(meta('en/walk/walk-1/index.html')).toBeTruthy();
+    expect(meta('en/story/walk-1/index.html')).toBeTruthy();
     expect(meta('en/about/index.html')).toBe('About en');
     expect(meta('en/index.html')).toBeUndefined();
     expect(meta('404.html')).toBeUndefined();
@@ -195,7 +195,7 @@ describe.each(['production', 'preview'] as const)('the last page read in %s', (m
     const p = read(m, 'en/index.html').match(/<p class="last-page"[^>]*>/)![0];
     expect(p).toMatch(/\shidden[\s>]/);
     expect(p).toContain('data-text="Continue where you left off: {page}"');
-    expect(p).toContain('data-walk="/en/walk/"');
+    expect(p).toContain('data-walk="/en/story/"');
   });
 });
 
@@ -207,8 +207,8 @@ describe.each(['production', 'preview'] as const)('the header controls in %s', (
     ['es/arbol/jesed/index.html', '/en/tree/chesed/', 'en', 'English', 'EN'],
     ['en/about/index.html', '/es/acerca/', 'es', 'Español', 'ES'],
     ['es/acerca/index.html', '/en/about/', 'en', 'English', 'EN'],
-    ['en/walk/walk-1/index.html', '/es/camino/walk-1/', 'es', 'Español', 'ES'],
-    ['es/camino/walk-1/index.html', '/en/walk/walk-1/', 'en', 'English', 'EN'],
+    ['en/story/walk-1/index.html', '/es/relato/walk-1/', 'es', 'Español', 'ES'],
+    ['es/relato/walk-1/index.html', '/en/story/walk-1/', 'en', 'English', 'EN'],
     ['en/index.html', '/es/', 'es', 'Español', 'ES'],
     ['es/index.html', '/en/', 'en', 'English', 'EN'],
   ])('%s carries the language link to %s', (page, href, other, label, code) => {
@@ -230,7 +230,7 @@ describe.each(['production', 'preview'] as const)('the header controls in %s', (
     expect(header('en/tree/chesed/index.html')).toMatch(/<button[\s\S]*<svg[^>]*aria-hidden="true"[^>]*focusable="false"[\s\S]*<svg[^>]*aria-hidden="true"/);
   });
   test('the body of a page no longer carries its own language switch', () => {
-    for (const p of ['en/tree/chesed/index.html', 'en/about/index.html', 'en/walk/walk-1/index.html', 'en/index.html']) {
+    for (const p of ['en/tree/chesed/index.html', 'en/about/index.html', 'en/story/walk-1/index.html', 'en/index.html']) {
       const h = read(m, p);
       expect(h.match(/hreflang=/g), p).toHaveLength(1);
     }

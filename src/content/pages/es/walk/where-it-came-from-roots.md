@@ -31,4 +31,4 @@ Las primeras piezas son anteriores a la palabra Cabalá. En la tierra de Israel 
 
 El Séfer Yetsirá es más breve y más extraño. Habla de diez sefirot y de veintidós letras, y dice que con ellas se formó el mundo. De ahí salen los treinta y dos senderos del capítulo tres. Nadie ha fijado su fecha. Los cabalistas de la Edad Media lo recibieron como un libro antiguo y lo comentaron como propio.
 
-Alejandría está en el mapa por el neoplatonismo, la filosofía según la cual todo emana de un Uno que no disminuye al darse. Se parece a la emanación de las sefirot. Si la Cabalá tomó de ahí la idea o la sacó de fuentes judías más antiguas es justo lo que discuten Scholem e Idel. La etiqueta es influencia discutida.
+Alejandría está en el mapa por el neoplatonismo, la filosofía según la cual todo emana de un Uno que no disminuye al darse. Se parece a la emanación de las sefirot. Cuánto tomó la Cabalá de ahí y cuánto de fuentes judías más antiguas se discute: Idel da a esas fuentes más peso que Scholem. La etiqueta es influencia discutida.

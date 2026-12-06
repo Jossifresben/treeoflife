@@ -19,8 +19,8 @@ const page = (lang: 'es' | 'en') => ({ page: { entry: { data: {
 
 test('walkOf: the chapters of one language, in order, at their URLs', () =>
   expect(walkOf([chapter('en', 'c3', 3), page('en'), chapter('es', 'c1', 1), chapter('en', 'c1', 1)], 'en')).toEqual([
-    { url: '/en/walk/c1-en/', title: 'c1 en' },
-    { url: '/en/walk/c3-en/', title: 'c3 en' },
+    { url: '/en/story/c1-en/', title: 'c1 en' },
+    { url: '/en/story/c3-en/', title: 'c3 en' },
   ]));
 test('walkOf: no chapters, no walk', () => expect(walkOf([page('es')], 'es')).toEqual([]));
 
