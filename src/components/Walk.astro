@@ -30,7 +30,10 @@ const n = walk.findIndex((w) => w.url === chapterUrl(lang, d.slug)) + 1;
 if (n === 0) throw new Error(`Chapter "${d.id}" (${lang}) is not in its walk`);
 const total = walk.length;
 const [prev, next] = [walk[n - 2], walk[n]];
-const steps = await Promise.all(sections.map(async (s) => ({ s: s.data, Body: (await render(s)).Content })));
+const steps = await Promise.all(sections.map(async (s) => {
+  if (s.data.kind !== 'section') throw new Error(`Walk renders sections, not ${s.data.kind} "${s.data.id}"`);
+  return { s: s.data, Body: (await render(s)).Content };
+}));
 const scenes = new Set(steps.flatMap(({ s }) => ('visual' in s && s.visual?.kind === 'scene' ? [s.visual.scene] : [])));
 // The images the sections show, each once, in the order first shown; a section whose image this build does not show
 // (a draft, in production) stops the build rather than leave the pane empty.

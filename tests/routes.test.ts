@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { assertUniquePaths, walkOf } from '../src/lib/routes';
+import { assertUniquePaths, urlOf, walkOf } from '../src/lib/routes';
 
 test('assertUniquePaths passes distinct routes', () =>
   expect(() => assertUniquePaths([{ lang: 'en', path: 'a' }, { lang: 'es', path: 'a' }, { lang: 'en', path: 'b' }])).not.toThrow());
@@ -23,3 +23,8 @@ test('walkOf: the chapters of one language, in order, at their URLs', () =>
     { url: '/en/walk/c3-en/', title: 'c3 en' },
   ]));
 test('walkOf: no chapters, no walk', () => expect(walkOf([page('es')], 'es')).toEqual([]));
+
+// Who's who (spec 2026-12-06 whos-who §7): a person entry is shown on the Who's who page, never at a URL of its own.
+test('a person entry has no URL of its own', () => {
+  expect(urlOf({ kind: 'person', id: 'vital', lang: 'es', status: 'draft', drafted_by: 'x', drafted_on: '2026-12-06', sources: [], wiki: ['es'] } as never)).toBeNull();
+});

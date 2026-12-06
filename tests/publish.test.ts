@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import type { PageData } from '../src/lib/schema';
 import { isPublishable, published } from '../src/lib/publish';
 
-const common: Pick<PageData, 'label' | 'period' | 'sources' | 'drafted_by' | 'drafted_on'> = {
+const common: Pick<Extract<PageData, { kind: 'sefirah' }>, 'label' | 'period' | 'sources' | 'drafted_by' | 'drafted_on'> = {
   label: 'tradition', period: 'Medieval', sources: [{ work: 'zohar' }],
   drafted_by: 'claude', drafted_on: '2026-12-05',
 };

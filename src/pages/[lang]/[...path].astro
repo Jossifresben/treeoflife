@@ -37,6 +37,8 @@ const { page, walk, sources } = Astro.props as {
   sources?: { works: string[] };
 };
 const { entry, sections, alt } = page;
+// A person entry has no page of its own: the Who's who page shows it (spec 2026-12-06 whos-who §7).
+if (entry.data.kind === 'person') throw new Error(`A person entry has no page of its own: "${entry.data.id}"`);
 const { Content } = await render(entry);
 const chapter = entry.data.kind === 'chapter';
 // The label the home shows for this page if the reader leaves off here: a tree page names its lens.

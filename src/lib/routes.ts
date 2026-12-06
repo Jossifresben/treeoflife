@@ -41,6 +41,7 @@ export function urlOf(d: PageData): string | null {
     case 'letter': return nodeUrl(d.lang, nameSlug(d.id, d.lang), d.lens);
     case 'page': return `/${d.lang}/${d.slug}/`;
     case 'section': return null;
+    case 'person': return null; // shown on the Who's who page (spec 2026-12-06 whos-who §7)
   }
 }
 

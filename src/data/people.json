@@ -24,6 +24,6 @@
   {"id": "steiner", "qid": "Q78484", "names": {"es": {"name": "Rudolf Steiner", "match": ["Rudolf Steiner", "Steiner"]}, "en": {"name": "Rudolf Steiner", "match": ["Rudolf Steiner", "Steiner"]}}},
   {"id": "crowley", "qid": "Q172684", "names": {"es": {"name": "Aleister Crowley", "match": ["Aleister Crowley", "Crowley"]}, "en": {"name": "Aleister Crowley", "match": ["Aleister Crowley", "Crowley"]}}},
   {"id": "scholem", "qid": "Q138850", "historian": true, "names": {"es": {"name": "Gershom Scholem", "match": ["Gershom Scholem", "Scholem"]}, "en": {"name": "Gershom Scholem", "match": ["Gershom Scholem", "Scholem"]}}},
-  {"id": "idel", "qid": "Q953339", "historian": true, "names": {"es": {"name": "Moshe Idel", "match": ["Moshe Idel", "Idel"]}, "en": {"name": "Moshe Idel", "match": ["Moshe Idel", "Idel"]}}},
+  {"id": "idel", "qid": "Q953339", "historian": true, "names": {"es": {"name": "Moshé Idel", "match": ["Moshé Idel", "Idel"]}, "en": {"name": "Moshe Idel", "match": ["Moshe Idel", "Idel"]}}},
   {"id": "chajes", "qid": "Q112562212", "historian": true, "names": {"es": {"name": "J. H. Chajes", "match": ["J. H. Chajes", "Chajes"]}, "en": {"name": "J. H. Chajes", "match": ["J. H. Chajes", "Chajes"]}}}
 ]

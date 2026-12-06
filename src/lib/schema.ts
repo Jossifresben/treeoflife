@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'astro/zod';
 import letters from '../data/letters.json';
+import people from '../data/people.json';
 import sefirot from '../data/sefirot.json';
 import { ERAS } from './eras';
 import { imagesDir } from './images';
@@ -38,6 +39,7 @@ export const INFLUENCE_LABELS = ['lineage', 'debated', 'parallel', 'modern'] as 
 const influence = z.object({ name: z.string().trim().min(1), label: z.enum(INFLUENCE_LABELS) });
 const SEFIROT: string[] = sefirot.map((s) => s.id);
 const LETTERS: string[] = letters.map((l) => l.id);
+const PEOPLE_IDS: string[] = people.map((p) => p.id);
 
 const entries = z.discriminatedUnion('kind', [
   z.object({ ...base, kind: z.literal('chapter'), order: z.number().int().min(1), slug }),
@@ -49,6 +51,11 @@ const entries = z.discriminatedUnion('kind', [
              grade: z.string().optional() }),   // grade: Hermetic lens only, 777 col. CXXI (alchemy design §5)
   z.object({ ...base, kind: z.literal('letter'), lens: z.enum(['jewish', 'western']) }),
   z.object({ ...base, kind: z.literal('page'), slug }),
+  // Who's who (spec 2026-12-06 whos-who §7): one person's entry, in one language. No title, label or period: the name
+  // comes from src/data/people.json and the entry has no footer. `wiki`: the Wikipedia snapshots its sentences rest on.
+  z.object({ kind: z.literal('person'), id: slug, lang: z.enum(['es', 'en']), status: z.enum(['draft', 'approved']),
+             drafted_by: z.string().min(1), drafted_on: drafted, sources: z.array(source),
+             wiki: z.array(z.enum(['es', 'en'])).min(1) }).strict(),
 ]);
 
 // Ids that name a sefirah or a letter must be one the site has, or a typo would hide the tree or crash a page build.
@@ -59,6 +66,7 @@ export const pageSchema = entries.superRefine((d, ctx) => {
   if (d.kind === 'sefirah' && d.grade !== undefined && d.lens !== 'western')
     ctx.addIssue({ code: 'custom', path: ['grade'], message: `a grade belongs to the Hermetic lens (western), not ${d.lens}` });
   if (d.kind === 'letter' && !LETTERS.includes(d.id)) bad(['id'], d.id, 'a letter id (see src/data/letters.json)');
+  if (d.kind === 'person' && !PEOPLE_IDS.includes(d.id)) bad(['id'], d.id, 'a person id (see src/data/people.json)');
   if (d.kind === 'section' && d.visual?.kind === 'image' && !existsSync(join(imagesDir(), `${d.visual.id}.json`)))
     ctx.addIssue({ code: 'custom', path: ['visual', 'id'], message: `"${d.visual.id}" is not an image (see ${imagesDir()})` });
   // Chapter 5: the map steps by era, so its step must name one.

@@ -66,3 +66,23 @@ test('an image visual names an image data file; an unknown id is refused, naming
   expect(r.success).toBe(false);
   expect(JSON.stringify(r.error?.issues)).toContain('no-such-image');
 });
+
+// Who's who (spec 2026-12-06 whos-who §7): a person entry is the approved prose of one person's entry, in one language.
+// It has no title, label or period of its own: its name comes from src/data/people.json, and it has no footer.
+const validPerson = { kind: 'person', id: 'vital', lang: 'es', status: 'draft', drafted_by: 'claude-opus-5-5', drafted_on: '2026-12-06', sources: [], wiki: ['es'] };
+test('accepts a person entry with no sources of its own and the Wikipedia snapshots it rests on', () =>
+  expect(pageSchema.safeParse(validPerson).success).toBe(true));
+test('a person entry names a person of the registry, naming the id it does not know', () => {
+  const r = pageSchema.safeParse({ ...validPerson, id: 'nobody' });
+  expect(r.success).toBe(false);
+  expect(JSON.stringify(r.error?.issues)).toContain('nobody');
+});
+test('a person entry rests on at least one Wikipedia snapshot, of a known language', () => {
+  expect(pageSchema.safeParse({ ...validPerson, wiki: [] }).success).toBe(false);
+  expect(pageSchema.safeParse({ ...validPerson, wiki: ['fr'] }).success).toBe(false);
+});
+test('a person entry has no title, label or period of its own', () => {
+  expect(pageSchema.safeParse({ ...validPerson, title: 'Jaim Vital' }).success).toBe(false);
+  expect(pageSchema.safeParse({ ...validPerson, label: 'tradition' }).success).toBe(false);
+  expect(pageSchema.safeParse({ ...validPerson, period: 'Safed' }).success).toBe(false);
+});
