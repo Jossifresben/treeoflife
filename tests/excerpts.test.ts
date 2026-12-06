@@ -1,11 +1,11 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { excerptPath, findQuote, missingExcerpts } from '../src/lib/excerpts';
-import { buildExcerpt, joinHyphens, hebrewNumeral, versesDiffer, wikisourceHeTitle, wikisourceEsPage, USER_AGENT } from '../scripts/excerpt-lib.mjs';
+import { buildExcerpt, excerptRoot, joinHyphens, hebrewNumeral, versesDiffer, wikisourceHeTitle, wikisourceEsPage, USER_AGENT } from '../scripts/excerpt-lib.mjs';
 
 const rec = (f: string) => readFileSync(`tests/fixtures/excerpts/${f}`, 'utf8');
 const sha = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
@@ -161,20 +161,23 @@ test('a work with no retrieve route is refused', async () => {
   await expect(buildExcerpt({ work: { id: 'steiner-ga-353' }, locus: '1', fetch: fakeFetch('').f, now: NOW })).rejects.toThrow(/no retrieve route/);
 });
 
-// The scan route (rulings R26, R30): a scanned book with no text layer. It never downloads: the caller names a local
-// copy of the PDF, the route checks the copy's sha256 against the registry, and the text is the model's transcription.
+// The scan route (rulings R26, R30, R31): a scanned book with no text layer. It never downloads: the caller names the
+// local PDF, the route checks its sha256 against the registry, and the text is the model's transcription. `pdf_url` is
+// recorded only when the registry gives one, that is, when it is the URL the local file was actually obtained from.
 const PDF = new TextEncoder().encode('%PDF-1.5\n% a stand-in for a scanned book\n');
 const scanWork = {
   id: 'some-scan', licence: 'Individual use only',
   retrieve: { route: 'scan', url: 'https://example.org/book', pdf_url: 'https://example.org/book.pdf', pdf_sha256: createHash('sha256').update(PDF).digest('hex') },
 };
+const { pdf_url: _unverified, ...noPdfUrl } = scanWork.retrieve;
+const scanWorkNoPdfUrl = { ...scanWork, retrieve: noPdfUrl };
 /** A fetch that fails the test if anything calls it. */
 function noNetwork() {
   const calls: string[] = [];
   return { calls, f: async (url: string) => { calls.push(url); throw new Error(`network touched: ${url}`); } };
 }
 const TRANSCRIPTION = 'ציור הכ"ב אותיות\nאיך הם בקוי הספירות';
-test('scan route: records the landing page, the PDF url, its sha256 and the page, marks the text a model transcription, and touches no network', async () => {
+test('scan route: records the landing page, the PDF url the registry gives, the sha256 and the page, marks the text a model transcription, and touches no network', async () => {
   const net = noNetwork();
   const e = await buildExcerpt({ work: scanWork, locus: 'p. 52', fetch: net.f, now: NOW, scan: { pdf: PDF, page: 52, text: TRANSCRIPTION } });
   expect(net.calls).toEqual([]);
@@ -185,7 +188,16 @@ test('scan route: records the landing page, the PDF url, its sha256 and the page
   expect(e.transcription).toEqual({ by: 'model' });
   expect(e.sha256).toBe(sha(e.text));
 });
-test('scan route: a local copy whose sha256 differs from the registry fails, naming both hashes', async () => {
+test('scan route: with no pdf_url in the registry, the excerpt records none', async () => {
+  const e = await buildExcerpt({ work: scanWorkNoPdfUrl, locus: 'p. 52', fetch: noNetwork().f, now: NOW, scan: { pdf: PDF, page: 52, text: TRANSCRIPTION } });
+  expect(e).not.toHaveProperty('pdf_url');
+  expect(e).toMatchObject({ url: 'https://example.org/book', pdf_sha256: scanWork.retrieve.pdf_sha256, page: 52 });
+});
+test('scan route: a note on the transcription is recorded with it', async () => {
+  const e = await buildExcerpt({ work: scanWork, locus: 'p. 52', fetch: noNetwork().f, now: NOW, scan: { pdf: PDF, page: 52, text: TRANSCRIPTION, note: 'punctuation spacing normalised' } });
+  expect(e.transcription).toEqual({ by: 'model', note: 'punctuation spacing normalised' });
+});
+test('scan route: a local PDF whose sha256 differs from the registry fails, naming both hashes', async () => {
   const other = new TextEncoder().encode('%PDF-1.5\n% another file\n');
   const got = createHash('sha256').update(other).digest('hex');
   const net = noNetwork();
@@ -193,7 +205,7 @@ test('scan route: a local copy whose sha256 differs from the registry fails, nam
     .rejects.toThrow(new RegExp(`${got}[\\s\\S]*${scanWork.retrieve.pdf_sha256}`));
   expect(net.calls).toEqual([]);
 });
-test('scan route: refuses without a local copy, a page or a transcription', async () => {
+test('scan route: refuses without a local PDF, a page or a transcription', async () => {
   const net = noNetwork();
   const go = (scan?: { pdf?: Uint8Array; page?: number; text?: string }) =>
     buildExcerpt({ work: scanWork, locus: 'p. 52', fetch: net.f, now: NOW, scan: scan as never });
@@ -203,20 +215,37 @@ test('scan route: refuses without a local copy, a page or a transcription', asyn
   await expect(go({ pdf: PDF, page: 52, text: '  ' })).rejects.toThrow(/--text/);
   expect(net.calls).toEqual([]);
 });
+// R31: no message calls a URL "the PDF", or the local file "a copy of" a URL nobody fetched.
+test('scan route: its messages name the sha256 the local PDF must have, not a URL', async () => {
+  const messages = await Promise.all([
+    buildExcerpt({ work: scanWork, locus: 'p. 52', fetch: noNetwork().f, now: NOW }),
+    buildExcerpt({ work: scanWork, locus: 'p. 52', fetch: noNetwork().f, now: NOW, scan: { pdf: new Uint8Array([1]), page: 52, text: 'x' } }),
+  ].map((p) => p.then(() => '', (e: Error) => e.message)));
+  for (const m of messages) {
+    expect(m).toContain(scanWork.retrieve.pdf_sha256);
+    expect(m).not.toContain('example.org');
+    expect(m).not.toMatch(/copy of/);
+  }
+});
 test('scan route: a --quote must be in the transcription', async () => {
   await expect(buildExcerpt({ work: scanWork, locus: 'p. 52', quote: 'not there', fetch: noNetwork().f, now: NOW, scan: { pdf: PDF, page: 52, text: TRANSCRIPTION } }))
     .rejects.toThrow(/quote not found/i);
 });
+// TOL_EXCERPT_ROOT points the CLI's writes at a scratch directory, so this test can never touch the committed excerpt.
 test('the CLI exits 1 and writes nothing when the local PDF is not the registry’s (the Gra’s figure)', () => {
   const dir = mkdtempSync(join(tmpdir(), 'tol-scan-'));
+  const out = join(dir, 'out');
   try {
     const pdf = join(dir, 'not-the-book.pdf');
     writeFileSync(pdf, PDF);
-    const stored = excerptPath('sefer-yetzirah-gra-levin-epstein', 'p. 52');
-    const before = readFileSync(stored, 'utf8');
-    const r = spawnSync('node', ['scripts/fetch-excerpt.mjs', 'sefer-yetzirah-gra-levin-epstein', 'p. 52', '--pdf', pdf, '--page', '52', '--text', 'x'], { encoding: 'utf8' });
+    const r = spawnSync('node', ['scripts/fetch-excerpt.mjs', 'sefer-yetzirah-gra-levin-epstein', 'p. 52', '--pdf', pdf, '--page', '52', '--text', 'x'],
+      { encoding: 'utf8', env: { ...process.env, TOL_EXCERPT_ROOT: out } });
     expect(r.status).toBe(1);
     expect(r.stderr).toMatch(/sha256/);
-    expect(readFileSync(stored, 'utf8')).toBe(before);
+    expect(existsSync(out)).toBe(false);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+test('excerptRoot: the CLI writes under TOL_EXCERPT_ROOT when it is set, else under the repository', () => {
+  expect(excerptRoot('/repo', { TOL_EXCERPT_ROOT: '/scratch' })).toBe('/scratch');
+  expect(excerptRoot('/repo', {})).toBe('/repo');
 });

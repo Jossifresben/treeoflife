@@ -17,9 +17,10 @@ export type Work = {
     | { route: 'wikisource'; lang: 'he' | 'es'; verses: 'he' | 'rv1909' }
     // `url` is the citation page; `text_url` is the plain-text file the excerpt CLI fetches.
     | { route: 'url'; url: string; text_url?: string }
-    // A scanned book with no text layer: `url` is the landing page, `pdf_url` the PDF, `pdf_sha256` the PDF's hash.
-    // The excerpt CLI never downloads it; it reads a local copy the caller names and checks the hash (R26, R30).
-    | { route: 'scan'; url: string; pdf_url: string; pdf_sha256: string };
+    // A scanned book with no text layer (R26, R30, R31): `url` is the landing page; `pdf_sha256` is the sha256 of the
+    // local PDF the excerpts were made from; `pdf_url`, given only when it is the URL that PDF was actually obtained
+    // from. The excerpt CLI never downloads: it reads the local PDF the caller names and checks its sha256.
+    | { route: 'scan'; url: string; pdf_url?: string; pdf_sha256: string };
   // A Sefaria complex text's named nodes ("Introduction"), as Sefaria spells them, with the name a reader sees in each language.
   nodes?: Record<string, { es: string; en: string }>;
 };

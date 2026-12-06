@@ -1,17 +1,19 @@
 // Fetches the passage a page cites and stores it as src/data/excerpts/<work>/<locus>.json.
 // Usage: npm run fetch:excerpt -- <work-id> <locus> [--quote "<exact span>"]
-// A scan-route work (a scanned book with no text layer) is never downloaded. Name a local copy of its PDF, the page,
-// and the transcription of what is cited (the model's reading of the page image):
-//   npm run fetch:excerpt -- <work-id> <locus> --pdf <local.pdf> --page <n> (--text "<transcription>" | --text-file <path>)
+// A scan-route work (a scanned book with no text layer) is never downloaded. Name the local PDF (its sha256 must be the
+// registry's), the page, the transcription of what is cited (the model's reading of the page image), and optionally a
+// note on the transcription:
+//   npm run fetch:excerpt -- <work-id> <locus> --pdf <local.pdf> --page <n> (--text "<transcription>" | --text-file <path>) [--note "<note>"]
 // Prints the file's path and sha256. Exits 1, writing nothing, when the route returns no text,
 // when a url route has no --quote, when the quote is not found, or when the local PDF's sha256 is not the registry's.
+// TOL_EXCERPT_ROOT, when set, is the directory the file is written under instead of the repository (for tests).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildExcerpt, excerptPath } from './excerpt-lib.mjs';
+import { buildExcerpt, excerptPath, excerptRoot } from './excerpt-lib.mjs';
 
-const USAGE = 'Usage: npm run fetch:excerpt -- <work-id> <locus> [--quote "<exact span>"] [--pdf <local.pdf> --page <n> (--text "<transcription>" | --text-file <path>)]';
-const OPTIONS = ['--quote', '--pdf', '--page', '--text', '--text-file'];
+const USAGE = 'Usage: npm run fetch:excerpt -- <work-id> <locus> [--quote "<exact span>"] [--pdf <local.pdf> --page <n> (--text "<transcription>" | --text-file <path>) [--note "<note>"]]';
+const OPTIONS = ['--quote', '--pdf', '--page', '--text', '--text-file', '--note'];
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,11 +33,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       pdf: readFileSync(resolve(opt['--pdf'])),
       page: Number(opt['--page']),
       text: opt['--text-file'] !== undefined ? readFileSync(resolve(opt['--text-file']), 'utf8') : opt['--text'],
+      note: opt['--note'],
     };
     const excerpt = await buildExcerpt({ work, locus, quote: opt['--quote'], fetch, now: new Date().toISOString().slice(0, 10), scan });
     const rel = excerptPath(workId, locus);
-    mkdirSync(dirname(join(root, rel)), { recursive: true });
-    writeFileSync(join(root, rel), JSON.stringify(excerpt, null, 2) + '\n');
+    const out = join(excerptRoot(root), rel);
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, JSON.stringify(excerpt, null, 2) + '\n');
     console.log(rel);
     console.log(excerpt.sha256);
   } catch (e) {

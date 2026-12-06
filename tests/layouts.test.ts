@@ -244,12 +244,15 @@ describe('the Gra’s tree', () => {
     // The attributions' work is cited, by locus, among the supports.
     expect(cited().map((s) => s.work)).toContain(gra.attributions_source!.work);
   });
-  test('the figure’s excerpt is the model’s transcription of the registry’s PDF, page 52', () => {
+  test('the figure’s excerpt is the model’s transcription of page 52 of the PDF the registry’s sha256 pins', () => {
     const e = excerpt(gra.source.work, gra.source.locus!);
-    const route = workById(gra.source.work).retrieve;
-    expect(route?.route).toBe('scan');
-    expect(e).toMatchObject({ page: 52, url: (route as { url: string }).url, pdf_url: (route as { pdf_url: string }).pdf_url, pdf_sha256: (route as { pdf_sha256: string }).pdf_sha256 });
-    expect(e.transcription).toEqual({ by: 'model' });
+    const route = workById(gra.source.work).retrieve as { route: string; url: string; pdf_url?: string; pdf_sha256: string };
+    expect(route.route).toBe('scan');
+    expect(e).toMatchObject({ page: 52, url: route.url, pdf_sha256: route.pdf_sha256 });
+    // R31: Jossi's copy came from HebrewBooks by hand, and no download URL is known, so none is recorded.
+    expect(route).not.toHaveProperty('pdf_url');
+    expect(e).not.toHaveProperty('pdf_url');
+    expect(e.transcription).toEqual({ by: 'model', note: 'punctuation spacing normalised' });
     expect(e.text).toContain('איך הם בקוי הספירות ואלכסונם');
     expect(e.text).toContain('בהחשב גם הדעת');
   });
@@ -268,6 +271,11 @@ describe('the Gra’s tree', () => {
       .toEqual(Object.fromEntries(R29.map(([l, a, b]) => [l, pair(a, b)])));
   });
   test('the figure’s second מ, beside the stem, is recorded as unexplained', () => expect(gra.note).toMatch(/second מ[\s\S]*unexplained/));
+  test('the note says who made the reading: a model, Jossi’s side choice, and R29’s rulings awaiting his confirmation', () => {
+    expect(gra.note).toMatch(/read by a model/);
+    expect(gra.note).toMatch(/viewer's right is the choice of Jossi Fresco/);
+    expect(gra.note).toMatch(/R29[\s\S]*await his confirmation/);
+  });
 
   // The Hebrew of the texts, as the tests read it. Sefirot as the Gra's commentary names them.
   const SEFIRAH_HE: Record<string, SefirahId> = {

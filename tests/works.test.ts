@@ -76,10 +76,11 @@ test('the two Wikisource works name their verse mapper', () => {
 test('every url-route work has a text_url that is a plain-text archive.org download', () => {
   for (const x of loadWorks()) if (x.retrieve?.route === 'url') expect(x.retrieve.text_url, x.id).toMatch(/^https:\/\/archive\.org\/download\/.+_djvu\.txt$/);
 });
-test('every scan-route work names its landing page, its PDF and the PDF’s sha256', () => {
+// R31: pdf_url is optional; when given, it is the URL the local PDF was obtained from.
+test('every scan-route work names its landing page and the local PDF’s sha256, and any pdf_url is https', () => {
   for (const x of loadWorks()) if (x.retrieve?.route === 'scan') {
     expect(x.retrieve.url, x.id).toMatch(/^https:\/\//);
-    expect(x.retrieve.pdf_url, x.id).toMatch(/^https:\/\//);
+    if (x.retrieve.pdf_url !== undefined) expect(x.retrieve.pdf_url, x.id).toMatch(/^https:\/\//);
     expect(x.retrieve.pdf_sha256, x.id).toMatch(/^[0-9a-f]{64}$/);
   }
 });

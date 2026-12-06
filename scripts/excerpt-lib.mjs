@@ -10,6 +10,9 @@ export const normaliseLocus = (locus) => locus.toLowerCase().replace(/[^a-z0-9]+
 
 export const excerptPath = (work, locus) => `src/data/excerpts/${work}/${normaliseLocus(locus)}.json`;
 
+/** The directory the CLI writes excerptPath under: TOL_EXCERPT_ROOT when set (tests point it at a scratch directory), else the repository. */
+export const excerptRoot = (repo, env = process.env) => env.TOL_EXCERPT_ROOT || repo;
+
 const squash = (s) => s.replace(/\s+/g, ' ').trim();
 
 /** Index of the whitespace-normalised quote in the whitespace-normalised page, or -1. */
@@ -161,10 +164,11 @@ const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 const sha256Bytes = (b) => createHash('sha256').update(b).digest('hex');
 
 /**
- * Builds the excerpt for `locus` of `work` (a registry entry). `fetch` is injected; `now` is the retrieval date.
- * A scan route takes `scan`: the bytes of the caller's local copy of the PDF, the PDF page, and the transcription.
+ * Builds the excerpt for `locus` of `work` (a registry entry). `fetch` is injected; `now` is the retrieval date
+ * (on a scan route, the date of the transcription).
+ * A scan route takes `scan`: the bytes of the caller's local PDF, the PDF page, the transcription and an optional note on it.
  * Throws, rather than return an empty or doubtful excerpt: no text, no quote on a url route, quote not found,
- * a local copy that is not the registry's PDF.
+ * a local PDF whose sha256 is not the registry's.
  */
 export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now, scan }) {
   const r = work.retrieve;
@@ -208,17 +212,21 @@ export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now, sc
     url = r.url;
     textUrl = r.text_url;
   } else if (r.route === 'scan') {
-    // A scanned book with no text layer (rulings R26, R30). Nothing is downloaded: the caller names a local copy of
-    // the PDF, which must be the very file the registry names (its sha256), and supplies the model's transcription
-    // of the cited page. The excerpt says so: `transcription: { by: "model" }`.
-    if (!scan?.pdf) throw new Error(`Work "${work.id}" is a scan route: pass --pdf <path to a local copy of ${r.pdf_url}>`);
+    // A scanned book with no text layer (rulings R26, R30, R31). Nothing is downloaded: the caller names a local PDF,
+    // whose sha256 must be the registry's, and supplies the model's transcription of the cited page. The excerpt says
+    // so: `transcription: { by: "model" }`. `pdf_url` is recorded only when the registry gives one, that is, when it
+    // is the URL the local PDF was actually obtained from.
+    if (!scan?.pdf) throw new Error(`Work "${work.id}" is a scan route: pass --pdf <path to the local PDF whose sha256 is ${r.pdf_sha256}>`);
     if (!Number.isInteger(scan.page) || scan.page < 1) throw new Error(`Work "${work.id}" is a scan route: pass --page <the PDF page cited, from 1>`);
     const got = sha256Bytes(scan.pdf);
     if (got !== r.pdf_sha256) throw new Error(`The local PDF's sha256 is ${got}, but src/data/works.json gives ${r.pdf_sha256} for ${work.id}: it is not the same file`);
     text = scan.text?.trim();
     if (!text) throw new Error(`Work "${work.id}" is a scan route: pass --text "<transcription>" or --text-file <path> with the transcription of PDF page ${scan.page}`);
     url = r.url;
-    scanned = { pdf_url: r.pdf_url, pdf_sha256: r.pdf_sha256, page: scan.page };
+    scanned = {
+      pdf: { ...(r.pdf_url ? { pdf_url: r.pdf_url } : {}), pdf_sha256: r.pdf_sha256, page: scan.page },
+      transcription: { by: 'model', ...(scan.note ? { note: scan.note } : {}) },
+    };
   } else {
     throw new Error(`Work "${work.id}": unknown retrieve route ${JSON.stringify(r)}`);
   }
@@ -226,7 +234,7 @@ export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now, sc
   if (!text) throw new Error(`The ${r.route} route returned no text for ${work.id} ${locus}`);
   if (quote && findQuote(text, quote) < 0) throw new Error(`Quote not found in the text fetched for ${work.id} ${locus}: "${quote}"`);
   return {
-    work: work.id, locus, url, ...(textUrl ? { text_url: textUrl } : {}), ...(scanned ?? {}), retrieved: now, licence,
-    ...(version ? { version } : {}), text, sha256: sha256(text), ...(scanned ? { transcription: { by: 'model' } } : {}),
+    work: work.id, locus, url, ...(textUrl ? { text_url: textUrl } : {}), ...(scanned?.pdf ?? {}), retrieved: now, licence,
+    ...(version ? { version } : {}), text, sha256: sha256(text), ...(scanned ? { transcription: scanned.transcription } : {}),
   };
 }

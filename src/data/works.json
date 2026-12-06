@@ -73,7 +73,6 @@
     "retrieve": {
       "route": "scan",
       "url": "https://hebrewbooks.org/14435",
-      "pdf_url": "https://www.hebrewbooks.org/pdfpager.aspx?req=14435",
       "pdf_sha256": "f1ce12c48ea20be6f2fd14fcb6dd054b7fd15994198f90dc738ca0c3b1bf0d5e"
     }
   },

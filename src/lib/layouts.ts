@@ -32,9 +32,9 @@ const KIND_NAME = { mother: 'an element', double: 'a planet', simple: 'a sign' }
 
 const classOf = new Map(letters.map((l) => [l.id, l.class as keyof typeof KIND]));
 const SEFIRAH_IDS = sefirot.map((s) => s.id);
-// The layouts whose source counts Da'at among the channels' ends. The Gra's figure does: his student's note on it
-// (HebrewBooks 14435, p. 52) reads it «בהחשב גם הדעת», counting Da'at too. Kircher's plate does not, so there a path
-// to Da'at is a wrong wiring.
+// The layouts whose source counts Da'at among the channels' ends. The Gra's figure does: the Gra explained it, in his
+// Likkutim, as counting Da'at too, as his student reports on the same page (HebrewBooks 14435, p. 52: «ופירשו ז"ל
+// שהוא בהחשב גם הדעת»). Kircher's plate does not, so there a path to Da'at is a wrong wiring.
 const DAAT_ENDS: readonly LayoutId[] = ['gra'];
 
 // A layout is checked as it is read, so a hand-made file with a wrong wiring fails the build, naming the file.
