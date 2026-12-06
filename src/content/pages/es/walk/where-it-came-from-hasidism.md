@@ -28,4 +28,4 @@ El jasidismo heredó la Cabalá de Safed y la llevó hacia dentro. Las sefirot s
 
 Shneur Zalman de Liadi, que enseñó en Liozna y en Liadi, puso esa lectura en orden en el *Tanya*, escrito entre 1786 y 1796. Su rama se llama Jabad, por las iniciales de tres sefirot: Jojmá, Biná y Dáat, sabiduría, entendimiento y conocimiento. Es la lectura de la lente del jasidismo en este sitio.
 
-Scholem llamó al jasidismo la última fase de la mística judía. La etiqueta es linaje: los libros de Safed se estudiaban en las casas de estudio de Podolia.
+Scholem llamó al jasidismo la fase más reciente de la mística judía. La etiqueta es linaje: los libros de Safed se estudiaban en las casas de estudio de Podolia.

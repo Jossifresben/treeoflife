@@ -9,7 +9,7 @@ visual:
 title: Kircher’s plate
 lang: en
 label: christian-cabala
-period: Athanasius Kircher, 1652
+period: Athanasius Kircher, 1653
 sources:
   - work: kircher-oedipus
     locus: "Title page, imprint"
@@ -19,4 +19,4 @@ drafted_on: "2026-12-06"
 ---
 From this plate comes the tree the site’s Hermetic lens draws. Kircher put it in a book on the wisdom of Egypt, in the part devoted to the Cabala of the Hebrews. For him, Cabala was a branch of an ancient wisdom that many peoples shared.
 
-Two centuries later, the Golden Dawn would set the same letters on its paths.
+Much later, the Golden Dawn would set the same letters on its paths.
