@@ -6,7 +6,7 @@ A bilingual (Spanish and English) guide to the Kabbalistic Tree of Life, written
 scholars. It shows the tree, walks through where it comes from, and gives each sefirah a page seen through three
 traditions, Kabbalah, Hasidism and the Hermetic tradition. Every claim rests on a cited source the reader can check.
 
-![The home page: the tree drawn after the Gra, the lens buttons, the list of sefirot and a historical image](docs/screenshots/home-en.png)
+![The home page: the tree drawn after the Gra, the lens buttons, the list of sefirot and the start of the paths](docs/screenshots/home-en.png)
 
 ## What is on the site
 
@@ -21,8 +21,8 @@ The home page draws the ten sefirot, the hidden Da’at and the twenty-two paths
 | **Hermetic** | Kircher’s tree (*Oedipus Aegyptiacus*) | Lévi, Mathers’ *Kabbalah Unveiled*, Crowley’s *777* |
 
 When the lens changes, the circles and lines move to the other tree, and every link and caption changes with them.
-The lens buttons stay at the top of the window as you scroll. Below the tree come the sefirot, then the **historical
-images** for the current lens: plates from Cordovero, Ricius, Kircher, Fludd and others, each with its own credit and
+The lens buttons stay at the top of the window as you scroll. Below the tree come the sefirot, the twenty-two paths,
+then the **historical images** for the current lens: plates from Cordovero, Ricius, Kircher, Fludd and others, each with its own credit and
 licence. Beside the Kabbalah lens, images from the Jewish tradition are never outnumbered by the rest.
 
 ### The walk

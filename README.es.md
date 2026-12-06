@@ -7,7 +7,7 @@ académicos. Muestra el árbol, recorre de dónde viene y da a cada sefirá una 
 Cabalá, el jasidismo y la tradición hermética. Cada afirmación se apoya en una fuente citada que el lector puede
 comprobar.
 
-![La página de inicio: el árbol dibujado según el Gra, los botones de las lentes, la lista de las sefirot y una imagen histórica](docs/screenshots/home-en.png)
+![La página de inicio: el árbol dibujado según el Gra, los botones de las lentes, la lista de las sefirot y el comienzo de los senderos](docs/screenshots/home-en.png)
 
 ## Qué hay en el sitio
 
@@ -24,7 +24,7 @@ La página de inicio dibuja las diez sefirot, la escondida Dáat y los veintidó
 
 Al cambiar de lente, los círculos y las líneas se mueven al otro árbol, y con ellos cambian todos los enlaces y los
 textos. Los botones de las lentes se quedan arriba de la ventana mientras se desplaza la página. Debajo del árbol vienen
-las sefirot y luego las **imágenes históricas** de la lente elegida: láminas de Cordovero, Ricius, Kircher, Fludd y
+las sefirot, los veintidós senderos y luego las **imágenes históricas** de la lente elegida: láminas de Cordovero, Ricius, Kircher, Fludd y
 otros, cada una con su propio crédito y su licencia. Junto a la lente de Cabalá, las imágenes de la tradición judía
 nunca quedan en minoría.
 
