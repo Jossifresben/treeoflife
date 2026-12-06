@@ -31,7 +31,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-“Like flashes of fire”: that is how, for Shneur Zalman of Liadi, the heart that loves God burns. He tells it in the Tanya, a book of Hasidism in Sefaria’s classification: the heart blazes with a fierce love, with passion, desire and longing, and the soul yearns for the greatness of Ein Sof (<span lang="he" dir="rtl">אין סוף</span>), “without end,” blessed be He.
+“Like flashes of fire”: that is how, for Shneur Zalman of Liadi, the heart that loves God burns. He describes it in the Tanya, a book of Hasidism in Sefaria’s classification: the heart blazes with a fierce love, with passion, desire and longing, and the soul yearns for the greatness of Ein Sof (<span lang="he" dir="rtl">אין סוף</span>), “without end,” blessed be He.
 
 That burning, he says, is *kelot ha-nefesh* (<span lang="he" dir="rtl">כלות הנפש</span>), the fainting of the soul, and he brings three verses of Scripture. One of them is Psalm 42:3:
 

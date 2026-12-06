@@ -37,7 +37,7 @@ drafted_on: "2026-12-06"
 ---
 Shneur Zalman of Liadi splits the human soul in two: the intellect and the *midot* (<span lang="he" dir="rtl">מדות</span>). The midot are things like the love of God and the fear of Him. So he writes in chapter 3 of the Tanya, which Sefaria catalogues as a Hasidic work.
 
-The intellect, in this account, takes in three: Chokhmah (<span lang="he" dir="rtl">חכמה</span>), Binah and Da’at. The three are called “mothers” and the source of the midot, because the midot are their offspring.
+The intellect, in this account, comprises three: Chokhmah (<span lang="he" dir="rtl">חכמה</span>), Binah and Da’at. The three are called “mothers” and the source of the midot, because the midot are their offspring.
 
 The explanation begins with Chokhmah. For Shneur Zalman it is the intellect of the rational soul, the one that conceives anything at all. That intellect “is called” chokhmah, and the book writes the name as two words: *koach* (<span lang="he" dir="rtl">כח</span>), “potential,” and *mah* (<span lang="he" dir="rtl">מה</span>), “what.”
 

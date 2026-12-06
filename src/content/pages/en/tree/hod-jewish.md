@@ -50,7 +50,7 @@ drafted_on: "2026-12-06"
 ---
 Facing Netzach, at the lower left of the drawing, is Hod (<span lang="he" dir="rtl">הוד</span>), the eighth sefirah. The word closes the list of what belongs to God in 1 Chronicles 29:11, where the JPS translation ends with “the majesty”: “Thine, O LORD, is the greatness, and the power, and the glory, and the victory, and the majesty.” Joseph Gikatilla, who wrote Sha’arei Orah, *Gates of Light*, hears in that *hod* the name of the sefirah.
 
-It is called Hod, he says, when it clothes itself in Gevurah and in strength to bring enemies down, win wars and save those who love God. Because wars are won and miracles are done in that place, he says, the *hodaot* (<span lang="he" dir="rtl">הודאות</span>), the thanksgivings, are said beside it. Gikatilla sets beside Netzach and Hod the thanksgivings David left in the Psalms, and for the thanksgivings for miracles he cites Psalms 107:8:
+It is called Hod, he says, when it clothes itself in Gevurah and in strength to bring enemies down, win wars and save those who love God. Because wars are won and miracles are done in that place, he says, the *hodaot* (<span lang="he" dir="rtl">הודאות</span>), the thanksgivings, are said beside it. Gikatilla sets beside Netzach and Hod the thanksgivings David left in the Psalms, and for the thanksgivings for miracles he cites Psalm 107:8:
 
 <blockquote lang="he" dir="rtl">יוֹדוּ לַיהֹוָה חַסְדּוֹ וְנִפְלְאוֹתָיו לִבְנֵי אָדָם.</blockquote>
 

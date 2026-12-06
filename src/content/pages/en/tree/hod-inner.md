@@ -33,7 +33,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-In an example from Shneur Zalman of Liadi, a father wants to teach his son an idea. If he says it all at once, just as he holds it in his intellect, the son will not be able to understand or receive it: the father has to arrange it another way and hand it over little by little. The example comes from the Tanya, one of the books Sefaria groups under Hasidism; it is in letter 15 of its fourth part.
+In an example from Shneur Zalman of Liadi, a father wants to teach his son an idea. If he tells it whole, just as he holds it in his intellect, the son will not be able to understand or receive it: the father has to arrange it another way and hand it over little by little. The example comes from the Tanya, one of the books Sefaria groups under Hasidism; it is in letter 15 of its fourth part.
 
 When giving, he explains, one must take counsel on how to give, so that the one who receives can receive. That counsel “is called” Netzach and Hod (<span lang="he" dir="rtl">הוד</span>). They are, in words the text puts in quotation marks, “the kidneys that counsel.”
 

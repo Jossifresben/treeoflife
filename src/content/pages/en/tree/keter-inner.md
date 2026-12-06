@@ -29,7 +29,7 @@ drafted_on: "2026-12-06"
 ---
 Shneur Zalman of Liadi comes to Keter (<span lang="he" dir="rtl">כתר</span>) by way of the human soul. He does it in the fourth part of the Tanya, a book that Sefaria’s catalogue places among the works of *chasidut*, Hasidism.
 
-The soul, he says, has a power of delight: it takes pleasure in what gives it joy, such as understanding something new. That power has an outer face, a back, and that back is the will. The will wants whatever is not pain, because pain is the opposite of delight.
+The soul, he says, has a power of delight: it delights in what pleases it, such as understanding something new. That power has an outer face, a back, and that back is the will. The will wants whatever is not pain, because pain is the opposite of delight.
 
 The same holds above, as a parable: the supreme will is the outer face of the supreme delight. He warns that there is no likeness at all between the will of God and the will of man. Even so, he writes, the Torah speaks in the language of men and gives the ear what it can hear: a parable taken from the soul, which is made of delight, will, wisdom, understanding and the rest.
 

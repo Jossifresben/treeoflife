@@ -31,7 +31,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-A letter of the Tanya, a book that, for Sefaria, belongs to Hasidism, tells as a parable how a father studies with his son. It is letter 15 of the fourth part. There Yesod (<span lang="he" dir="rtl">יסוד</span>) is the bond with which the father binds his intellect to his son’s while they study together, with love and with the will that the son understand.
+A letter of the Tanya, a book Sefaria lists under Hasidism, describes in a parable how a father studies with his son. It is letter 15 of the fourth part. There Yesod (<span lang="he" dir="rtl">יסוד</span>) is the bond with which the father binds his intellect to his son’s while they study together, with love and with the will that the son understand.
 
 Shneur Zalman of Liadi explains the difference that bond makes. Without it, the son could hear those same words from his father’s mouth and would not understand them as well as he does now. Now he understands them better, because the father binds his intellect to him and speaks to him face to face, with love and desire: he greatly desires that his son understand.
 

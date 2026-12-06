@@ -31,7 +31,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-According to letter 15 in the fourth part of the Tanya, the light of Ein Sof (<span lang="he" dir="rtl">אין סוף</span>), which means “without end,” also shines in the human soul, clothed and hidden in the wisdom within it. Shneur Zalman of Liadi, the author of that book, which Sefaria counts among the Hasidic ones, adds that from the soul one can understand a little of the sefirot above: they all shine in it, and the soul is made of them.
+According to letter 15 in the fourth part of the Tanya, the light of Ein Sof (<span lang="he" dir="rtl">אין סוף</span>), which means “without end,” also shines in the human soul, clothed and hidden in the wisdom within it. Shneur Zalman of Liadi, the author of that book, which Sefaria counts among its Hasidic books, adds that from the soul one can understand a little of the sefirot above: they all shine in it, and the soul is made of them.
 
 Everyone knows, the letter goes on, that in the soul the *midot* (<span lang="he" dir="rtl">מדות</span>) divide into seven, the root of all the rest. It defines the first three this way: Chesed is giving without limit; Gevurah, holding back, giving less or not giving at all; and *rachamim* (<span lang="he" dir="rtl">רחמים</span>), compassion, is having compassion on someone to whom that word applies. The letter puts compassion between the two, and makes clear that Chesed gives to everyone, even to someone who lacks nothing and suffers no distress at all.
 
