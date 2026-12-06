@@ -70,20 +70,15 @@ describe('the window on a path', () => {
 describe('the 22 Hermetic letter entries', () => {
   const file = (lang: string, id: string) => `src/content/pages/${lang}/tree/${id}-western.md`;
   const read = (p: string) => (existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as Excerpt) : null);
-  // The seven double letters' entries went back to draft with their metal from 777 col. LXXXI (alchemy plan, Task 4);
-  // until the editor approves them they are drafts, and every other entry stays approved. An approval fails here until
-  // Task 6 removes this.
-  const UNDER_REVIEW = new Set(letters.filter((l) => l.class === 'double').map((l) => l.id));
 
   test.each(['es', 'en'])('every letter has a %s entry, drafted by the model and approved, citing Waite and the 777', (lang) => {
     const problems = letters.flatMap(({ id }) => {
       if (!existsSync(file(lang, id))) return [`${id}: no file`];
       const f = frontOf(readFileSync(file(lang, id), 'utf8'));
       const works = new Set(f.sources?.map((s) => s.work));
-      const status = f.status === (UNDER_REVIEW.has(id) ? 'draft' : 'approved');
       return [
         ...(f.kind === 'letter' && f.id === id && f.lens === 'western' && f.lang === lang ? [] : [`${id}: front matter`]),
-        ...(status && f.drafted_by === 'claude-opus-5-5' ? [] : [`${id}: not a model draft ${UNDER_REVIEW.has(id) ? 'under review (draft)' : 'approved'}`]),
+        ...(f.status === 'approved' && f.drafted_by === 'claude-opus-5-5' ? [] : [`${id}: not an approved model draft`]),
         ...(works.has('waite-pictorial-key') && works.has('crowley-777') ? [] : [`${id}: does not cite Waite and the 777`]),
         ...(f.sources ?? []).filter((s) => !s.locus || !existsSync(excerptPath(s.work, String(s.locus)))).map((s) => `${id}: no excerpt for ${s.work} ${s.locus}`),
       ];

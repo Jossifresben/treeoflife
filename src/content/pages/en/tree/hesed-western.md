@@ -43,7 +43,7 @@ meaning: Mercy
 divine_name: 'אל'
 body: Right arm
 grade: "Adeptus Exemptus (7°=4□)"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

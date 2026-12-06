@@ -45,7 +45,7 @@ meaning: Fuerza
 divine_name: 'אלהים גבור'
 body: Brazo izquierdo
 grade: "Adeptus Major (6°=5□)"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

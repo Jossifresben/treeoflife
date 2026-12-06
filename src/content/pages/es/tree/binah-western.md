@@ -43,7 +43,7 @@ meaning: Entendimiento
 divine_name: 'יהוה אלהים'
 body: Cerebro izquierdo
 grade: "Magister Templi (8°=3□)"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

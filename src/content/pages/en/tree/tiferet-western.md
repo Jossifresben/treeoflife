@@ -45,7 +45,7 @@ meaning: Beauty
 divine_name: 'יהוה אלוה ודעת'
 body: The whole body, from the throat to the holy member
 grade: "Adeptus Minor (5°=6□)"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

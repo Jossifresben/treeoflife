@@ -43,7 +43,7 @@ meaning: Understanding
 divine_name: 'יהוה אלהים'
 body: Left side of the brain
 grade: "Magister Templi (8°=3□)"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

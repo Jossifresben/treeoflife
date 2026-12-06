@@ -15,7 +15,7 @@
   },
   "translation": {
     "by": "model",
-    "checked_by": null,
+    "checked_by": "editor",
     "es": "Escala clave | col. CXXI. Los grados de la Orden.\n0 0□=0°\n1 10°=1□ Ipsissimus\n2 9°=2□ Magus\n3 8°=3□ Magister Templi\n4 7°=4□ Adeptus Exemptus\n5 6°=5□ Adeptus Major\n6 5°=6□ Adeptus Minor\n7 4°=7□ Philosophus\n8 3°=8□ Practicus\n9 2°=9□ Theoricus\n10 1°=10□ Zelator; 0°=0□ Neophyte"
   }
 }

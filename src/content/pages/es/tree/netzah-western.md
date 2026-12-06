@@ -57,7 +57,7 @@ meaning: Victoria
 divine_name: 'יהוה צבאות'
 body: Pie derecho
 grade: "Philosophus (4°=7□)"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
