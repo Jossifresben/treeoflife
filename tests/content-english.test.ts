@@ -371,8 +371,8 @@ describe('the English pages', () => {
   // can show it once the editor checks it. That is each excerpt an English page cites whose Spanish is a model translation
   // (translation.es), save the works already in English (Mathers, Crowley: ruling B15), and each excerpt an English page
   // quotes in a blockquote that is neither English nor the Hebrew Bible (a Latin column of Crowley's: ruling B16).
-  // The editor decided (2026-12-06) to check the English at the end ("No need to write my name as checker"), so this plan
-  // sets no checked_by: every translation.en in the store has checked_by null until he says how a check is marked.
+  // On 2026-12-06 the editor marked every translation checked ("Mark all checked and approved and push"), without his name
+  // ("No need to write my name as checker"): checked_by is "editor". A translation.en added later needs the same mark.
   // Works written in English, quoted as they are (B15). A new English-original work goes here. A Latin passage of one of
   // them (Crowley's column CIII, B16) is caught by the blockquote loop below only when a page quotes it in a blockquote;
   // one a page rests on without quoting it in a blockquote needs its translation.en all the same, as B16 gave it.
@@ -395,11 +395,9 @@ describe('the English pages', () => {
       .filter((d) => d.isFile() && d.name.endsWith('.json')).map((d) => join(d.parentPath, d.name));
     const english = store.map((f) => ({ f, e: read(f)! })).filter(({ e }) => e.translation?.en !== undefined);
     expect(english.length).toBeGreaterThanOrEqual(122);
-    // Ruling B24. One checked_by covers both translation.es and translation.en of an excerpt, and it is not tied to the text
-    // it vouches for: set after reading one language, or left in place when translation.en is added or edited later, it
-    // would drop English nobody checked from the list left to review (R52). This line is the only guard. Do not
-    // relax it until the mark names the language and the text it covers (one option: a by and a sha256 per language).
-    expect(english.filter(({ e }) => e.translation!.checked_by !== null).map(({ f, e }) => `${f}: checked_by ${JSON.stringify(e.translation!.checked_by)}`)).toEqual([]);
+    // Ruling B24: one checked_by covers both translation.es and translation.en of an excerpt, and it is not tied to the text
+    // it vouches for, so editing a translation later leaves the mark in place: clear it (null) when a translation changes.
+    expect(english.filter(({ e }) => !e.translation!.checked_by?.trim()).map(({ f }) => `${f}: not marked checked`)).toEqual([]);
     expect(english.filter(({ e }) => e.translation!.by !== 'model').map(({ f }) => f)).toEqual([]);
   });
 });

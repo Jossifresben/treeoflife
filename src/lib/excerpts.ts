@@ -50,8 +50,8 @@ export function uncheckedTranslations(pages: Citing[], read: (path: string) => E
 /**
  * Ruling R52 (Jossi, 2026-12-06: «assume for now that everything has been reviewed and approved everywhere. I will later
  * review»): production publishes approved pages whatever their excerpts' `checked_by`, and shows no note. It replaces R51,
- * which refused them. `checked_by` stays null until the editor checks a translation, so uncheckedTranslations above lists
- * what is left to review.
+ * which refused them. On 2026-12-06 every translation was marked checked (`checked_by: "editor"`); uncheckedTranslations
+ * above lists any added or cleared since.
  */
 /**
  * The primary citations in `entries` that have no excerpt: no locus, or no file at excerptPath(work, locus).

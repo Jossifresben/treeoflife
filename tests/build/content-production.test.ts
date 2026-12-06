@@ -7,7 +7,7 @@ import { builds } from './helpers';
 describe('the real content in production', () => {
   // Rulings R44, R52: both layouts are approved, and on 2026-12-06 Jossi approved every page («assume for now that
   // everything has been reviewed and approved everywhere»), so production publishes the tree and the walk in both
-  // languages. The model translations keep checked_by null (the list left to review) and the build does not stop (R52).
+  // languages. Every model translation is marked checked (checked_by "editor"); R52 would publish one that is not.
   test('the build succeeds and publishes the tree and the walk in both languages', () => {
     const b = builds['real-production'];
     expect(b.status, b.output).toBe(0);
