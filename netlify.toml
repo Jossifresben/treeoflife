@@ -1,0 +1,8 @@
+# Netlify: the same build as render.yaml. `npm run build` is production mode: only pages approved in both
+# languages ship, and the build refuses a published page citing an unchecked model translation (R51).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
