@@ -33,7 +33,7 @@ drafted_on: "2026-12-05"
 ---
 Entender una cosa en su verdad y en su hondura: eso es Biná (<span lang="he" dir="rtl">בינה</span>) en el alma, según el Tanya de Shneur Zalman de Liadi. Sefaria guarda ese libro en su sección de jasidismo.
 
-La describe así en el capítulo 3. Alguien tiene ya en el intelecto algo de *jojmá*, de sabiduría, algo concebido. Entonces saca su fuerza a la obra y medita sobre ello con el intelecto hasta entenderlo bien, hasta el fondo. Eso se llama biná.
+La describe así en el capítulo 3. Alguien tiene ya en el intelecto algo de *jojmá*, de sabiduría, algo concebido. Entonces pasa de la potencia al acto y medita sobre ello con el intelecto hasta entenderlo bien, hasta el fondo. Eso se llama biná.
 
 Jojmá y Biná, escribe a continuación, son el «padre» y la «madre». De ellas nacen el amor a Dios, el temor y el pavor ante Él. Y explica cómo nace el temor. El intelecto medita y ahonda mucho en la grandeza de Dios: en cómo Él «llena todos los mundos» y «rodea todos los mundos», y en que «todo ante Él se tiene por nada». De esa meditación honda nace el temor.
 

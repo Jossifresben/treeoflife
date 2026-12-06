@@ -28,7 +28,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
-Cuenta Cordovero que los cabalistas dibujaban las sefirot en pliegos grandes y llamaban a esos dibujos *ilan* (<span lang="he" dir="rtl">אילן</span>), la palabra del Bahir para árbol.
+Cuenta Cordovero que los cabalistas dibujaban las sefirot en pliegos grandes y llamaban a esos dibujos *ilán* (<span lang="he" dir="rtl">אילן</span>), la palabra del Bahir para árbol.
 
 Sobre la forma, dice, había muchas opiniones. Unos las dibujaron con la forma de la letra álef (<span lang="he" dir="rtl">א</span>). Querían mostrar así, explica, que aunque se hable de diez sefirot, como si fueran cosas separadas, todo es una unidad completa.
 

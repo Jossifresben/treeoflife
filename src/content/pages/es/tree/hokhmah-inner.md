@@ -39,9 +39,9 @@ Shneur Zalman de Liadi parte el alma humana en dos: el intelecto y las *midot* (
 
 El intelecto, en esa cuenta, abarca tres: Jojmá (<span lang="he" dir="rtl">חכמה</span>), Biná y Dáat. A las tres se las llama «madres» y fuente de las midot, porque las midot son su descendencia.
 
-La explicación empieza por Jojmá. Para Shneur Zalman es el intelecto del alma racional, el que concibe cualquier cosa. Ese intelecto «se llama» jojmá, y el libro escribe el nombre como dos palabras: *koaj* (<span lang="he" dir="rtl">כח</span>), «potencia», y *má* (<span lang="he" dir="rtl">מה</span>), «qué».
+La explicación empieza por Jojmá. Para Shneur Zalman es el intelecto del alma racional, el que concibe cualquier cosa. Ese intelecto «se llama» jojmá, y el libro escribe el nombre como dos palabras: *kóaj* (<span lang="he" dir="rtl">כח</span>), «potencia», y *má* (<span lang="he" dir="rtl">מה</span>), «qué».
 
-La palabra koaj reaparece enseguida, cuando el libro pasa a Biná: Biná es esa potencia sacada al acto.
+La palabra kóaj reaparece enseguida, cuando el libro pasa a Biná: Biná es esa potencia sacada al acto.
 
 Unas líneas después, el capítulo habla del alma que tiene sed de Dios. Esa sed, dice, viene del elemento del fuego que hay en el alma divina, como escribieron los estudiosos de la naturaleza. El Ets Jaim, *Árbol de la vida*, pone el fuego en el corazón, y en el cerebro la fuente del agua y de la humedad. Y esa agua que mana del cerebro es Jojmá: en la puerta 50 de ese libro, que Shneur Zalman cita, es el aspecto de Jojmá que se llama «agua que hay en el alma divina».
 

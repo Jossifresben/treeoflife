@@ -136,6 +136,27 @@ describe('the real content', () => {
     expect(bodies.filter(({ body }) => opener.test(body)).map(({ f }) => f)).toEqual([]);
   });
 
+  // The final review's content fixes, kept from coming back: each phrase it corrected stays off every page.
+  test.each([
+    ['Para la Cabalá, Dios no tiene límite', 'I2: Ets Jaim 1:2:1 says it of the light of Ein Sof, in Vital\'s words'],
+    ['akudim', 'I6: a term the chapter 4 page never explained'],
+    ['Por el medio bajan', 'L122: four down the middle of the drawing, three in Cordovero\'s figure'],
+    ['*ilan*', 'L125: ilán'],
+    ['koaj', 'L184: kóaj'],
+    ['saca su fuerza a la obra', 'L184: a calque of מוציא כחו אל הפועל'],
+    ['su contención', 'L224: glossed guevurá, not midá'],
+  ])('«%s» is on no page (%s)', (phrase) => {
+    const on = contentFiles('src/content/pages').filter((f) => readFileSync(f, 'utf8').includes(phrase));
+    expect(on).toEqual([]);
+  });
+
+  // Final review I5: on Guevurá's pages *pájad* is «temor» in every lens, never «pavor».
+  test('Guevurá’s pages call pájad «temor», never «pavor»', () => {
+    const pages = contentFiles('src/content/pages').filter((f) => frontOf(readFileSync(f, 'utf8')).id === 'gevurah' && frontOf(readFileSync(f, 'utf8')).lens !== 'western');
+    expect(pages.length).toBeGreaterThanOrEqual(2);
+    for (const f of pages) expect(readFileSync(f, 'utf8'), f).not.toMatch(/pavor/);
+  });
+
   // Each Bible work is cited under its own locus. Where the Hebrew and the Reina-Valera number a chapter differently,
   // a page that cites both under one locus quotes two different verses: refuse it.
   test('no page cites the Hebrew and the Reina-Valera under one locus where their numbering differs', () => {

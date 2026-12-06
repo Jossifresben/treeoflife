@@ -32,4 +32,4 @@ Sobre la forma de las sefirot hubo entre los cabalistas una disputa enorme, y el
 
 Reparación, en hebreo, es *tikún* (<span lang="he" dir="rtl">תיקון</span>).
 
-En el paso de la reparación, el dibujo pone las diez vasijas en las tres columnas del árbol y las une con veintidós canales. Esos canales siguen el árbol del Gra tal como lo dibuja el capítulo anterior. Cuatro de ellos terminan bajo Kéter, en Dáat, trazada otra vez con un borde discontinuo.
+En el paso de la reparación, el dibujo pone las diez vasijas en las tres columnas del árbol y las une con veintidós canales. Esos canales siguen el árbol del Gra tal como lo dibuja el capítulo anterior. En ese mismo paso, cuatro de ellos terminan bajo Kéter, en Dáat, trazada otra vez con un borde discontinuo.
