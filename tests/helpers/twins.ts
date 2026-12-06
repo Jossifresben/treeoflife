@@ -103,18 +103,35 @@ const parts = (q: string) => decode(q).split(/\s*(?:\[\s*(?:…|\.\.\.)\s*\]|…
 const foundIn = (text: string, quote: string) => { const ps = parts(quote); return ps.length > 0 && ps.every((p) => findQuote(text, p) >= 0); };
 const short = (s: string) => (s.length > 48 ? `${s.slice(0, 48)}…` : s);
 
+export type Quote = { lang?: string; quote: string; translation: string; hit?: { work: string; locus: string; path: string; excerpt: Excerpt } };
+
+/** The page's blockquotes, each with the translation block right under it and the cited excerpt whose text holds it. */
+export function quotesOf(en: Page, read: (path: string) => Excerpt | null): Quote[] {
+  const cited = (en.front.sources ?? []).filter((s) => s.locus !== undefined).map((s) => {
+    const path = excerptPath(s.work, String(s.locus));
+    return { work: s.work, locus: String(s.locus), path, excerpt: read(path) };
+  });
+  return [...noComments(en.body).matchAll(/<blockquote\b([^>]*)>([\s\S]*?)<\/blockquote>([ \t]*\n(?:[ \t]*\n)?)?((?:[ \t]*>[^\n]*(?:\n|$))*)/g)].map((m) => {
+    const quote = m[2].trim();
+    const hit = cited.find((c) => c.excerpt && foundIn(c.excerpt.text, quote));
+    return {
+      lang: /\blang="([^"]*)"/.exec(m[1])?.[1],
+      quote,
+      translation: (m[4] ?? '').split('\n').map((l) => l.replace(/^[ \t]*>[ \t]?/, '').trim()).filter(Boolean).join(' '),
+      hit: hit?.excerpt ? { work: hit.work, locus: hit.locus, path: hit.path, excerpt: hit.excerpt } : undefined,
+    };
+  });
+}
+
+/** The excerpts a page quotes in translation: a quote in another language than English, from a work that is not the Hebrew Bible (whose English is the jps1917 verse). */
+export const translatedExcerpts = (en: Page, read: (path: string) => Excerpt | null) =>
+  quotesOf(en, read).flatMap((q) => (q.hit && q.lang !== 'en' && q.hit.work !== 'tanakh-he' ? [q.hit] : []));
+
 /** Each quoted blockquote is in an excerpt the page cites; the translation block right after it is that excerpt's, verbatim. */
 export function quoteProblems(en: Page, read: (path: string) => Excerpt | null): string[] {
   const out: string[] = [];
-  const cited = (en.front.sources ?? []).filter((s) => s.locus !== undefined)
-    .map((s) => ({ work: s.work, locus: String(s.locus), excerpt: read(excerptPath(s.work, String(s.locus))) }));
-  const body = noComments(en.body);
-  for (const m of body.matchAll(/<blockquote\b([^>]*)>([\s\S]*?)<\/blockquote>([ \t]*\n(?:[ \t]*\n)?)?((?:[ \t]*>[^\n]*(?:\n|$))*)/g)) {
-    const lang = /\blang="([^"]*)"/.exec(m[1])?.[1];
-    const quote = m[2].trim();
-    const translation = (m[4] ?? '').split('\n').map((l) => l.replace(/^[ \t]*>[ \t]?/, '').trim()).filter(Boolean).join(' ');
-    const hit = cited.find((c) => c.excerpt && foundIn(c.excerpt.text, quote));
-    if (!hit?.excerpt) { out.push(`${en.file}: the quote "${short(quote)}" is not in the text of any excerpt the page cites`); continue; }
+  for (const { lang, quote, translation, hit } of quotesOf(en, read)) {
+    if (!hit) { out.push(`${en.file}: the quote "${short(quote)}" is not in the text of any excerpt the page cites`); continue; }
     const where = `${hit.work} ${hit.locus}`;
     if (!translation && lang === 'en' && en.front.lang === 'en') continue; // B15: English quoted on an English page
     if (!translation) { out.push(`${en.file}: the quote "${short(quote)}" (${where}) has no translation block right under it`); continue; }

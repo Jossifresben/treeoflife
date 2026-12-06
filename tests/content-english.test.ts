@@ -1,11 +1,12 @@
 // Plan 2b: the English twins of the approved Spanish pages. The checker (tests/helpers/twins.ts) pins what an English
 // page may not do: drift from its Spanish twin, keep Spanish in it, or quote a source with a translation the stored
-// excerpt does not hold. Today there are no English pages, so the page-by-page tests pass on an empty list.
-import { readFileSync } from 'node:fs';
+// excerpt does not hold. Every Spanish page has its twin (Task 7), and every translation the English quotes is stored.
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { buildExcerpt, excerptPath as libExcerptPath } from '../scripts/excerpt-lib.mjs';
 import { excerptPath, type Excerpt } from '../src/lib/excerpts';
-import { quoteProblems, readPages, twinOf, twinProblems, type Page } from './helpers/twins';
+import { quoteProblems, readPages, translatedExcerpts, twinOf, twinProblems, type Page } from './helpers/twins';
 
 const rec = (f: string) => readFileSync(`tests/fixtures/excerpts/${f}`, 'utf8');
 const JPS = 'The Holy Scriptures: A New Translation (JPS 1917)';
@@ -205,5 +206,47 @@ describe('the English pages', () => {
 
   test('period lines naming Vital say "Isaac Luria, according to Chaim Vital"', () => {
     expect(en.filter((p) => /Vital/.test(p.front.period ?? '') && !/Isaac Luria, according to Chaim Vital/.test(p.front.period ?? '')).map((p) => p.file)).toEqual([]);
+  });
+
+  // Task 7: the plan is done when every approved Spanish page has exactly one English twin, at the Spanish file name.
+  test('all 56 Spanish pages have an English twin', () => {
+    expect(es).toHaveLength(56);
+    expect(en).toHaveLength(56);
+    const lacking = es.flatMap((p) => {
+      const twins = en.filter((x) => twinOf(x, [p]) === p);
+      if (twins.length !== 1) return [`${p.file}: ${twins.length} English twins`];
+      const want = p.file.replace('src/content/pages/es/', 'src/content/pages/en/');
+      return twins[0].file === want ? [] : [`${p.file}: its twin is ${twins[0].file}, not ${want}`];
+    });
+    expect(lacking).toEqual([]);
+  });
+
+  // Every quote the English shows in translation has its English stored with the excerpt (translation.en), so production
+  // can show it once the editor checks it. That is each excerpt an English page cites whose Spanish is a model translation
+  // (translation.es), save the works already in English (Mathers, Crowley: ruling B15), and each excerpt an English page
+  // quotes in a blockquote that is neither English nor the Hebrew Bible (a Latin column of Crowley's: ruling B16).
+  // The editor decided (2026-12-06) to check the English at the end and not to be recorded as checker, so this plan sets
+  // no checked_by: every translation.en in the store has checked_by null until he says how a check is marked.
+  const ENGLISH_WORKS = new Set(['mathers-kabbalah-unveiled', 'crowley-777']);
+  test('every excerpt an English page quotes in translation has translation.en, and none has checked_by set by this plan', () => {
+    const missing = new Set<string>();
+    for (const p of en) {
+      for (const s of p.front.sources ?? []) {
+        if (s.locus === undefined || ENGLISH_WORKS.has(s.work)) continue;
+        const e = read(excerptPath(s.work, String(s.locus)));
+        if (e?.translation && !e.translation.en?.trim()) missing.add(`${p.file}: ${s.work} ${s.locus} has a Spanish translation and no translation.en`);
+      }
+      for (const h of translatedExcerpts(p, read)) {
+        if (!h.excerpt.translation?.en?.trim()) missing.add(`${p.file}: ${h.work} ${h.locus} is quoted in translation and has no translation.en`);
+      }
+    }
+    expect([...missing]).toEqual([]);
+
+    const store = readdirSync('src/data/excerpts', { recursive: true, withFileTypes: true })
+      .filter((d) => d.isFile() && d.name.endsWith('.json')).map((d) => join(d.parentPath, d.name));
+    const english = store.map((f) => ({ f, e: read(f)! })).filter(({ e }) => e.translation?.en !== undefined);
+    expect(english.length).toBeGreaterThanOrEqual(122);
+    expect(english.filter(({ e }) => e.translation!.checked_by !== null).map(({ f, e }) => `${f}: checked_by ${JSON.stringify(e.translation!.checked_by)}`)).toEqual([]);
+    expect(english.filter(({ e }) => e.translation!.by !== 'model').map(({ f }) => f)).toEqual([]);
   });
 });
