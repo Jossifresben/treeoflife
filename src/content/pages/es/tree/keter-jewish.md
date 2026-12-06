@@ -30,7 +30,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
-Kéter (<span lang="he" dir="rtl">כתר</span>) es la primera sefirá. Yosef Gikatilla, en Sha’arei Orá, *Las puertas de la luz*, explica su nombre: «como la corona rodea la cabeza, así esta sefirá rodea y envuelve a todas las sefirot». *Kéter* es la corona. En el dibujo está arriba de todo.
+En el dibujo, el círculo más alto es Kéter (<span lang="he" dir="rtl">כתר</span>), la primera sefirá. Su nombre lo explica Yosef Gikatilla en su libro Sha’arei Orá, *Las puertas de la luz*: «como la corona rodea la cabeza, así esta sefirá rodea y envuelve a todas las sefirot». *Kéter* es la corona.
 
 En la puerta que dedica a Kéter, Gikatilla habla de un nombre santo de Dios: Ehyé (<span lang="he" dir="rtl">אהי&quot;ה</span>). Es, escribe, «el nombre que sube a la cabeza de Kéter», y el que está a cargo del mundo de la misericordia. Es el nombre de Éxodo 3:14, que la Reina-Valera traduce «YO SOY»: «Así dirás á los hijos de Israel: YO SOY me ha enviado á vosotros».
 
@@ -40,4 +40,4 @@ Para Gikatilla, Kéter está tan escondida que nadie puede contemplarla. Por eso
 
 Tampoco tiene, según Gikatilla, letra propia: él reparte las sefirot entre las cuatro letras del gran nombre de Dios, <span lang="he" dir="rtl">יהו&quot;ה</span>, y a Kéter le toca solo la punta de la primera, la yod (<span lang="he" dir="rtl">י</span>).
 
-Los Tikunei ha-Zohar, otro libro de la Cabalá, tienen un pasaje que empieza «Elías abrió y dijo». En hebreo, Pétaj Eliyahu (<span lang="he" dir="rtl">פתח אליהו</span>). En él, Elías habla a Dios y nombra las sefirot como partes de un cuerpo. A Kéter le da el cráneo, *karkafta* (<span lang="he" dir="rtl">קרקפתא</span>).
+Los Tikunei ha-Zohar, un texto de la Cabalá, tienen un pasaje que empieza «Elías abrió y dijo». En hebreo, Pétaj Eliyahu (<span lang="he" dir="rtl">פתח אליהו</span>). En él, Elías habla a Dios y nombra las sefirot como partes de un cuerpo. A Kéter le da el cráneo, *karkafta* (<span lang="he" dir="rtl">קרקפתא</span>).

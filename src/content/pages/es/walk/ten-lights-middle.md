@@ -26,6 +26,6 @@ drafted_on: "2026-12-05"
 ---
 Por el medio bajan Kéter, Tiféret (<span lang="he" dir="rtl">תפארת</span>), Yesod (<span lang="he" dir="rtl">יסוד</span>) y Maljut. En la lista de Cordovero, Tiféret es la sexta sefirá y Yesod la novena. Con ellas quedan nombradas las diez.
 
-Yosef Gikatilla, en Sha’arei Orá, *Las puertas de la luz*, reparte los tres lados entre los tres patriarcas de la Biblia. Abraham tomó el lado derecho. Isaac, el izquierdo. Jacob tomó la línea del medio, «entre la tienda de Abraham y la tienda de Isaac».
+Un cabalista, Yosef Gikatilla, reparte en Sha’arei Orá, *Las puertas de la luz*, los tres lados entre los tres patriarcas de la Biblia. Abraham tomó el lado derecho. Isaac, el izquierdo. Jacob tomó la línea del medio, «entre la tienda de Abraham y la tienda de Isaac».
 
 El Séfer ha-Bahir tiene otra figura para el medio. Pone agua a la derecha y fuego a la izquierda, y en el medio a uno que hace la paz entre los dos.

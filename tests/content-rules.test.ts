@@ -122,6 +122,20 @@ describe('the real content', () => {
     expect(naming.filter(({ front }) => !cites(front, 'Introductions 1:11') || !cites(front, 'Introductions 1:12')).map(({ f }) => f)).toEqual([]);
   });
 
+  // No template sentences across pages (drafting rules; final review L125, L147, L165): the frames the final review found
+  // repeated, each on one page at most. The sefirah opener «X (heb) es la N sefirá. En el dibujo…» on none.
+  test('the template frames the final review found repeated stand on one page at most', () => {
+    const bodies = contentFiles('src/content/pages').map((f) => ({ f, body: readFileSync(f, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '') }));
+    const frames = ['otro libro de la Cabalá', 'Yosef Gikatilla, en Sha’arei Orá, *Las puertas de la luz*,', 'Empecemos por',
+      'tienen un pasaje en que Elías habla a Dios y nombra las sefirot como partes de un cuerpo'];
+    for (const frame of frames) {
+      const on = bodies.filter(({ body }) => body.toLowerCase().includes(frame.toLowerCase())).map(({ f }) => f);
+      expect(on.length, `«${frame}» on ${on.join(', ')}`).toBeLessThanOrEqual(1);
+    }
+    const opener = /^[^\s(]+ \(<span lang="he"[^>]*>[^<]*<\/span>\) es la [^\s.]+ sefirá\. En el dibujo/m;
+    expect(bodies.filter(({ body }) => opener.test(body)).map(({ f }) => f)).toEqual([]);
+  });
+
   // Each Bible work is cited under its own locus. Where the Hebrew and the Reina-Valera number a chapter differently,
   // a page that cites both under one locus quotes two different verses: refuse it.
   test('no page cites the Hebrew and the Reina-Valera under one locus where their numbering differs', () => {

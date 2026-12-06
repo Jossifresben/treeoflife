@@ -30,9 +30,9 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
-Jésed (<span lang="he" dir="rtl">חסד</span>) es la cuarta sefirá. En el dibujo está a la derecha, debajo de Jojmá.
+Debajo de Jojmá, en el lado derecho del dibujo, viene la cuarta sefirá: Jésed (<span lang="he" dir="rtl">חסד</span>).
 
-Yosef Gikatilla, en Sha’arei Orá, *Las puertas de la luz*, explica la palabra. Jésed es lo que alguien hace sin estar obligado por derecho: lo hace porque quiere, sin que nada lo fuerce, por bondad. Es lo contrario de lo que se hace por necesidad. Así, dice, creó Dios el mundo: por jésed, sin que le faltara nada, para hacer el bien a sus criaturas.
+Sha’arei Orá, *Las puertas de la luz*, de Yosef Gikatilla, explica la palabra. Jésed es lo que alguien hace sin estar obligado por derecho: lo hace porque quiere, sin que nada lo fuerce, por bondad. Es lo contrario de lo que se hace por necesidad. Así, dice, creó Dios el mundo: por jésed, sin que le faltara nada, para hacer el bien a sus criaturas.
 
 En la puerta que dedica a Jésed, Gikatilla habla del nombre santo El (<span lang="he" dir="rtl">א&quot;ל</span>). Es el nombre a cargo del jésed y la misericordia, escribe, y el atributo que heredó Abraham. En la introducción del libro lo cuenta de otro modo: Abraham tomó el lado derecho, que es el atributo del jésed.
 
@@ -40,4 +40,4 @@ Abraham, según Gikatilla, sirvió a Dios desde el jésed. Nadie se lo enseñó.
 
 Gikatilla da a cada patriarca el nombre de su atributo. Abraham se llama jésed. Isaac, que tomó el lado izquierdo, se llama pájad (<span lang="he" dir="rtl">פחד</span>), «temor», la palabra que la Reina-Valera pone en Génesis 31:53: «el temor de Isaac». Jacob, que sostuvo los dos sin inclinarse a la derecha ni a la izquierda, se llama verdad.
 
-Los Tikunei ha-Zohar, otro libro de la Cabalá, tienen un pasaje en que Elías habla a Dios y nombra las sefirot como partes de un cuerpo. La primera que nombra es Jésed: «Jésed, el brazo derecho».
+Cuando Elías, en los Tikunei ha-Zohar, le dice a Dios qué parte del cuerpo es cada sefirá, empieza por Jésed: «Jésed, el brazo derecho».

@@ -26,7 +26,7 @@ drafted_on: "2026-12-05"
 ---
 Esa distancia es la pregunta: ¿cómo llega lo infinito a ser un mundo? Vital la plantea en el Ets Jaim, al hablar de Ein Sof: cómo empezaron los mundos a salir de él. Para Vital, la luz de Ein Sof no tiene límite. Un jardín tiene bordes, y un árbol, y una persona. Algo tiene que llevar de lo uno a lo otro.
 
-En el dibujo, la respuesta tiene forma de árbol. Arriba, justo debajo del resplandor, está el primer círculo: Kéter (<span lang="he" dir="rtl">כתר</span>). Es el más alto. Desde ahí el árbol baja, círculo a círculo, hasta el más bajo, que el Zohar, otro libro de la Cabalá, vincula con la tierra.
+En el dibujo, la respuesta tiene forma de árbol. Arriba, justo debajo del resplandor, está el primer círculo: Kéter (<span lang="he" dir="rtl">כתר</span>). Es el más alto. Desde ahí el árbol baja, círculo a círculo, hasta el más bajo, que el Zohar, otro texto de cabalistas, vincula con la tierra.
 
 Los círculos son las *sefirot*; en singular, *sefirá*. La palabra aparece en el Séfer Yetsirá, el Libro de la Formación, un texto hebreo que habla de diez sefirot. Su orden se discutió mucho. Vital cuenta que unos cabalistas las ponían una debajo de otra; otros, en tres líneas, a la derecha, a la izquierda y en el centro; y muchos, en círculos, uno dentro de otro.
 

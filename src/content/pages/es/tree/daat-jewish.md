@@ -44,4 +44,4 @@ Moisés Cordovero, en el Pardes Rimonim, *Jardín de granadas*, no la cuenta. Di
 
 Para Cordovero, Dáat es la escondida. Es Tiféret, la sefirá del centro del dibujo, en su aspecto más alto, un aspecto oculto. Y lo propio de Dáat, dice, es unir a Jojmá y a Biná.
 
-El nombre, explica Cordovero, viene del verbo del Génesis: «Y conoció Adam á su mujer Eva» (Génesis 4:1). Para él, ese conocer quiere decir unión. Y cita los Tikunei ha-Zohar, otro libro de la Cabalá, que leen el mismo versículo con Dáat: «solo hay unión por Dáat».
+El nombre, explica Cordovero, viene del verbo del Génesis: «Y conoció Adam á su mujer Eva» (Génesis 4:1). Para él, ese conocer quiere decir unión. Y cita los Tikunei ha-Zohar, que leen el mismo versículo con Dáat: «solo hay unión por Dáat».

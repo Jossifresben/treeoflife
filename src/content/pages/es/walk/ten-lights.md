@@ -24,4 +24,4 @@ Sin contar el de línea discontinua, los círculos del dibujo son diez. Se llama
 
 > ¿Y qué es el árbol que dijiste? Le dijo: Las fuerzas del Santo, bendito sea, una sobre otra; y se parecen a un árbol.
 
-Empecemos por la cuenta.
+Lo primero es contarlas.
