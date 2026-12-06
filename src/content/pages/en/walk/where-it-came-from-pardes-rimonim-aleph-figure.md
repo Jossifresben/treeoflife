@@ -15,7 +15,7 @@ sources:
     locus: "6:1:4"
   - work: pardes-rimonim
     locus: "6:1:5"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

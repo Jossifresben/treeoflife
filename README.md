@@ -29,7 +29,7 @@ licence. Beside the Kabbalah lens, images from the Jewish tradition are never ou
 
 ### The walk
 
-A guided reading in four chapters. The text scrolls on one side, and the tree on the other changes with it:
+A guided reading in five chapters. The text scrolls on one side, and the tree on the other changes with it:
 
 1. **What the Tree of Life is:** the garden, the tree of life in Genesis, and the light before anything was made (Luria, through
    Chaim Vital’s *Etz Chaim*).
@@ -37,6 +37,8 @@ A guided reading in four chapters. The text scrolls on one side, and the tree on
 3. **Twenty-two paths:** Sefer Yetzirah’s thirty-two paths, the three mothers, seven doubles and twelve simples, each
    letter drawn on its line, and the Gra’s own figure.
 4. **How the world unfolds:** an animated scene, from Ein Sof’s light to the four worlds.
+5. **Where it came from:** the tree’s history era by era on a map, from the Merkavah texts to today. Each era is tagged
+   lineage, influence debated or modern addition, and four old prints show the tree as it was drawn.
 
 ![The walk in Spanish: «La figura del Gra», with the Hebrew letter of each path on the tree](docs/screenshots/walk-es.png)
 

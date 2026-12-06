@@ -68,7 +68,7 @@ describe('the real content', () => {
   // production publishes every one. A page set back to draft takes its twin out with it.
   // The 22 Hermetic letter entries, drafted on 2026-12-06, were approved by Jossi the same day («approve the 22 Hermetic
   // entries»), so production again publishes every page.
-  test('production publishes only pairs approved in both languages: today, every real page but chapter 5, whose English is a draft', () => {
+  test('production publishes only pairs approved in both languages: today, every real page', () => {
     const all = entries() as unknown as PageData[];
     expect(all.length).toBeGreaterThan(0);
     const live = published(all, 'production');
@@ -77,12 +77,8 @@ describe('the real content', () => {
       expect(e.status, `${e.lang} ${key(e)}`).toBe('approved');
       expect(all.some((x) => x.lang !== e.lang && key(x) === key(e) && x.status === 'approved'), `${e.lang} ${key(e)} has no approved pair`).toBe(true);
     }
-    // Chapter 5's Spanish is approved (Jossi, 2026-12-06) and its English twins are drafts awaiting his word (chapter 5
-    // plan, Task 6). Until they are approved, production leaves the chapter out, and it is the only real content it leaves out.
-    const pending = all.filter((e) => e.id === CHAPTER_5 || (e.kind === 'section' && e.chapter === CHAPTER_5));
-    expect(pending).toHaveLength(32);
-    expect(pending.filter((e) => e.status !== (e.lang === 'es' ? 'approved' : 'draft'))).toEqual([]);
-    expect(live).toHaveLength(all.length - pending.length);
+    // Chapter 5 is approved in both languages (Jossi, 2026-12-06), so production again publishes every page.
+    expect(live).toHaveLength(all.length);
   });
 
   // Rulings R47, R52: the translations left to review are the model translations with no `checked_by` in the excerpts the

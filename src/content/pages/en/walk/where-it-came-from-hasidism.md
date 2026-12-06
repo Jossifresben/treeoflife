@@ -18,7 +18,7 @@ sources:
   - work: tanya
     locus: "Part I; Likkutei Amarim 3:1"
   - work: scholem-major-trends
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

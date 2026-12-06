@@ -32,7 +32,7 @@ nunca quedan en minoría.
 
 ### El camino
 
-Una lectura guiada en cuatro capítulos. El texto avanza a un lado, y el árbol del otro cambia con él:
+Una lectura guiada en cinco capítulos. El texto avanza a un lado, y el árbol del otro cambia con él:
 
 1. **Qué es el Árbol de la Vida:** el jardín, el árbol de la vida del Génesis y la luz anterior a todo lo creado (Isaac Luria, a
    través del *Ets Jaim* de Jaim Vital).
@@ -40,6 +40,9 @@ Una lectura guiada en cuatro capítulos. El texto avanza a un lado, y el árbol 
 3. **Veintidós senderos:** los treinta y dos senderos del Séfer Yetsirá, las tres madres, las siete dobles y las doce
    simples, cada letra dibujada sobre su línea, y la figura del propio Gra.
 4. **Cómo se despliega el mundo:** una escena animada, desde la luz de Ein Sof hasta los cuatro mundos.
+5. **De dónde viene:** la historia del árbol, época por época, sobre un mapa, desde los textos de la Merkavá hasta hoy. Cada
+   época lleva su etiqueta (linaje, influencia discutida o añadido moderno), y cuatro láminas antiguas muestran el árbol
+   tal como se dibujó.
 
 ![El camino en español: «La figura del Gra», con la letra hebrea de cada sendero sobre el árbol](docs/screenshots/walk-es.png)
 
