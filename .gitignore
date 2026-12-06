@@ -4,9 +4,12 @@ dist/
 .astro/
 .env
 
-# planning and agent workspaces (kept local)
+# planning, prep docs and agent workspaces (kept local, Jossi 2026-12-06): plans, specs, reviews, style notes,
+# the backlog, agent ledgers, worktrees and launch configs
 docs/superpowers/
+docs/BACKLOG.md
 .superpowers/
+.claude/
 
 # downloads cached by the data scripts
 .cache/
