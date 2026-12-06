@@ -30,7 +30,10 @@ describe('the real content', () => {
       expect(e.status, `${e.lang} ${key(e)}`).toBe('approved');
       expect(all.some((x) => x.lang !== e.lang && key(x) === key(e) && x.status === 'approved'), `${e.lang} ${key(e)} has no approved pair`).toBe(true);
     }
-    expect(live).toHaveLength(all.length);
+    // 2026-12-06, the alchemy plan: the Hermetic pages it revises are drafts in both languages until Jossi approves them,
+    // so production leaves out those, and only those. Its Task 6 restores «every real page» on approval.
+    const held = all.filter((e) => !live.includes(e));
+    expect(held.filter((e) => !('lens' in e && e.lens === 'western' && e.status === 'draft')).map((e) => `${e.lang} ${key(e)}`)).toEqual([]);
   });
 
   // Rulings R47, R52: the translations left to review are the model translations with no `checked_by` in the excerpts the

@@ -21,6 +21,8 @@ sources:
     locus: Table I, cols. XIII and XIV, key scale 1–10
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
+  - work: crowley-777
+    locus: "Table IV, col. CXXI, key scale 0–10"
   - work: levi-dogme-rituel
     locus: Dogme, ch. X («la sévérité et la miséricorde»)
   - work: crowley-777
@@ -30,7 +32,8 @@ sources:
 meaning: Misericordia
 divine_name: 'אל'
 body: Brazo derecho
-status: approved
+grade: "Adeptus Exemptus (7°=4□)"
+status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

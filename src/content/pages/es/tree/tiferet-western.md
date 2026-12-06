@@ -19,6 +19,8 @@ sources:
     locus: Table I, cols. XIII and XIV, key scale 1–10
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
+  - work: crowley-777
+    locus: "Table IV, col. CXXI, key scale 0–10"
   - work: mathers-kabbalah-unveiled
     locus: Greater Holy Assembly §62, note
   - work: levi-dogme-rituel
@@ -32,7 +34,8 @@ sources:
 meaning: Belleza
 divine_name: 'יהוה אלוה ודעת'
 body: Todo el cuerpo, desde la garganta hasta el miembro santo
-status: approved
+grade: "Adeptus Minor (5°=6□)"
+status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

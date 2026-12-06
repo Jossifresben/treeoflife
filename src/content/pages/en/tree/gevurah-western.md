@@ -24,13 +24,16 @@ sources:
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
   - work: crowley-777
+    locus: "Table IV, col. CXXI, key scale 0–10"
+  - work: crowley-777
     locus: Title page
   - work: mathers-kabbalah-unveiled
     locus: "Title page, imprint"
 meaning: Strength
 divine_name: 'אלהים גבור'
 body: Left arm
-status: approved
+grade: "Adeptus Major (6°=5□)"
+status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

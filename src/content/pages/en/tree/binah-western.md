@@ -21,6 +21,8 @@ sources:
     locus: Table I, cols. XIII and XIV, key scale 1–10
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
+  - work: crowley-777
+    locus: "Table IV, col. CXXI, key scale 0–10"
   - work: levi-dogme-rituel
     locus: Dogme, ch. VI, p. 180
   - work: crowley-777
@@ -30,7 +32,8 @@ sources:
 meaning: Understanding
 divine_name: 'יהוה אלהים'
 body: Left side of the brain
-status: approved
+grade: "Magister Templi (8°=3□)"
+status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

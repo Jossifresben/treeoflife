@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import names from '../../src/data/names.json';
+import sefirot from '../../src/data/sefirot.json';
+import { frontOf } from '../helpers/content';
 import { t } from '../../src/lib/i18n';
 import { nodeUrl } from '../../src/lib/routes';
 import { builds } from './helpers';
@@ -23,5 +25,17 @@ describe('the grade row, on the fixtures', () => {
   });
   test('the Kabbalah page of the same sefirah shows no grade row', () => {
     expect(page(dir, 'es', 'hesed', 'jewish')).not.toContain('Grado (777)');
+  });
+});
+
+describe('the grade row, on the real Hermetic pages', () => {
+  const dir = builds['real-preview'].dir;
+  const front = (lang: 'es' | 'en', id: string) => frontOf(readFileSync(`src/content/pages/${lang}/tree/${id}-western.md`, 'utf8'));
+  const TEN = sefirot.map((s) => s.id).filter((id) => id !== 'daat');
+  test.each(TEN.flatMap((id) => (['es', 'en'] as const).map((lang) => [lang, id] as const)))('%s %s shows its grade', (lang, id) => {
+    const grade = front(lang, id).grade ?? '';
+    expect(grade).toBeTruthy();
+    expect(page(dir, lang, id, 'western'))
+      .toMatch(new RegExp(`<dt[^>]*>${esc(t(lang, 'fact.grade'))}</dt>\\s*<dd[^>]*>${esc(grade)}</dd>`));
   });
 });

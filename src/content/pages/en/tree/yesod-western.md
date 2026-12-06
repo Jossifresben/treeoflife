@@ -23,6 +23,8 @@ sources:
     locus: Table I, cols. XIII and XIV, key scale 1–10
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
+  - work: crowley-777
+    locus: "Table IV, col. CXXI, key scale 0–10"
   - work: mathers-kabbalah-unveiled
     locus: Book of Concealed Mystery, ch. I §34, note
   - work: tikkunei-zohar
@@ -36,7 +38,8 @@ sources:
 meaning: Foundation
 divine_name: 'שדי אל חי'
 body: Token of the holy covenant
-status: approved
+grade: "Theoricus (2°=9□)"
+status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

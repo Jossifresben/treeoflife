@@ -26,13 +26,16 @@ sources:
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
   - work: crowley-777
+    locus: "Table IV, col. CXXI, key scale 0–10"
+  - work: crowley-777
     locus: Title page
   - work: mathers-kabbalah-unveiled
     locus: "Title page, imprint"
 meaning: Crown
 divine_name: 'אהיה'
 body: Skull
-status: approved
+grade: "Ipsissimus (10°=1□)"
+status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

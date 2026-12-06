@@ -29,6 +29,8 @@ sources:
     locus: Table IV, col. CIII, key scale 1–10
   - work: crowley-777
     locus: Table I, cols. XIII and XIV, key scale 1–10
+  - work: crowley-777
+    locus: "Table IV, col. CXXI, key scale 0–10"
   - work: shaarei-orah
     locus: First Gate, Tenth Sefirah 19
   - work: mathers-kabbalah-unveiled
@@ -40,7 +42,8 @@ sources:
 meaning: Reino
 divine_name: 'אדני מלך'
 body: La pequeña corona que está en Yesod
-status: approved
+grade: "Zelator (1°=10□); Neophyte (0°=0□)"
+status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

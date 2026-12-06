@@ -23,6 +23,8 @@ sources:
     locus: Table I, cols. XIII and XIV, key scale 1–10
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
+  - work: crowley-777
+    locus: "Table IV, col. CXXI, key scale 0–10"
   - work: mathers-kabbalah-unveiled
     locus: Greater Holy Assembly §62, note
   - work: shaarei-orah
@@ -42,7 +44,8 @@ sources:
 meaning: Victory
 divine_name: 'יהוה צבאות'
 body: Right foot
-status: approved
+grade: "Philosophus (4°=7□)"
+status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

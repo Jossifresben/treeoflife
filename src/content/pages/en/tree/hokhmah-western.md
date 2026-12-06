@@ -23,6 +23,8 @@ sources:
     locus: Table I, cols. XIII and XIV, key scale 1–10
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
+  - work: crowley-777
+    locus: "Table IV, col. CXXI, key scale 0–10"
   - work: mathers-kabbalah-unveiled
     locus: Introduction §43
   - work: crowley-777
@@ -34,7 +36,8 @@ sources:
 meaning: Wisdom
 divine_name: 'יה'
 body: Right side of the brain
-status: approved
+grade: "Magus (9°=2□)"
+status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
