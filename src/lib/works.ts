@@ -2,6 +2,7 @@
 import { bibleLocus } from '../../scripts/excerpt-lib.mjs';
 import works from '../data/works.json';
 import type { Lang } from './i18n';
+import { localLocus } from './locus-words';
 
 export type Work = {
   id: string;
@@ -54,11 +55,13 @@ function nodeLocus(w: Work, locus: string, lang: Lang): string {
 
 /**
  * "<title in lang>, <locus>", or the title alone. A Bible work's locus ("Genesis 2:9") takes the book's name in `lang`,
- * and a Sefaria node locus ("Introduction 21") the node's name. The stored locus never changes: only what is shown.
+ * a Sefaria node locus ("Introduction 21") the node's name, and any other locus the site's locus words in `lang`
+ * ("Table I" is «Tabla I»). The stored locus never changes: only what is shown.
  */
 export function citeLine(lang: Lang, s: { work: string; locus?: string }): string {
   const w = workById(s.work);
   if (!s.locus) return w.title[lang];
-  const locus = w.retrieve && 'verses' in w.retrieve ? bibleLocus(s.locus, lang) : nodeLocus(w, s.locus, lang);
+  const locus = w.retrieve && 'verses' in w.retrieve ? bibleLocus(s.locus, lang)
+    : w.retrieve?.route === 'sefaria' ? nodeLocus(w, s.locus, lang) : localLocus(s.locus, lang);
   return `${w.title[lang]}, ${locus}`;
 }

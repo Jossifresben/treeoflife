@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { firstPublishedFrom } from '../scripts/fetch-first-published.mjs';
 import { pageSchema } from '../src/lib/schema';
+import { localLocus } from '../src/lib/locus-words';
 import { citeLine, loadWorks, workById } from '../src/lib/works';
 
 const validSefirah = {
@@ -51,6 +52,27 @@ test('citeLine gives a Sefaria node locus its name in the page language', () => 
   expect(citeLine('es', { work: 'shaarei-orah', locus: 'Tenth Gate, First Sefirah 1' })).toMatch(/, Décima puerta, primera sefirá 1$/);
   // Numeric loci are untouched.
   expect(citeLine('es', { work: 'pardes-rimonim', locus: '6:1:13' })).toMatch(/, 6:1:13$/);
+});
+// Final review I-6: a url or scan locus is stored in English; a Spanish page shows the site's own locus words in Spanish,
+// and leaves the book's own words (Mathers's section titles, Kircher's Latin, Lévi's French, quoted incipits) alone.
+test('citeLine gives a url or scan locus the site’s locus words in the page language', () => {
+  const cases: Array<[string, string, string]> = [
+    ['mathers-kabbalah-unveiled', 'Introduction §44, p. 24', 'Introducción §44, p. 24'],
+    ['mathers-kabbalah-unveiled', 'Greater Holy Assembly §566, note', 'Greater Holy Assembly §566, nota'],
+    ['mathers-kabbalah-unveiled', 'Preface', 'Prefacio'],
+    ['crowley-777', 'Table I, cols. II, III and V, key scale 1–10', 'Tabla I, cols. II, III y V, escala clave 1–10'],
+    ['crowley-777', 'Title page', 'Portada'],
+    ['levi-dogme-rituel', 'Dogme, ch. X («Mais Géburah et Chesed…»)', 'Dogme, cap. X («Mais Géburah et Chesed…»)'],
+    ['levi-dogme-rituel', 'Dogme, ch. X, Jesod, continued', 'Dogme, cap. X, Jesod, continuación'],
+    ['kircher-oedipus', 'Classis IV, cap. VIII, closing paragraph', 'Classis IV, cap. VIII, párrafo final'],
+    ['kircher-oedipus', 'Classis IV, cap. VIII, § II (Netsah: attributa)', 'Classis IV, cap. VIII, § II (Netsah: attributa)'],
+  ];
+  for (const [work, locus, es] of cases) {
+    expect(citeLine('es', { work, locus })).toBe(`${workById(work).title.es}, ${es}`);
+    expect(citeLine('en', { work, locus })).toBe(`${workById(work).title.en}, ${locus}`);
+  }
+  expect(localLocus('ch. X («a note and a Table»), note', 'es')).toBe('cap. X («a note and a Table»), nota');
+  expect(localLocus('Notebook, chapter, band', 'es')).toBe('Notebook, chapter, band');
 });
 test('a Sefaria node locus with no display name in the registry throws, naming the work', () => {
   expect(() => citeLine('es', { work: 'shaarei-orah', locus: 'Epilogue 2' })).toThrow(/shaarei-orah.*Epilogue 2.*nodes/);

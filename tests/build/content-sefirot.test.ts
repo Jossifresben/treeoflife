@@ -7,10 +7,11 @@ import names from '../../src/data/names.json';
 import sefirot from '../../src/data/sefirot.json';
 import { excerptPath } from '../../src/lib/excerpts';
 import { t } from '../../src/lib/i18n';
+import { LOCUS_WORDS, locusWordPattern } from '../../src/lib/locus-words';
 import { nodeUrl } from '../../src/lib/routes';
 import { loadWorks, workById } from '../../src/lib/works';
 import { entries } from '../helpers/content';
-import { builds } from './helpers';
+import { builds, htmlFiles } from './helpers';
 
 describe('the real content: the sefirah pages', () => {
   const outDir = builds['real-preview'].dir;
@@ -138,5 +139,17 @@ describe('the real content: the sefirah pages', () => {
       expect(provenance, `${page} has no provenance line`).toBeDefined();
       for (const w of western) expect(provenance, `${page} cites ${w.id}`).not.toContain(w.title[lang]);
     }
+  });
+
+  // Final review I-6: a Spanish page's provenance line shows no English locus word of the site's own (Introduction,
+  // Table, key scale, ch., note…); the incipits it quotes between «…» are the book's words and are not checked.
+  test('no Spanish provenance line shows the site’s English locus words', () => {
+    const lines = htmlFiles(join(outDir, 'es')).flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/<aside class="provenance"[\s\S]*?<\/aside>/g)]
+      .map((m) => ({ f, text: m[0].replace(/<[^>]+>/g, ' ').replace(/«[^»]*»/g, '«»') })));
+    expect(lines.length).toBeGreaterThan(0);
+    for (const shown of ['Introducción §', 'Tabla I', 'escala clave', 'cap. X'])
+      expect(lines.some(({ text }) => text.includes(shown)), `no page shows «${shown}»`).toBe(true);
+    const english = lines.flatMap(({ f, text }) => LOCUS_WORDS.es.filter(([word]) => locusWordPattern(word).test(text)).map(([word]) => `${f.slice(outDir.length)}: ${word}`));
+    expect(english).toEqual([]);
   });
 });
