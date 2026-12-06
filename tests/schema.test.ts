@@ -44,3 +44,12 @@ test('accepts an unquoted YAML date and normalises it to YYYY-MM-DD', () => {
   expect(r.success && r.data.drafted_on).toBe('2026-12-05');
 });
 test('rejects an invalid Date', () => expect(pageSchema.safeParse({ ...validSefirah, drafted_on: new Date('nope') }).success).toBe(false));
+
+// The Hermetic lens's grade of the Order (777 col. CXXI): a fact of Hermetic sefirah pages only (alchemy design §5).
+test('accepts a grade on a Hermetic sefirah', () =>
+  expect(pageSchema.safeParse({ ...validSefirah, lens: 'western', grade: 'Adeptus Exemptus (7°=4□)' }).success).toBe(true));
+test.each(['jewish', 'inner'])('rejects a grade on a %s sefirah, naming the field', (lens) => {
+  const r = pageSchema.safeParse({ ...validSefirah, lens, grade: 'Magus (9°=2□)' });
+  expect(r.success).toBe(false);
+  expect(JSON.stringify(r.error?.issues)).toContain('grade');
+});

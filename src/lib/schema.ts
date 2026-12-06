@@ -37,7 +37,8 @@ const entries = z.discriminatedUnion('kind', [
   z.object({ ...base, kind: z.literal('section'), chapter: slug, order: z.number().int().min(1), visual: visual.optional() }),
   z.object({ ...base, kind: z.literal('sefirah'), lens: z.enum(['jewish', 'inner', 'western']),
              meaning: z.string().optional(), divine_name: z.string().optional(),   // spec §5.2 facts row
-             body: z.string().optional(), soul_power: z.string().optional() }),   // soul_power: Inner lens
+             body: z.string().optional(), soul_power: z.string().optional(),   // soul_power: Inner lens
+             grade: z.string().optional() }),   // grade: Hermetic lens only, 777 col. CXXI (alchemy design §5)
   z.object({ ...base, kind: z.literal('letter'), lens: z.enum(['jewish', 'western']) }),
   z.object({ ...base, kind: z.literal('page'), slug }),
 ]);
@@ -47,6 +48,8 @@ export const pageSchema = entries.superRefine((d, ctx) => {
   const bad = (path: (string | number)[], id: string, among: string) =>
     ctx.addIssue({ code: 'custom', path, message: `"${id}" is not ${among}` });
   if (d.kind === 'sefirah' && !SEFIROT.includes(d.id)) bad(['id'], d.id, 'a sefirah id (see src/data/sefirot.json)');
+  if (d.kind === 'sefirah' && d.grade !== undefined && d.lens !== 'western')
+    ctx.addIssue({ code: 'custom', path: ['grade'], message: `a grade belongs to the Hermetic lens (western), not ${d.lens}` });
   if (d.kind === 'letter' && !LETTERS.includes(d.id)) bad(['id'], d.id, 'a letter id (see src/data/letters.json)');
   // Chapter 5: the map steps by era, so its step must name one.
   if (d.kind === 'section' && d.visual?.kind === 'scene' && d.visual.scene === 'map' && d.visual.step !== undefined && d.visual.step >= ERAS.length)
