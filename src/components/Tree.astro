@@ -1,10 +1,12 @@
 ---
 // The interactive tree. The server draws the Kabbalah lens and works out, for every lens, which page each
 // node and path links to; the island (tree.ts) only applies those tables. Without JS this is the whole tree.
-// variant 'home': title slot, lens buttons, diagram, below slot and text list, mounted by the script below.
+// variant 'home': title slot, lens buttons, diagram, below slot, the historical images beside each lens (LensImages) and
+// the text list, mounted by the script below.
 // variant 'pane': the diagram alone, for the walk, which mounts it itself (walk.ts) and drives its state.
 import { getCollection } from 'astro:content';
 import '../styles/tree.css';
+import LensImages from './LensImages.astro';
 import letters from '../data/letters.json';
 import names from '../data/names.json';
 import sefirot from '../data/sefirot.json';
@@ -94,6 +96,7 @@ const links = lenses.jewish.links;
     })}
   </svg>
   {home && <slot name="below" />}
+  {home && <LensImages lang={lang} />}
   {home && (
     <div class="tree-index">
       <h2>{t(lang, 'tree.sefirot')}</h2>

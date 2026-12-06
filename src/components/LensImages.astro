@@ -1,0 +1,49 @@
+---
+// Historical images beside the lens they belong to (spec §5.2 «Where this layout comes from», §11), on the home tree.
+// One group per lens that has images, under the lens's name. Without JS every group shows; once the tree island has made
+// the lens buttons live, tree.css shows only the current lens's group. Production shows approved images only, and a
+// draft carries its marker in preview (src/lib/images.ts). Each image shows its own licence and credit, which the
+// site's CC BY-SA does not cover.
+import Licensed from './Licensed.astro';
+import { fill, t, type Lang } from '../lib/i18n';
+import { imagesForLens, imageUrl, loadImages } from '../lib/images';
+import { LENSES } from '../lib/lenses';
+import { workById } from '../lib/works';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const all = loadImages();
+const groups = LENSES.map((lens) => ({ lens, images: imagesForLens(all, lens) })).filter((g) => g.images.length);
+---
+{groups.length > 0 && (
+  <div class="lens-images-all">
+    {groups.map(({ lens, images }) => (
+      <section class="lens-images" data-images-lens={lens} aria-labelledby={`images-${lens}`}>
+        <h2 id={`images-${lens}`}>{fill(t(lang, 'images.heading'), { lens: t(lang, `lens.${lens}`) })}</h2>
+        {images.map((img) => {
+          const w = workById(img.work);
+          return (
+            <figure class="historical-image" data-image={img.id} data-status={img.status}>
+              {img.status === 'draft' && <p data-draft role="note">{t(lang, 'images.draft')}</p>}
+              <a href={imageUrl(img)}>
+                <img src={imageUrl(img)} width={img.file.width} height={img.file.height} alt={img.alt[lang]} loading="lazy" decoding="async" />
+              </a>
+              <figcaption>
+                <p class="image-cite">
+                  <span class="label" data-label={img.label}>{t(lang, `label.${img.label}`)}</span>{' '}
+                  {w.author && `${w.author[lang]}, `}<cite>{w.title[lang]}</cite>, {img.locus[lang]}
+                </p>
+                <p>{img.caption[lang]}</p>
+                <p class="image-role">{t(lang, img.layout ? 'images.role.source' : 'images.role.example')}</p>
+                <p class="image-credit">
+                  {img.credit[lang]}.{' '}
+                  {img.licence.url ? <a href={img.licence.url} rel="license">{img.licence[lang]}</a> : img.licence[lang]}.
+                </p>
+              </figcaption>
+            </figure>
+          );
+        })}
+        <p class="image-terms"><Licensed lang={lang} text={t(lang, 'images.terms')} /></p>
+      </section>
+    ))}
+  </div>
+)}
