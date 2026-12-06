@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-tower",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano XVI",
+    "en": "trump XVI"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "tower",
+  "caption": {
+    "es": "La Torre en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "The Tower in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: La Torre (arcano XVI).",
+    "en": "Waite–Smith tarot card: The Tower (trump XVI)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/RWS1909_-_16_Tower.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_16_Tower.jpeg",
+    "sha1": "ee4db996b152b43ea975fa00827b91cd23c3f6a5",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-tower-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-tower.jpg",
+    "type": "image/jpeg",
+    "sha256": "e1a8a02bc16dc524b9b4e2db4480fd648ddb2db90f327d5285d76e5c274e5951",
+    "width": 814,
+    "height": 1424
+  }
+}

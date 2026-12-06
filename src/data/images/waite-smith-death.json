@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-death",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano XIII",
+    "en": "trump XIII"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "death",
+  "caption": {
+    "es": "La Muerte en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "Death in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: La Muerte (arcano XIII).",
+    "en": "Waite–Smith tarot card: Death (trump XIII)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/RWS1909_-_13_Death.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_13_Death.jpeg",
+    "sha1": "dcbbc5c8c3aa74ea1696221e5fb0e5c074f1a4b6",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-death-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-death.jpg",
+    "type": "image/jpeg",
+    "sha256": "4a7acac293935b022890843e11d5059fdeaa7930e1752cab918b5b3f79fd24fe",
+    "width": 831,
+    "height": 1424
+  }
+}

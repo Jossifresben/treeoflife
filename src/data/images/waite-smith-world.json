@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-world",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano XXI",
+    "en": "trump XXI"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "world",
+  "caption": {
+    "es": "El Mundo en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "The World in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: El Mundo (arcano XXI).",
+    "en": "Waite–Smith tarot card: The World (trump XXI)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/RWS1909_-_21_World.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_21_World.jpeg",
+    "sha1": "30bda621ac0788351812ee32dba33ebfd98ad8c1",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-world-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-world.jpg",
+    "type": "image/jpeg",
+    "sha256": "7ec15febe913d061b8bf7fca99cc2304a91c56e7f1e520fcc820fc8e0463d823",
+    "width": 833,
+    "height": 1418
+  }
+}

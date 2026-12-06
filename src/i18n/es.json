@@ -78,6 +78,7 @@
   "letter.joins": "En {tree} une {a} y {b}.",
   "letter.attribution": "En {tree} se le atribuye {attr}.",
   "letter.tarot": "Carta del tarot",
+  "card.open": "Ver la carta",
   "path.close": "Cerrar",
   "path.page": "Abrir la página de este sendero",
   "letter.path": "En {tree} une {a} y {b}, y se le atribuye {attr}.",

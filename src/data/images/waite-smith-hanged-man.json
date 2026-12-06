@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-hanged-man",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano XII",
+    "en": "trump XII"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "hanged-man",
+  "caption": {
+    "es": "El Colgado en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "The Hanged Man in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: El Colgado (arcano XII).",
+    "en": "Waite–Smith tarot card: The Hanged Man (trump XII)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/RWS1909_-_12_Hanged_Man.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_12_Hanged_Man.jpeg",
+    "sha1": "febc002a69b63c07fd4251b1879655b97caf89e5",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-hanged-man-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-hanged-man.jpg",
+    "type": "image/jpeg",
+    "sha256": "39b0b223a8541a68e957c944c302bb414473903abb79d0cba5905961018cf4fb",
+    "width": 812,
+    "height": 1423
+  }
+}

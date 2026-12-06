@@ -2,9 +2,11 @@
 import LensTabs from './LensTabs.astro';
 import NodeHead from './NodeHead.astro';
 import Provenance from './Provenance.astro';
+import TarotCard from './TarotCard.astro';
 import letters from '../data/letters.json';
 import names from '../data/names.json';
 import { fill, t, type Lang } from '../lib/i18n';
+import { cardFor, loadImages } from '../lib/images';
 import { loadLayout, type LayoutId } from '../lib/layouts';
 import { mode } from '../lib/mode';
 import { published } from '../lib/publish';
@@ -21,6 +23,8 @@ const lines = (['gra', 'kircher'] as LayoutId[]).flatMap((id) => {
   return path ? [{ id, path }] : [];
 });
 const tarot = lines.find((l) => l.id === 'kircher')?.path.tarot;
+// The card itself, on the Hermetic lens, when this build shows its image (design 2026-12-06 tarot-cards).
+const card = data.lens === 'western' ? cardFor(loadImages(), tarot) : undefined;
 const live = published((await getCollection('pages')).map((e) => e.data), mode());
 // A sentence that names a tree; the first naming in each bullet links to the walk section that shows it (tree-links.ts).
 const named = (template: string, id: LayoutId, vars: Record<string, string>) => {
@@ -40,5 +44,8 @@ const named = (template: string, id: LayoutId, vars: Record<string, string>) => 
   ))}
 </ul>
 {data.lens === 'western' && tarot && <p class="tarot">{t(lang, 'letter.tarot')}: {t(lang, `tarot.${tarot}`)}</p>}
-<slot />
+<div class="letter-text">
+  {card && tarot && <TarotCard lang={lang} img={card} name={t(lang, `tarot.${tarot}`)} />}
+  <slot />
+</div>
 <Provenance label={data.label} period={data.period} sources={data.sources} lang={lang} />

@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-devil",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano XV",
+    "en": "trump XV"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "devil",
+  "caption": {
+    "es": "El Diablo en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "The Devil in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: El Diablo (arcano XV).",
+    "en": "Waite–Smith tarot card: The Devil (trump XV)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/RWS1909_-_15_Devil.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_15_Devil.jpeg",
+    "sha1": "b793a370055a9d8747c2d7160b9b6e0a6f1ac60e",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-devil-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-devil.jpg",
+    "type": "image/jpeg",
+    "sha256": "f46c1904785439f26b6b054477b67488142c26d5fc87235d472d1d2b3e93981a",
+    "width": 849,
+    "height": 1453
+  }
+}

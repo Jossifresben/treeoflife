@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-star",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano XVII",
+    "en": "trump XVII"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "star",
+  "caption": {
+    "es": "La Estrella en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "The Star in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: La Estrella (arcano XVII).",
+    "en": "Waite–Smith tarot card: The Star (trump XVII)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/RWS1909_-_17_Star.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_17_Star.jpeg",
+    "sha1": "8fe3ff3e770ebd930ff381524a533d159a602d9a",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-star-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-star.jpg",
+    "type": "image/jpeg",
+    "sha256": "3e2579ec903c6126699a51733671d9237a90a2671d3e9fc2c4adad8cc38e7d49",
+    "width": 839,
+    "height": 1421
+  }
+}

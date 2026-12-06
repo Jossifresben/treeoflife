@@ -515,6 +515,21 @@
     "licence": "Public domain; the site shows a plate from it, from the scan on Wikimedia Commons, and quotes none of its text"
   },
   {
+    "id": "waite-smith-tarot",
+    "kind": "reference",
+    "tradition": "western",
+    "title": {
+      "es": "El tarot de Waite y Smith",
+      "en": "The Waite–Smith tarot"
+    },
+    "author": {
+      "es": "Pamela Colman Smith, dibujos para Arthur Edward Waite",
+      "en": "Pamela Colman Smith, drawings for Arthur Edward Waite"
+    },
+    "edition": "The first printing: London, William Rider & Son, 1909 (the deck with the «Roses & Lilies» back). The cards shown are Saskia Jansen’s scans of her own deck of that printing, on Wikimedia Commons (Category:Rider-Waite tarot deck (Roses & Lilies))",
+    "licence": "Public domain (Wikimedia Commons: published 1909; Waite died 1942, Smith 1951); the site shows its 22 trumps and quotes none of its text"
+  },
+  {
     "id": "fludd-utriusque-cosmi",
     "kind": "reference",
     "tradition": "western",

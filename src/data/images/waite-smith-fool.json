@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-fool",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano cero",
+    "en": "trump zero"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "fool",
+  "caption": {
+    "es": "El Loco en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "The Fool in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: El Loco (arcano cero).",
+    "en": "Waite–Smith tarot card: The Fool (trump zero)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/RWS1909_-_00_Fool.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_00_Fool.jpeg",
+    "sha1": "287b2042278e1eff5066a6cef115a1a409384add",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-fool-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-fool.jpg",
+    "type": "image/jpeg",
+    "sha256": "889fae03c0ddd4918de6e8c8801874181d017245421b3246897295f0da00247b",
+    "width": 825,
+    "height": 1429
+  }
+}

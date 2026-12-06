@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-high-priestess",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano II",
+    "en": "trump II"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "high-priestess",
+  "caption": {
+    "es": "La Sacerdotisa en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "The High Priestess in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: La Sacerdotisa (arcano II).",
+    "en": "Waite–Smith tarot card: The High Priestess (trump II)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/RWS1909_-_02_High_Priestess.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_02_High_Priestess.jpeg",
+    "sha1": "672876c94d85b74c15c5421af9ef70ea7f1d7a70",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-high-priestess-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-high-priestess.jpg",
+    "type": "image/jpeg",
+    "sha256": "1d43b8da0ea05f2359caa2d1e4ddff4e8a008968bfd4fdfed1e0a521ae3686e0",
+    "width": 819,
+    "height": 1451
+  }
+}

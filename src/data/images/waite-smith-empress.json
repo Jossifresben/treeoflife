@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-empress",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano III",
+    "en": "trump III"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "empress",
+  "caption": {
+    "es": "La Emperatriz en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "The Empress in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: La Emperatriz (arcano III).",
+    "en": "Waite–Smith tarot card: The Empress (trump III)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/RWS1909_-_03_Empress.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg",
+    "sha1": "765a2bf614970581a46cd7094a8d74cce20c6d42",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-empress-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-empress.jpg",
+    "type": "image/jpeg",
+    "sha256": "ff13b579cad45d32f5a98b0fb323e9a6fab5ea6082613d5b1b33972f563b5161",
+    "width": 860,
+    "height": 1455
+  }
+}

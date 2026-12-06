@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-moon",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano XVIII",
+    "en": "trump XVIII"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "moon",
+  "caption": {
+    "es": "La Luna en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "The Moon in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: La Luna (arcano XVIII).",
+    "en": "Waite–Smith tarot card: The Moon (trump XVIII)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/RWS1909_-_18_Moon.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_18_Moon.jpeg",
+    "sha1": "e93a590ffb090fd1d065aae8df3d84521662fe70",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-moon-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-moon.jpg",
+    "type": "image/jpeg",
+    "sha256": "1d576eca8f4703770cf230b23155451af6c0171add51036d43597322e42c75e5",
+    "width": 814,
+    "height": 1441
+  }
+}

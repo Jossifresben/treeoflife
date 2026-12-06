@@ -31,6 +31,9 @@ export type HistoricalImage = {
   lenses: Lens[];
   /** Set when the image is the source of that layout; otherwise the image is shown as an example. */
   layout?: LayoutId;
+  /** Set when the image is a tarot card: the Kircher layout's card id (its `tarot`, from 777). The card stands on the
+   * Hermetic page of the letter that carries it, beside no lens (design 2026-12-06 tarot-cards). */
+  tarot?: string;
   caption: Bilingual;
   alt: Bilingual;
   credit: Bilingual;
@@ -82,6 +85,12 @@ export function validateImage(img: HistoricalImage, dir = imagesDir()): string[]
     if (!layout) errors.push(`layout "${img.layout}" is not a layout the site has`);
     else if (layout.source.work !== img.work) errors.push(`it names itself the source of the ${img.layout} layout, whose source is "${layout.source.work}", not "${img.work}"`);
     if (Array.isArray(img.lenses) && !img.lenses.some((l) => DRAWS[l] === img.layout)) errors.push(`it is the ${img.layout} layout's source but stands beside no lens that draws it`);
+  }
+  if (img.tarot !== undefined) {
+    const cards = readLayout('kircher')?.paths.map((p) => p.tarot) ?? [];
+    if (!cards.includes(img.tarot)) errors.push(`tarot "${img.tarot}" is not a card of the Kircher layout`);
+    if (Array.isArray(img.lenses) && img.lenses.length)
+      errors.push(`a card stands on its letter's page, beside no lens: its lenses are ${JSON.stringify(img.lenses)}`);
   }
   if (!/^https:\/\//.test(img.source?.url ?? '')) errors.push('source.url is not an https URL');
   if (!text(img.source?.how)) errors.push('source.how is empty: say how the hosted copy was made from the source');
@@ -147,10 +156,22 @@ export function balanceErrors(images: HistoricalImage[]): string[] {
   ];
 }
 
-/** The images this build shows: in production the approved ones only; preview shows drafts too. Throws on imbalance. */
+/** One image per tarot card: the errors, one per card that has more, naming its images. */
+export function cardImageErrors(images: HistoricalImage[]): string[] {
+  const by = new Map<string, string[]>();
+  for (const i of images) if (i.tarot) by.set(i.tarot, [...(by.get(i.tarot) ?? []), i.id]);
+  return [...by].filter(([, ids]) => ids.length > 1).map(([card, ids]) => `the card "${card}" has two images: ${ids.join(', ')}`);
+}
+
+/** The image of a tarot card among `images`, if there is one. */
+export const cardFor = (images: HistoricalImage[], tarot: string | undefined): HistoricalImage | undefined =>
+  tarot ? images.find((i) => i.tarot === tarot) : undefined;
+
+/** The images this build shows: in production the approved ones only; preview shows drafts too. Throws on imbalance,
+ * and on a card with two images. */
 export function loadImages(): HistoricalImage[] {
   const shown = readImages().filter((i) => i.status === 'approved' || mode() === 'preview');
-  const errors = balanceErrors(shown);
+  const errors = [...balanceErrors(shown), ...cardImageErrors(shown)];
   if (errors.length) throw new Error(`${imagesDir()}: ${errors.join('; ')}`);
   return shown;
 }

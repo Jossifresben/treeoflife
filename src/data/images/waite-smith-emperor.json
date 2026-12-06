@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-emperor",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano IV",
+    "en": "trump IV"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "emperor",
+  "caption": {
+    "es": "El Emperador en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "The Emperor in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: El Emperador (arcano IV).",
+    "en": "Waite–Smith tarot card: The Emperor (trump IV)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/RWS1909_-_04_Emperor.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg",
+    "sha1": "e8325d99312ed62ddac51dbd4948491637a6c142",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-emperor-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-emperor.jpg",
+    "type": "image/jpeg",
+    "sha256": "357702d260530fced6d22e91b5d9a29da7bb3210365af99ca4b301467fd39975",
+    "width": 816,
+    "height": 1417
+  }
+}

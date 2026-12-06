@@ -1,0 +1,26 @@
+{
+  "kind": "commons",
+  "title": "File:RWS1909 - 04 Emperor.jpeg",
+  "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Csha1%7Cmime%7Cextmetadata&titles=File%3ARWS1909+-+04+Emperor.jpeg",
+  "retrieved": "2026-12-06",
+  "file": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/RWS1909_-_04_Emperor.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg",
+    "bytes": 308069,
+    "width": 816,
+    "height": 1417,
+    "sha1": "e8325d99312ed62ddac51dbd4948491637a6c142",
+    "mime": "image/jpeg"
+  },
+  "meta": {
+    "ObjectName": "RWS1909 - 04 Emperor",
+    "ImageDescription": "Emperor card from the Waite–Smith Tarot deck. This card is from an original 1909 \"Roses & Lilies\" deck scanned by Saskia Jansen from her personal collection.",
+    "DateTimeOriginal": "1909",
+    "Artist": "Pamela Colman Smith",
+    "Credit": "https://blog.goo.ne.jp/valet_de_coupe/e/10b39ab41d023e6b44bb7d7b7209c772",
+    "LicenseShortName": "Public domain",
+    "UsageTerms": "Public domain",
+    "AttributionRequired": "false",
+    "Copyrighted": "False"
+  }
+}

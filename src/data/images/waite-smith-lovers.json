@@ -1,0 +1,45 @@
+{
+  "id": "waite-smith-lovers",
+  "status": "draft",
+  "work": "waite-smith-tarot",
+  "locus": {
+    "es": "arcano VI",
+    "en": "trump VI"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [],
+  "tarot": "lovers",
+  "caption": {
+    "es": "Los Enamorados en la primera tirada de la baraja, impresa en Londres en 1909. Waite no dio letras hebreas a las cartas; la letra de este sendero es la que dan las tablas de Crowley.",
+    "en": "The Lovers in the deck’s first printing, London, 1909. Waite gave the cards no Hebrew letters; this path’s letter is the one Crowley’s tables give."
+  },
+  "alt": {
+    "es": "Carta del tarot de Waite y Smith: Los Enamorados (arcano VI).",
+    "en": "Waite–Smith tarot card: The Lovers (trump VI)."
+  },
+  "credit": {
+    "es": "Escaneo de Saskia Jansen de su baraja de 1909, vía Wikimedia Commons",
+    "en": "Scanned by Saskia Jansen from her 1909 deck, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/RWS1909_-_06_Lovers.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_06_Lovers.jpeg",
+    "sha1": "1d65ad5c64962e5633949d306367962a93f7bf82",
+    "how": "The Commons file, downloaded on Jossi’s yes (2026-12-06, «1909 colour deck»), hosted as is."
+  },
+  "records": [
+    "src/data/records/images/waite-smith-1909-lovers-commons.json"
+  ],
+  "file": {
+    "name": "waite-smith-lovers.jpg",
+    "type": "image/jpeg",
+    "sha256": "11aa508b03fcf5c4542a77a0f4fcb36450193f7aaab05048aea3aff97e32657b",
+    "width": 814,
+    "height": 1430
+  }
+}

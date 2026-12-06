@@ -1,0 +1,27 @@
+---
+// A tarot card on a Hermetic letter page (design 2026-12-06 tarot-cards): a small thumbnail beside the text, so the card
+// does not take over the page (Jossi, 2026-12-06), that opens the card with its provenance in a modal <dialog>
+// (tarot-card.ts). Without JS, or with a modifier key, the thumbnail links to the image file as any link does.
+import '../styles/path-dialog.css';
+import '../styles/tarot-card.css';
+import HistoricalFigure from './HistoricalFigure.astro';
+import { t, type Lang } from '../lib/i18n';
+import { imageUrl, type HistoricalImage } from '../lib/images';
+interface Props { lang: Lang; img: HistoricalImage; name: string }
+const { lang, img, name } = Astro.props;
+---
+<div class="tarot-card" data-tarot-card={img.id} data-status={img.status}>
+  <a class="tarot-thumb" href={imageUrl(img)} data-card-open aria-haspopup="dialog" aria-label={`${t(lang, 'card.open')}: ${name}`}>
+    <img src={imageUrl(img)} width={img.file.width} height={img.file.height} alt={img.alt[lang]} loading="lazy" decoding="async" />
+  </a>
+  <dialog class="path-dialog card-dialog" aria-label={name}>
+    <div class="path-dialog-frame">
+      <button type="button" class="path-dialog-close" data-card-close aria-label={t(lang, 'path.close')}>×</button>
+      <HistoricalFigure lang={lang} img={img} />
+    </div>
+  </dialog>
+</div>
+<script>
+  import { mountCards } from './tarot-card';
+  mountCards();
+</script>

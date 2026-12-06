@@ -1,0 +1,26 @@
+{
+  "kind": "commons",
+  "title": "File:RWS1909 - 03 Empress.jpeg",
+  "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Csha1%7Cmime%7Cextmetadata&titles=File%3ARWS1909+-+03+Empress.jpeg",
+  "retrieved": "2026-12-06",
+  "file": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/RWS1909_-_03_Empress.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg",
+    "bytes": 298148,
+    "width": 860,
+    "height": 1455,
+    "sha1": "765a2bf614970581a46cd7094a8d74cce20c6d42",
+    "mime": "image/jpeg"
+  },
+  "meta": {
+    "ObjectName": "RWS1909 - 03 Empress",
+    "ImageDescription": "Empress card from the Waite–Smith Tarot deck. This card is from an original 1909 \"Roses & Lilies\" deck scanned by Saskia Jansen from her personal collection.",
+    "DateTimeOriginal": "1909",
+    "Artist": "Pamela Colman Smith",
+    "Credit": "https://blog.goo.ne.jp/valet_de_coupe/e/10b39ab41d023e6b44bb7d7b7209c772",
+    "LicenseShortName": "Public domain",
+    "UsageTerms": "Public domain",
+    "AttributionRequired": "false",
+    "Copyrighted": "False"
+  }
+}
