@@ -21,7 +21,7 @@ afterAll(() => rmSync(probe, { recursive: true, force: true }));
 // Ruling R45: the years a page may show are those in the stored records of the works it cites (their Sefaria index
 // record, src/data/records/, `npm run fetch:records`; their Wikidata first publication, tests/fixtures/wikidata/,
 // `npm run fetch:first-published`) and in the text of the excerpts it cites.
-const yearsIn = (s: string) => s.match(/(?<!\d)\d{4}(?!\d)/g) ?? [];
+const yearsIn = (s: string): string[] => s.match(/(?<!\d)\d{4}(?!\d)/g) ?? [];
 const recorded = (work: string): string[] => {
   const sefaria = existsSync(recordPath(work)) ? yearsIn(JSON.stringify(JSON.parse(readFileSync(recordPath(work), 'utf8')).record)) : [];
   const fp = workById(work).first_published;
