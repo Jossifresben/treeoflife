@@ -21,12 +21,14 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Esa figura llegó a la imprenta con su comentario. Un discípulo del Gra la halló al final del comentario y la copió tal como la encontró. Y confiesa que no entendía cómo encajaban en ella los doce límites en diagonal.
+<!-- PENDING R29: Kéter–Tiféret through Dáat and ת on the stem await Jossi's confirmation -->
 
-Más tarde la encontró en otros escritos del maestro, y con ella la explicación del Gra: «es cuando se cuenta también Dáat». Dáat es el círculo discontinuo del centro, bajo Kéter. Contándolo, escribe el discípulo, los doce límites salen bien, sin lo que tuvo que hacer Moisés Cordovero en su libro Pardes Rimonim: añadir una línea de Jojmá a Guevurá y otra de Biná a Jésed.
+La figura aparece en su comentario, en el capítulo 5. Un discípulo del Gra cuenta que se halló al final del comentario y que la copiaron tal como la encontraron. Y confiesa que no entendía cómo encajaban en ella los doce límites en diagonal.
+
+Más tarde dio con ella en otros escritos del maestro, junto con la explicación del Gra: «es cuando se cuenta también Dáat». Dáat es el círculo discontinuo del centro, bajo Kéter. Contándolo, escribe el discípulo, los doce límites salen bien, sin lo que tuvo que hacer Moisés Cordovero en su libro Pardes Rimonim: añadir una línea de Jojmá a Guevurá y otra de Biná a Jésed.
 
 Cuatro de las doce diagonales del dibujo llegan a Dáat.
 
-La figura no escribe los nombres de las sefirot. Leerla sobre este árbol, con Jojmá a la derecha de quien mira, es una decisión del sitio.
+La figura no escribe los nombres de las sefirot, y no todas sus letras caen sobre una línea. Ponerla sobre este árbol, con Jojmá a la derecha de quien mira, y dar a cada letra su línea es una decisión del sitio.
 
 La lente Hermética usa otro árbol, y en él las letras se reparten de otra manera.

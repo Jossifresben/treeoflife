@@ -25,8 +25,10 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-El libro llama dobles, *kefulot* (<span lang="he" dir="rtl">כפולות</span>), a siete letras: bet, guímel, dálet, kaf, pe, resh y tav. El libro las escribe juntas, en dos grupos, <span lang="he" dir="rtl">בג&quot;ד כפר&quot;ת</span>, y dice que «se conducen con dos lenguas», una blanda y otra dura.
+<!-- PENDING R29: Kéter–Tiféret through Dáat and ת on the stem await Jossi's confirmation -->
+
+El libro llama dobles, *kefulot* (<span lang="he" dir="rtl">כפולות</span>), a siete letras: bet, guímel, dálet, kaf, pe, resh y tav. Las escribe juntas, en dos grupos, <span lang="he" dir="rtl">בג&quot;ד כפר&quot;ת</span>, y dice que «se conducen con dos lenguas», una blanda y otra dura.
+
+Siete canales, según el Gra, bajan derechos a lo largo: tres por el medio, desde Kéter hasta Maljut, y dos a cada lado. El dibujo, hecho a partir de su figura, pone una doble en cada uno.
 
 Con cada doble, cuenta el libro, se formó un astro en el mundo. Con la bet, la Luna; con la guímel, Marte; con la dálet, el Sol; con la kaf, Venus; con la pe, Mercurio; con la resh, Saturno; y con la tav, Júpiter.
-
-En el comentario del Gra, siete canales bajan derechos, a lo largo: tres por el medio, desde Kéter hasta Maljut, y dos a cada lado. En el dibujo, que sigue su figura, cada doble ocupa uno de esos siete canales.

@@ -33,4 +33,4 @@ Les da también doce «límites en diagonal», que nombra uno por uno: oriente y
 
 Lo que se forma con ellas es, en el mundo, un signo, y en el año, un mes. Con la he, Aries y el mes de nisán; con la vav, Tauro y el de iyar. Así, en orden, hasta la kof, con Piscis y el mes de adar.
 
-El comentario del Gra pasa de esos límites a las sefirot: doce de sus canales, escribe, van en diagonal. Y remite a una figura: «mira el dibujo que dibujé». El dibujo de este sitio sigue esa figura, y en él las doce simples van por las diagonales.
+Al comentar este pasaje, el Gra pasa de esos límites a las sefirot: doce de sus canales, escribe, van en diagonal. En el dibujo, las doce simples ocupan esas diagonales según una figura a la que el Gra remite: «mira el dibujo que dibujé».

@@ -16,6 +16,8 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
+<!-- PENDING R29: Kéter–Tiféret through Dáat and ת on the stem await Jossi's confirmation -->
+
 Entre los círculos del dibujo corren veintidós líneas. A cada una le corresponde una letra del alfabeto hebreo, de la álef (<span lang="he" dir="rtl">א</span>) a la tav (<span lang="he" dir="rtl">ת</span>).
 
 El Séfer Yetsirá (Libro de la Formación) dice qué se hizo con ellas:
