@@ -2,7 +2,7 @@
 kind: sefirah
 id: daat
 lens: jewish
-title: Da'at
+title: Da’at
 lang: en
 label: later
 period: Moses Cordovero, 1548; Isaac Luria, according to Chaim Vital, 1570–1590
@@ -42,6 +42,6 @@ There are counts of the ten sefirot in which Da’at takes the place of Keter. C
 
 Moses Cordovero, in the Pardes Rimonim, *Orchard of Pomegranates*, doesn’t count it. He argues with a kabbalist he names by his initials, who wanted to make Da’at a sefirah in its own right, and concludes: “it is not proper to count Da’at as a sefirah in its own right at all.”
 
-For Cordovero, Da’at is the hidden one. It is Tiferet, the sefirah at the center of the drawing, in its highest aspect, a hidden aspect. And it is proper to Da’at, he says, to unite Chokhmah and Binah.
+For Cordovero, Da’at is the hidden one. It is Tiferet, the sefirah at the center of the drawing, in its highest aspect, a hidden aspect. And, he says, it is the special property of Da’at to unite Chokhmah and Binah.
 
 The name, Cordovero explains, comes from the verb in Genesis: “And the man knew Eve his wife” (Genesis 4:1). For him, that knowing means union. And he quotes the Tikkunei ha-Zohar, which reads the same verse with Da’at: “there is no union except through Da’at.”

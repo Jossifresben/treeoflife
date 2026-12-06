@@ -42,7 +42,7 @@ Adonai, Gikatilla writes, is the name that is near to all creatures. Through it 
 
 Three names, he says, stand one above the other: Adonai below, the four-letter name in the middle, and Ehyeh, another holy name, above. What pours down from above comes down through channels to Adonai, which keeps it like a treasure.
 
-The Torah, according to Gikatilla, calls it *malkhut* because it governs all creatures: everything the King does, he does through it. He grounds this in a verse of the Psalms, 22:29 (22:28 in many English Bibles):
+The Torah, according to Gikatilla, calls it *malkhut* because it governs all creatures: everything the King does, he does through it. He grounds this in a verse of the Psalms, 22:29:
 
 <blockquote lang="he" dir="rtl">כִּי לַיהֹוָה הַמְּלוּכָה וּמֹשֵׁל בַּגּוֹיִם.</blockquote>
 
@@ -50,7 +50,7 @@ The Torah, according to Gikatilla, calls it *malkhut* because it governs all cre
 
 Where the JPS translation says “the kingdom,” the psalm says *melukhah* (<span lang="he" dir="rtl">מלוכה</span>).
 
-At times, he writes, it is called Shekhinah (<span lang="he" dir="rtl">שכינה</span>): the one that has dwelt with Israel always, ever since the Tabernacle was made, as Exodus 25:8 says: “that I may dwell among them.”
+At times, he writes, it is called Shekhinah (<span lang="he" dir="rtl">שכינה</span>): the one that has dwelt with Israel ever since the Tabernacle was made, as Exodus 25:8 says: “that I may dwell among them.”
 
 And it is always called, he adds, the Oral Torah, *Torah she-be-al peh* (<span lang="he" dir="rtl">תורה שבעל פה</span>). The Written Torah dwells inside it, and the oral one is like its tent and its ark: through the Oral Torah all the secrets of the written one are explained.
 

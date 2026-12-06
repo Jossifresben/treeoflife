@@ -28,6 +28,12 @@ export function recordFrom(workId, url, index, retrieved) {
   return { work: workId, url, retrieved, record: Object.fromEntries(FIELDS.filter((k) => index[k] !== undefined).map((k) => [k, index[k]])) };
 }
 
+/**
+ * Whether a work has a Sefaria index record of its own: a Sefaria route that is not a Bible version. A Bible version
+ * (jps1917) is indexed book by book, so it has none: api/v2/raw/index/Bible answers «No book named 'Bible'».
+ */
+export const hasIndexRecord = (work) => work?.retrieve?.route === 'sefaria' && !('verses' in work.retrieve);
+
 /** The ids of the works that the pages (front matter), the layouts and body.json cite. */
 export function citedWorkIds(root) {
   const md = (d) => readdirSync(d, { withFileTypes: true, recursive: true }).filter((e) => e.isFile() && e.name.endsWith('.md')).map((e) => join(e.parentPath, e.name));
@@ -40,17 +46,21 @@ export function citedWorkIds(root) {
   return [...new Set([...pages, ...layouts, ...body].filter(Boolean))].sort();
 }
 
+/** The works `npm run fetch:records` fetches when given none: every cited work that has an index record. */
+export const defaultRecordIds = (root, works) => citedWorkIds(root).filter((id) => hasIndexRecord(works.find((w) => w.id === id)));
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const works = JSON.parse(readFileSync(join(root, 'src/data/works.json'), 'utf8'));
   const asked = process.argv.slice(2);
-  const ids = asked.length ? asked : citedWorkIds(root).filter((id) => works.find((w) => w.id === id)?.retrieve?.route === 'sefaria');
+  const ids = asked.length ? asked : defaultRecordIds(root, works);
   const now = new Date().toISOString().slice(0, 10);
   let failed = false;
   for (const id of ids) {
     const work = works.find((w) => w.id === id);
     try {
       if (work?.retrieve?.route !== 'sefaria') throw new Error(`${id}: not a Sefaria work in src/data/works.json`);
+      if (!hasIndexRecord(work)) throw new Error(`${id}: a Bible version, which Sefaria indexes book by book; it has no index record`);
       const url = recordUrl(work.retrieve.index);
       const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
       if (!res.ok) throw new Error(`${url} answered ${res.status} ${res.statusText}`);

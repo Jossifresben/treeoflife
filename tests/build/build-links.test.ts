@@ -120,7 +120,7 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(h).not.toContain('kircher-oedipus');
     // authors come in the page's language (Etz Chaim is cited by a fixture that only the preview build publishes)
     if (m === 'preview') {
-      expect(h).toContain('Hayyim Vital');
+      expect(h).toContain('Chaim Vital');
       expect(read(m, 'es/fuentes/index.html')).toContain('Jaim Vital');
     }
     expect(read(m, 'es/fuentes/index.html')).toContain('Oedipus Aegyptiacus, vol. II');

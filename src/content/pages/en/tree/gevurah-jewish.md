@@ -40,4 +40,4 @@ In the gate he gives to Gevurah, Gikatilla speaks of the holy name Elohim (<span
 
 Gikatilla also calls it Pachad (<span lang="he" dir="rtl">פחד</span>). It is Isaac’s attribute. In the book’s introduction he tells how Isaac took the left side, the side of pachad, and he grounds it in Genesis 31:53: “And Jacob swore by the Fear of his father Isaac.” That Fear, in Hebrew, is *pachad*. In that place, Gikatilla writes, fires burn that eat up all the fires of the world, the way fire eats up straw.
 
-Gevurah gets the left arm in the sharing out of the Tikkunei ha-Zohar, where Elijah, before God, gives each sefirah a limb. And further on: “Judgment is Gevurah.”
+Gevurah gets the left arm in the Tikkunei ha-Zohar’s division of the body, where Elijah, before God, gives each sefirah a limb. And further on: “Judgment is Gevurah.”

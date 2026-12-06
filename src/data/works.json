@@ -150,7 +150,7 @@
     },
     "author": {
       "es": "Jaim Vital",
-      "en": "Hayyim Vital"
+      "en": "Chaim Vital"
     },
     "edition": "Sefaria, version \"Sefer Etz Chaim\"; Sefaria's index gives compDate 1570–1590 and pubDate 1782 (https://www.sefaria.org/api/v2/raw/index/Sefer_Etz_Chaim)",
     "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
@@ -169,9 +169,9 @@
     },
     "author": {
       "es": "Jaim Vital",
-      "en": "Hayyim Vital"
+      "en": "Chaim Vital"
     },
-    "edition": "Sefaria, version \"Jerusalem, 1909\"; Sefaria's index gives pubDate 1865, pubPlace Jerusalem, and no compDate (https://www.sefaria.org/api/v2/raw/index/Sha'ar_HaHakdamot). Its node \"Introductions\" opens with Hayyim Vital's own introduction, in which he names his composition Sefer Etz Chaim",
+    "edition": "Sefaria, version \"Jerusalem, 1909\"; Sefaria's index gives pubDate 1865, pubPlace Jerusalem, and no compDate (https://www.sefaria.org/api/v2/raw/index/Sha'ar_HaHakdamot). Its node \"Introductions\" opens with Chaim Vital's own introduction, in which he names his composition Sefer Etz Chaim",
     "licence": "Sefaria lists the version \"Jerusalem, 1909\" as Public Domain",
     "retrieve": {
       "route": "sefaria",

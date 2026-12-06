@@ -2,7 +2,7 @@
 // the record of a registry work's own Sefaria index, fetched from that index's URL, and every cited Sefaria work has one.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { citedWorkIds, FIELDS, recordFrom, recordPath, recordUrl } from '../scripts/fetch-records.mjs';
+import { citedWorkIds, defaultRecordIds, FIELDS, hasIndexRecord, recordFrom, recordPath, recordUrl } from '../scripts/fetch-records.mjs';
 import { workById } from '../src/lib/works';
 
 const DIR = 'src/data/records/sefaria';
@@ -23,11 +23,21 @@ describe('the Sefaria index records', () => {
     }
   });
   test('every Sefaria work a page or a data file cites has its record', () => {
-    // A Bible version on Sefaria (jps1917) has no index record of its own: Sefaria indexes the Bible book by book, and
-    // api/v2/raw/index/Bible answers «No book named 'Bible'». No period line takes a year from a Bible version.
-    const sefaria = citedWorkIds('.').filter((id) => workById(id).retrieve?.route === 'sefaria' && !('verses' in (workById(id).retrieve ?? {})));
+    // A Bible version on Sefaria (jps1917) has no index record of its own (hasIndexRecord); no period line takes a year from it.
+    const sefaria = citedWorkIds('.').filter((id) => hasIndexRecord(workById(id)));
     expect(sefaria.length).toBeGreaterThan(0);
     for (const id of sefaria) expect(existsSync(recordPath(id)), id).toBe(true);
+  });
+  test('fetch:records skips Bible versions: jps1917 is cited, has no index record, and is not in the default list', () => {
+    const works = JSON.parse(readFileSync('src/data/works.json', 'utf8')) as Array<{ id: string }>;
+    expect(citedWorkIds('.')).toContain('jps1917');
+    expect(hasIndexRecord(workById('jps1917'))).toBe(false);
+    expect(hasIndexRecord(workById('shaarei-orah'))).toBe(true);
+    expect(hasIndexRecord(workById('tanakh-he'))).toBe(false);
+    const ids = defaultRecordIds('.', works);
+    expect(ids).not.toContain('jps1917');
+    expect(ids).toEqual(citedWorkIds('.').filter((id) => hasIndexRecord(workById(id))));
+    expect(ids).toContain('shaarei-orah');
   });
   test('recordFrom keeps the dating fields and refuses what is not a record', () => {
     const url = recordUrl("Sha'arei Orah");
