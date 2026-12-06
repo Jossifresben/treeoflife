@@ -160,6 +160,29 @@
     }
   },
   {
+    "id": "shaar-hahakdamot",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Sha’ar ha-Hakdamot (La puerta de las introducciones)",
+      "en": "Sha’ar HaHakdamot (Gate of Introductions)"
+    },
+    "author": {
+      "es": "Jaim Vital",
+      "en": "Hayyim Vital"
+    },
+    "edition": "Sefaria, version \"Jerusalem, 1909\"; Sefaria's index gives pubDate 1865, pubPlace Jerusalem, and no compDate (https://www.sefaria.org/api/v2/raw/index/Sha'ar_HaHakdamot). Its node \"Introductions\" opens with Hayyim Vital's own introduction, in which he names his composition Sefer Etz Chaim",
+    "licence": "Sefaria lists the version \"Jerusalem, 1909\" as Public Domain",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Sha'ar HaHakdamot",
+      "version": "hebrew|Jerusalem, 1909"
+    },
+    "nodes": {
+      "Introductions": { "es": "Introducciones", "en": "Introductions" }
+    }
+  },
+  {
     "id": "tanya",
     "kind": "primary",
     "tradition": "jewish",

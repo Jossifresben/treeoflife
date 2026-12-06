@@ -860,6 +860,35 @@ describe('hand-written content builds', () => {
 // Ruling R37: the unfold scene draws its vessels on the Gra's tree (gra.json). At the repair step, where it draws the
 // channels, four of them (ז ח ט י) end at Da'at's point and ב runs through it. So the scene draws Da'at there as the tree
 // draws it, a dashed circle with no fill, a little smaller than the others, and only at that step. The vessels stay ten.
+/**
+ * The unfold scene on a built page draws Da'at only at the repair step (5): one dashed, unfilled circle, a little smaller
+ * than a vessel, where four of the 22 channels end (ז ח ט י) and one runs through (ב). The vessels stay ten.
+ */
+function expectDaatWhereChannelsMeet(h: string) {
+  const layers = unfoldLayers(h);
+  expect(layers.map((l) => l.n)).toEqual([0, 1, 2, 3, 4, 5, 6]);
+  for (const l of layers) expect(l.els('unfold-daat'), `step ${l.n}`).toHaveLength(l.n === 5 ? 1 : 0);
+  const repair = layers[5];
+  expect(repair.els('unfold-vessel')).toHaveLength(10);
+  const [daat] = repair.els('unfold-daat');
+  const [x, y, r] = [Number(daat.cx), Number(daat.cy), Number(daat.r)];
+  expect(r).toBeGreaterThan(0);
+  expect(r).toBeLessThan(Number(repair.els('unfold-vessel')[0].r));
+  const paths = repair.els('unfold-path').map((p) => [[Number(p.x1), Number(p.y1)], [Number(p.x2), Number(p.y2)]] as const);
+  expect(paths).toHaveLength(22);
+  const at = ([px, py]: readonly [number, number]) => Math.hypot(px - x, py - y) < 0.05;
+  const ending = paths.filter(([a, b]) => at(a) || at(b));
+  const through = paths.filter(([a, b]) => !at(a) && !at(b)
+    && Math.abs((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) < 0.5
+    && Math.min(a[1], b[1]) < y && y < Math.max(a[1], b[1]));
+  expect(ending, "channels ending at Da'at (ז ח ט י)").toHaveLength(4);
+  expect(through, "channels through Da'at (ב)").toHaveLength(1);
+  // The tree's style (tree.css): no fill, a dashed stroke.
+  const rule = /\.unfold-daat\s*\{([^}]*)\}/.exec(readFileSync('src/styles/scenes.css', 'utf8'))?.[1] ?? '';
+  expect(rule).toMatch(/fill:\s*none/);
+  expect(rule).toMatch(/stroke-dasharray:\s*[\d.]+ [\d.]+/);
+}
+
 describe('the unfold scene on the Gra’s tree', () => {
   let h = '';
   beforeAll(() => {
@@ -868,30 +897,7 @@ describe('the unfold scene on the Gra’s tree', () => {
     h = readFileSync(join(r.outDir, 'en/walk/walk-2/index.html'), 'utf8');
   }, 120_000);
 
-  test("draws Da'at's dashed circle at the repair step, where the Gra's channels meet", () => {
-    const layers = unfoldLayers(h);
-    expect(layers.map((l) => l.n)).toEqual([0, 1, 2, 3, 4, 5, 6]);
-    for (const l of layers) expect(l.els('unfold-daat'), `step ${l.n}`).toHaveLength(l.n === 5 ? 1 : 0);
-    const repair = layers[5];
-    expect(repair.els('unfold-vessel')).toHaveLength(10);
-    const [daat] = repair.els('unfold-daat');
-    const [x, y, r] = [Number(daat.cx), Number(daat.cy), Number(daat.r)];
-    expect(r).toBeGreaterThan(0);
-    expect(r).toBeLessThan(Number(repair.els('unfold-vessel')[0].r));
-    const paths = repair.els('unfold-path').map((p) => [[Number(p.x1), Number(p.y1)], [Number(p.x2), Number(p.y2)]] as const);
-    expect(paths).toHaveLength(22);
-    const at = ([px, py]: readonly [number, number]) => Math.hypot(px - x, py - y) < 0.05;
-    const ending = paths.filter(([a, b]) => at(a) || at(b));
-    const through = paths.filter(([a, b]) => !at(a) && !at(b)
-      && Math.abs((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) < 0.5
-      && Math.min(a[1], b[1]) < y && y < Math.max(a[1], b[1]));
-    expect(ending, 'channels ending at Da\'at (ז ח ט י)').toHaveLength(4);
-    expect(through, 'channels through Da\'at (ב)').toHaveLength(1);
-    // The tree's style (tree.css): no fill, a dashed stroke.
-    const rule = /\.unfold-daat\s*\{([^}]*)\}/.exec(readFileSync('src/styles/scenes.css', 'utf8'))?.[1] ?? '';
-    expect(rule).toMatch(/fill:\s*none/);
-    expect(rule).toMatch(/stroke-dasharray:\s*[\d.]+ [\d.]+/);
-  });
+  test("draws Da'at's dashed circle at the repair step, where the Gra's channels meet", () => expectDaatWhereChannelsMeet(h));
 });
 
 describe('the header with About unpublished', () => {
@@ -1071,6 +1077,66 @@ describe('the real content', () => {
       expect(sources.some((c) => c.work === s.work && c.locus === s.locus), `the chapter does not cite ${s.work} ${s.locus}`).toBe(true);
     expect(sources.filter((s) => s.work === 'etz-chaim' || workById(s.work).tradition === 'western')).toEqual([]);
   });
+
+  // Chapter 4 (Task 10b of Plan 2a), «Cómo se despliega el mundo»: three to five sections, in `order`, and each one is a
+  // step of the unfold scene. Seven steps and at most five sections, so the sections pass over some steps, but they go
+  // forward only: from Ein Sof's light (step 0) to the four worlds (step 6). The pane holds that scene and no other.
+  test('es/camino/como-se-despliega-el-mundo/ lists its sections in order, and they drive the unfold scene from step 0 to step 6', () => {
+    const page = join(outDir, 'es/camino/como-se-despliega-el-mundo/index.html');
+    expect(existsSync(page)).toBe(true);
+    const h = readFileSync(page, 'utf8');
+    expect(h).toMatch(/<h1[^>]*>Cómo se despliega el mundo<\/h1>/);
+    const expected = entries()
+      .filter((e) => e?.kind === 'section' && e.lang === 'es' && e.chapter === 'how-the-world-unfolds')
+      .sort((a, b) => a.order! - b.order!)
+      .map((e) => e.id);
+    expect(expected.length).toBeGreaterThanOrEqual(3);
+    expect(expected.length).toBeLessThanOrEqual(5);
+    expect(order(h)).toEqual(expected);
+    const steps = order(h).map((id) => {
+      const v = visualOf(h, id) as { kind: string; scene?: string; step?: number };
+      expect({ kind: v.kind, scene: v.scene }, id).toEqual({ kind: 'scene', scene: 'unfold' });
+      expect(Number.isInteger(v.step), `${id} names no step`).toBe(true);
+      return v.step!;
+    });
+    expect(steps[0]).toBe(0);
+    expect(steps.at(-1)).toBe(6);
+    steps.slice(1).forEach((s, i) => expect(s, `section ${i + 2} goes back`).toBeGreaterThan(steps[i]));
+    expect(scenes(h)).toEqual(['unfold']);
+  });
+
+  // Chapter 4's citations: every primary work it cites has a locus with an excerpt on file, and every page is labelled
+  // `later` with its period (Cordovero and Luria). The section on the repair step, where the scene draws the channels,
+  // cites the Gra's figure, which the wiring follows (gra.json's `source`, ruling R37), and its text says so. The four
+  // worlds' verse is quoted from the Hebrew excerpt and the Reina-Valera excerpt of Isaiah 43:7, as stored.
+  test('es/camino/como-se-despliega-el-mundo/ cites only loci with excerpts, the Gra’s figure at the repair step, and Isaiah 43:7 as stored', () => {
+    const own = entries().filter((e) => e?.lang === 'es' && (e.id === 'how-the-world-unfolds' || (e.kind === 'section' && e.chapter === 'how-the-world-unfolds')));
+    expect(own.length).toBeGreaterThanOrEqual(4);
+    for (const e of own) {
+      expect(e.label, e.id).toBe('later');
+      expect(e.period?.trim(), `${e.id} has no period`).toBeTruthy();
+      for (const s of (e.sources ?? []).filter((s) => workById(s.work).kind === 'primary')) {
+        expect(s.locus, `${e.id}: ${s.work} has no locus`).toBeTruthy();
+        expect(existsSync(excerptPath(s.work, s.locus!)), `${e.id}: no excerpt for ${s.work} ${s.locus}`).toBe(true);
+      }
+    }
+    const h = readFileSync(join(outDir, 'es/camino/como-se-despliega-el-mundo/index.html'), 'utf8');
+    const repair = own.find((e) => e.kind === 'section' && visualOf(h, e.id!).step === 5);
+    expect(repair, 'no section shows the repair step').toBeDefined();
+    expect(repair!.sources, `${repair!.id} shows the channels but does not cite the Gra's figure`).toContainEqual(gra.source);
+    const section = (id: string) => h.match(new RegExp(`<section[^>]*data-section="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
+    expect(section(repair!.id!), `${repair!.id} does not say whose tree the channels follow`).toMatch(/canales[\s\S]*?árbol del Gra/);
+    const verse = (work: string) => JSON.parse(readFileSync(excerptPath(work, 'Isaiah 43:7'), 'utf8')).text as string;
+    const cites = (w: string) => own.some((e) => (e.sources ?? []).some((s) => s.work === w && s.locus === 'Isaiah 43:7'));
+    expect(cites('tanakh-he') && cites('rv1909'), 'Isaiah 43:7 is not cited from both tanakh-he and rv1909').toBe(true);
+    expect(h).toContain(`<blockquote lang="he" dir="rtl">${verse('tanakh-he')}</blockquote>`);
+    expect(h).toMatch(new RegExp(`</blockquote>\\s*<blockquote>\\s*<p>${verse('rv1909')}</p>`));
+  });
+
+  // Ruling R37 on the real page: the chapter's unfold scene draws the Gra's tree, and at the repair step Da'at's dashed
+  // circle sits where four channels end and one runs through.
+  test('es/camino/como-se-despliega-el-mundo/ draws Da’at’s dashed circle at the repair step', () =>
+    expectDaatWhereChannelsMeet(readFileSync(join(outDir, 'es/camino/como-se-despliega-el-mundo/index.html'), 'utf8')));
 
   // Task 7 of Plan 2a: each of the eleven sefirot in sefirot.json has its Cabalá page in Spanish, built at the URL
   // nodeUrl gives for its Spanish slug in names.json (/es/arbol/<slug>/), under its Spanish name from names.json.

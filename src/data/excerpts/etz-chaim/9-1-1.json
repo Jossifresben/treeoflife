@@ -1,0 +1,15 @@
+{
+  "work": "etz-chaim",
+  "locus": "9:1:1",
+  "url": "https://www.sefaria.org/Sefer_Etz_Chaim.9.1.1",
+  "retrieved": "2026-12-06",
+  "licence": "Public Domain",
+  "version": "Sefer Etz Chaim",
+  "text": "השער השני שער שבירת הכלים ובו ח' פרקים:",
+  "sha256": "6d43c21e7451dcdffc5d15d9a3775f0d184b77dd077b2d94f231346fcd6679e7",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "La segunda puerta, la puerta de la rotura de las vasijas, y en ella ocho capítulos."
+  }
+}

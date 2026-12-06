@@ -1,0 +1,15 @@
+{
+  "work": "pardes-rimonim",
+  "locus": "16:1:8",
+  "url": "https://www.sefaria.org/Pardes_Rimmonim.16.1.8",
+  "retrieved": "2026-12-06",
+  "licence": "Public Domain",
+  "version": "Pardes Rimonim",
+  "text": "יצירה היא מלשון יצר סמוך תצור (ישעי' כו), שהוא יותר עב ומתגלה מבריאה. וכמו (בראשית ב ז) וייצר ה' אלקים את האדם עפר מן האדמה, הנה בעפר לקח לשון יצירה. וכן (ישעיה מג כא) עם זו יצרתי לי, כי הכונה על הועביות הדברים יותר:",
+  "sha256": "ed9e5e1954113d2131ab4befc03c46441bd7123f0d989609e4669d8d0ab1ea54",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Yetsirá es de la palabra «yetser» […], que es más espeso y más revelado que la beriá. […]"
+  }
+}
