@@ -19,7 +19,7 @@ sources:
     locus: "1:2"
   - work: gra-on-sefer-yetzirah
     locus: "1:2:1"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
