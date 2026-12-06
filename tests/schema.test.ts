@@ -44,3 +44,17 @@ test('accepts an unquoted YAML date and normalises it to YYYY-MM-DD', () => {
   expect(r.success && r.data.drafted_on).toBe('2026-12-05');
 });
 test('rejects an invalid Date', () => expect(pageSchema.safeParse({ ...validSefirah, drafted_on: new Date('nope') }).success).toBe(false));
+
+// Chapter 5 (2026-12-06): a section's influences, each with one of four labels, and an image visual naming an image data file.
+test('accepts influences with the four labels, and refuses any other label', () => {
+  for (const label of ['lineage', 'debated', 'parallel', 'modern'])
+    expect(pageSchema.safeParse({ ...validSection, influences: [{ name: 'El neoplatonismo', label }] }).success, label).toBe(true);
+  expect(pageSchema.safeParse({ ...validSection, influences: [{ name: 'El neoplatonismo', label: 'influence' }] }).success).toBe(false);
+  expect(pageSchema.safeParse({ ...validSection, influences: [{ name: '', label: 'lineage' }] }).success).toBe(false);
+});
+test('an image visual names an image data file; an unknown id is refused, naming it', () => {
+  expect(pageSchema.safeParse({ ...validSection, visual: { kind: 'image', id: 'ricius-portae-lucis-title' } }).success).toBe(true);
+  const r = pageSchema.safeParse({ ...validSection, visual: { kind: 'image', id: 'no-such-image' } });
+  expect(r.success).toBe(false);
+  expect(JSON.stringify(r.error?.issues)).toContain('no-such-image');
+});

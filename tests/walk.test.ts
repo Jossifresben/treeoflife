@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { sceneFor, stateFor } from '../src/components/walk';
+import { imageFor, sceneFor, stateFor } from '../src/components/walk';
 
 test('a tree visual sets what shows, what is highlighted and the layout', () =>
   expect(stateFor({ kind: 'tree', show: ['keter', 'hokhmah'], highlight: ['hokhmah'], layout: 'kircher' }))
@@ -15,4 +15,10 @@ test('a scene visual with no step leaves the step to the scene', () =>
 test('a tree visual or no visual shows no scene', () => {
   expect(sceneFor({ kind: 'tree', highlight: ['hesed'] })).toBeNull();
   expect(sceneFor(null)).toBeNull();
+});
+
+test('an image visual shows its image in the pane; any other visual shows none', () => {
+  expect(imageFor({ kind: 'image', id: 'ricius-portae-lucis-title' })).toBe('ricius-portae-lucis-title');
+  expect(imageFor({ kind: 'scene', scene: 'map', step: 1 })).toBeNull();
+  expect(imageFor(null)).toBeNull();
 });

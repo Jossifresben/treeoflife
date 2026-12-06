@@ -10,6 +10,7 @@ import { extensionOf, imageSize, numbersIn, sha256Hex } from '../../scripts/imag
 import { readLayout, type LayoutId } from './layouts';
 import { LENSES, type Lens } from './lenses';
 import { mode } from './mode';
+import type { PageData } from './schema';
 import { hasWork, workById } from './works';
 
 export type Bilingual = { es: string; en: string };
@@ -158,4 +159,14 @@ export function loadImages(): HistoricalImage[] {
 export function imagesForLens(images: HistoricalImage[], lens: Lens): HistoricalImage[] {
   return images.filter((i) => i.lenses.includes(lens))
     .sort((a, b) => Number(!!b.layout) - Number(!!a.layout) || a.year - b.year || a.id.localeCompare(b.id));
+}
+
+/**
+ * Chapter 5: the sections whose image visual names an image this build does not show (a draft, in production), one
+ * error each, naming the section and the image. The walk refuses to build with any: the pane would be empty.
+ */
+export function walkImageErrors(sections: PageData[], images: Pick<HistoricalImage, 'id'>[]): string[] {
+  const shown = new Set(images.map((i) => i.id));
+  return sections.flatMap((s) => (s.kind === 'section' && s.visual?.kind === 'image' && !shown.has(s.visual.id)
+    ? [`${s.lang}/${s.id} shows the image "${s.visual.id}", which this build does not show (a draft, in production?)`] : []));
 }

@@ -45,6 +45,13 @@
 .walk-pane .tree-svg { height: 100%; max-height: none; margin: 0; }
 .walk-page[data-live] .walk-pane { height: var(--pane); container-type: size; }
 .walk-page[data-live] .walk-pane > * { flex: 1; min-height: 0; }
+/* A historical image in the pane (chapter 5). Live, the scan shrinks to the room the caption leaves and the caption
+   scrolls if it is longer than a third of the pane; without JS the figure takes its natural size, as on the home page. */
+.walk-pane > .pane-image { margin: 0; }
+.walk-page[data-live] .walk-pane > .pane-image { display: flex; flex-direction: column; align-items: center; }
+.walk-page[data-live] .pane-image > a { flex: 1; min-height: 0; display: flex; justify-content: center; }
+.walk-page[data-live] .pane-image img { max-width: 100%; max-height: 100%; width: auto; object-fit: contain; }
+.walk-page[data-live] .pane-image figcaption { flex: none; max-height: 33cqh; overflow-y: auto; font-size: var(--text-sm); }
 
 /* The text */
 .walk-text, .walk-nav { max-width: var(--measure); margin-inline: auto; }
@@ -59,6 +66,26 @@
 }
 .walk-text > section.is-authorial h2 { margin-top: var(--space-2); }
 .walk-text .signature { text-align: end; font-style: italic; }
+/* Under a chapter 5 heading, how each influence stands to what came before: the name, then its label in a pill
+   (lowercase, so at the small text size, not scaled down as the uppercase provenance labels are). */
+.influences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  font-family: var(--font-text);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.influence-label {
+  display: inline-block;
+  padding: 0 0.6em;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  font-size: var(--text-xs);
+}
 [data-walk-end] { height: 1px; }
 /* Live, room after the last section, more than the reading line's distance from the bottom (40%, walk.ts), so the last
    section reaches the line and sets the pane however short it and the page are. Without JS there is no line. */
