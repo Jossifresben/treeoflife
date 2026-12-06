@@ -198,22 +198,26 @@ describe('production', () => {
         for (const [id, { title }] of Object.entries<{ title: string }>(texts[lens][layout]))
           expect(title.match(/árbol de(l Gra| Kircher)/g), `${lens} ${layout} ${id}`).toHaveLength(1);
   });
-  test('the Hermetic lens names each path’s tarot card in its title and list line; the others do not', () => {
+  test('the Hermetic lens names each path’s tarot card in its title and its list entry; the others do not', () => {
     for (const [lang, fool] of [['en', 'The Fool'], ['es', 'El Loco']] as const) {
       const texts = dataAttr(html(`${lang}/index.html`), 'texts');
       expect(texts.western.kircher.aleph.title).toContain(fool);
-      expect(texts.western.kircher.aleph.line).toContain(fool);
+      expect(texts.western.kircher.aleph.tarot).toBe(fool);
+      expect(texts.western.kircher.aleph.line).not.toContain(fool);
       expect(texts.western.kircher.tav.title).toContain(t(lang, 'tarot.world'));
       for (const lens of ['jewish', 'inner'])
         for (const layout of ['gra', 'kircher']) {
           expect(texts[lens][layout].aleph.title).not.toContain(fool);
           expect(texts[lens][layout].aleph.line).not.toContain(fool);
+          expect(texts[lens][layout].aleph.tarot).toBeUndefined();
         }
     }
   });
   test('the server draws the Kabbalah texts, without a tarot name', () => {
     const h = html('en/index.html');
     expect(h).not.toMatch(/<(?:title|span class="line")>[^<]*The Fool/);
+    // The list keeps an empty, hidden place for the card's name, which the island fills in italics in the Hermetic lens.
+    expect(h).toMatch(/<span class="line">[^<]*<\/span><span class="tarot" hidden> · <i><\/i><\/span>/);
     expect(h).toMatch(/<title>Aleph\. In the Gra’s tree it joins Keter and Chokhmah and is attributed to Air\.<\/title>/);
   });
   test('language switch links to the same page in the other language', () => {

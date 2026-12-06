@@ -7,7 +7,8 @@ const { lang, id } = Astro.props;
 const node = (zohar.by_node as Record<string, any>)[id];
 const base = lang === 'es' ? 'https://zohar.digital/es' : 'https://zohar.digital';
 const p = node?.passage ?? null;
-const interp = p ? p[`interp_${lang}`] : undefined;
+// EB Garamond has no non-breaking hyphen (U+2011), which the imported text uses twice: a plain hyphen keeps it in the face.
+const interp = p ? p[`interp_${lang}`]?.replaceAll('\u2011', '-') : undefined;
 ---
 {node && p && (
   <section class="zohar" aria-labelledby="zohar-h">

@@ -19,7 +19,7 @@
   gap: var(--space-4);
   background: var(--bg);
   border-bottom: 1px solid var(--rule);
-  font-family: var(--font-ui);
+  font-family: var(--font-text);
   font-size: var(--text-sm);
 }
 .walk-steps { display: flex; align-items: center; gap: var(--space-1); }
@@ -69,7 +69,7 @@
   margin-top: var(--space-12);
   padding-top: var(--space-6);
   border-top: 1px solid var(--rule);
-  font-family: var(--font-ui);
+  font-family: var(--font-text);
   font-size: var(--text-sm);
 }
 .walk-dots { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
@@ -87,9 +87,7 @@
 .walk-turn a[rel='next'] { margin-inline-start: auto; text-align: end; }
 .walk-turn small {
   display: block;
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: calc(var(--caps) * var(--text-xs));
   color: var(--ink-2);
 }
 

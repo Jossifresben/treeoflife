@@ -11,7 +11,7 @@ export type TreeState = { show?: string[]; highlight?: string[]; layout?: Layout
 export type TreeController = { setLens(l: Lens): void; setState(s: TreeState): void };
 
 type LensTable = { layout: LayoutId; links: Record<string, string | null> };
-type Texts = Record<string, { title: string; line: string }>;
+type Texts = Record<string, { title: string; line: string; tarot?: string }>;
 
 const KEY = 'tol:lens';
 // Mirrors LENSES in lib/lenses.ts (tests/tree.test.ts checks every one round-trips).
@@ -109,6 +109,11 @@ export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens }): 
       const id = el.closest('[data-id]')!.getAttribute('data-id')!;
       const text = texts[lens]?.[target]?.[id]?.[el.localName === 'title' ? 'title' : 'line'];
       if (text) el.textContent = text;
+    }
+    for (const el of root.querySelectorAll<HTMLElement>('[data-tree-list] .tarot')) {
+      const tarot = texts[lens]?.[target]?.[el.closest('[data-id]')!.getAttribute('data-id')!]?.tarot;
+      el.hidden = !tarot;
+      el.querySelector('i')!.textContent = tarot ?? '';
     }
     const show = state.show && new Set(state.show);
     const highlight = new Set(state.highlight);

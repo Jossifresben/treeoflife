@@ -1,6 +1,6 @@
 // The Open Graph images: public/og/es.png and public/og/en.png (one per language), and public/og/both.png for the
 // root page, which speaks both. Each is 1200×630, drawn by headless Chrome from an HTML card that uses the site's own
-// fonts (public/fonts, inlined), its light colours and lens colours (src/styles/tokens.css), its mark (public/favicon.svg)
+// fonts (EB Garamond and Frank Ruhl Libre from public/fonts, inlined), its light colours and lens colours (src/styles/tokens.css), its mark (public/favicon.svg)
 // and its words (src/i18n). The PNGs are committed, so a build never needs Chrome: run `npm run og:images` again after
 // changing any of those. CHROME names the browser binary if it is not at the usual macOS path.
 import { spawnSync } from 'node:child_process';
@@ -39,17 +39,17 @@ function card(which) {
     : `<h1 lang="${which}">${esc(i18n[which]['site.title'])}</h1>`;
   const below = which === 'both' ? '' : `<p class="lenses" lang="${which}">${lenses(which)}</p>`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face { font-family: 'Source Serif 4'; font-weight: 200 900; src: ${font('source-serif-4-latin-opsz-normal.woff2')}; unicode-range: U+0000-00FF, U+2000-206F; }
-@font-face { font-family: 'Source Serif 4'; font-weight: 200 900; src: ${font('source-serif-4-latin-ext-opsz-normal.woff2')}; unicode-range: U+0100-02BA; }
-@font-face { font-family: 'Inter'; font-weight: 100 900; src: ${font('inter-latin-wght-normal.woff2')}; }
+@font-face { font-family: 'EB Garamond'; font-weight: 400 800; src: ${font('eb-garamond-latin-wght-normal.woff2')}; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'EB Garamond'; font-weight: 400 800; src: ${font('eb-garamond-latin-ext-wght-normal.woff2')}; unicode-range: U+0100-02BA; }
 @font-face { font-family: 'Frank Ruhl Libre'; font-weight: 300 900; src: ${font('frank-ruhl-libre-hebrew-wght-normal.woff2')}; }
 html, body { margin: 0; width: ${OG_WIDTH}px; height: ${OG_HEIGHT}px; overflow: hidden; background: ${light('bg')}; color: ${ink}; }
 .card { box-sizing: border-box; height: 100%; display: flex; align-items: center; gap: 72px; padding: 0 88px; border-bottom: 10px solid ${light('rule')}; }
 .mark { flex: none; width: 400px; height: 400px; color: ${ink}; }
-h1 { margin: 0; font: 600 84px/1.05 'Source Serif 4', serif; letter-spacing: -0.01em; }
-h1.second { color: ${ink2}; font-weight: 500; font-size: 72px; margin-top: 12px; }
+h1 { margin: 0; font: 500 88px/1.05 'EB Garamond', serif; letter-spacing: -0.005em; }
+h1.second { color: ${ink2}; font-weight: 400; font-size: 76px; margin-top: 12px; }
 .he { margin: 28px 0 0; text-align: left; font: 500 64px/1 'Frank Ruhl Libre', serif; color: ${ink2}; }
-.lenses { margin: 48px 0 0; display: flex; gap: 32px; font: 500 26px/1 'Inter', sans-serif; color: ${ink2}; }
+/* The lens names as the site's labels: EB Garamond capitals at 0.78 of a 32px label, spaced (tokens.css --caps). */
+.lenses { margin: 48px 0 0; display: flex; gap: 32px; font: 500 25px/1 'EB Garamond', serif; letter-spacing: 0.1em; text-transform: uppercase; color: ${ink2}; }
 .lenses span { display: flex; align-items: center; gap: 12px; }
 .lenses span::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--c); }
 </style></head><body><div class="card">

@@ -42,15 +42,17 @@ const layouts: Partial<Record<LayoutId, Layout>> = {};
 for (const id of ['gra', 'kircher'] as const) { const l = loadLayout(id); if (l) layouts[id] = l; }
 
 // Each path's tooltip and list line, for each lens and each layout the lens may draw (the walk can ask for either),
-// since the wiring differs between the trees. The Hermetic lens adds the tarot card's name.
+// since the wiring differs between the trees. The Hermetic lens adds the tarot card's name: in the tooltip, and in the
+// list as its own field, set in italics after the line.
 const texts = Object.fromEntries(LENSES.map((lens) => [lens, Object.fromEntries(Object.values(layouts).map((L) => [L.id, Object.fromEntries(L.paths.map((p) => {
   const [tree, a, b, attr] = [t(lang, `layout.${L.id}`), nm(p.from), nm(p.to), t(lang, `attr.${p.attribution}`)];
   const tarot = lens === 'western' && p.tarot ? t(lang, `tarot.${p.tarot}`) : null;
   return [p.letter, {
     title: `${nm(p.letter)}. ${fill(t(lang, 'letter.path'), { tree, a, b, attr })}${tarot ? ` ${t(lang, 'letter.tarot')}: ${tarot}.` : ''}`,
-    line: `${nm(p.letter)}: ${a} – ${b} · ${attr}${tarot ? ` · ${tarot}` : ''}`,
+    line: `${nm(p.letter)}: ${a} – ${b} · ${attr}`,
+    ...(tarot ? { tarot } : {}),
   }];
-}))]))])) as Record<Lens, Record<LayoutId, Record<string, { title: string; line: string }>>>;
+}))]))])) as Record<Lens, Record<LayoutId, Record<string, { title: string; line: string; tarot?: string }>>>;
 
 const shown = layouts[lenses.jewish.layout]!;
 // Each path's letter, drawn on its line; hidden until a walk section asks for the letters (data-letters, tree.css).
@@ -118,7 +120,7 @@ const links = lenses.jewish.links;
       <ul class="tree-index-paths" data-tree-list>
         {letters.map((l) => {
           const Tag = links[l.id] ? 'a' : 'span';
-          return <li><Tag data-id={l.id} href={links[l.id] ?? undefined}><span lang="he" dir="rtl">{l.glyph}</span>{' '}<span class="line">{texts.jewish[shown.id][l.id].line}</span></Tag></li>;
+          return <li><Tag data-id={l.id} href={links[l.id] ?? undefined}><span lang="he" dir="rtl">{l.glyph}</span>{' '}<span class="line">{texts.jewish[shown.id][l.id].line}</span><span class="tarot" hidden> · <i></i></span></Tag></li>;
         })}
       </ul>
     </div>

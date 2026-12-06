@@ -64,7 +64,7 @@ One page lists every work the site cites, with its edition, its licence and wher
   only when both versions are approved; one language alone never ships.
 - **Images are approved one by one.** An image ships only after an `approve: images (<id>)` commit, and the tests read
   the git history to check it.
-- **Nothing from other hosts.** The fonts (Source Serif 4, Inter, Frank Ruhl Libre) are self-hosted. There are no
+- **Nothing from other hosts.** The fonts (EB Garamond, Frank Ruhl Libre) are self-hosted. There are no
   analytics, no trackers and no third-party requests, and the tests check every built page for them.
 - **It works without JavaScript.** Without it, the tree is still drawn and listed as links, and every image group shows.
   Light and dark themes follow the system, with a switch in the header.
@@ -139,6 +139,6 @@ Link previews use the address Netlify gives the build (`URL`), else `https://etz
 - The Zohar text is from Hebrew Wikisource (CC BY-SA 4.0) through zohar-symbols and zohar.digital. Its translations and
   interpretations are model-generated and not reviewed by specialists.
 - Place coordinates: Wikidata (CC0). Basemap: Natural Earth (public domain).
-- Fonts (Source Serif 4, Inter, Frank Ruhl Libre): SIL OFL 1.1, with their licence files in `public/fonts`.
+- Fonts (EB Garamond, Frank Ruhl Libre): SIL OFL 1.1, with their licence files in `public/fonts`.
 
 To cite this work, see `CITATION.cff`.

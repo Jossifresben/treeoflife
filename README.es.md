@@ -70,7 +70,7 @@ citado.
   página se publica solo cuando sus dos versiones están aprobadas; un solo idioma nunca se publica.
 - **Las imágenes se aprueban una por una.** Una imagen se publica solo después de un commit `approve: images (<id>)`, y
   las pruebas leen el historial de git para comprobarlo.
-- **Nada de otros servidores.** Las tipografías (Source Serif 4, Inter, Frank Ruhl Libre) se sirven desde el propio
+- **Nada de otros servidores.** Las tipografías (EB Garamond, Frank Ruhl Libre) se sirven desde el propio
   sitio. No hay analítica, ni rastreadores, ni peticiones a terceros, y las pruebas lo comprueban en cada página
   compilada.
 - **Funciona sin JavaScript.** Sin él, el árbol se dibuja igual y aparece como lista de enlaces, y se muestran todos los
@@ -149,6 +149,6 @@ vistas previas de los enlaces usan la dirección que Netlify da a la compilació
 - El texto del Zohar viene de Wikisource en hebreo (CC BY-SA 4.0) a través de zohar-symbols y zohar.digital. Sus
   traducciones e interpretaciones las generó un modelo y ningún especialista las ha revisado.
 - Coordenadas de los lugares: Wikidata (CC0). Mapa base: Natural Earth (dominio público).
-- Tipografías (Source Serif 4, Inter, Frank Ruhl Libre): SIL OFL 1.1, con sus licencias en `public/fonts`.
+- Tipografías (EB Garamond, Frank Ruhl Libre): SIL OFL 1.1, con sus licencias en `public/fonts`.
 
 Para citar este trabajo, consulta `CITATION.cff`.

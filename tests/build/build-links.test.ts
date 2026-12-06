@@ -25,7 +25,11 @@ describe.each(['production', 'preview'] as const)('no third-party requests in %s
   });
   test('every font the stylesheets name is in the build', () => {
     const urls = filesWith(outs[m], '.css').flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/url\(\s*["']?(\/fonts\/[^"')]+)/g)].map((x) => x[1]));
-    expect(urls.length).toBeGreaterThanOrEqual(7);
+    // EB Garamond (Latin and Latin Extended, roman and italic) and Frank Ruhl Libre (Hebrew): nothing else.
+    expect(new Set(urls)).toEqual(new Set([
+      ...['latin', 'latin-ext'].flatMap((s) => ['normal', 'italic'].map((st) => `/fonts/eb-garamond-${s}-wght-${st}.woff2`)),
+      '/fonts/frank-ruhl-libre-hebrew-wght-normal.woff2',
+    ]));
     for (const u of urls) expect(existsSync(join(outs[m], u)), u).toBe(true);
   });
 });

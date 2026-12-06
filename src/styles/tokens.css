@@ -5,18 +5,21 @@
 :root {
   color-scheme: light dark;
 
-  /* Type */
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Type: one face for everything, EB Garamond, and Frank Ruhl Libre for Hebrew (Claude design, 2026-12-06).
+     Sizes in rem on a 16px root: 15, 17, 18, 21, 26 and 48px on a computer. */
+  --font-text: 'EB Garamond', Garamond, Georgia, serif;
   --font-hebrew: 'Frank Ruhl Libre', 'Times New Roman', serif;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
+  --text-xs: 0.9375rem;
+  --text-sm: 1.0625rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.3125rem;
   --text-xl: 1.625rem;
-  --text-2xl: 2.25rem;
-  --leading: 1.6;
+  --text-2xl: clamp(2.25rem, 1.5rem + 3.2vw, 3rem); /* 36px at 375px wide, 48px from 750px */
+  --leading: 1.55;
+  /* Labels: the design asks for real small caps, but the served EB Garamond has no smcp/c2sc feature, so (its own
+     fallback) labels are capitals at 0.78 of the label's size, spaced 0.1em. */
+  --caps: 0.78;
 
   /* Space and shape */
   --space-1: 0.25rem;
