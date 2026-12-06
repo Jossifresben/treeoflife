@@ -146,16 +146,17 @@ describe('the real content', () => {
   });
 
   // The final review's content fixes, kept from coming back: each phrase it corrected stays off every page.
+  // A Spanish spelling fix holds on the Spanish pages only: English writes *ilan*, with no accent.
   test.each([
     ['Para la Cabalá, Dios no tiene límite', 'I2: Ets Jaim 1:2:1 says it of the light of Ein Sof, in Vital\'s words'],
     ['akudim', 'I6: a term the chapter 4 page never explained'],
     ['Por el medio bajan', 'L122: four down the middle of the drawing, three in Cordovero\'s figure'],
-    ['*ilan*', 'L125: ilán'],
+    ['*ilan*', 'L125: ilán', 'src/content/pages/es'],
     ['koaj', 'L184: kóaj'],
     ['saca su fuerza a la obra', 'L184: a calque of מוציא כחו אל הפועל'],
     ['su contención', 'L224: glossed guevurá, not midá'],
-  ])('«%s» is on no page (%s)', (phrase) => {
-    const on = contentFiles('src/content/pages').filter((f) => readFileSync(f, 'utf8').includes(phrase));
+  ])('«%s» is on no page (%s)', (phrase, _why, root = 'src/content/pages') => {
+    const on = contentFiles(root).filter((f) => readFileSync(f, 'utf8').includes(phrase));
     expect(on).toEqual([]);
   });
 
