@@ -1,0 +1,32 @@
+// Vitest globalSetup for the build tests (tests/build/*.test.ts): it builds the site once per run, one build after the
+// other, since two Astro builds at once trip over the shared .astro/ store, and hands each build's output directory, exit
+// status and output to the test files (vitest's provide/inject). The files only read what was built; the builds that
+// must change their input run in build-variants.test.ts, which runs its own one at a time.
+//   fixtures-production, fixtures-preview: the fixtures site (tests/fixtures/content and tests/fixtures/layouts);
+//   real-preview: the real content (src/content/pages, src/data/layouts), in preview mode.
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import type { TestProject } from 'vitest/node';
+import type { Build, BuildName } from './helpers';
+
+const PLANS: Record<BuildName, { mode: 'production' | 'preview'; fixtures: boolean }> = {
+  'fixtures-production': { mode: 'production', fixtures: true },
+  'fixtures-preview': { mode: 'preview', fixtures: true },
+  'real-preview': { mode: 'preview', fixtures: false },
+};
+
+export default function setup(project: TestProject) {
+  const builds = {} as Record<BuildName, Build>;
+  for (const [name, { mode, fixtures }] of Object.entries(PLANS) as Array<[BuildName, (typeof PLANS)[BuildName]]>) {
+    const dir = mkdtempSync(join(tmpdir(), `tol-${name}-`));
+    const env: NodeJS.ProcessEnv = { ...process.env, TOL_MODE: mode, TOL_OUT_DIR: dir };
+    if (fixtures) Object.assign(env, { TOL_CONTENT_DIR: 'tests/fixtures/content', TOL_LAYOUTS_DIR: 'tests/fixtures/layouts' });
+    else { delete env.TOL_CONTENT_DIR; delete env.TOL_LAYOUTS_DIR; }
+    const r = spawnSync('npx', ['astro', 'build'], { encoding: 'utf8', env });
+    builds[name] = { dir, status: r.status, output: `${r.stderr}\n${r.stdout}` };
+  }
+  project.provide('builds', builds);
+  return () => { for (const { dir } of Object.values(builds)) rmSync(dir, { recursive: true, force: true }); };
+}
