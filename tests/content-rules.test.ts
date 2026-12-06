@@ -110,13 +110,12 @@ describe('the real content', () => {
   // SY 3:6-9), and their channels run across, so neither a glyph reading nor the side Jojmá takes moves them.
   const R29_PAGES = ['twenty-two-paths', 'twenty-two-paths-thirty-two', 'twenty-two-paths-doubles', 'twenty-two-paths-simples',
     'twenty-two-paths-figure', 'how-the-world-unfolds', 'how-the-world-unfolds-tikkun'];
-  test('while the Gra layout is a draft, every page resting on its reading carries a PENDING R29 marker that names it', () => {
+  // Jossi confirmed R29 (question 30, «all approved», 2026-12-06): A2, ת on the stem and the four glyph readings stand, the
+  // Gra layout is approved, and the pages that rested on the reading no longer carry the marker.
+  test('the Gra layout is approved and no page resting on its reading still carries a PENDING R29 marker', () => {
     const gra = JSON.parse(readFileSync('src/data/layouts/gra.json', 'utf8')) as { status: string };
-    expect(gra.status).toBe('draft');
-    for (const id of R29_PAGES) {
-      const marker = /<!-- PENDING R29: ([^>]*?) -->/.exec(readFileSync(`src/content/pages/es/walk/${id}.md`, 'utf8'))?.[1] ?? '';
-      for (const reading of ['ו ז ס כ', 'Kéter–Tiféret channel through Dáat', 'ת on the stem']) expect(marker, id).toContain(reading);
-    }
+    expect(gra.status).toBe('approved');
+    for (const id of R29_PAGES) expect(readFileSync(`src/content/pages/es/walk/${id}.md`, 'utf8'), id).not.toMatch(/PENDING R29/);
   });
 
   // Ruling R46 (final review I3): an Ets Jaim passage has one "who" line across the site, «Isaac Luria, según Jaim Vital».

@@ -223,24 +223,17 @@ describe('the approval gate (R44)', () => {
     process.env.TOL_MODE = 'preview';
     expect(layoutForLens('western')).toBe('kircher');
   });
-  // R44, R48: a layout's status flips to approved only on Jossi's explicit word. The Gra's wiring rests on the R29 reading
-  // of his figure, which awaits his confirmation; his sign-off of the 777 cells (ledger L193) covers the cells, not
-  // Kircher's layout. So both shipped layouts are drafts, and the tests that need an approved layout use the fixtures.
-  test('the shipped layouts: gra.json and kircher.json are drafts; the fixture layouts are approved', () => {
-    expect(readJson('src/data/layouts/gra.json').status).toBe('draft');
-    expect(readJson('src/data/layouts/kircher.json').status).toBe('draft');
-    expect(readJson('tests/fixtures/layouts/gra.json').status).toBe('approved');
-    expect(readJson('tests/fixtures/layouts/kircher.json').status).toBe('approved');
+  // R44, R48: a layout's status flips to approved only on Jossi's explicit word. He gave it on 2026-12-06 («all approved»,
+  // questions 30 and 45), so both shipped layouts are approved; the draft path stays pinned by the fixture tests above.
+  test('the shipped layouts and the fixture layouts are approved', () => {
+    for (const f of ['src/data/layouts/gra.json', 'src/data/layouts/kircher.json', 'tests/fixtures/layouts/gra.json', 'tests/fixtures/layouts/kircher.json'])
+      expect(readJson(f).status, f).toBe('approved');
   });
-  // I-3 of the final review: with the real data (no TOL_LAYOUTS_DIR) a production build can draw neither tree.
-  test('production refuses the real gra.json and kircher.json with the named error, while they are drafts', () => {
+  test('production draws the real gra.json and kircher.json', () => {
     delete process.env.TOL_LAYOUTS_DIR;
     process.env.TOL_MODE = 'production';
-    expect(loadLayout('gra')).toBeNull();
-    expect(loadLayout('kircher')).toBeNull();
-    expect(() => layoutForLens('jewish')).toThrow('src/data/layouts/gra.json is a draft (status: draft): the gra layout awaits approval');
-    expect(() => layoutForLens('western')).toThrow('src/data/layouts/kircher.json is a draft (status: draft): the kircher layout awaits approval');
-    process.env.TOL_MODE = 'preview';
+    expect(loadLayout('gra')?.id).toBe('gra');
+    expect(loadLayout('kircher')?.id).toBe('kircher');
     expect(layoutForLens('jewish')).toBe('gra');
     expect(layoutForLens('western')).toBe('kircher');
   });

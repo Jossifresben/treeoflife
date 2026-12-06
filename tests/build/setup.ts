@@ -4,7 +4,7 @@
 // must change their input run in build-variants.test.ts, which runs its own one at a time.
 //   fixtures-production, fixtures-preview: the fixtures site (tests/fixtures/content and tests/fixtures/layouts);
 //   real-preview: the real content (src/content/pages, src/data/layouts), in preview mode;
-//   real-production: the same in production mode, which fails while a layout it must draw is a draft (ruling R44).
+//   real-production: the same in production mode, as `npm run build` builds it (a draft layout fails it, ruling R44).
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
