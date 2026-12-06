@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
 title: "Árbol de la Vida / Tree of Life: a bilingual guide to the Kabbalistic Tree of Life"
-version: "1.0.1"
+version: "1.1.0"
 date-released: "2026-12-06"
 license:
   - MIT
@@ -12,6 +12,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24899326"
     description: "All versions (always resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.24906130"
+    description: "Version 1.1.0"
   - type: doi
     value: "10.5281/zenodo.24899463"
     description: "Version 1.0.1"
