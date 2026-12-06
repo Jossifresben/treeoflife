@@ -36,7 +36,7 @@ sources:
 meaning: Fundamento
 divine_name: 'שדי אל חי'
 body: Señal de la alianza santa
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
