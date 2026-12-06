@@ -72,7 +72,7 @@ const figures = imageIds.map((id) => shown.find((i) => i.id === id)!);
         <Provenance label={d.label} period={d.period} sources={d.sources} lang={lang} />
       </div>
       {steps.map(({ s, Body }) => (
-        <section class:list={{ 'is-authorial': s.label === 'authorial' }} data-section={s.id} data-visual={JSON.stringify(('visual' in s && s.visual) || null)}>
+        <section id={s.id} class:list={{ 'is-authorial': s.label === 'authorial' }} data-section={s.id} data-visual={JSON.stringify(('visual' in s && s.visual) || null)}>
           <DraftBanner lang={lang} status={s.status} />
           <h2>{s.title}</h2>
           {'influences' in s && s.influences && (

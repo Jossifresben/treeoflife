@@ -6,8 +6,12 @@ import letters from '../data/letters.json';
 import names from '../data/names.json';
 import { fill, t, type Lang } from '../lib/i18n';
 import { loadLayout, type LayoutId } from '../lib/layouts';
+import { mode } from '../lib/mode';
+import { published } from '../lib/publish';
 import type { Lens } from '../lib/routes';
 import type { PageData } from '../lib/schema';
+import { treeSectionUrl } from '../lib/tree-links';
+import { getCollection } from 'astro:content';
 interface Props { lang: Lang; data: Extract<PageData, { kind: 'letter' }> }
 const { lang, data } = Astro.props;
 const letter = letters.find((l) => l.id === data.id)!;
@@ -17,6 +21,12 @@ const lines = (['gra', 'kircher'] as LayoutId[]).flatMap((id) => {
   return path ? [{ id, path }] : [];
 });
 const tarot = lines.find((l) => l.id === 'kircher')?.path.tarot;
+const live = published((await getCollection('pages')).map((e) => e.data), mode());
+// A sentence that names a tree; the first naming in each bullet links to the walk section that shows it (tree-links.ts).
+const named = (template: string, id: LayoutId, vars: Record<string, string>) => {
+  const [before, after] = template.split('{tree}');
+  return { before: fill(before, vars), name: t(lang, `layout.${id}`), href: treeSectionUrl(id, lang, live), after: fill(after, vars) };
+};
 ---
 <NodeHead lang={lang} id={data.id} he={letter.glyph} title={data.title} lens={data.lens as Lens} />
 <LensTabs lang={lang} kind="letter" id={data.id} current={data.lens as Lens} />
@@ -24,8 +34,8 @@ const tarot = lines.find((l) => l.id === 'kircher')?.path.tarot;
 <ul class="connections">
   {lines.map(({ id, path }) => (
     <li>
-      {fill(t(lang, 'letter.joins'), { tree: t(lang, `layout.${id}`), a: nm(path.from), b: nm(path.to) })}
-      {' '}{fill(t(lang, 'letter.attribution'), { tree: t(lang, `layout.${id}`), attr: t(lang, `attr.${path.attribution}`) })}
+      {[named(t(lang, 'letter.joins'), id, { a: nm(path.from), b: nm(path.to) }), named(t(lang, 'letter.attribution'), id, { attr: t(lang, `attr.${path.attribution}`) })]
+        .map((x, i) => <>{i > 0 && ' '}{x.before}{i === 0 && x.href ? <a href={x.href}>{x.name}</a> : x.name}{x.after}</>)}
     </li>
   ))}
 </ul>
