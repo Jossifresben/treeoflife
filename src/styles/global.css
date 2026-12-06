@@ -382,9 +382,16 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; 
 [data-theme-toggle][aria-pressed='true'] .icon-sun { display: block; }
 
 /* Who's who (spec 2026-12-06 whos-who §8, §9): a name links to its entry and still reads as text, with a thin dotted
-   underline, solid on hover. */
-.md a.person { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-.md a.person:hover { text-decoration-style: solid; }
+   underline. On hover or focus it shows itself as a link (Jossi, 2026-12-06: the solid underline alone was not
+   noticeable): the lens's accent colour and a solid, thicker underline. */
+.md a.person {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 120ms ease;
+}
+.md a.person:is(:hover, :focus-visible) { color: var(--accent); text-decoration-style: solid; text-decoration-thickness: 2px; }
 .people-group > h2 { margin-top: var(--space-8); }
 .person-entry { margin-block: var(--space-6) var(--space-8); }
 .person-entry h3 { margin-bottom: var(--space-1); }
