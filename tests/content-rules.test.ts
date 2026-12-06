@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 import { versesDiffer } from '../scripts/excerpt-lib.mjs';
-import { excerptPath, hasUncheckedTranslation, uncheckedTranslations, type Excerpt } from '../src/lib/excerpts';
+import { excerptPath, uncheckedTranslations, type Excerpt } from '../src/lib/excerpts';
 import { firstPublishedFrom } from '../scripts/fetch-first-published.mjs';
 import { recordPath } from '../scripts/fetch-records.mjs';
 import { published } from '../src/lib/publish';
@@ -17,7 +17,7 @@ afterAll(() => rmSync(probe, { recursive: true, force: true }));
 
 describe('the real content', () => {
   // Final review I-3: the publishing gate over the real content. A page publishes only when its pair is approved in both
-  // languages. Jossi approved every page on 2026-12-06 («I want the site as if all was reviewed and approved»), so
+  // languages. Jossi approved every page on 2026-12-06 («assume for now that everything has been reviewed and approved everywhere»), so
   // production publishes every one. A page set back to draft takes its twin out with it.
   test('production publishes only pairs approved in both languages: today, all of the real pages', () => {
     const all = entries() as unknown as PageData[];
@@ -31,8 +31,8 @@ describe('the real content', () => {
     expect(live).toHaveLength(all.length);
   });
 
-  // Rulings R47, R52: a page that cites an excerpt whose model translation has no `checked_by` says so on the page. The
-  // check names each page and excerpt; a checked translation, and an excerpt with no translation, pass.
+  // Rulings R47, R52: the translations left to review are the model translations with no `checked_by` in the excerpts the
+  // pages cite. The list names each page and excerpt; a checked translation, and an excerpt with no translation, are not on it.
   test('uncheckedTranslations names each page and excerpt with an unchecked model translation', () => {
     const store: Record<string, Excerpt> = {
       [excerptPath('etz-chaim', '1:2:1')]: { translation: { by: 'model', checked_by: null } } as Excerpt,
@@ -43,8 +43,6 @@ describe('the real content', () => {
     const cite = (locus: string, work = 'etz-chaim') => ({ lang: 'es', id: 'keter', sources: [{ work, locus }] });
     expect(uncheckedTranslations([cite('1:2:1')], read)).toEqual(['es/keter: etz-chaim 1:2:1']);
     expect(uncheckedTranslations([cite('1:2:2'), cite('Gen 1:1', 'rv1909'), cite('9:9')], read)).toEqual([]);
-    expect(hasUncheckedTranslation(cite('1:2:1').sources, read)).toBe(true);
-    expect(hasUncheckedTranslation([...cite('1:2:2').sources, ...cite('Gen 1:1', 'rv1909').sources], read)).toBe(false);
   });
 
   // Ruling R45 (final review I-5): the model never types a year. Each year in a page's period line is found in a stored,

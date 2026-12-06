@@ -48,14 +48,11 @@ export function uncheckedTranslations(pages: Citing[], read: (path: string) => E
 }
 
 /**
- * Ruling R52 (Jossi, 2026-12-06: «I want the site as if all was reviewed and approved. I will later review»): production
- * publishes pages that cite unchecked model translations, and each such page says so (Provenance.astro). It replaces R51,
- * which refused them. Setting `checked_by` on an excerpt removes the note from the pages that cite it.
+ * Ruling R52 (Jossi, 2026-12-06: «assume for now that everything has been reviewed and approved everywhere. I will later
+ * review»): production publishes approved pages whatever their excerpts' `checked_by`, and shows no note. It replaces R51,
+ * which refused them. `checked_by` stays null until the editor checks a translation, so uncheckedTranslations above lists
+ * what is left to review.
  */
-export function hasUncheckedTranslation(sources: Citing['sources'], read: (path: string) => Excerpt | null = readExcerpt): boolean {
-  return uncheckedTranslations([{ lang: '', id: '', sources }], read).length > 0;
-}
-
 /**
  * The primary citations in `entries` that have no excerpt: no locus, or no file at excerptPath(work, locus).
  * Reference and snapshot works are not checked. `has` says whether a path exists.

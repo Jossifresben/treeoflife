@@ -397,7 +397,7 @@ describe('the English pages', () => {
     expect(english.length).toBeGreaterThanOrEqual(122);
     // Ruling B24. One checked_by covers both translation.es and translation.en of an excerpt, and it is not tied to the text
     // it vouches for: set after reading one language, or left in place when translation.en is added or edited later, it
-    // would take the «unreviewed» note (R52) off pages whose English nobody checked. This line is the only guard. Do not
+    // would drop English nobody checked from the list left to review (R52). This line is the only guard. Do not
     // relax it until the mark names the language and the text it covers (one option: a by and a sha256 per language).
     expect(english.filter(({ e }) => e.translation!.checked_by !== null).map(({ f, e }) => `${f}: checked_by ${JSON.stringify(e.translation!.checked_by)}`)).toEqual([]);
     expect(english.filter(({ e }) => e.translation!.by !== 'model').map(({ f }) => f)).toEqual([]);
