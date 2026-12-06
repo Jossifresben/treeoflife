@@ -14,6 +14,7 @@ import { t, type Lang } from '../../lib/i18n';
 import { mode } from '../../lib/mode';
 import { published } from '../../lib/publish';
 import { allRoutes, walkOf, type RoutePage, type WalkStop } from '../../lib/routes';
+import { loadImages } from '../../lib/images';
 import { loadLayout } from '../../lib/layouts';
 import { collectWorks, dataWorks } from '../../lib/sources';
 
@@ -21,9 +22,11 @@ export async function getStaticPaths() {
   const routes = await allRoutes();
   const { getCollection } = await import('astro:content');
   const live = published((await getCollection('pages')).map((e) => e.data), mode());
-  // The About page ends with the source lists: the works its language's pages cite, and the data the site uses.
+  // The About page ends with the source lists: the works its language's pages cite, the works the images this build
+  // shows come from (the Waite–Smith deck, Kircher's Oedipus…), and the data the site uses.
+  const images = loadImages();
   const sourcesFor = (lang: Lang) => ({
-    works: collectWorks(live, lang, dataWorks([loadLayout('gra'), loadLayout('kircher')], body, live, lang)),
+    works: collectWorks(live, lang, [...dataWorks([loadLayout('gra'), loadLayout('kircher')], body, live, lang), ...images.map((i) => i.work)]),
   });
   return routes.map(({ lang, path, page }) => ({
     params: { lang, path },

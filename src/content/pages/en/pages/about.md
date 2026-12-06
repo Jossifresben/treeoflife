@@ -22,9 +22,9 @@ It was designed by [Jossi Fresco](https://jossifresco.com), in Madrid. He edits 
 
 ## How it was written
 
-The texts were drafted by Claude Opus 5.5, a language model made by Anthropic, from the sources cited. The same model translated the quotations from their originals, except the Bible verses, which come from the JPS translation, and the Zohar passages, which come from zohar.digital. It also wrote the site’s code and the tests that check it.
+The texts were drafted by Claude Opus 5.5, a language model made by Anthropic, from the sources cited; the Who's who biographies, from each person's Wikipedia article. The same model translated the quotations from their originals, except the Bible verses, which come from the JPS translation, and the Zohar passages, which come from zohar.digital. It also wrote the site’s code and the tests that check it.
 
-The model proposes; the editor approves. Each page keeps in its source code the name of the model that drafted it and the date, and it is published only once the editor approves it. The lists at the end say where every quoted text and every piece of data comes from.
+The model proposes; the editor approves. Each page keeps in its source code the name of the model that drafted it and the date, and it is published only once the editor approves it. The lists at the end say where every quoted text, every image and every piece of data comes from. The images, like the tarot cards on the Hermetic paths, are public-domain scans, and each carries its credit.
 
 ## Licence and citation
 

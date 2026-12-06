@@ -22,9 +22,9 @@ Lo diseñó [Jossi Fresco](https://jossifresco.com), en Madrid. Él edita el sit
 
 ## Cómo se escribió
 
-Los textos los redactó Claude Opus 5.5, un modelo de lenguaje de Anthropic, a partir de las fuentes citadas. El mismo modelo tradujo las citas desde sus originales, salvo los versículos de la Biblia, que vienen de la Reina-Valera, y los pasajes del Zohar, que vienen de zohar.digital. También escribió el código del sitio y las pruebas que lo revisan.
+Los textos los redactó Claude Opus 5.5, un modelo de lenguaje de Anthropic, a partir de las fuentes citadas; las biografías de Quién es quién, a partir del artículo de Wikipedia de cada persona. El mismo modelo tradujo las citas desde sus originales, salvo los versículos de la Biblia, que vienen de la Reina-Valera, y los pasajes del Zohar, que vienen de zohar.digital. También escribió el código del sitio y las pruebas que lo revisan.
 
-El modelo propone; el editor aprueba. Cada página guarda en su código fuente el nombre del modelo que la redactó y la fecha, y se publica solo cuando el editor la aprueba. Las listas del final dicen de dónde viene cada texto citado y cada dato.
+El modelo propone; el editor aprueba. Cada página guarda en su código fuente el nombre del modelo que la redactó y la fecha, y se publica solo cuando el editor la aprueba. Las listas del final dicen de dónde viene cada texto citado, cada imagen y cada dato. Las imágenes, como las cartas del tarot de los senderos herméticos, son escaneos de dominio público, y cada una lleva su crédito.
 
 ## Licencia y cita
 

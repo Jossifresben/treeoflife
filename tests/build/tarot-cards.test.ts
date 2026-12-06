@@ -38,4 +38,16 @@ describe.each(BUILDS)('%s', (build) => {
   test.each(LANGS)('%s: the Kabbalah letter pages show no card', (lang) => {
     for (const { letter } of kircher.paths) expect(cards(page(build, lang, letter, 'jewish')), letter).toEqual([]);
   });
+
+  // Jossi, 2026-12-06: «we need to update about page with the sourcing of the cards and the bios». The deck is a work the
+  // site shows, so About lists it among the works cited; Wikimedia Commons, where the scans come from, among the data.
+  test.each(LANGS)('%s: About lists the deck among the works cited, and Wikimedia Commons among the data', (lang) => {
+    const h = readFileSync(join(builds[build].dir, lang === 'es' ? 'es/acerca' : 'en/about', 'index.html'), 'utf8');
+    const works = h.slice(h.indexOf(lang === 'es' ? '<h2>Obras citadas</h2>' : '<h2>Works cited</h2>'));
+    const cited = works.slice(0, works.indexOf('<h2>', 4));
+    expect(cited).toContain(lang === 'es'
+      ? '<li>El tarot de Waite y Smith (Pamela Colman Smith, dibujos para Arthur Edward Waite)'
+      : '<li>The Waite–Smith tarot (Pamela Colman Smith, drawings for Arthur Edward Waite)');
+    expect(works.slice(cited.length)).toContain('<a href="https://commons.wikimedia.org/">Wikimedia Commons</a>');
+  });
 });
