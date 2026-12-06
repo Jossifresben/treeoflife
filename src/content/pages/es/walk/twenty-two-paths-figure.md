@@ -21,8 +21,6 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-<!-- PENDING R29: the glyph readings ו ז ס כ, ב on one Kéter–Tiféret channel through Dáat, and ת on the stem await Jossi's confirmation -->
-
 La figura aparece en su comentario, en el capítulo 5. Un discípulo del Gra cuenta que se halló al final del comentario y que la copiaron tal como la encontraron. Y confiesa que no entendía cómo encajaban en ella los doce límites en diagonal.
 
 Más tarde dio con ella en otros escritos del maestro, junto con la explicación del Gra: «es cuando se cuenta también Dáat». Dáat es el círculo discontinuo del centro, bajo Kéter. Contándolo, escribe el discípulo, los doce límites salen bien, sin lo que tuvo que hacer Moisés Cordovero en su libro Pardes Rimonim: añadir una línea de Jojmá a Guevurá y otra de Biná a Jésed.
