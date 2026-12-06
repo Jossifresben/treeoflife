@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Q319062": {
+      "id": "Q319062",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Baal Shem Tov"
+        },
+        "es": {
+          "language": "es",
+          "value": "Israel ben Eliezer"
+        }
+      },
+      "claims": {
+        "P570": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P570",
+              "hash": "4f52ab51430f2c80ed9f16364833ec10e96ceabe",
+              "datavalue": {
+                "value": {
+                  "time": "+1760-05-21T00:00:00Z",
+                  "timezone": 0,
+                  "before": 0,
+                  "after": 0,
+                  "precision": 11,
+                  "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                },
+                "type": "time"
+              },
+              "datatype": "time"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P4241": [
+                {
+                  "snaktype": "value",
+                  "property": "P4241",
+                  "hash": "48426173c08b23dabd68a2f8ae0f7961fc697ca1",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 2912740,
+                      "id": "Q2912740"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": [
+              "P4241"
+            ],
+            "id": "q319062$88B96771-2786-41FF-B316-2277234CCC52",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "7b5afba9bff6c4c48b3e3d5000a6a19625de339e",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "702034804dd3c1fa28ad419fffec12c4c15a5085",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 653922,
+                          "id": "Q653922"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "fdf16612d1c5052dc19859ec1f55620ad0183b9a",
+                      "datavalue": {
+                        "value": "http://www.jewishencyclopedia.com/articles/2252-ba-al-shem-tob-israel-b-eliezer",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "d0dbae43eb6d6c0428c51aee3de8fa5e6bc0c688",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2019-08-20T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P854",
+                  "P813"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "Q368173": {
+      "id": "Q368173",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Hermetic Order of the Golden Dawn"
+        },
+        "es": {
+          "language": "es",
+          "value": "Orden Hermética de la Aurora Dorada"
+        }
+      },
+      "claims": {
+        "P571": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P571",
+              "hash": "14cadbe8d40d806425f6bb4efbc1aef92884f232",
+              "datavalue": {
+                "value": {
+                  "time": "+1888-00-00T00:00:00Z",
+                  "timezone": 0,
+                  "before": 0,
+                  "after": 0,
+                  "precision": 9,
+                  "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                },
+                "type": "time"
+              },
+              "datatype": "time"
+            },
+            "type": "statement",
+            "id": "Q368173$4B41A5B8-8F27-4857-A873-D64BA71FCA78",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 48183,
+                          "id": "Q48183"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

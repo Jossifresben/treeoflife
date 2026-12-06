@@ -11,6 +11,7 @@
     "import:zohar": "node scripts/import-zohar.mjs",
     "fetch:excerpt": "node scripts/fetch-excerpt.mjs",
     "fetch:places": "node scripts/fetch-places.mjs",
+    "fetch:era-dates": "node scripts/fetch-era-dates.mjs",
     "fetch:first-published": "node scripts/fetch-first-published.mjs",
     "fetch:records": "node scripts/fetch-records.mjs",
     "fetch:image-record": "node scripts/fetch-image-records.mjs",

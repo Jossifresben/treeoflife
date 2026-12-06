@@ -1,0 +1,13 @@
+[
+  { "id": "roots", "name": { "es": "Las raíces", "en": "The roots" }, "dates": [], "show": "century" },
+  { "id": "provence", "name": { "es": "Provenza", "en": "Provence" }, "dates": [{ "qid": "Q927296", "property": "P569" }, { "qid": "Q927296", "property": "P570" }], "show": "century" },
+  { "id": "gerona", "name": { "es": "Gerona", "en": "Girona" }, "dates": [{ "qid": "Q355455", "property": "P570" }], "show": "century" },
+  { "id": "castile", "name": { "es": "Castilla y Aragón", "en": "Castile and Aragon" }, "dates": [{ "qid": "Q205388", "property": "P571" }], "show": "century" },
+  { "id": "expulsion", "name": { "es": "La expulsión", "en": "The expulsion" }, "dates": [{ "qid": "Q1061030", "property": "P571" }], "show": "year" },
+  { "id": "safed", "name": { "es": "Safed", "en": "Safed" }, "dates": [{ "qid": "Q339509", "property": "P570" }], "show": "century" },
+  { "id": "christian-cabala", "name": { "es": "La cábala cristiana", "en": "Christian Cabala" }, "dates": [{ "qid": "Q182128", "property": "P570" }, { "qid": "Q63484", "property": "P570" }], "show": "century" },
+  { "id": "hasidism", "name": { "es": "El jasidismo", "en": "Hasidism" }, "dates": [{ "qid": "Q319062", "property": "P570" }], "show": "century" },
+  { "id": "golden-dawn", "name": { "es": "Lévi y la Golden Dawn", "en": "Lévi and the Golden Dawn" }, "dates": [{ "qid": "Q368173", "property": "P571" }], "show": "century" },
+  { "id": "theosophy", "name": { "es": "Teosofía y antroposofía", "en": "Theosophy and Anthroposophy" }, "dates": [{ "qid": "Q327625", "property": "P571" }, { "qid": "Q574501", "property": "P571" }], "show": "century" },
+  { "id": "today", "name": { "es": "Hoy", "en": "Today" }, "dates": [], "show": "century" }
+]

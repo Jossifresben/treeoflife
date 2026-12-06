@@ -1,0 +1,18 @@
+{
+  "kind": "wikidata",
+  "era": "gerona",
+  "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q927296%7CQ355455%7CQ205388%7CQ1061030%7CQ339509%7CQ182128%7CQ63484%7CQ319062%7CQ368173%7CQ327625%7CQ574501&props=claims%7Clabels&languages=es%7Cen&format=json",
+  "retrieved": "2026-12-06",
+  "dates": [
+    {
+      "qid": "Q355455",
+      "property": "P570",
+      "labels": {
+        "en": "Nahmanides",
+        "es": "Najmánides"
+      },
+      "time": "+1270-00-00T00:00:00Z",
+      "precision": 9
+    }
+  ]
+}

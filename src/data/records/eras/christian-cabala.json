@@ -1,0 +1,28 @@
+{
+  "kind": "wikidata",
+  "era": "christian-cabala",
+  "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q927296%7CQ355455%7CQ205388%7CQ1061030%7CQ339509%7CQ182128%7CQ63484%7CQ319062%7CQ368173%7CQ327625%7CQ574501&props=claims%7Clabels&languages=es%7Cen&format=json",
+  "retrieved": "2026-12-06",
+  "dates": [
+    {
+      "qid": "Q182128",
+      "property": "P570",
+      "labels": {
+        "en": "Giovanni Pico della Mirandola",
+        "es": "Giovanni Pico della Mirandola"
+      },
+      "time": "+1494-11-17T00:00:00Z",
+      "precision": 11
+    },
+    {
+      "qid": "Q63484",
+      "property": "P570",
+      "labels": {
+        "en": "Christian Knorr von Rosenroth",
+        "es": "Christian Knorr von Rosenroth"
+      },
+      "time": "+1689-05-04T00:00:00Z",
+      "precision": 11
+    }
+  ]
+}
