@@ -438,5 +438,61 @@
       "en": "J. H. Chajes"
     },
     "licence": "Copyrighted: cited for background, not quoted"
+  },
+  {
+    "id": "ricius-portae-lucis",
+    "kind": "reference",
+    "tradition": "western",
+    "title": {
+      "es": "Portae lucis (Las puertas de la luz)",
+      "en": "Portae lucis (Gates of Light)"
+    },
+    "author": {
+      "es": "Paulus Ricius, traducción latina de Yosef Gikatilla",
+      "en": "Paulus Ricius, Latin translation of Joseph Gikatilla"
+    },
+    "licence": "Public domain; the site shows a plate from it, from the scan on Wikimedia Commons, and quotes none of its text"
+  },
+  {
+    "id": "fludd-utriusque-cosmi",
+    "kind": "reference",
+    "tradition": "western",
+    "title": {
+      "es": "Utriusque cosmi… historia",
+      "en": "Utriusque cosmi… historia"
+    },
+    "author": {
+      "es": "Robert Fludd",
+      "en": "Robert Fludd"
+    },
+    "licence": "Public domain; the site shows a plate from it, from the scan on Wikimedia Commons, and quotes none of its text"
+  },
+  {
+    "id": "widmanstetter-liber-evangelii",
+    "kind": "reference",
+    "tradition": "western",
+    "title": {
+      "es": "Liber sacrosancti evangelii de Iesu Christo",
+      "en": "Liber sacrosancti evangelii de Iesu Christo"
+    },
+    "author": {
+      "es": "Johann Albrecht Widmanstetter (ed.)",
+      "en": "Johann Albrecht Widmanstetter (ed.)"
+    },
+    "licence": "Public domain; the site shows a plate from it, from the scan on Wikimedia Commons, and quotes none of its text"
+  },
+  {
+    "id": "myer-qabbalah",
+    "kind": "reference",
+    "tradition": "western",
+    "title": {
+      "es": "Qabbalah",
+      "en": "Qabbalah"
+    },
+    "author": {
+      "es": "Isaac Myer",
+      "en": "Isaac Myer"
+    },
+    "licence": "Public domain; the site shows a plate from it, from the scan on Wikimedia Commons, and quotes none of its text"
   }
 ]
