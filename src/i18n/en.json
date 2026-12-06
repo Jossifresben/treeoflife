@@ -161,5 +161,12 @@
   "sources.wikidata.name": "Wikidata",
   "sources.wikidata.text": "Place coordinates, licensed CC0.",
   "sources.naturalearth.name": "Natural Earth",
-  "sources.naturalearth.text": "Basemap, public domain."
+  "sources.naturalearth.text": "Basemap, public domain.",
+  "metal.mercury": "Mercury",
+  "metal.silver": "Silver",
+  "metal.copper": "Copper",
+  "metal.tin": "Tin",
+  "metal.iron": "Iron",
+  "metal.gold": "Gold",
+  "metal.lead": "Lead"
 }

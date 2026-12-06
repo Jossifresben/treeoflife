@@ -161,5 +161,12 @@
   "sources.wikidata.name": "Wikidata",
   "sources.wikidata.text": "Coordenadas de los lugares, con licencia CC0.",
   "sources.naturalearth.name": "Natural Earth",
-  "sources.naturalearth.text": "Mapa base, de dominio público."
+  "sources.naturalearth.text": "Mapa base, de dominio público.",
+  "metal.mercury": "Mercurio",
+  "metal.silver": "Plata",
+  "metal.copper": "Cobre",
+  "metal.tin": "Estaño",
+  "metal.iron": "Hierro",
+  "metal.gold": "Oro",
+  "metal.lead": "Plomo"
 }
