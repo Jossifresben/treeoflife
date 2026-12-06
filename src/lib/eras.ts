@@ -15,20 +15,7 @@ export function eraIndex(id: string): number {
   return i;
 }
 
-type WikidataTime = { time: string; precision: number };
-const YEAR_PRECISION = 9; // Wikidata: 7 century, 8 decade, 9 year, 10 month, 11 day
-
-const yearOf = ({ time }: WikidataTime): number => {
-  const m = /^([+-])(\d+)-/.exec(time);
-  if (!m) throw new Error(`"${time}" is not a Wikidata time`);
-  return Number(m[2]) * (m[1] === '-' ? -1 : 1);
-};
-// The century Wikibase itself displays for a year: 1201–1300 is the 13th.
-const centuryOf = (year: number): number => Math.floor((year - 1) / 100) + 1;
-const ROMAN: Array<[number, string]> = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
-const roman = (n: number): string => { let s = ''; for (const [v, r] of ROMAN) while (n >= v) { s += r; n -= v; } return s; };
-const ordinal = (n: number): string =>
-  `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th'}`;
+import { centuryOf, ordinal, roman, YEAR_PRECISION, yearOf, type WikidataTime } from './wikidata-time';
 
 /** What an era's dates show: one century or a span of them, or one year or a span of years. Null with no dates. */
 export function dateLabel(dates: WikidataTime[], show: Era['show'], lang: Lang): string | null {
