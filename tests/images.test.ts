@@ -81,6 +81,14 @@ describe('image-lib', () => {
 });
 
 describe('the image data files', () => {
+  // The caption reads "author, title, locus": a locus that opens with the volume the title already names says it twice
+  // ("Oedipus Aegyptiacus, vol. II, vol. II, part 1").
+  test('no locus repeats the volume its work’s title names', () => {
+    for (const img of readImages())
+      for (const lang of ['es', 'en'] as const)
+        if (/,\s*vol\.\s*[IVX]+$/.test(workById(img.work).title[lang]))
+          expect(img.locus[lang], `${img.id} (${lang})`).not.toMatch(/^(?:vol\.|tomo)\s*[IVX]+\b/);
+  });
   test('every real image is valid, with its hosted copy beside it and a draft or approved status', () => {
     const all = readImages();
     expect(all.map((i) => i.id)).toContain('crowley-777-tree-1909');
