@@ -96,21 +96,18 @@ describe('the lens switch', () => {
 });
 
 describe('the real images', () => {
-  test('production shows none while all are drafts, and writes no copy', () => {
-    const b = builds['real-production'];
+  // Crowley's plate was approved on 2026-12-06 (commit «approve: images (crowley-777-tree-1909)»): both modes show it, unmarked.
+  test.each(['real-production', 'real-preview'] as const)('%s shows Crowley’s plate beside the Hermetic lens, unmarked, and writes its copy byte for byte', (build) => {
+    const b = builds[build];
     expect(b.status, b.output).toBe(0);
-    for (const lang of ['es', 'en']) expect(readFileSync(join(b.dir, lang, 'index.html'), 'utf8')).not.toMatch(GROUP);
-    expect(existsSync(join(b.dir, 'images'))).toBe(false);
-  });
-  test.each(['es', 'en'] as const)('preview shows Crowley’s plate beside the Hermetic lens on /%s/, marked as a draft', (lang) => {
-    const b = builds['real-preview'];
-    expect(b.status, b.output).toBe(0);
-    const g = groups(readFileSync(join(b.dir, lang, 'index.html'), 'utf8'));
-    const western = g.find((x) => x.lens === 'western');
-    expect(western?.figures.map((f) => [f.id, f.draft])).toContainEqual(['crowley-777-tree-1909', true]);
-    expect(g.find((x) => x.lens === 'inner')).toBeUndefined(); // Hasidism: none until a source is found
-    const f = western!.figures.find((x) => x.id === 'crowley-777-tree-1909')!;
-    for (const t of [CROWLEY.caption[lang], CROWLEY.credit[lang], CROWLEY.licence[lang]]) expect(f.text).toContain(t);
+    for (const lang of ['es', 'en'] as const) {
+      const g = groups(readFileSync(join(b.dir, lang, 'index.html'), 'utf8'));
+      const western = g.find((x) => x.lens === 'western');
+      expect(western?.figures.map((f) => [f.id, f.draft])).toContainEqual(['crowley-777-tree-1909', false]);
+      expect(g.find((x) => x.lens === 'inner')).toBeUndefined(); // Hasidism: none until a source is found
+      const f = western!.figures.find((x) => x.id === 'crowley-777-tree-1909')!;
+      for (const t of [CROWLEY.caption[lang], CROWLEY.credit[lang], CROWLEY.licence[lang]]) expect(f.text).toContain(t);
+    }
     expect(sha256(join(b.dir, 'images/crowley-777-tree-1909.png'))).toBe(CROWLEY.file.sha256);
   });
 });
