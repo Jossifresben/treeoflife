@@ -14,4 +14,4 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-These are the people the site’s pages name: kabbalists, Christian cabalists, occultists, and the historians who study them. Each entry says in two or three sentences who they were and what the site takes from their work. Dates and places come from Wikidata and are written by code. The biographies were drafted from Wikipedia and from the site’s own sources; the About page names them.
+These are the people the site’s pages name: kabbalists, Christian cabalists, occultists, and the historians who study them. Each entry says in two or three sentences who they were and what the site takes from their work.
