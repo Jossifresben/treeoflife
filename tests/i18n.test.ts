@@ -44,12 +44,11 @@ test('the provenance labels read as the spec names them', () => {
 test('no Spanish string carries the English name "Hebrew Wikisource"', () => {
   for (const v of Object.values(es)) expect(v).not.toMatch(/Hebrew Wikisource/);
 });
-test('the READMEs name the lenses as the site does', () => {
-  const read = (f: string) => readFileSync(f, 'utf8').split('\n')[4];
-  expect(read('README.md')).toContain('Kabbalah, Inner, Hermetic');
-  expect(read('README.es.md')).toContain('Cabalá, Interior, Hermética');
-  expect(read('README.md')).not.toMatch(/Jewish/);
-  expect(read('README.es.md')).not.toMatch(/judía/);
+test('the READMEs name the lenses as the site does, in their lens table', () => {
+  for (const [lang, file] of [['en', 'README.md'], ['es', 'README.es.md']] as const) {
+    const rows = [...readFileSync(file, 'utf8').matchAll(/^\| \*\*([^*]+)\*\* \|/gm)].map((m) => m[1]);
+    expect(rows, file).toEqual(['jewish', 'inner', 'western'].map((l) => t(lang, `lens.${l}`)));
+  }
 });
 test('the unused root.choose key is gone from both languages', () => {
   expect('root.choose' in es).toBe(false);
