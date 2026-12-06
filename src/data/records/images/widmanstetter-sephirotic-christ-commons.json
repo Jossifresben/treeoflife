@@ -1,0 +1,26 @@
+{
+  "kind": "commons",
+  "title": "File:Sephirotic Christ - Liber sacrosancti evangelii.png",
+  "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Csha1%7Cmime%7Cextmetadata&titles=File%3ASephirotic+Christ+-+Liber+sacrosancti+evangelii.png",
+  "retrieved": "2026-12-06",
+  "file": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Sephirotic_Christ_-_Liber_sacrosancti_evangelii.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Sephirotic_Christ_-_Liber_sacrosancti_evangelii.png",
+    "bytes": 657912,
+    "width": 439,
+    "height": 647,
+    "sha1": "83f2977b141dfbcf40e0d2dab56097866a88782c",
+    "mime": "image/png"
+  },
+  "meta": {
+    "ObjectName": "Sephirotic Christ - Liber sacrosancti evangelii",
+    "ImageDescription": "Plate found at the Book of John in an edition of a Syriac New Testament (Liber Sacrosancti Evangelii De Jesu Christo Domino & Deo Nostro), Ed: Johann Albrecht Widmanstädt. Vienna: Michael Zimmermann, 1555. It depicts Christ and Kabbalistic symbolism, with each part of his body connected to a Sephirah in a Tree of Life (according to Wilkinson, Robert J. (2007). Orientalism, Aramaic, and Kabbalah in the Catholic Reformation: The First Printing of the Syriac New Testament (em inglês). Leiden; Boston: BRILL)",
+    "DateTimeOriginal": "1555",
+    "Artist": "Probably Guillaume Postel (according to Wilkinson, Robert J. (2007). Orientalism, Aramaic, and Kabbalah in the Catholic Reformation: The First Printing of the Syriac New Testament (em inglês). Leiden; Boston: BRILL)",
+    "Credit": "Originally from Liber Sacrosancti Evangelii De Jesu Christo Domino & Deo Nostro (1555) ( https://archive.org/details/LiberSacrosanctiEvangeliiDeJesuChri/mode/2up ) Photo found at https://www.christies.com/lot/lot-bible-new-testament-syriac-kethabha-dh-ewangeliyon-kaddisha-4220574/ ?",
+    "LicenseShortName": "Public domain",
+    "UsageTerms": "Public domain",
+    "AttributionRequired": "false",
+    "Copyrighted": "False"
+  }
+}

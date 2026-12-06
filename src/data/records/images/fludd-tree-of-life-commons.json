@@ -1,0 +1,26 @@
+{
+  "kind": "commons",
+  "title": "File:Tree of Life Fludd.jpg",
+  "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Csha1%7Cmime%7Cextmetadata&titles=File%3ATree+of+Life+Fludd.jpg",
+  "retrieved": "2026-12-06",
+  "file": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Tree_of_Life_Fludd.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tree_of_Life_Fludd.jpg",
+    "bytes": 149068,
+    "width": 600,
+    "height": 1030,
+    "sha1": "5353e5d059da4c9410c58ead8989027b10168a83",
+    "mime": "image/jpeg"
+  },
+  "meta": {
+    "ObjectName": "Tree of Life Fludd",
+    "ImageDescription": "Original image description from the Deutsche Fotothek",
+    "DateTimeOriginal": "1621",
+    "Artist": "Robert Fludd",
+    "Credit": "Deutsche Fotothek",
+    "LicenseShortName": "Public domain",
+    "UsageTerms": "Public domain",
+    "AttributionRequired": "false",
+    "Copyrighted": "False"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "commons",
+  "title": "File:Adamtree.jpg",
+  "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Csha1%7Cmime%7Cextmetadata&titles=File%3AAdamtree.jpg",
+  "retrieved": "2026-12-06",
+  "file": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Adamtree.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Adamtree.jpg",
+    "bytes": 94046,
+    "width": 670,
+    "height": 1409,
+    "sha1": "333aeabc1fc8a9803259dc0fcec1ff5717b0b574",
+    "mime": "image/jpeg"
+  },
+  "meta": {
+    "ObjectName": "Adamtree",
+    "ImageDescription": "Adam Kadmon",
+    "DateTimeOriginal": "1888",
+    "Artist": "Isaac Myer",
+    "Credit": "Qabbalah",
+    "LicenseShortName": "Public domain",
+    "UsageTerms": "Public domain",
+    "AttributionRequired": "false",
+    "Copyrighted": "False"
+  }
+}

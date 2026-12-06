@@ -1,0 +1,48 @@
+{
+  "id": "pardes-rimonim-aleph-figure",
+  "status": "draft",
+  "work": "pardes-rimonim",
+  "locus": {
+    "es": "puerta 6, capítulo 1 (6:1:4–5); ejemplar de Cracovia de la BnF, Rés. A 738, p. 34",
+    "en": "gate 6, chapter 1 (6:1:4–5); the BnF’s Kraków copy, Rés. A 738, p. 34"
+  },
+  "year": 1632,
+  "label": "tradition",
+  "lenses": [
+    "jewish"
+  ],
+  "caption": {
+    "es": "Cordovero cuenta que los cabalistas dibujaban las sefirot en grandes pliegos y los llamaban ilán, y que algunos les dieron la forma de la letra álef, para mostrar que las diez son una unidad completa. Esta página, de un ejemplar impreso en Cracovia en 1632, dibuja esa álef con los nombres de las sefirot sobre sus trazos y, al lado, una tabla de las sefirot en tres columnas.",
+    "en": "Cordovero relates that the kabbalists drew the sefirot on large sheets and called them ilan, and that some gave them the shape of the letter Aleph, to show that the ten are one complete unity. This page, from a copy printed in Kraków in 1632, draws that Aleph with the names of the sefirot on its strokes and, beside it, a table of the sefirot in three columns."
+  },
+  "alt": {
+    "es": "Página impresa en hebreo con el encabezado «שער סדר עמידתן פרק א». A la derecha, una gran letra álef dibujada, con los nombres de las sefirot escritos sobre sus trazos; a la izquierda, una pequeña tabla de nombres de sefirot en tres columnas; más abajo, otras dos álef dibujadas, rodeadas de texto.",
+    "en": "A printed Hebrew page headed “שער סדר עמידתן פרק א”. On the right, a large drawn letter Aleph with the names of the sefirot written on its strokes; on the left, a small table of sefirah names in three columns; further down, two more drawn Alephs, surrounded by text."
+  },
+  "credit": {
+    "es": "Bibliothèque nationale de France, vía Wikimedia Commons",
+    "en": "Bibliothèque nationale de France, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Page_from_%22Pardes_rimonim%22_by_Moses_ben_Jacob_Cordovero.jpg",
+    "how": "The Commons file, downloaded in the main session on Jossi’s yes, hosted unchanged.",
+    "sha1": "792d5cd92838216b9aaf303912a389130b5c8eb2"
+  },
+  "file": {
+    "name": "pardes-rimonim-aleph-figure.jpg",
+    "type": "image/jpeg",
+    "sha256": "db2240e8c2e7851eef592c3f65a0db8e4aec8e0c65b930606a6f00f5f8871fcc",
+    "width": 1547,
+    "height": 2533
+  },
+  "records": [
+    "src/data/records/images/pardes-rimonim-bnf-a738-p34-commons.json",
+    "src/data/records/images/pardes-rimonim-bnf-a738-wikidata.json",
+    "src/data/excerpts/pardes-rimonim/6-1-4.json",
+    "src/data/excerpts/pardes-rimonim/6-1-5.json"
+  ]
+}

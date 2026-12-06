@@ -1,0 +1,25 @@
+{
+  "kind": "commons",
+  "title": "File:Oedipi Aegyptiaci tomus t. 2, ps. 1 1653 (22593968).jpg",
+  "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Csha1%7Cmime%7Cextmetadata&titles=File%3AOedipi+Aegyptiaci+tomus+t.+2%2C+ps.+1+1653+%2822593968%29.jpg",
+  "retrieved": "2026-12-06",
+  "file": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Oedipi_Aegyptiaci_tomus_t._2%2C_ps._1_1653_%2822593968%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Oedipi_Aegyptiaci_tomus_t._2,_ps._1_1653_(22593968).jpg",
+    "bytes": 10010926,
+    "width": 6059,
+    "height": 8716,
+    "sha1": "6c02c5b7fb319ab6bc10d27a8c698c8e5f0c853b",
+    "mime": "image/jpeg"
+  },
+  "meta": {
+    "ObjectName": "Athanasii Kircheri Soc. Iesu Oedipi Aegyptiaci tomus .... t. 2, ps. 1, Gymnasium siue Phrontisterion hieroglyphicum in duodecim classes distributum, in quibus encyclopaedia Aegyptiorum, id est, veterum Hebraeorum, Chaldaeorum, Aegyptiorum, Graecorum, coeterorumque orientalium recondita sapientia .... Pars prima complectens sex priores classes.",
+    "ImageDescription": "Adres wydawniczy : Romae : ex typographia Vitalis Mascardi, 1653 (1654) Współtwórcy : Mascardi, Vitale (16-1666?) Druk Opis fizyczny : [1] k., 440 [i.e. 438] s., [16, ost. cz.] k., [2] k. tabl. złoż. : il. drzewor. i miedzior. ; 2°",
+    "Artist": "Athanasius Kircher",
+    "Credit": "This file comes from Polona Digital Library and is available under the URL: https://polona.pl/item/athanasii-kircheri-soc-iesu-oedipi-aegyptiaci-tomus-t-2-ps-1-gymnasium-siue,OTAyNjM5Ng/294/",
+    "LicenseShortName": "Public domain",
+    "UsageTerms": "Public domain",
+    "AttributionRequired": "false",
+    "Copyrighted": "False"
+  }
+}

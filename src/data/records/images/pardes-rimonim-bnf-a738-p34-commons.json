@@ -1,0 +1,24 @@
+{
+  "kind": "commons",
+  "title": "File:Page from \"Pardes rimonim\" by Moses ben Jacob Cordovero.jpg",
+  "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Csha1%7Cmime%7Cextmetadata&titles=File%3APage+from+%22Pardes+rimonim%22+by+Moses+ben+Jacob+Cordovero.jpg",
+  "retrieved": "2026-12-06",
+  "file": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Page_from_%22Pardes_rimonim%22_by_Moses_ben_Jacob_Cordovero.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Page_from_%22Pardes_rimonim%22_by_Moses_ben_Jacob_Cordovero.jpg",
+    "bytes": 1222727,
+    "width": 1547,
+    "height": 2533,
+    "sha1": "792d5cd92838216b9aaf303912a389130b5c8eb2",
+    "mime": "image/jpeg"
+  },
+  "meta": {
+    "ObjectName": "Hebrew: פרדס רימונים Pardes rimonim title QS:P1476,he:\"פרדס רימונים \" label QS:Lhe,\"פרדס רימונים \" label QS:Len,\"Pardes rimonim\"",
+    "ImageDescription": "Page from \"Pardes rimonim\" by Moses ben Jacob Cordovero. Printed in Kraków, 1632. Réserve des livres rares de la Bibliothèque nationale de France A 738, p. 34",
+    "Credit": "https://essentiels.bnf.fr/fr/image/a2a022a9-35e1-4c02-bd58-f10ba58fe2fd-une-mystique-lettres-pardes-rimonim",
+    "LicenseShortName": "Public domain",
+    "UsageTerms": "Public domain",
+    "AttributionRequired": "false",
+    "Copyrighted": "False"
+  }
+}

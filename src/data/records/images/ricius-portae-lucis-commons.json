@@ -1,0 +1,26 @@
+{
+  "kind": "commons",
+  "title": "File:UBN11497 Gikatilla Portaelucis e tp ill Ten-Sephiroth c 124mb-kopie.jpg",
+  "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Csize%7Csha1%7Cmime%7Cextmetadata&titles=File%3AUBN11497+Gikatilla+Portaelucis+e+tp+ill+Ten-Sephiroth+c+124mb-kopie.jpg",
+  "retrieved": "2026-12-06",
+  "file": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/UBN11497_Gikatilla_Portaelucis_e_tp_ill_Ten-Sephiroth_c_124mb-kopie.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:UBN11497_Gikatilla_Portaelucis_e_tp_ill_Ten-Sephiroth_c_124mb-kopie.jpg",
+    "bytes": 2090406,
+    "width": 1696,
+    "height": 2436,
+    "sha1": "989b7f61b6c74fb2cf28fdf3dd7b6e06482a657a",
+    "mime": "image/jpeg"
+  },
+  "meta": {
+    "ObjectName": "UBN11497 Gikatilla Portaelucis e tp ill Ten-Sephiroth c 124mb-kopie",
+    "ImageDescription": "An image depicting the sefirot—the ten emanations in Kabbalah through which God (Ein Sof) reveals Himself",
+    "DateTimeOriginal": "1516",
+    "Artist": "Joseph ben Abraham Gikatilla",
+    "Credit": "https://web.archive.org/web/20161003200931/https://www.ritmanlibrary.com/2016/06/article-in-nrc-dan-brown-donates-to-amsterdam-library/",
+    "LicenseShortName": "Public domain",
+    "UsageTerms": "Public domain",
+    "AttributionRequired": "false",
+    "Copyrighted": "False"
+  }
+}

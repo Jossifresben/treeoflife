@@ -1,0 +1,45 @@
+{
+  "id": "fludd-sephirotic-tree",
+  "status": "draft",
+  "work": "fludd-utriusque-cosmi",
+  "locus": {
+    "es": "lámina del árbol sefirótico",
+    "en": "the plate of the sefirotic tree"
+  },
+  "year": 1621,
+  "label": "christian-cabala",
+  "lenses": [
+    "western"
+  ],
+  "caption": {
+    "es": "Fludd dibuja el árbol con la raíz arriba: Kéter es «Radix Arboris», la raíz del árbol. De un tronco que deletrea el nombre divino salen las ramas de las sefirot, y las tres primeras llevan las personas de la Trinidad: Pater, Filius, Spiritus Sanctus. Abajo, desde Maljut, las ramas reparten las sefirot entre los coros de los ángeles.",
+    "en": "Fludd draws the tree with its root at the top: Keter is “Radix Arboris”, the root of the tree. From a trunk that spells out the divine name grow the branches of the sefirot, and the first three bear the persons of the Trinity: Pater, Filius, Spiritus Sanctus. Below, from Malkhut, the branches share out the sefirot among the choirs of angels."
+  },
+  "alt": {
+    "es": "Grabado de un árbol: arriba, un círculo coronado y radiante con «Ehieh Pater», del que brotan raíces; de él baja un tronco con las sílabas «Ie», «ho», «va» y letras hebreas, del que salen ramas con un círculo para cada sefirá y su nombre divino. Abajo, bajo un círculo con «Adonai», un abanico de hojas rotuladas con las sefirot y los coros de ángeles.",
+    "en": "Engraving of a tree: at the top, a crowned, radiant circle with “Ehieh Pater”, from which roots spread; from it a trunk runs down bearing the syllables “Ie”, “ho”, “va” and Hebrew letters, with branches that end in a circle for each sefirah and its divine name. Below, under a circle with “Adonai”, a fan of leaves labelled with the sefirot and the choirs of angels."
+  },
+  "credit": {
+    "es": "Deutsche Fotothek, vía Wikimedia Commons",
+    "en": "Deutsche Fotothek, via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Tree_of_Life_Fludd.jpg",
+    "how": "The Commons file, downloaded in the main session on Jossi’s yes, hosted unchanged.",
+    "sha1": "5353e5d059da4c9410c58ead8989027b10168a83"
+  },
+  "file": {
+    "name": "fludd-sephirotic-tree.jpg",
+    "type": "image/jpeg",
+    "sha256": "05a9df9677a700f43adeacd501cc93f1b51997406fa5e3ba798d26016076d7d4",
+    "width": 600,
+    "height": 1030
+  },
+  "records": [
+    "src/data/records/images/fludd-tree-of-life-commons.json"
+  ]
+}

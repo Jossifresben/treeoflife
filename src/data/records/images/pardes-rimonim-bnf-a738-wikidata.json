@@ -1,0 +1,41 @@
+{
+  "kind": "wikidata",
+  "qid": "Q142084521",
+  "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&ids=Q142084521&props=labels%7Cdescriptions%7Cclaims&languages=en%7Ces%7Cfr%7Che",
+  "retrieved": "2026-12-06",
+  "labels": {
+    "en": "Pardes rimonim"
+  },
+  "descriptions": {
+    "en": "copy of a 1632 edition of \"Pardes Rimonim\" in the Bibliothèque nationale de France collection"
+  },
+  "claims": {
+    "P31": [
+      "Q53731850"
+    ],
+    "P1476": [
+      "פרדס רימונים"
+    ],
+    "P577": [
+      "+1632-00-00T00:00:00Z"
+    ],
+    "P291": [
+      "Q31487"
+    ],
+    "P195": [
+      "Q67196165"
+    ],
+    "P217": [
+      "A 738"
+    ],
+    "P276": [
+      "Q193563"
+    ],
+    "P4258": [
+      "bpt6k15094684"
+    ],
+    "P18": [
+      "Page from \"Pardes rimonim\" by Moses ben Jacob Cordovero.jpg"
+    ]
+  }
+}

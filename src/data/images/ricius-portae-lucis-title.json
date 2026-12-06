@@ -1,0 +1,45 @@
+{
+  "id": "ricius-portae-lucis-title",
+  "status": "draft",
+  "work": "ricius-portae-lucis",
+  "locus": {
+    "es": "portada",
+    "en": "title page"
+  },
+  "year": 1516,
+  "label": "christian-cabala",
+  "lenses": [
+    "western"
+  ],
+  "caption": {
+    "es": "La portada de la traducción latina de Las puertas de la luz de Gikatilla que hizo Paulus Ricius, impresa en 1516. Un anciano sostiene un árbol de diez círculos con los nombres hebreos de las sefirot, de Kéter arriba a Maljut abajo. Encima, en latín y en hebreo: «Esta es la puerta del Tetragrámaton; los justos entrarán por ella».",
+    "en": "The title page of Paulus Ricius’s Latin translation of Gikatilla’s Gates of Light, printed in 1516. An old man holds a tree of ten circles bearing the Hebrew names of the sefirot, from Keter at the top to Malkhut at the bottom. Above, in Latin and in Hebrew: “This is the gate of the Tetragrammaton; the righteous shall enter through it.”"
+  },
+  "alt": {
+    "es": "Grabado en madera: bajo el título «PORTAE LVCIS» en rojo, un anciano barbado con gorro, sentado bajo un arco, sostiene con la mano el tronco de un árbol de diez círculos con nombres hebreos.",
+    "en": "Woodcut: below the title “PORTAE LVCIS” in red, a bearded old man in a cap, seated under an arch, holds by its trunk a tree of ten circles bearing Hebrew names."
+  },
+  "credit": {
+    "es": "Ritman Library (Ámsterdam), vía Wikimedia Commons",
+    "en": "Ritman Library (Amsterdam), via Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/UBN11497_Gikatilla_Portaelucis_e_tp_ill_Ten-Sephiroth_c_124mb-kopie.jpg",
+    "how": "The Commons file, downloaded in the main session on Jossi’s yes, hosted unchanged.",
+    "sha1": "989b7f61b6c74fb2cf28fdf3dd7b6e06482a657a"
+  },
+  "file": {
+    "name": "ricius-portae-lucis-title.jpg",
+    "type": "image/jpeg",
+    "sha256": "47483097a515bdb165401283ccaec3ddabc98472f58d1b7c39dea7544c8e852f",
+    "width": 1696,
+    "height": 2436
+  },
+  "records": [
+    "src/data/records/images/ricius-portae-lucis-commons.json"
+  ]
+}

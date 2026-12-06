@@ -1,0 +1,45 @@
+{
+  "id": "widmanstetter-sephirotic-christ",
+  "status": "draft",
+  "work": "widmanstetter-liber-evangelii",
+  "locus": {
+    "es": "lámina al comienzo del Evangelio de Juan",
+    "en": "the plate at the start of the Gospel of John"
+  },
+  "year": 1555,
+  "label": "christian-cabala",
+  "lenses": [
+    "western"
+  ],
+  "caption": {
+    "es": "En la primera edición impresa del Nuevo Testamento siríaco, que salió en Viena en 1555, un grabado une las sefirot, dibujadas como un árbol dentro de una mandorla, con el cuerpo de Cristo en la cruz. Robert J. Wilkinson atribuye la lámina, probablemente, a Guillaume Postel.",
+    "en": "In the first printed edition of the Syriac New Testament, published in Vienna in 1555, an engraving links the sefirot, drawn as a tree inside a mandorla, to the body of Christ on the cross. Robert J. Wilkinson attributes the plate, probably, to Guillaume Postel."
+  },
+  "alt": {
+    "es": "Grabado: a la izquierda, una mandorla con un árbol de círculos que encierran símbolos (un ojo, un triángulo, un sol, figuras); de ellos salen líneas hacia Cristo crucificado, a la derecha. Abajo, san Juan con el águila mira hacia arriba, y una menorá se alza sobre un globo estrellado. En rojo: «Qui expansis in cruce manibus, traxisti omnia ad te secula» e «In principio erat verbum».",
+    "en": "Engraving: on the left, a mandorla holding a tree of circles that enclose symbols (an eye, a triangle, a sun, figures); lines run from them to Christ on the cross, on the right. Below, Saint John with the eagle looks up, and a menorah stands on a starry globe. In red: “Qui expansis in cruce manibus, traxisti omnia ad te secula” and “In principio erat verbum”."
+  },
+  "credit": {
+    "es": "Wikimedia Commons, a partir de una fotografía publicada por Christie’s",
+    "en": "Wikimedia Commons, from a photograph published by Christie’s"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Sephirotic_Christ_-_Liber_sacrosancti_evangelii.png",
+    "how": "The Commons file, downloaded in the main session on Jossi’s yes, hosted unchanged.",
+    "sha1": "83f2977b141dfbcf40e0d2dab56097866a88782c"
+  },
+  "file": {
+    "name": "widmanstetter-sephirotic-christ.png",
+    "type": "image/png",
+    "sha256": "0460b98f17ba5586a5bab08edddd7d1a98e0fe989b836ddba76dd2011c3a697f",
+    "width": 439,
+    "height": 647
+  },
+  "records": [
+    "src/data/records/images/widmanstetter-sephirotic-christ-commons.json"
+  ]
+}

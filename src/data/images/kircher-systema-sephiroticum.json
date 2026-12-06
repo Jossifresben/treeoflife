@@ -1,0 +1,46 @@
+{
+  "id": "kircher-systema-sephiroticum",
+  "status": "draft",
+  "work": "kircher-oedipus",
+  "locus": {
+    "es": "tomo II, parte 1: lámina plegada «Systema Sephiroticum X. Divinorum Nominum», grabada por Petrus Miotte",
+    "en": "vol. II, part 1: the folding plate “Systema Sephiroticum X. Divinorum Nominum”, engraved by Petrus Miotte"
+  },
+  "year": 1653,
+  "label": "christian-cabala",
+  "lenses": [
+    "western"
+  ],
+  "layout": "kircher",
+  "caption": {
+    "es": "El grabado que Kircher puso en su tomo sobre la Cábala de los hebreos: las diez sefirot en círculos, cada una con su nombre divino en hebreo y su nombre latino, unidas por canales numerados que llevan cada uno una letra hebrea. El encabezado grabado dice que la lámina va en la clase del tomo II dedicada a la Cábala.",
+    "en": "The engraving Kircher made for his volume on the Kabbalah of the Hebrews: the ten sefirot as circles, each with its divine name in Hebrew and its Latin name, joined by numbered channels that each carry a Hebrew letter. The engraved heading says the plate belongs in the class of volume II devoted to the Kabbalah."
+  },
+  "alt": {
+    "es": "Grabado del sistema de las sefirot: diez círculos con inscripciones en hebreo y en latín, de Kether arriba a Malcuth abajo, unidos por bandas rotuladas «Canalis». Entre ellos, las tablas de la Ley, una menorá, una mesa y dos altares humeantes; a los lados, cuatro recuadros sobre los preceptos de la Ley y los príncipes. Arriba, «Systema Sephiroticum X. Divinorum Nominum»; abajo a la izquierda, «Petrus Miotte fecit».",
+    "en": "Engraving of the system of the sefirot: ten circles inscribed in Hebrew and Latin, from Kether at the top to Malcuth at the bottom, joined by bands labelled “Canalis”. Between them, the tablets of the Law, a menorah, a table and two smoking altars; at the sides, four boxes on the precepts of the Law and the princes. At the top, “Systema Sephiroticum X. Divinorum Nominum”; lower left, “Petrus Miotte fecit”."
+  },
+  "credit": {
+    "es": "Biblioteca Nacional de Polonia (Polona), vía Wikimedia Commons; recorte y reducción de este sitio",
+    "en": "National Library of Poland (Polona), via Wikimedia Commons; cropped and reduced by this site"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Oedipi_Aegyptiaci_tomus_t._2%2C_ps._1_1653_%2822593968%29.jpg",
+    "how": "The Commons file (Polona, t. 2, ps. 1, scan position 294), downloaded in the main session on Jossi’s yes; cropped with sips to the plate (the facing text page and the dark margins removed: 5630×8426 from x 120, y 290), then resampled to 1600 px wide.",
+    "sha1": "6c02c5b7fb319ab6bc10d27a8c698c8e5f0c853b"
+  },
+  "file": {
+    "name": "kircher-systema-sephiroticum.jpg",
+    "type": "image/jpeg",
+    "sha256": "a45efa41ee66a364c39f6346c51f6a0718622bdc32f1345b8f65d6f2e8200b61",
+    "width": 1600,
+    "height": 2394
+  },
+  "records": [
+    "src/data/records/images/kircher-oedipus-t2-polona-294-commons.json"
+  ]
+}

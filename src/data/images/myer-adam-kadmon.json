@@ -1,0 +1,45 @@
+{
+  "id": "myer-adam-kadmon",
+  "status": "draft",
+  "work": "myer-qabbalah",
+  "locus": {
+    "es": "figura del Adam Kadmon",
+    "en": "the figure of Adam Kadmon"
+  },
+  "year": 1888,
+  "label": "western-esoteric",
+  "lenses": [
+    "western"
+  ],
+  "caption": {
+    "es": "Myer dibuja al Adam Kadmon, el hombre primordial, con las sefirot sobre el cuerpo: Kéter como corona, Tiféret en el pecho, Jésed y Guevurá en los brazos, Yesod en el centro, Nétsaj y Hod en las piernas y Maljut a los pies. Cada nombre va en hebreo con su traducción inglesa, dentro de un óvalo bajo Ein Sof.",
+    "en": "Myer draws Adam Kadmon, the primordial man, with the sefirot on his body: Keter as a crown, Tiferet on the chest, Chesed and Gevurah on the arms, Yesod at the centre, Netzach and Hod on the legs and Malkhut at the feet. Each name is in Hebrew with its English translation, inside an oval below Ein Sof."
+  },
+  "alt": {
+    "es": "Dibujo de un hombre barbado y coronado, de frente, dentro de un óvalo; sobre el cuerpo, unidos por líneas de puntos, los nombres de las sefirot en hebreo con su traducción inglesa: Crown en la corona, Beauty en el pecho, Love y Fear en los brazos, Foundation en el vientre, Firmness y Splendour en las piernas, Kingdom a los pies. Arriba, «אין סוף, The Endless».",
+    "en": "Drawing of a bearded, crowned man, facing us, inside an oval; on his body, joined by dotted lines, the names of the sefirot in Hebrew with their English translations: Crown on the crown, Beauty on the chest, Love and Fear on the arms, Foundation on the belly, Firmness and Splendour on the legs, Kingdom at the feet. Above, “אין סוף, The Endless”."
+  },
+  "credit": {
+    "es": "Wikimedia Commons",
+    "en": "Wikimedia Commons"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Adamtree.jpg",
+    "how": "The Commons file, downloaded in the main session on Jossi’s yes, hosted unchanged.",
+    "sha1": "333aeabc1fc8a9803259dc0fcec1ff5717b0b574"
+  },
+  "file": {
+    "name": "myer-adam-kadmon.jpg",
+    "type": "image/jpeg",
+    "sha256": "1dfd34e3e941aaa10f5cb754833f624129003a5e88c4fce3b665877851d136f5",
+    "width": 670,
+    "height": 1409
+  },
+  "records": [
+    "src/data/records/images/myer-adamtree-commons.json"
+  ]
+}
