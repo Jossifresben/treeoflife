@@ -5,7 +5,7 @@
 [Español](README.es.md) · **Live site: [etzhachaim.netlify.app](https://etzhachaim.netlify.app)**
 
 A bilingual (Spanish and English) guide to the Kabbalistic Tree of Life, written for curious readers who are not
-scholars. It shows the tree, walks through where it comes from, and gives each sefirah a page seen through three
+scholars. It shows the tree, tells where it comes from, and gives each sefirah a page seen through three
 traditions, Kabbalah, the Hermetic tradition and Hasidism. Every claim rests on a cited source the reader can check.
 
 ![The home page: the tree drawn after the Gra, the lens buttons, the list of sefirot and the start of the paths](docs/screenshots/home-en.png)
@@ -27,7 +27,7 @@ The lens buttons stay at the top of the window as you scroll. Below the tree com
 then the **historical images** for the current lens: plates from Cordovero, Ricius, Kircher, Fludd and others, each with its own credit and
 licence. Beside the Kabbalah lens, images from the Jewish tradition are never outnumbered by the rest.
 
-### The walk
+### The story
 
 A guided reading in five chapters. The text scrolls on one side, and the tree on the other changes with it:
 
@@ -40,7 +40,7 @@ A guided reading in five chapters. The text scrolls on one side, and the tree on
 5. **Where it came from:** the tree’s history era by era on a map, from the Merkavah texts to today. Each era is tagged
    lineage, influence debated or modern addition, and four old prints show the tree as it was drawn.
 
-![The walk in Spanish: «La figura del Gra», with the Hebrew letter of each path on the tree](docs/screenshots/walk-es.png)
+![The story in Spanish: «La figura del Gra», with the Hebrew letter of each path on the tree](docs/screenshots/walk-es.png)
 
 ### A page for each sefirah, in each lens
 
@@ -133,7 +133,7 @@ These fetch data once and write files that are committed, so the site build itse
 - `npm run host:image -- <id> …` hosts an image’s copy and writes its size and hash into its data file.
 - `npm run import:zohar` reads a local checkout of zohar-symbols (`ZOHAR_SYMBOLS_DIR`, default `../zohar-symbols`) and
   writes `src/data/zohar/zohar.json` and `SNAPSHOT.md`.
-- `npm run fetch:places` asks Wikidata for the coordinates of the places on the walk’s map.
+- `npm run fetch:places` asks Wikidata for the coordinates of the places on the story’s map.
 - `npm run build:basemap` draws the map’s land from Natural Earth into `src/data/map/land.svg`.
 - `npm run og:images` draws the link-preview images (`public/og/`) with headless Chrome.
 - `npm run readme:screenshots` takes this README’s screenshots from the live site.

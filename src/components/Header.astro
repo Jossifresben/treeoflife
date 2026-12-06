@@ -12,9 +12,10 @@ const { lang, alt, aboutHref, walk } = Astro.props;
 const other = otherLang(lang);
 const here = Astro.url.pathname;
 const home = homeUrl(lang);
+// The story (the chapters) comes first, then the tree (Jossi, 2026-12-06).
 const links = [
-  { key: 'tree', href: home, current: here === home || here.startsWith(`/${lang}/${SEGMENTS[lang].tree}/`) },
   walk[0] && { key: 'walk', href: walk[0].url, current: here.startsWith(`/${lang}/${SEGMENTS[lang].walk}/`) },
+  { key: 'tree', href: home, current: here === home || here.startsWith(`/${lang}/${SEGMENTS[lang].tree}/`) },
   aboutHref && { key: 'about', href: aboutHref, current: here === aboutHref },
 ].filter((l): l is { key: string; href: string; current: boolean } => !!l);
 ---

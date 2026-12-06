@@ -2,3 +2,7 @@
 # lead there.
 /es/fuentes  /es/acerca/  301
 /en/sources  /en/about/   301
+# The chapters were renamed «El relato» / "The story" (2026-12-06); their old addresses, cited in release 1.1.0, lead
+# to the same chapter.
+/es/camino/*  /es/relato/:splat  301
+/en/walk/*    /en/story/:splat   301

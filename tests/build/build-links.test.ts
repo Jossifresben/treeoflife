@@ -46,18 +46,18 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
   test('every page has a header with the title linking home and the main links, in its language', () => {
     const header = (p: string) => read(m, p).match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] ?? '';
     const cases: Array<[string, string, string, string[]]> = [
-      ['en/tree/chesed', '/en/', 'Tree of Life', ['Tree', 'Walk', 'About']],
-      ['en/about', '/en/', 'Tree of Life', ['Tree', 'Walk', 'About']],
-      ['en/walk/walk-1', '/en/', 'Tree of Life', ['Tree', 'Walk', 'About']],
-      ['es/arbol/jesed', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Sobre el sitio']],
-      ['es/acerca', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Sobre el sitio']],
-      ['es/camino/walk-1', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Sobre el sitio']],
+      ['en/tree/chesed', '/en/', 'Tree of Life', ['Story', 'Tree', 'About']],
+      ['en/about', '/en/', 'Tree of Life', ['Story', 'Tree', 'About']],
+      ['en/story/walk-1', '/en/', 'Tree of Life', ['Story', 'Tree', 'About']],
+      ['es/arbol/jesed', '/es/', 'Árbol de la Vida', ['Relato', 'Árbol', 'Sobre el sitio']],
+      ['es/acerca', '/es/', 'Árbol de la Vida', ['Relato', 'Árbol', 'Sobre el sitio']],
+      ['es/relato/walk-1', '/es/', 'Árbol de la Vida', ['Relato', 'Árbol', 'Sobre el sitio']],
     ];
     for (const [page, home, title, names] of cases) {
       const h = header(`${page}/index.html`);
       expect(h, page).toMatch(new RegExp(`<a class="site-title" href="${home}"[^>]*><svg class="site-mark"[^>]*aria-hidden="true"[\\s\\S]*?</svg><span>${title}</span></a>`));
       expect([...h.matchAll(/<nav[^>]*>([\s\S]*?)<\/nav>/g)][0][1].match(/<a [^>]*>([^<]*)<\/a>/g)!.map((a) => a.replace(/<[^>]+>/g, '')), page).toEqual(names);
-      expect(h, page).toMatch(new RegExp(`<a href="${home}"[^>]*>${names[0]}</a>`));
+      expect(h, page).toMatch(new RegExp(`<a href="${home}"[^>]*>${names[1]}</a>`));
     }
   });
   // Jossi's brand mark (2026-12-06): the favicon set and the manifest are linked from every page and shipped at the root.
@@ -71,17 +71,17 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     const manifest = JSON.parse(readFileSync(join(outs[m], 'site.webmanifest'), 'utf8')) as { icons: Array<{ src: string }> };
     for (const { src } of manifest.icons) expect(existsSync(join(outs[m], src)), src).toBe(true);
   });
-  test('the header’s Walk link goes to chapter 1, About to its page, and no link to a Sources page is left', () => {
+  test('the header’s Story link goes to chapter 1, About to its page, and no link to a Sources page is left', () => {
     const h = read(m, 'en/tree/chesed/index.html').match(/<header[\s\S]*?<\/header>/)![0];
-    expect(h).toContain('href="/en/walk/walk-1/"');
+    expect(h).toContain('href="/en/story/walk-1/"');
     expect(h).not.toContain('href="/en/sources/"');
     expect(h).toContain('href="/en/about/"');
-    expect(read(m, 'es/arbol/jesed/index.html').match(/<header[\s\S]*?<\/header>/)![0]).toContain('href="/es/camino/walk-1/"');
+    expect(read(m, 'es/arbol/jesed/index.html').match(/<header[\s\S]*?<\/header>/)![0]).toContain('href="/es/relato/walk-1/"');
   });
   test('the header marks the current section and needs no script', () => {
     const cur = (p: string) => read(m, p).match(/<header[\s\S]*?<\/header>/)![0].match(/<a [^>]*aria-current="page"[^>]*>([^<]*)</)?.[1];
     expect(cur('en/tree/chesed/index.html')).toBe('Tree');
-    expect(cur('en/walk/walk-1/index.html')).toBe('Walk');
+    expect(cur('en/story/walk-1/index.html')).toBe('Story');
     expect(cur('en/about/index.html')).toBe('About');
     expect(read(m, 'en/tree/chesed/index.html').match(/<header[\s\S]*?<\/header>/)![0]).not.toMatch(/data-home|<script/);
   });
@@ -163,9 +163,11 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(read(m, 'en/index.html')).not.toContain('href="/en/sources/"');
     expect(read(m, 'en/index.html')).toContain('href="/en/about/"');
   });
-  // The Sources page's old addresses, cited in releases 1.0.0 and 1.0.1, lead to About (Netlify reads _redirects).
-  test('the old Sources addresses redirect to About', () => {
+  // The Sources page's old addresses, cited in releases 1.0.0 and 1.0.1, lead to About; the chapters' old addresses
+  // (/es/camino/, /en/walk/, cited in 1.1.0) lead to the same chapter under /es/relato/ and /en/story/ (Netlify reads _redirects).
+  test('the old Sources and walk addresses redirect to their new places', () => {
     const rules = readFileSync(join(outs[m], '_redirects'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.trim().split(/\s+/));
-    expect(rules).toEqual([['/es/fuentes', '/es/acerca/', '301'], ['/en/sources', '/en/about/', '301']]);
+    expect(rules).toEqual([['/es/fuentes', '/es/acerca/', '301'], ['/en/sources', '/en/about/', '301'],
+      ['/es/camino/*', '/es/relato/:splat', '301'], ['/en/walk/*', '/en/story/:splat', '301']]);
   });
 });

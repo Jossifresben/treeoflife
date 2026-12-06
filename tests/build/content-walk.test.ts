@@ -27,8 +27,8 @@ describe('the real content: the walk', () => {
     ['antes-del-arbol', 'before-the-tree', 3, Infinity],
     ['diez-luces', 'ten-lights', 4, Infinity],
     ['veintidos-senderos', 'twenty-two-paths', 3, 5],
-  ] as const)('es/camino/%s/ lists its sections in order', (slug, chapter, min, max) => {
-    const page = join(outDir, `es/camino/${slug}/index.html`);
+  ] as const)('es/relato/%s/ lists its sections in order', (slug, chapter, min, max) => {
+    const page = join(outDir, `es/relato/${slug}/index.html`);
     expect(existsSync(page)).toBe(true);
     const expected = entries()
       .filter((e) => e?.kind === 'section' && e.lang === 'es' && e.chapter === chapter)
@@ -43,8 +43,8 @@ describe('the real content: the walk', () => {
   // It names sefirot only, so the paths stay hidden; it starts from Kéter and Maljut and ends with every sefirah but Dáat.
   // The last section, the hidden one, then shows the whole tree, paths and Dáat (Jossi, 2026-12-06: «we should show the
   // paths between the sephirots, and showing the hidden Da'at»): no `show`, and Dáat highlighted.
-  test('es/camino/diez-luces/ shows the tree growing, sefirot only, from Kéter and Maljut, then the whole tree with Dáat', () => {
-    const h = readFileSync(join(outDir, 'es/camino/diez-luces/index.html'), 'utf8');
+  test('es/relato/diez-luces/ shows the tree growing, sefirot only, from Kéter and Maljut, then the whole tree with Dáat', () => {
+    const h = readFileSync(join(outDir, 'es/relato/diez-luces/index.html'), 'utf8');
     const ids = sefirot.map((s) => s.id);
     const sections = order(h);
     const last = visualOf(h, sections.at(-1)!) as { show?: string[]; highlight?: string[] };
@@ -71,8 +71,8 @@ describe('the real content: the walk', () => {
   // needs to have the lines connecting the sephirots»); from the mothers on, the paths shown only grow, and end with all 22.
   // Each of Sefer Yetzirah's three classes (letters.json) is lit on its own in some section: the three mothers, the seven
   // doubles, the twelve simples. Every section draws each shown path's letter on its line (Jossi, 2026-12-06).
-  test('es/camino/veintidos-senderos/ lights the paths as it names them: mothers, doubles, simples, then all 22', () => {
-    const h = readFileSync(join(outDir, 'es/camino/veintidos-senderos/index.html'), 'utf8');
+  test('es/relato/veintidos-senderos/ lights the paths as it names them: mothers, doubles, simples, then all 22', () => {
+    const h = readFileSync(join(outDir, 'es/relato/veintidos-senderos/index.html'), 'utf8');
     const sefirotIds = sefirot.map((s) => s.id);
     const letterIds = letters.map((l) => l.id);
     const ends = new Map(gra.paths.map((p) => [p.letter, [p.from, p.to]]));
@@ -102,8 +102,8 @@ describe('the real content: the walk', () => {
 
   // Chapter 3 draws the letters: the tree's SVG carries each path's Hebrew letter (letters.json) on its line, at the spot
   // glyphPoints gives on the Gra's layout, the one the chapter draws.
-  test('es/camino/veintidos-senderos/ carries each path\u2019s letter on its line', () => {
-    const h = readFileSync(join(outDir, 'es/camino/veintidos-senderos/index.html'), 'utf8');
+  test('es/relato/veintidos-senderos/ carries each path\u2019s letter on its line', () => {
+    const h = readFileSync(join(outDir, 'es/relato/veintidos-senderos/index.html'), 'utf8');
     const svg = h.match(/<svg class="tree-svg"[\s\S]*?<\/svg>/)![0];
     const at = glyphPoints(gra as Layout);
     for (const l of letters) {
@@ -119,7 +119,7 @@ describe('the real content: the walk', () => {
   // Chapter 3's citations: every primary work it cites has a locus with an excerpt on file. A section that draws paths
   // cites the Gra's figure, which the wiring follows (gra.json's `source`). The chapter cites each Sefer Yetzirah passage
   // gra.json takes the element, planet and sign of each letter from; and it cites neither Luria nor a Western work.
-  test('es/camino/veintidos-senderos/ cites only loci with excerpts, the Gra’s figure wherever it draws paths, and the attributions’ passages', () => {
+  test('es/relato/veintidos-senderos/ cites only loci with excerpts, the Gra’s figure wherever it draws paths, and the attributions’ passages', () => {
     const own = entries().filter((e) => e?.lang === 'es' && (e.id === 'twenty-two-paths' || (e.kind === 'section' && e.chapter === 'twenty-two-paths')));
     expect(own.length).toBeGreaterThanOrEqual(4);
     const sources = own.flatMap((e) => (e.sources ?? []).map((s) => ({ ...s, page: e.id })));
@@ -128,7 +128,7 @@ describe('the real content: the walk', () => {
       expect(existsSync(excerptPath(s.work, s.locus!)), `${s.page}: no excerpt for ${s.work} ${s.locus}`).toBe(true);
     }
     const letterIds = letters.map((l) => l.id);
-    const h = readFileSync(join(outDir, 'es/camino/veintidos-senderos/index.html'), 'utf8');
+    const h = readFileSync(join(outDir, 'es/relato/veintidos-senderos/index.html'), 'utf8');
     for (const e of own.filter((e) => e.kind === 'section')) {
       const v = visualOf(h, e.id!) as { show?: string[] };
       if (!(v.show ?? letterIds).some((x) => letterIds.includes(x))) continue;
@@ -142,8 +142,8 @@ describe('the real content: the walk', () => {
   // Chapter 4 (Task 10b of Plan 2a), «Cómo se despliega el mundo»: three to five sections, in `order`, and each one is a
   // step of the unfold scene. Seven steps and at most five sections, so the sections pass over some steps, but they go
   // forward only: from Ein Sof's light (step 0) to the four worlds (step 6). The pane holds that scene and no other.
-  test('es/camino/como-se-despliega-el-mundo/ lists its sections in order, and they drive the unfold scene from step 0 to step 6', () => {
-    const page = join(outDir, 'es/camino/como-se-despliega-el-mundo/index.html');
+  test('es/relato/como-se-despliega-el-mundo/ lists its sections in order, and they drive the unfold scene from step 0 to step 6', () => {
+    const page = join(outDir, 'es/relato/como-se-despliega-el-mundo/index.html');
     expect(existsSync(page)).toBe(true);
     const h = readFileSync(page, 'utf8');
     expect(h).toMatch(/<h1[^>]*>Cómo se despliega el mundo<\/h1>/);
@@ -170,7 +170,7 @@ describe('the real content: the walk', () => {
   // `later` with its period (Cordovero and Luria). The section on the repair step, where the scene draws the channels,
   // cites the Gra's figure, which the wiring follows (gra.json's `source`, ruling R37), and its text says so. The four
   // worlds' verse is quoted from the Hebrew excerpt and the Reina-Valera excerpt of Isaiah 43:7, as stored.
-  test('es/camino/como-se-despliega-el-mundo/ cites only loci with excerpts, the Gra’s figure at the repair step, and Isaiah 43:7 as stored', () => {
+  test('es/relato/como-se-despliega-el-mundo/ cites only loci with excerpts, the Gra’s figure at the repair step, and Isaiah 43:7 as stored', () => {
     const own = entries().filter((e) => e?.lang === 'es' && (e.id === 'how-the-world-unfolds' || (e.kind === 'section' && e.chapter === 'how-the-world-unfolds')));
     expect(own.length).toBeGreaterThanOrEqual(4);
     for (const e of own) {
@@ -181,7 +181,7 @@ describe('the real content: the walk', () => {
         expect(existsSync(excerptPath(s.work, s.locus!)), `${e.id}: no excerpt for ${s.work} ${s.locus}`).toBe(true);
       }
     }
-    const h = readFileSync(join(outDir, 'es/camino/como-se-despliega-el-mundo/index.html'), 'utf8');
+    const h = readFileSync(join(outDir, 'es/relato/como-se-despliega-el-mundo/index.html'), 'utf8');
     const repair = own.find((e) => e.kind === 'section' && visualOf(h, e.id!).step === 5);
     expect(repair, 'no section shows the repair step').toBeDefined();
     expect(repair!.sources, `${repair!.id} shows the channels but does not cite the Gra's figure`).toContainEqual(gra.source);
@@ -197,6 +197,6 @@ describe('the real content: the walk', () => {
 
   // Ruling R37 on the real page: the chapter's unfold scene draws the Gra's tree, and at the repair step Da'at's dashed
   // circle sits where four channels end and one runs through.
-  test('es/camino/como-se-despliega-el-mundo/ draws Da’at’s dashed circle at the repair step', () =>
-    expectDaatWhereChannelsMeet(readFileSync(join(outDir, 'es/camino/como-se-despliega-el-mundo/index.html'), 'utf8'), outDir));
+  test('es/relato/como-se-despliega-el-mundo/ draws Da’at’s dashed circle at the repair step', () =>
+    expectDaatWhereChannelsMeet(readFileSync(join(outDir, 'es/relato/como-se-despliega-el-mundo/index.html'), 'utf8'), outDir));
 });

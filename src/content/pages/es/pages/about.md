@@ -12,7 +12,7 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Este sitio es una guía del Árbol de la Vida de la Cabalá para quien quiera conocerlo sin ser especialista. Tiene dos entradas: un camino en cinco capítulos y el árbol, donde cada sefirá y cada sendero tienen su página. El árbol se lee desde tres tradiciones: la Cabalá, la tradición hermética y el jasidismo, cada una con sus propios textos.
+Este sitio es una guía del Árbol de la Vida de la Cabalá para quien quiera conocerlo sin ser especialista. Tiene dos entradas: un relato en cinco capítulos y el árbol, donde cada sefirá y cada sendero tienen su página. El árbol se lee desde tres tradiciones: la Cabalá, la tradición hermética y el jasidismo, cada una con sus propios textos.
 
 Lo que el sitio afirma viene de una fuente citada. Al pie de cada texto, una línea dice de qué tradición viene, de qué época y de qué obras. Cada cita de un texto primario remite a un extracto guardado en el repositorio del sitio, y unas pruebas automáticas comprueban que la cita está en ese extracto palabra por palabra.
 

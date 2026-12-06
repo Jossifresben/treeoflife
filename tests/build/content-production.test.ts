@@ -12,7 +12,7 @@ describe('the real content in production', () => {
     const b = builds['real-production'];
     expect(b.status, b.output).toBe(0);
     for (const p of ['es/index.html', 'en/index.html', 'es/acerca/index.html', 'en/about/index.html']) expect(existsSync(join(b.dir, p)), p).toBe(true);
-    for (const p of ['es/arbol/keter', 'es/camino/antes-del-arbol', 'en/tree/keter', 'en/walk/before-the-tree']) expect(existsSync(join(b.dir, p, 'index.html')), p).toBe(true);
+    for (const p of ['es/arbol/keter', 'es/relato/antes-del-arbol', 'en/tree/keter', 'en/story/before-the-tree']) expect(existsSync(join(b.dir, p, 'index.html')), p).toBe(true);
   });
   // Jossi, 2026-12-06: «The sephirots in the Tree view should be at top, followed by the images»; later the same day,
   // «the order should be, the sephirot, then the paths and after that the images».

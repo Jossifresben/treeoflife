@@ -31,8 +31,8 @@ describe('readLast', () => {
 
 describe('homeLast', () => {
   test('the last page, unless it is a chapter of the walk', () => {
-    expect(homeLast(stored({ path: '/en/tree/aleph/hermetic/', label: 'Aleph · Hermetic' }), 'en', '/en/walk/'))
+    expect(homeLast(stored({ path: '/en/tree/aleph/hermetic/', label: 'Aleph · Hermetic' }), 'en', '/en/story/'))
       .toEqual({ path: '/en/tree/aleph/hermetic/', label: 'Aleph · Hermetic' });
-    expect(homeLast(stored({ path: '/en/walk/ten-lights/', label: 'Ten lights' }), 'en', '/en/walk/')).toBeNull();
+    expect(homeLast(stored({ path: '/en/story/ten-lights/', label: 'Ten lights' }), 'en', '/en/story/')).toBeNull();
   });
 });

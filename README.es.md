@@ -5,7 +5,7 @@
 [English](README.md) · **Sitio en línea: [etzhachaim.netlify.app](https://etzhachaim.netlify.app)**
 
 Una guía bilingüe (español e inglés) del Árbol de la Vida de la Cabalá, escrita para lectores curiosos que no son
-académicos. Muestra el árbol, recorre de dónde viene y da a cada sefirá una página vista desde tres tradiciones: la
+académicos. Muestra el árbol, cuenta de dónde viene y da a cada sefirá una página vista desde tres tradiciones: la
 Cabalá, la tradición hermética y el jasidismo. Cada afirmación se apoya en una fuente citada que el lector puede
 comprobar.
 
@@ -30,7 +30,7 @@ las sefirot, los veintidós senderos y luego las **imágenes históricas** de la
 otros, cada una con su propio crédito y su licencia. Junto a la lente de Cabalá, las imágenes de la tradición judía
 nunca quedan en minoría.
 
-### El camino
+### El relato
 
 Una lectura guiada en cinco capítulos. El texto avanza a un lado, y el árbol del otro cambia con él:
 
@@ -44,7 +44,7 @@ Una lectura guiada en cinco capítulos. El texto avanza a un lado, y el árbol d
    época lleva su etiqueta (linaje, influencia discutida o añadido moderno), y cuatro láminas antiguas muestran el árbol
    tal como se dibujó.
 
-![El camino en español: «La figura del Gra», con la letra hebrea de cada sendero sobre el árbol](docs/screenshots/walk-es.png)
+![El relato en español: «La figura del Gra», con la letra hebrea de cada sendero sobre el árbol](docs/screenshots/walk-es.png)
 
 ### Una página para cada sefirá, en cada lente
 
@@ -144,7 +144,7 @@ usa la red.
 - `npm run host:image -- <id> …` aloja la copia de una imagen y escribe su tamaño y su hash en su archivo de datos.
 - `npm run import:zohar` lee una copia local de zohar-symbols (`ZOHAR_SYMBOLS_DIR`, por defecto `../zohar-symbols`) y
   escribe `src/data/zohar/zohar.json` y `SNAPSHOT.md`.
-- `npm run fetch:places` pide a Wikidata las coordenadas de los lugares del mapa del camino.
+- `npm run fetch:places` pide a Wikidata las coordenadas de los lugares del mapa del relato.
 - `npm run build:basemap` dibuja la tierra del mapa a partir de Natural Earth en `src/data/map/land.svg`.
 - `npm run og:images` dibuja con Chrome sin interfaz las imágenes de vista previa de los enlaces (`public/og/`).
 - `npm run readme:screenshots` toma desde el sitio en línea las capturas de este README.
