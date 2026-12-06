@@ -65,7 +65,13 @@ export function buildSnapshot(dir) {
 }
 
 function snapshotMd(dir, z) {
-  const commit = execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  // git's own complaint ("fatal: not a git repository") goes into the error, not onto the terminal.
+  let commit;
+  try {
+    commit = execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  } catch (e) {
+    throw new Error(`${dir}: cannot read the zohar-symbols commit (git rev-parse HEAD): ${String(e.stderr ?? e.message).trim()}`);
+  }
   const date = new Date().toISOString().slice(0, 10);
   return `# Zohar snapshot
 

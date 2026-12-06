@@ -3,7 +3,6 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
-// @ts-expect-error plain ESM script
 import { buildSnapshot, writeSnapshot } from '../scripts/import-zohar.mjs';
 
 const fixture = 'tests/fixtures/zohar';
@@ -23,7 +22,7 @@ describe('buildSnapshot on the fixture', () => {
       model: 'test-model', created_at: '2026-01-02',
     });
   });
-  test('interpretation keys are omitted when absent', () => expect(Object.keys(run(fixture).by_node.gevurah.passage)).not.toContain('interp_es'));
+  test('interpretation keys are omitted when absent', () => expect(Object.keys(run(fixture).by_node.gevurah.passage!)).not.toContain('interp_es'));
   test('node with no translated passage gets null', () => expect(run(fixture).by_node.hod.passage).toBeNull());
   test('only the ten sefirot are keyed, never ein_sof, sitra_ahra or daat', () => {
     const keys = Object.keys(run(fixture).by_node);

@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 
 const FLAGGED = ['Tsimtsum', 'el repliegue', 'Tikún', 'Atsilut', 'Beriá', 'Yetsirá', 'Asiyá', 'Adam Kadmón', 'Extremidades', 'Gerona', 'Girona'];
 const NOT_FOUND = 'not found under src/';
-const ES_I18N = 'src/i18n/es.json';
 
 const noNiqqud = (s) => s.replace(/[֑-ׇ]/g, '');
 const cell = (s) => String(s ?? '').replace(/\|/g, '\\|');
