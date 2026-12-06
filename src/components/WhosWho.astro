@@ -8,8 +8,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { t, type Lang } from '../lib/i18n';
 import { linkPeople, matchersFor } from '../lib/link-people';
 import { mode } from '../lib/mode';
-import { byBirth, groupOf, lifeSpan, PEOPLE, personById, placesLine, shownRecord } from '../lib/people';
-import { published } from '../lib/publish';
+import { byBirth, groupOf, lifeSpan, PEOPLE, personById, placesLine, shownPeople, shownRecord } from '../lib/people';
 import { allRoutes } from '../lib/routes';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -30,9 +29,9 @@ for (const r of await allRoutes()) {
 
 // The live entries that some page names.
 const all = await getCollection('pages');
-const keep = new Set(published(all.map((e) => e.data), mode()));
+const shown = new Set(shownPeople(all.map((e) => e.data), mode(), lang, named));
 const entries = await Promise.all(all
-  .filter((e) => keep.has(e.data) && e.data.kind === 'person' && e.data.lang === lang && named.has(e.data.id))
+  .filter((e) => shown.has(e.data))
   .map(async (e) => {
     const d = e.data;
     if (d.kind !== 'person') throw new Error('unreachable');

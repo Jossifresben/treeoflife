@@ -35,5 +35,26 @@
   "wiki": {
     "es": "Rudolf Steiner",
     "en": "Rudolf Steiner"
+  },
+  "contested": {
+    "birthplace": [
+      {
+        "qid": "Q746303",
+        "labels": {
+          "es": "Donji Kraljevec",
+          "en": "Donji Kraljevec"
+        }
+      },
+      {
+        "qid": "Q109566736",
+        "labels": {
+          "es": "Kraljevec",
+          "en": "Kraljevec"
+        },
+        "from": {
+          "es": "en"
+        }
+      }
+    ]
   }
 }

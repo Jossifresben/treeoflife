@@ -2,10 +2,25 @@
 // to trust, and a polite GET that waits between requests and retries when the API says it is getting too many.
 export const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
 
+const usableClaims = (claims) => claims.filter((c) => c.rank !== 'deprecated' && c.mainsnak?.snaktype === 'value');
+
 /** The claim to trust: the preferred one, else the first normal one; never a deprecated one or a no-value. */
 export function bestClaim(claims = []) {
-  const usable = claims.filter((c) => c.rank !== 'deprecated' && c.mainsnak?.snaktype === 'value');
+  const usable = usableClaims(claims);
   return usable.find((c) => c.rank === 'preferred') ?? usable[0];
+}
+
+/**
+ * The claims Wikidata leaves contested: when none is preferred and the usable ones disagree by `keyOf`, the first claim
+ * of each value, in Wikidata's order; otherwise null. With no preferred claim the first is only the order they are stored
+ * in, not a ranking (review, whos-who final).
+ */
+export function contestedClaims(claims = [], keyOf) {
+  const usable = usableClaims(claims);
+  if (usable.some((c) => c.rank === 'preferred')) return null;
+  const byKey = new Map();
+  for (const c of usable) if (!byKey.has(keyOf(c))) byKey.set(keyOf(c), c);
+  return byKey.size > 1 ? [...byKey.values()] : null;
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

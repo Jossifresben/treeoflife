@@ -1,7 +1,8 @@
 // Who's who (spec 2026-12-06 whos-who §8): an entry's head line, its dates and its places, is written by code from the
 // person's Wikidata record (ruling R45), never typed. Entries are grouped by birth century, historians last.
 import { describe, expect, test } from 'vitest';
-import { byBirth, groupOf, lifeSpan, PEOPLE, peopleHref, personRecord, placesLine, shownRecord, wikiSnapshot, type PersonRecord } from '../src/lib/people';
+import { asShown, byBirth, groupOf, lifeSpan, PEOPLE, peopleHref, personRecord, placesLine, shownPeople, shownRecord, wikiSnapshot, type PersonRecord } from '../src/lib/people';
+import { published } from '../src/lib/publish';
 import type { PageData } from '../src/lib/schema';
 
 const at = (time: string, precision = 9, circa = false) => ({ time, precision, circa });
@@ -40,6 +41,17 @@ describe('lifeSpan', () => {
   test('throws on a precision coarser than a century', () => {
     expect(() => span(at('+1000-00-00T00:00:00Z', 6), null)).toThrow(/precision/);
   });
+  test('a contested date shows every value Wikidata gives, earliest first, with a spaced dash', () => {
+    const born = at('+1250-01-01T00:00:00Z', 9, true);
+    const r = rec({ born, died: at('+1305-00-00T00:00:00Z'), contested: { born: [born, at('+1240-00-00T00:00:00Z', 9, true)] } });
+    expect(lifeSpan(r, 'es')).toBe('c. 1240 / c. 1250 – 1305');
+    const d = rec({ born: at('+1240-00-00T00:00:00Z'), died: at('+1292-00-00T00:00:00Z'), contested: { died: [at('+1292-00-00T00:00:00Z'), at('+1291-01-01T00:00:00Z')] } });
+    expect(lifeSpan(d, 'en')).toBe('1240 – 1291 / 1292');
+  });
+  test('a contest between a year and the same year circa shows the year circa, once', () => {
+    const died = at('+1325-01-01T00:00:00Z');
+    expect(lifeSpan(rec({ born: at('+1248-00-00T00:00:00Z'), died, contested: { died: [died, at('+1325-00-00T00:00:00Z', 9, true)] } }), 'es')).toBe('1248 – c. 1325');
+  });
 });
 
 describe('placesLine', () => {
@@ -52,6 +64,36 @@ describe('placesLine', () => {
     expect(p(place('Safed', 'Safed'), null, 'es')).toBe('Safed');
     expect(p(null, place('Damasco', 'Damascus'), 'es')).toBe('→ Damasco');
     expect(p(null, null, 'en')).toBeNull();
+  });
+  test('a contested place shows every place Wikidata gives, in its order', () => {
+    const g = { qid: 'Q11953', labels: { es: 'Guadalajara', en: 'Guadalajara' } };
+    const l = { qid: 'Q15699', labels: { es: 'León', en: 'León' } };
+    const r = rec({ birthplace: g, deathplace: place('Arévalo', 'Arévalo'), contested: { birthplace: [g, l] } });
+    expect(placesLine(r, 'es')).toBe('Guadalajara / León → Arévalo');
+  });
+});
+
+describe('asShown: the registry\'s rulings on a record', () => {
+  const g = { qid: 'Q11953', labels: { es: 'Guadalajara', en: 'Guadalajara' } };
+  const l = { qid: 'Q15699', labels: { es: 'León', en: 'León' } };
+  const c1250 = at('+1250-01-01T00:00:00Z', 9, true);
+  const c1240 = at('+1240-00-00T00:00:00Z', 9, true);
+  const r = rec({ born: c1250, birthplace: g, contested: { born: [c1250, c1240], birthplace: [g, l] } });
+  const who = (o: object) => ({ id: 'x', qid: 'Q1', names: { es: { name: 'x', match: ['x'] }, en: { name: 'x', match: ['x'] } }, ...o });
+  test('a pick settles a contest: the place by its item, the date by its year', () => {
+    const s = asShown(r, who({ pick: { birthplace: { value: 'Q15699', why: 'x' }, born: { value: '1240', why: 'x' } } }));
+    expect(s.birthplace).toEqual(l);
+    expect(s.born).toEqual(c1240);
+    expect(s.contested).toEqual({});
+  });
+  test('a pick that names no value Wikidata gives, or a fact it does not contest, is an error', () => {
+    expect(() => asShown(r, who({ pick: { birthplace: { value: 'Q1', why: 'x' } } }))).toThrow(/Q1/);
+    expect(() => asShown(r, who({ pick: { died: { value: '1305', why: 'x' } } }))).toThrow(/died/);
+  });
+  test('an omitted fact is not shown, contested or not', () => {
+    const s = asShown(r, who({ omit: { birthplace: 'x' } }));
+    expect(s.birthplace).toBeNull();
+    expect(s.contested).toEqual({ born: [c1250, c1240] });
   });
 });
 
@@ -89,6 +131,10 @@ describe('the records as the page shows them', () => {
     expect(lifeSpan(shownRecord('nahmanides'), 'en')).toBe('c. 1194 – c. 1270');
     expect(lifeSpan(shownRecord('idel'), 'es')).toBe('n. 1947');
   });
+  test('Moses de León, whose birth Wikidata contests, shows the contest', () => {
+    expect(lifeSpan(shownRecord('moses-de-leon'), 'es')).toBe('c. 1240 / c. 1250 – 1305');
+    expect(placesLine(shownRecord('moses-de-leon'), 'es')).toMatch(/^Guadalajara \/ León → /);
+  });
   test('a snapshot where there is an article, null where there is none', () => {
     expect(wikiSnapshot('vital', 'es')?.lang).toBe('es');
     expect(wikiSnapshot('idel', 'es')).toBeNull();
@@ -107,5 +153,36 @@ describe('peopleHref', () => {
   });
   test('null for everyone when the page is not live in that language', () => {
     expect(peopleHref('en', [page('es', 'quien-es-quien'), person('vital', 'en')])('vital')).toBeNull();
+  });
+});
+
+describe('shownPeople: the entries the Who\'s who page lists', () => {
+  // The batch state (review, whos-who final): the page approved, one person approved, one half-approved, one draft.
+  const common = { drafted_by: 'claude', drafted_on: '2026-12-06', sources: [] } as const;
+  const page = (lang: 'es' | 'en', slug: string) =>
+    ({ ...common, status: 'approved', kind: 'page', id: 'whos-who', slug, title: 'x', lang, label: 'authorial', period: 'x' }) as unknown as PageData;
+  const person = (id: string, lang: 'es' | 'en', status: 'approved' | 'draft') =>
+    ({ ...common, status, kind: 'person', id, lang, wiki: ['en'] }) as unknown as PageData;
+  const all = [
+    page('es', 'quien-es-quien'), page('en', 'whos-who'),
+    person('vital', 'es', 'approved'), person('vital', 'en', 'approved'),
+    person('luria', 'es', 'approved'), person('luria', 'en', 'draft'),
+    person('cordovero', 'es', 'draft'), person('cordovero', 'en', 'draft'),
+    person('pico', 'es', 'approved'), person('pico', 'en', 'approved'),
+  ];
+  const named = new Set(['vital', 'luria', 'cordovero']);
+  const ids = (ds: PageData[]) => ds.map((d) => d.id);
+
+  test('production lists only a person whose pair is approved, and links only that one', () => {
+    expect(ids(shownPeople(all, 'production', 'es', named))).toEqual(['vital']);
+    const href = peopleHref('es', published(all, 'production'));
+    expect(['vital', 'luria', 'cordovero'].map(href)).toEqual(['/es/quien-es-quien/#vital', null, null]);
+  });
+  test('preview lists the drafts too, in the language asked', () => {
+    expect(ids(shownPeople(all, 'preview', 'en', named))).toEqual(['vital', 'luria', 'cordovero']);
+    expect(shownPeople(all, 'preview', 'en', named).every((d) => d.lang === 'en')).toBe(true);
+  });
+  test('a live person no page names is not listed', () => {
+    expect(ids(shownPeople(all, 'production', 'es', named))).not.toContain('pico');
   });
 });

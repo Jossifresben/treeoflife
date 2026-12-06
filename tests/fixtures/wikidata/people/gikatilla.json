@@ -1016,6 +1016,23 @@
             "value": "Peñafiel"
           }
         }
+      },
+      "Q984656": {
+        "id": "Q984656",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Penafiel"
+          },
+          "es": {
+            "language": "es",
+            "value": "Penafiel"
+          },
+          "mul": {
+            "language": "mul",
+            "value": "Penafiel"
+          }
+        }
       }
     }
   }

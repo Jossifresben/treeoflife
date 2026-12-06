@@ -10,7 +10,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bestClaim, getJson, wbgetentitiesUrl } from './wikidata-lib.mjs';
+import { bestClaim, contestedClaims, getJson, wbgetentitiesUrl } from './wikidata-lib.mjs';
 
 const USER_AGENT = 'treeoflife-site-build/0.1 (fetch-people.mjs)';
 const CIRCA = 'Q5727902'; // P1480 sourcing circumstances: circa
@@ -46,10 +46,15 @@ function placeOf(claim, places) {
   return Object.keys(from).length ? { qid, labels, from } : { qid, labels };
 }
 
-/** The ids of the places the person's best birth and death claims name. */
+const placeId = (claim) => claim?.mainsnak.datavalue?.value?.id;
+const timeKey = (claim) => JSON.stringify(timeOf(claim));
+const FACTS = [['born', 'P569', timeKey], ['died', 'P570', timeKey], ['birthplace', 'P19', placeId], ['deathplace', 'P20', placeId]];
+
+/** The ids of the places the person's best birth and death claims name, and of every place a contested claim names. */
 export function placeIdsOf(response, qid) {
   const c = response.entities?.[qid]?.claims ?? {};
-  return ['P19', 'P20'].map((p) => bestClaim(c[p])?.mainsnak.datavalue?.value?.id).filter(Boolean);
+  const ids = ['P19', 'P20'].flatMap((p) => [bestClaim(c[p]), ...(contestedClaims(c[p], placeId) ?? [])].map(placeId));
+  return [...new Set(ids.filter(Boolean))];
 }
 
 /** The stored record of person `id` (item `qid`) from the wbgetentities `response` and the `places` response. Throws rather than guess. */
@@ -58,11 +63,18 @@ export function personRecordFrom(response, places, qid, id, url, retrieved) {
   if (!e || 'missing' in e) throw new Error(`${qid}: not in the Wikidata response`);
   const c = e.claims ?? {};
   const labels = Object.fromEntries(['es', 'en'].filter((l) => label(e.labels, l)).map((l) => [l, label(e.labels, l)]));
+  // Every claim of a fact Wikidata contests (no preferred claim, values that disagree), so the page can show the contest.
+  const contested = {};
+  for (const [fact, p, keyOf] of FACTS) {
+    const cs = contestedClaims(c[p], keyOf);
+    if (cs) contested[fact] = cs.map((x) => (keyOf === placeId ? placeOf(x, places) : timeOf(x)));
+  }
   return {
     kind: 'wikidata', person: id, qid, url, retrieved, labels,
     born: timeOf(bestClaim(c.P569)), died: timeOf(bestClaim(c.P570)),
     birthplace: placeOf(bestClaim(c.P19), places), deathplace: placeOf(bestClaim(c.P20), places),
     wiki: { es: e.sitelinks?.eswiki?.title ?? null, en: e.sitelinks?.enwiki?.title ?? null },
+    ...(Object.keys(contested).length ? { contested } : {}),
   };
 }
 
@@ -97,6 +109,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     writeFileSync(join(root, peopleRecordPath(p.id)), JSON.stringify(record, null, 2) + '\n');
     writeFileSync(join(root, peopleFixturePath(p.id)), JSON.stringify(fixture, null, 2) + '\n');
     console.log([p.id.padEnd(20), String(record.labels.en ?? record.labels.es).padEnd(34), show(record.born).padEnd(22), show(record.died).padEnd(22),
-      `${record.birthplace?.labels.en ?? '—'} → ${record.deathplace?.labels.en ?? '—'}`].join(' '));
+      `${record.birthplace?.labels.en ?? '—'} → ${record.deathplace?.labels.en ?? '—'}`,
+      record.contested ? `CONTESTED: ${Object.keys(record.contested).join(', ')}` : ''].join(' '));
   }
 }
