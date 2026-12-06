@@ -3,7 +3,6 @@
   "site.description": "El Árbol de la Vida de la Cabalá, leído en sus fuentes: un recorrido guiado y las sefirot vistas desde la Cabalá, el jasidismo y la tradición hermética.",
   "og.alt": "El árbol de las sefirot, la marca del sitio, junto al título «Árbol de la Vida» y su nombre hebreo, עץ החיים.",
   "og.alt.both": "El árbol de las sefirot, la marca del sitio, junto a los títulos «Árbol de la Vida» y «Tree of Life» y su nombre hebreo, עץ החיים.",
-  "site.editor": "Editor del sitio",
   "lang.other": "English",
   "lang.code": "EN",
   "theme.dark": "Tema oscuro",
@@ -70,6 +69,7 @@
   "fact.divine_name": "Nombre divino",
   "fact.body": "Cuerpo",
   "fact.soul_power": "Poder del alma",
+  "fact.grade": "Grado (777)",
   "letter.class.mother": "Letra madre",
   "letter.class.double": "Letra doble",
   "letter.class.simple": "Letra simple",
@@ -161,5 +161,12 @@
   "sources.wikidata.name": "Wikidata",
   "sources.wikidata.text": "Coordenadas de los lugares, con licencia CC0.",
   "sources.naturalearth.name": "Natural Earth",
-  "sources.naturalearth.text": "Mapa base, de dominio público."
+  "sources.naturalearth.text": "Mapa base, de dominio público.",
+  "metal.mercury": "Mercurio",
+  "metal.silver": "Plata",
+  "metal.copper": "Cobre",
+  "metal.tin": "Estaño",
+  "metal.iron": "Hierro",
+  "metal.gold": "Oro",
+  "metal.lead": "Plomo"
 }

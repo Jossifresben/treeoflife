@@ -1,0 +1,21 @@
+{
+  "work": "crowley-777",
+  "locus": "Table III, col. LXXXI, key scale 12–32",
+  "url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_sha256": "aa57637fb1bb85e6dec6ff870ac9262b6bed5552c1805c3b3b29820a7914ede2",
+  "page": 34,
+  "retrieved": "2026-12-06",
+  "licence": "Published in 1909, it is public domain in the US; Crowley died in 1947, so it has been public domain in the EU and UK since 2018. The scan is The 100th Monkey Press's; the site cites cells of the book's tables, transcribed by a model, and shows Jossi Fresco's crop of the Tree of Life plate from that scan (src/data/images/crowley-777-tree-1909.json)",
+  "text": "Key Scale | col. LXXXI. Metals.\n12 Mercury\n13 Silver\n14 Copper\n21 Tin\n27 Iron\n30 Gold\n32 Lead",
+  "sha256": "de09b7d704e3d3f41298fb0e2f520ca0d8c87171f8d09f84eb1cdb11589b14bb",
+  "transcription": {
+    "by": "model",
+    "note": "the column of metals on the seven planetary keys; dot leaders are not transcribed; the table is Table III, as the facing page's head reads (PDF p. 35)"
+  },
+  "translation": {
+    "by": "model",
+    "checked_by": "editor",
+    "es": "Escala clave | col. LXXXI. Metales.\n12 Mercurio\n13 Plata\n14 Cobre\n21 Estaño\n27 Hierro\n30 Oro\n32 Plomo"
+  }
+}

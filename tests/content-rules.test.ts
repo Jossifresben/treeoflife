@@ -75,6 +75,8 @@ describe('the real content', () => {
   // production publishes every one. A page set back to draft takes its twin out with it.
   // The 22 Hermetic letter entries, drafted on 2026-12-06, were approved by Jossi the same day («approve the 22 Hermetic
   // entries»), so production again publishes every page.
+  // The 34 Hermetic pages the alchemy work revised (the ten sefirot but Da'at, the seven double letters, in both
+  // languages) were approved by Jossi on 2026-12-06 («Approve all 34»).
   test('production publishes only pairs approved in both languages: today, every real page', () => {
     const all = entries() as unknown as PageData[];
     expect(all.length).toBeGreaterThan(0);

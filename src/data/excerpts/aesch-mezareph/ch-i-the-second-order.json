@@ -1,0 +1,19 @@
+{
+  "work": "aesch-mezareph",
+  "locus": "Ch. I, the second order",
+  "url": "https://archive.org/details/WestcottWWCollectaneaHermeticaVolume04",
+  "text_url": "https://archive.org/download/WestcottWWCollectaneaHermeticaVolume04/Westcott%20W%20W%20-%20Collectanea%20Hermetica%20-%20Volume%2004_djvu.txt",
+  "retrieved": "2026-12-06",
+  "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
+  "text": "For it may be said, the three^ Supernals are the Three Fountains of Metallic things. The thick water is Kether, Salt is Chokmah, and Sulphur is Binah ; for known reasons. And so the Seven Inferior will represent the Seven Metals, viz., Gedulah and Geburah, Silver and Gold ; Tiphereth, Iron; Netzach and Hod, Tin and Copper; Jesod, Lead; and Malkuth will be the Metallic Woman, and the Luna of the Wise Men ; and the_Field into which the Seeds of secret Minerals ought to be cast, that is the Water of Gold, as this Name (Mezahab 16 ) occurs, Genesis, c. 36, v. 39.",
+  "sha256": "7571004e2d4b53412683dcb95f1da08f378f98b8737767a6b30e9fe8a824aa3a",
+  "ocr_check": {
+    "page": 11,
+    "note": "«three^» is a handwritten mark over «three» in the scan; «the_Field» is a mark in the print; the numeral 16 is a footnote mark."
+  },
+  "translation": {
+    "by": "model",
+    "checked_by": "editor",
+    "es": "Pues puede decirse que las tres superiores son las tres fuentes de las cosas metálicas. El agua espesa es Kéter, la sal es Jojmá y el azufre es Biná, por razones conocidas. Y así las siete inferiores representarán los siete metales, a saber: Guedulá y Guevurá, la plata y el oro; Tiféret, el hierro; Nétsaj y Hod, el estaño y el cobre; Yesod, el plomo; y Maljut será la mujer metálica, y la luna de los sabios, y el campo en el que deben echarse las semillas de los minerales secretos, que es el agua de oro, como aparece este nombre (Mezahab) en Génesis, c. 36, v. 39."
+  }
+}

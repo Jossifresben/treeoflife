@@ -1,9 +1,6 @@
 ---
-// The site’s editor, with his ORCID iD (shown as the full https URL, as ORCID asks): in every footer. The About page
-// names him in its own text.
-import { t, type Lang } from '../lib/i18n';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const orcid = 'https://orcid.org/0009-0000-2026-0836';
+// The site’s editor, in every footer: his name, unlabelled, and his ORCID iD shown bare («ORCID 0009-…»), the whole of
+// it a link to his ORCID record (Jossi, 2026-12-06). The About page names him in its own text.
+const orcid = '0009-0000-2026-0836';
 ---
-<span class="editor">{t(lang, 'site.editor')}: Jossi Fresco · ORCID <a href={orcid}>{orcid}</a></span>
+<span class="editor">Jossi Fresco · <a href={`https://orcid.org/${orcid}`}>ORCID {orcid}</a></span>

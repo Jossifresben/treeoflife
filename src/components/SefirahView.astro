@@ -11,12 +11,13 @@ const { lang, data } = Astro.props;
 const he = sefirot.find((s) => s.id === data.id)!.he;
 const lens = data.lens as Lens;
 ---
-<NodeHead lang={lang} id={data.id} he={he} title={data.title} />
+<NodeHead lang={lang} id={data.id} he={he} title={data.title} lens={data.lens as Lens} />
 <LensTabs lang={lang} kind="sefirah" id={data.id} current={lens} />
 <dl class="facts">
   {data.meaning && <><dt>{t(lang, 'fact.meaning')}</dt><dd>{data.meaning}</dd></>}
   {data.divine_name && <><dt>{t(lang, 'fact.divine_name')}</dt><dd class="he" lang="he" dir="rtl">{data.divine_name}</dd></>}
   {data.body && <><dt>{t(lang, 'fact.body')}</dt><dd>{data.body}</dd></>}
+  {lens === 'western' && data.grade && <><dt>{t(lang, 'fact.grade')}</dt><dd>{data.grade}</dd></>}
   {lens === 'inner' && data.soul_power && <><dt>{t(lang, 'fact.soul_power')}</dt><dd>{data.soul_power}</dd></>}
 </dl>
 <slot />

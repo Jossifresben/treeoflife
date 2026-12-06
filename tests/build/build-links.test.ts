@@ -100,13 +100,15 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(zoharNote(read(m, 'en/tree/chesed/index.html'))).toContain(`<a ${en}`);
     expect(zoharNote(read(m, 'es/arbol/jesed/index.html'))).toContain(`<a ${es}`);
   });
+  // The footer names the editor with no label, and shows his iD bare, «ORCID 0009-…», the whole of it a link to the
+  // ORCID record (Jossi, 2026-12-06).
   test('the site editor and his ORCID iD appear in every footer, in both languages', () => {
-    const orcid = '<a href="https://orcid.org/0009-0000-2026-0836">https://orcid.org/0009-0000-2026-0836</a>';
+    const line = 'Jossi Fresco · <a href="https://orcid.org/0009-0000-2026-0836">ORCID 0009-0000-2026-0836</a>';
     const footer = (h: string) => h.match(/<footer>[\s\S]*?<\/footer>/)![0];
-    for (const [file, label] of [['en/tree/chesed', 'Site editor'], ['en/about', 'Site editor'], ['es/arbol/jesed', 'Editor del sitio'], ['es/acerca', 'Editor del sitio']] as const) {
+    for (const file of ['en/tree/chesed', 'en/about', 'es/arbol/jesed', 'es/acerca']) {
       const f = footer(read(m, `${file}/index.html`));
-      expect(f, file).toContain(`${label}: Jossi Fresco`);
-      expect(f, file).toContain(orcid);
+      expect(f, file).toContain(line);
+      expect(f, file).not.toMatch(/Site editor|Editor del sitio/);
     }
   });
   // The DOI badge (DoiBadge.astro) links to the DOI CITATION.cff gives, in every footer, with its title in the page's language.

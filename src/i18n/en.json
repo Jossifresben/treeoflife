@@ -3,7 +3,6 @@
   "site.description": "The Kabbalistic Tree of Life, read from its sources: a guided walk, and the sefirot seen through Kabbalah, Hasidism and the Hermetic tradition.",
   "og.alt": "The tree of the sefirot, the site’s mark, beside the title “Tree of Life” and its Hebrew name, עץ החיים.",
   "og.alt.both": "The tree of the sefirot, the site’s mark, beside the titles “Árbol de la Vida” and “Tree of Life” and its Hebrew name, עץ החיים.",
-  "site.editor": "Site editor",
   "lang.other": "Español",
   "lang.code": "ES",
   "theme.dark": "Dark theme",
@@ -70,6 +69,7 @@
   "fact.divine_name": "Divine name",
   "fact.body": "Body",
   "fact.soul_power": "Power of the soul",
+  "fact.grade": "Grade (777)",
   "letter.class.mother": "Mother letter",
   "letter.class.double": "Double letter",
   "letter.class.simple": "Simple letter",
@@ -161,5 +161,12 @@
   "sources.wikidata.name": "Wikidata",
   "sources.wikidata.text": "Place coordinates, licensed CC0.",
   "sources.naturalearth.name": "Natural Earth",
-  "sources.naturalearth.text": "Basemap, public domain."
+  "sources.naturalearth.text": "Basemap, public domain.",
+  "metal.mercury": "Mercury",
+  "metal.silver": "Silver",
+  "metal.copper": "Copper",
+  "metal.tin": "Tin",
+  "metal.iron": "Iron",
+  "metal.gold": "Gold",
+  "metal.lead": "Lead"
 }

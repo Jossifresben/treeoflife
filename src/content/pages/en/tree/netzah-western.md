@@ -5,7 +5,7 @@ lens: western
 title: Netzach
 lang: en
 label: western-esoteric
-period: Athanasius Kircher (Christian Cabala); Éliphas Lévi, 2nd ed.; Aleister Crowley, 1909
+period: Athanasius Kircher (Christian Cabala); Éliphas Lévi, 2nd ed.; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714, in W. Wynn Westcott’s edition
 sources:
   - work: kircher-oedipus
     locus: Classis IV, cap. VIII, § II (Netsah)
@@ -23,6 +23,14 @@ sources:
     locus: Table I, cols. XIII and XIV, key scale 1–10
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
+  - work: crowley-777
+    locus: "Table IV, col. CXXI, key scale 0–10"
+  - work: aesch-mezareph
+    locus: "Ch. I, Netzach and Hod, first part"
+  - work: aesch-mezareph
+    locus: "Ch. I, Netzach and Hod"
+  - work: aesch-mezareph
+    locus: "Ch. I, the second order"
   - work: mathers-kabbalah-unveiled
     locus: Greater Holy Assembly §62, note
   - work: shaarei-orah
@@ -39,9 +47,12 @@ sources:
     locus: Title page
   - work: kircher-oedipus
     locus: "Title page, imprint"
+  - work: aesch-mezareph
+    locus: "Title page"
 meaning: Victory
 divine_name: 'יהוה צבאות'
 body: Right foot
+grade: "Philosophus (4°=7□)"
 status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
@@ -61,3 +72,5 @@ Lévi gives it this line, in the tenth chapter of the *Dogme*:
 > Victory, that is, the eternal triumph of intelligence and of justice.
 
 And he pairs it with Hod. Chesed and Gevurah, he explains, are two principles that can be looked at in the abstract or in their realization. Realized, he writes, “they are called stability and progress, that is, eternity and victory: Hod and Netsah.”
+
+The *Aesch Mezareph*, an alchemical text this lens reads in the English version of 1714, also takes them together: Netzach and Hod “refer to the Hermaphroditic Brass.” It adds a parallel: the two pillars of Solomon’s Temple, referring to these two sefirot, “were made of Brass” (1 Kings 7:15). In another order in the same chapter the pair splits: Netzach gets tin, and Hod copper.

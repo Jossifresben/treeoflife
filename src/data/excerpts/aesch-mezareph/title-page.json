@@ -1,0 +1,19 @@
+{
+  "work": "aesch-mezareph",
+  "locus": "Title page",
+  "url": "https://archive.org/details/WestcottWWCollectaneaHermeticaVolume04",
+  "text_url": "https://archive.org/download/WestcottWWCollectaneaHermeticaVolume04/Westcott%20W%20W%20-%20Collectanea%20Hermetica%20-%20Volume%2004_djvu.txt",
+  "retrieved": "2026-12-06",
+  "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
+  "text": "Collectanea Hermetica\nEDITED BY\nW. WYNN WESTCOTT, M.B., D.P.H.\nS. M. of the Soc. Rosie, in Anglia W. M. of the Quatuor Coronati Lodge\nVOLUME IV.\nAESCH MEZAREPH\nOR\nPURIFYING FIRE\nA CHYMICO-KABALISTIC TREATISE COLLECTED FROM THE KABALA DENUDATA OF KNORR VON ROSENROTH.\nTranslated by a Lover of Philalethes, 1714 PREFACE, NOTES AND EXPLANATIONS BY\n“ SAPERE AUDE”",
+  "sha256": "4633aeac613b2f8181d3a4d2aa4e5be4db48a6c3db2aa9f34a269b30fc8fa631",
+  "ocr_check": {
+    "page": 1,
+    "note": "Read against the page image. The text layer reads «Soc. Rosie, in Anglia» where the scan prints «Soc. Rosic. in Angliâ», and «AESCH» for the ligature «ÆSCH»; it joins Westcott's two lines of titles into one paragraph, and «Translated by a Lover of Philalethes, 1714» with the line below it. The rest matches."
+  },
+  "translation": {
+    "by": "model",
+    "checked_by": "editor",
+    "es": "Collectanea Hermetica\nEDITADO POR\nW. WYNN WESTCOTT, M.B., D.P.H.\nS. M. de la Soc. Rosic. in Angliâ, W. M. de la Logia Quatuor Coronati\nVOLUMEN IV.\nAESCH MEZAREPH\nO\nEL FUEGO PURIFICADOR\nTRATADO QUÍMICO-CABALÍSTICO RECOGIDO DE LA KABALA DENUDATA DE KNORR VON ROSENROTH.\nTraducido por un amante de Filaleteo, 1714. Prefacio, notas y explicaciones de\n«SAPERE AUDE»"
+  }
+}

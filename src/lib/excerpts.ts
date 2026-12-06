@@ -25,6 +25,9 @@ export type Excerpt = {
   translation?: { by: 'model'; checked_by: string | null; es?: string; en?: string };
   // The text of a scan-route excerpt is the model's reading of a page image; `note` says how it departs from the print.
   transcription?: { by: 'model'; note?: string };
+  // The text of a url-route excerpt read from a scan's OCR layer (its registry entry gives `pdf_sha256`): the PDF page
+  // it was checked against, and what the text layer gets wrong there. The text stays as fetched; pages quote around it.
+  ocr_check?: { page: number; note: string };
 };
 
 type Citing = { lang: string; id: string; sources: Array<{ work: string; locus?: string }> };

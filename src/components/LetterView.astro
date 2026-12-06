@@ -18,7 +18,7 @@ const lines = (['gra', 'kircher'] as LayoutId[]).flatMap((id) => {
 });
 const tarot = lines.find((l) => l.id === 'kircher')?.path.tarot;
 ---
-<NodeHead lang={lang} id={data.id} he={letter.glyph} title={data.title} />
+<NodeHead lang={lang} id={data.id} he={letter.glyph} title={data.title} lens={data.lens as Lens} />
 <LensTabs lang={lang} kind="letter" id={data.id} current={data.lens as Lens} />
 <p class="letter-class">{t(lang, `letter.class.${letter.class}`)}</p>
 <ul class="connections">

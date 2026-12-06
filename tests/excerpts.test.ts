@@ -150,6 +150,29 @@ test('url route fetches the text file and stores the enclosing paragraph, with b
   expect(e.text_url).toBe(TEXT_URL);
   expect(e.sha256).toBe(sha(e.text));
 });
+// A title page the djvu text breaks into one-line paragraphs is cited as one excerpt (Jossi, 2026-12-06): --through names
+// a span in the last paragraph, and the excerpt is the run of paragraphs from the quote's to that one, one per line.
+const TITLE = 'Collectanea Hermetica\n\nEDITED BY\n\nW. WYNN WESTCOTT\n\nVOLUME IV.\n\nSapere Aude\n\nPREFACE.';
+test('url route with through stores the run of paragraphs from the quote to the through, one per line', async () => {
+  const e = await buildExcerpt({ work: urlWork, locus: 'Title page', quote: 'EDITED BY', through: 'VOLUME IV', fetch: fakeFetch(TITLE).f, now: NOW });
+  expect(e.text).toBe('EDITED BY\nW. WYNN WESTCOTT\nVOLUME IV.');
+  expect(e.sha256).toBe(sha(e.text));
+});
+test('url route with through in the quote’s own paragraph stores that paragraph', async () => {
+  const e = await buildExcerpt({ work: urlWork, locus: 'Title page', quote: 'W. WYNN', through: 'WESTCOTT', fetch: fakeFetch(TITLE).f, now: NOW });
+  expect(e.text).toBe('W. WYNN WESTCOTT');
+});
+test('url route refuses a through found only before the quote, or not at all', async () => {
+  await expect(buildExcerpt({ work: urlWork, locus: 'Title page', quote: 'VOLUME IV', through: 'EDITED BY', fetch: fakeFetch(TITLE).f, now: NOW }))
+    .rejects.toThrow(/--through not found/);
+  await expect(buildExcerpt({ work: urlWork, locus: 'Title page', quote: 'EDITED BY', through: 'Not on the page', fetch: fakeFetch(TITLE).f, now: NOW }))
+    .rejects.toThrow(/--through not found/);
+});
+test('through is refused on a route other than url', async () => {
+  const work = { id: 'rv1909', retrieve: { route: 'wikisource', lang: 'es', verses: 'rv1909' } };
+  await expect(buildExcerpt({ work, locus: 'Genesis 2:25', through: 'x', fetch: fakeFetch(rec('wikisource-es-genesis-2.json')).f, now: NOW }))
+    .rejects.toThrow(/--through/);
+});
 test('a quote that spans a line-end hyphen is found; the hyphen is joined', async () => {
   const e = await buildExcerpt({ work: urlWork, locus: '2', quote: 'nameless One, whom we', fetch: fakeFetch(rec('url-mathers-djvu.txt')).f, now: NOW });
   expect(e.text).toContain('unknowable and nameless One');

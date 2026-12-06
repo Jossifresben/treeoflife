@@ -26,8 +26,10 @@ export type Work = {
     // A book Wikisource builds from its scan's pages (Waite): `parts` maps the first part of a locus ("Part II") to the
     // subpage of `book` that holds it ("Part 2"); the excerpt is the rendered paragraph that holds the checked quote.
     | { route: 'wikisource'; lang: 'en'; book: string; parts: Record<string, string> }
-    // `url` is the citation page; `text_url` is the plain-text file the excerpt CLI fetches.
-    | { route: 'url'; url: string; text_url?: string }
+    // `url` is the citation page; `text_url` is the plain-text file the excerpt CLI fetches. `pdf_sha256`, when the text
+    // is a scan's OCR layer (the Aesch Mezareph, alchemy design §6): the sha256 of the scan PDF whose page images each
+    // excerpt was checked against, so each excerpt then carries its `ocr_check`.
+    | { route: 'url'; url: string; text_url?: string; pdf_sha256?: string }
     // A scanned book with no text layer (R26, R30, R31): `url` is the landing page; `pdf_sha256` is the sha256 of the
     // local PDF the excerpts were made from; `pdf_url`, given only when it is the URL that PDF was actually obtained
     // from. The excerpt CLI never downloads: it reads the local PDF the caller names and checks its sha256.

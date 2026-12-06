@@ -69,7 +69,13 @@ describe('the excerpt store', () => {
     if (r?.route === 'url') {
       expect(e.url).toBe(r.url);
       expect(e.text_url).toBe(r.text_url);
-    }
+      // An OCR text layer read against its scan (alchemy spec §6): the registry gives the scan PDF's sha256, and each
+      // excerpt the PDF page it was checked against and what the text layer gets wrong there.
+      if (r.pdf_sha256) {
+        expect(Number.isInteger(e.ocr_check?.page) && e.ocr_check!.page > 0, 'no PDF page the OCR was checked against').toBe(true);
+        expect(e.ocr_check?.note?.trim(), 'no note of the OCR check').toBeTruthy();
+      } else expect(e.ocr_check, 'an OCR check with no scan in the registry').toBeUndefined();
+    } else expect(e.ocr_check, 'an OCR check on a route with no OCR').toBeUndefined();
   });
 
   // No orphans: each file is cited, by a page or a data file, under the locus it was stored with (so no two spellings of

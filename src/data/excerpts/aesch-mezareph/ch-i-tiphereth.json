@@ -1,0 +1,19 @@
+{
+  "work": "aesch-mezareph",
+  "locus": "Ch. I, Tiphereth",
+  "url": "https://archive.org/details/WestcottWWCollectaneaHermeticaVolume04",
+  "text_url": "https://archive.org/download/WestcottWWCollectaneaHermeticaVolume04/Westcott%20W%20W%20-%20Collectanea%20Hermetica%20-%20Volume%2004_djvu.txt",
+  "retrieved": "2026-12-06",
+  "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
+  "text": "Iron is referred to Tiphereth, 13 for he is like a Man of War, according to Exod., c. 15, v. 2, and hath the Name of “ Seir Anpin,” from his swift Anger, according to Psalm 2, v. ult., “ kiss the son lest he be angry.”",
+  "sha256": "8f1c0a358f2c23bcef240a5cf5b62ea905a5bfff6542068a68d085bc347a7a53",
+  "ocr_check": {
+    "page": 10,
+    "note": "The numeral 13 is a footnote mark run into the line; spaces inside the quotation marks are the text layer’s."
+  },
+  "translation": {
+    "by": "model",
+    "checked_by": "editor",
+    "es": "El hierro se refiere a Tiféret, porque es como un hombre de guerra, según Éxodo, c. 15, v. 2, y tiene el nombre de «Seir Anpin» por su ira pronta, según el Salmo 2, último versículo: «besad al hijo, no sea que se enoje»."
+  }
+}

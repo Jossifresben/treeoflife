@@ -195,9 +195,10 @@ const sha256Bytes = (b) => createHash('sha256').update(b).digest('hex');
  * Throws, rather than return an empty or doubtful excerpt: no text, no quote on a url route, quote not found,
  * a local PDF whose sha256 is not the registry's.
  */
-export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now, scan }) {
+export async function buildExcerpt({ work, locus, quote, through, fetch: fetchFn, now, scan }) {
   const r = work.retrieve;
   if (!r) throw new Error(`Work "${work.id}" has no retrieve route in src/data/works.json`);
+  if (through !== undefined && r.route !== 'url') throw new Error(`--through is for url routes only; "${work.id}" is a ${r.route} route`);
   let text, url, textUrl, licence = work.licence, version, scanned;
 
   if (r.route === 'sefaria' && r.verses === 'bible') {
@@ -266,9 +267,13 @@ export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now, sc
     if (!quote) throw new Error(`Work "${work.id}" is a url route: pass --quote "<exact span>" so the excerpt is the passage you checked`);
     if (!r.text_url) throw new Error(`Work "${work.id}" has no text_url in src/data/works.json: the url route needs the plain-text file of the item`);
     const paras = textParagraphs(joinHyphens(await getText(fetchFn, r.text_url)));
-    const hit = paras.find((p) => findQuote(p, quote) >= 0);
-    if (!hit) throw new Error(`Quote not found in ${r.text_url}: "${quote}"`);
-    text = hit;
+    const start = paras.findIndex((p) => findQuote(p, quote) >= 0);
+    if (start < 0) throw new Error(`Quote not found in ${r.text_url}: "${quote}"`);
+    // --through: a passage the text file breaks into short paragraphs (a title page) is one excerpt, the run of
+    // paragraphs from the quote's to the first at or after it that holds the through span, one per line.
+    const end = through === undefined ? start : paras.findIndex((p, i) => i >= start && findQuote(p, through) >= 0);
+    if (end < 0) throw new Error(`--through not found at or after the quote's paragraph in ${r.text_url}: "${through}"`);
+    text = paras.slice(start, end + 1).join('\n');
     url = r.url;
     textUrl = r.text_url;
   } else if (r.route === 'scan') {

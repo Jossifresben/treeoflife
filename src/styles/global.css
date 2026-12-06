@@ -158,6 +158,27 @@ h1:has(> .he) {
   gap: var(--space-4);
 }
 h1 > .he { color: var(--accent); font-size: 1.1em; font-weight: 500; }
+/* A Hermetic double letter: its metal's sign in the row under the Hebrew letter (Jossi, 2026-12-06). A symbol face
+   first, since the text faces lack the planetary signs */
+h1:has(> .metal-sign) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'name he' '. sign';
+  align-items: baseline;
+  column-gap: var(--space-4);
+  row-gap: 0;
+}
+h1 > .he { grid-area: he; }
+h1 > .name { grid-area: name; }
+h1 > .metal-sign {
+  grid-area: sign;
+  justify-self: center;
+  color: var(--accent);
+  font-family: 'Apple Symbols', 'Segoe UI Symbol', 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif;
+  font-size: 0.75em;
+  font-weight: 400;
+  line-height: 1;
+}
 h1 + h2 {
   font-size: var(--text-lg);
   font-weight: 400;
@@ -285,7 +306,7 @@ footer {
 footer p { margin: 0; }
 footer nav { display: flex; gap: var(--space-4); }
 footer a { color: var(--ink-2); }
-.editor a { overflow-wrap: anywhere; } /* the ORCID URL wraps at 320 px */
+.editor a { white-space: nowrap; } /* «ORCID 0009-…» stays on one line */
 
 /* Code: monospace, and a long string may break anywhere rather than widen the page. */
 code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
