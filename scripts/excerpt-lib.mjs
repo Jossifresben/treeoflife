@@ -175,7 +175,20 @@ export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now, sc
   if (!r) throw new Error(`Work "${work.id}" has no retrieve route in src/data/works.json`);
   let text, url, textUrl, licence = work.licence, version, scanned;
 
-  if (r.route === 'sefaria') {
+  if (r.route === 'sefaria' && r.verses === 'bible') {
+    // A Bible translation on Sefaria (JPS 1917): the locus is the verse ("Genesis 31:53", at the Hebrew numbering), and the
+    // version is "language|versionTitle". The text is plain: footnote markers and the notes they point to are dropped.
+    parseBibleLocus(locus);
+    const api = `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(locus)}?version=${encodeURIComponent(r.version ?? 'english')}`;
+    const v = (await getJson(fetchFn, api)).versions?.[0];
+    const noNotes = (h) => h
+      .replace(/<sup\b[^>]*footnote-marker[^>]*>[\s\S]*?<\/sup>/gi, '')
+      .replace(/<i\b[^>]*footnote[^>]*>(?:[^<]|<i\b[^>]*>[^<]*<\/i>)*<\/i>/gi, '');
+    text = flatten(v?.text).map((h) => inlineText(noNotes(h))).filter(Boolean).join('\n');
+    if (v?.license) licence = v.license;
+    version = v?.versionTitle || undefined;
+    url = `https://www.sefaria.org/${encodeURIComponent(locus.replace(/ (?=\d+:\d+$)/, '.').replace(/ /g, '_').replace(/:/g, '.'))}`;
+  } else if (r.route === 'sefaria') {
     // A locus that starts with a letter names a node of a complex text ("Introduction 21"): Sefaria joins it with ", ".
     const node = /^\p{L}/u.test(locus);
     const ref = node ? `${r.index}, ${locus}` : `${r.index}.${locus}`;

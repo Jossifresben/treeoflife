@@ -30,7 +30,10 @@ const pageCites: Cite[] = entries().flatMap((e) => (e?.sources ?? []).map((s) =>
 const supportCites: Cite[] = layouts.flatMap(({ file, l }) => (l.supports ?? []).map((s) => ({ ...s, by: `${file} supports` })));
 const layoutCites: Cite[] = layouts.flatMap(({ file, l }) => [l.source, l.attributions_source].flatMap((s) => (s ? [{ ...s, by: file }] : [])));
 const bodyCites: Cite[] = Object.entries(body).map(([name, { source }]) => ({ ...source, by: `src/data/body.json ${name}` }));
-const allCites = [...pageCites, ...supportCites, ...layoutCites, ...bodyCites];
+// An English page cites the JPS 1917 verse at the locus of the Hebrew verse the Spanish page cites (Plan 2b: each rv1909
+// citation becomes jps1917 at the tanakh-he locus before it), so each Hebrew verse is also the citation of its JPS 1917 twin.
+const jpsCites: Cite[] = pageCites.filter((c) => c.work === 'tanakh-he').map((c) => ({ ...c, work: 'jps1917', by: `${c.by} (its JPS 1917 twin)` }));
+const allCites = [...pageCites, ...supportCites, ...layoutCites, ...bodyCites, ...jpsCites];
 
 describe('the excerpt store', () => {
   test('holds the excerpts', () => expect(files.length).toBeGreaterThanOrEqual(227));

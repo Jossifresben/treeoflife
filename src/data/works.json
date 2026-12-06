@@ -293,8 +293,9 @@
     "licence": "Public domain (1917); Sefaria lists it as Public Domain",
     "retrieve": {
       "route": "sefaria",
-      "index": "Genesis",
-      "version": "The Holy Scriptures: A New Translation (JPS 1917)"
+      "index": "Bible",
+      "verses": "bible",
+      "version": "english|The Holy Scriptures: A New Translation (JPS 1917)"
     }
   },
   {

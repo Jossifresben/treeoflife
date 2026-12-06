@@ -1,0 +1,124 @@
+// The English twins of the Spanish pages (Plan 2b): pure checks, one message per problem, each naming the English file.
+// An English page adapts its Spanish twin. It keeps the paragraphs, the Hebrew, the quotes and the sources, in the same
+// order; it keeps no Spanish; and every quote's translation is the stored excerpt's, verbatim.
+import { existsSync, readFileSync } from 'node:fs';
+import { findQuote } from '../../scripts/excerpt-lib.mjs';
+import names from '../../src/data/names.json';
+import { excerptPath, type Excerpt } from '../../src/lib/excerpts';
+import { contentFiles, frontOf, type Front } from './content';
+
+export type Page = { file: string; front: Front; body: string };
+
+const ROOT = (lang: string) => `src/content/pages/${lang}`;
+const stripFront = (text: string) => text.replace(/^---\n[\s\S]*?\n---\n?/, '');
+const noComments = (s: string) => s.replace(/<!--[\s\S]*?-->/g, '');
+
+export function readPages(lang: 'es' | 'en'): Page[] {
+  if (!existsSync(ROOT(lang))) return [];
+  return contentFiles(ROOT(lang)).sort().map((file) => {
+    const text = readFileSync(file, 'utf8');
+    return { file, front: frontOf(text), body: stripFront(text) };
+  });
+}
+
+/** The Spanish page an English page adapts: same kind, id, lens and chapter. */
+export const twinOf = (en: Page, es: Page[]): Page | undefined =>
+  es.find((p) => p.front.kind === en.front.kind && p.front.id === en.front.id && p.front.lens === en.front.lens && p.front.chapter === en.front.chapter);
+
+const paragraphs = (body: string) => noComments(body).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const wordCount = (body: string) => noComments(body).replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length;
+const hebrewOf = (body: string) => [...noComments(body).matchAll(/<(span|blockquote)\b[^>]*\blang="he"[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => m[2].trim()).sort();
+
+// The site's Spanish names for sefirot and letters that differ from the English ones (names.json), whole words.
+const SPANISH_NAMES = [...new Set(Object.values(names as Record<string, { es: { name: string }; en: { name: string } }>)
+  .filter((n) => n.es.name !== n.en.name).map((n) => n.es.name))];
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const WORD = (w: string) => new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(w)}(?![\\p{L}\\p{N}])`, 'u');
+const SPANISH_MARKERS: Array<[string, RegExp]> = [['«', /«/], ['»', /»/], ['según', /(?<![\p{L}\p{N}])según(?![\p{L}\p{N}])/iu], ...SPANISH_NAMES.map((n): [string, RegExp] => [n, WORD(n)])];
+const spanishIn = (s: string) => SPANISH_MARKERS.filter(([, re]) => re.test(s)).map(([m]) => m);
+
+type Source = { work: string; locus?: string | number };
+
+/** The Spanish sources as the English page cites them: each rv1909 locus becomes jps1917 at the locus of the tanakh-he entry before it. */
+const expectedSources = (es: Source[]): Array<{ work: string; locus?: string }> =>
+  es.map((s, i) => (s.work === 'rv1909' ? { work: 'jps1917', locus: String(es[i - 1]?.locus) } : { work: s.work, locus: s.locus === undefined ? undefined : String(s.locus) }));
+const showSources = (l: Array<{ work: string; locus?: string | number }>) => l.map((s) => `${s.work} ${s.locus ?? ''}`.trim()).join('; ');
+
+const BAND: [number, number] = [0.75, 1.15];
+
+/** Everything an English page may not do differently from its Spanish twin; one message per problem. */
+export function twinProblems(es: Page, en: Page): string[] {
+  const out: string[] = [];
+  const e = en.front as Record<string, unknown>;
+  const s = es.front as Record<string, unknown>;
+  for (const k of ['kind', 'id', 'lens', 'chapter', 'order', 'label', 'visual']) {
+    if (e[k] !== s[k]) out.push(`${en.file}: ${k} is ${JSON.stringify(e[k])}, the Spanish twin's is ${JSON.stringify(s[k])}`);
+  }
+  if (en.front.lang !== 'en') out.push(`${en.file}: lang is ${JSON.stringify(en.front.lang)}, not "en"`);
+  if (en.front.status !== 'draft') out.push(`${en.file}: status is ${JSON.stringify(en.front.status)}; an English page stays draft until the editor approves it`);
+
+  const want = expectedSources(es.front.sources ?? []);
+  const got = en.front.sources ?? [];
+  if (showSources(want) !== showSources(got)) out.push(`${en.file}: sources are [${showSources(got)}], expected [${showSources(want)}] (each rv1909 becomes jps1917 at the Hebrew locus before it)`);
+
+  const pe = paragraphs(es.body).length;
+  const pn = paragraphs(en.body).length;
+  if (pe !== pn) out.push(`${en.file}: paragraphs: ${pe} vs ${pn} (Spanish vs English)`);
+
+  const he = hebrewOf(es.body);
+  const hn = hebrewOf(en.body);
+  if (he.join('\u0000') !== hn.join('\u0000')) {
+    const missing = he.filter((h) => !hn.includes(h));
+    const extra = hn.filter((h) => !he.includes(h));
+    out.push(`${en.file}: hebrew differs from the Spanish twin (${he.length} vs ${hn.length}; missing: ${missing.join(' | ') || 'none'}; extra: ${extra.join(' | ') || 'none'})`);
+  }
+
+  const we = wordCount(es.body);
+  const wn = wordCount(en.body);
+  const ratio = wn / we;
+  if (ratio < BAND[0] || ratio > BAND[1]) out.push(`${en.file}: words: ${wn} vs ${we} in Spanish (${ratio.toFixed(2)}, allowed ${BAND[0]} to ${BAND[1]})`);
+
+  const fields: Array<[string, string]> = [['title', en.front.title ?? ''], ['period', en.front.period ?? ''],
+    ['meaning', en.front.meaning ?? ''], ['divine_name', en.front.divine_name ?? ''], ['body field', en.front.body ?? ''], ['soul_power', en.front.soul_power ?? ''], ['body', noComments(en.body)]];
+  for (const [field, text] of fields) {
+    const found = spanishIn(text);
+    if (found.length) out.push(`${en.file}: Spanish left in the ${field}: ${found.join(', ')}`);
+  }
+  return out;
+}
+
+// ---- quotes ----
+
+const ENTITIES: Record<string, string> = { '&quot;': '"', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&#39;': "'", '&apos;': "'" };
+const decode = (s: string) => s.replace(/&(?:quot|amp|lt|gt|apos|#39);/g, (m) => ENTITIES[m]);
+/** A quote with elisions ("[…]", "…") is the parts around them; each must be in the text on its own. */
+const parts = (q: string) => decode(q).split(/\s*(?:\[\s*(?:…|\.\.\.)\s*\]|…|\.\.\.)\s*/).map((p) => p.trim()).filter(Boolean);
+const foundIn = (text: string, quote: string) => parts(quote).every((p) => findQuote(text, p) >= 0);
+const short = (s: string) => (s.length > 48 ? `${s.slice(0, 48)}…` : s);
+
+/** Each quoted blockquote is in an excerpt the page cites; the translation block right after it is that excerpt's, verbatim. */
+export function quoteProblems(en: Page, read: (path: string) => Excerpt | null): string[] {
+  const out: string[] = [];
+  const cited = (en.front.sources ?? []).filter((s) => s.locus !== undefined)
+    .map((s) => ({ work: s.work, locus: String(s.locus), excerpt: read(excerptPath(s.work, String(s.locus))) }));
+  const body = noComments(en.body);
+  for (const m of body.matchAll(/<blockquote\b([^>]*)>([\s\S]*?)<\/blockquote>([ \t]*\n(?:[ \t]*\n)?)?((?:[ \t]*>[^\n]*(?:\n|$))*)/g)) {
+    const lang = /\blang="([^"]*)"/.exec(m[1])?.[1];
+    const quote = m[2].trim();
+    const translation = (m[4] ?? '').split('\n').map((l) => l.replace(/^[ \t]*>[ \t]?/, '').trim()).filter(Boolean).join(' ');
+    const hit = cited.find((c) => c.excerpt && foundIn(c.excerpt.text, quote));
+    if (!hit?.excerpt) { out.push(`${en.file}: the quote "${short(quote)}" is not in the text of any excerpt the page cites`); continue; }
+    const where = `${hit.work} ${hit.locus}`;
+    if (!translation) { out.push(`${en.file}: the quote "${short(quote)}" (${where}) has no translation block right under it`); continue; }
+    if (lang === 'en') {
+      if (!foundIn(hit.excerpt.text, translation)) out.push(`${en.file}: the English under the quote "${short(quote)}" is not the text of ${where}`);
+    } else if (hit.work === 'tanakh-he') {
+      const jps = read(excerptPath('jps1917', hit.locus));
+      if (!jps) out.push(`${en.file}: no jps1917 excerpt at ${hit.locus} for the verse under ${where}`);
+      else if (!foundIn(jps.text, translation)) out.push(`${en.file}: the English under the verse ${where} is not the jps1917 text at ${hit.locus}`);
+    } else if (!hit.excerpt.translation?.en || !foundIn(hit.excerpt.translation.en, translation)) {
+      out.push(`${en.file}: the English under the quote "${short(quote)}" is not the translation.en of ${where}`);
+    }
+  }
+  return out;
+}

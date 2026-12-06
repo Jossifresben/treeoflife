@@ -1,0 +1,167 @@
+// Plan 2b: the English twins of the approved Spanish pages. The checker (tests/helpers/twins.ts) pins what an English
+// page may not do: drift from its Spanish twin, keep Spanish in it, or quote a source with a translation the stored
+// excerpt does not hold. Today there are no English pages, so the page-by-page tests pass on an empty list.
+import { readFileSync } from 'node:fs';
+import { describe, expect, test } from 'vitest';
+import { buildExcerpt, excerptPath as libExcerptPath } from '../scripts/excerpt-lib.mjs';
+import { excerptPath, type Excerpt } from '../src/lib/excerpts';
+import { quoteProblems, readPages, twinOf, twinProblems, type Page } from './helpers/twins';
+
+const rec = (f: string) => readFileSync(`tests/fixtures/excerpts/${f}`, 'utf8');
+const JPS = 'The Holy Scriptures: A New Translation (JPS 1917)';
+const fakeFetch = (body: string) => {
+  const calls: string[] = [];
+  const f = async (url: string) => { calls.push(url); return { ok: true, status: 200, statusText: 'OK', json: async () => JSON.parse(body), text: async () => body }; };
+  return { f, calls };
+};
+
+describe('jps1917', () => {
+  const work = { id: 'jps1917', retrieve: { route: 'sefaria', index: 'Bible', verses: 'bible', version: `english|${JPS}` } };
+
+  test('jps1917 is fetched from Sefaria with its version, plain text, at the Hebrew numbering', async () => {
+    const { f, calls } = fakeFetch(rec('sefaria-jps1917-genesis-31-53.json'));
+    const e = await buildExcerpt({ work, locus: 'Genesis 31:53', fetch: f, now: '2026-12-06' });
+    expect(calls).toEqual([`https://www.sefaria.org/api/v3/texts/Genesis%2031%3A53?version=${encodeURIComponent(`english|${JPS}`)}`]);
+    expect(e.text).not.toMatch(/[<*]/);
+    expect(e.text).toMatch(/^The God of Abraham, and the God of Nahor/);
+    expect(e.version).toBe(JPS);
+    expect(e.url).toBe('https://www.sefaria.org/Genesis.31.53');
+    expect(libExcerptPath('jps1917', 'Psalms 22:29')).toMatch(/jps1917\/psalms-22-29\.json$/);
+  });
+
+  test('jps1917 drops footnote markers and footnote text', async () => {
+    const body = JSON.stringify({ versions: [{ versionTitle: JPS, license: 'Public Domain', text: 'I have got<sup class="footnote-marker">a</sup><i class="footnote">Heb. <i>kanithi</i>.</i>ten a <b>man</b>.' }] });
+    const e = await buildExcerpt({ work, locus: '1 Samuel 15:29', fetch: fakeFetch(body).f, now: '2026-12-06' });
+    expect(e.text).toBe('I have gotten a man.');
+    expect(e.url).toBe('https://www.sefaria.org/1_Samuel.15.29');
+  });
+
+  test('the registry entry reads the way the route expects', () => {
+    const w = JSON.parse(readFileSync('src/data/works.json', 'utf8')).find((x: { id: string }) => x.id === 'jps1917');
+    expect(w.retrieve).toEqual(work.retrieve);
+    expect(w.kind).toBe('primary');
+    expect(w.tradition).toBe('bible');
+  });
+});
+
+describe('every Spanish rv1909 citation', () => {
+  test('every Spanish rv1909 citation sits right after its tanakh-he citation', () => {
+    const bad: string[] = [];
+    for (const p of readPages('es')) {
+      (p.front.sources ?? []).forEach((s, i) => {
+        if (s.work === 'rv1909' && p.front.sources?.[i - 1]?.work !== 'tanakh-he') bad.push(`${p.file}: rv1909 ${s.locus}`);
+      });
+    }
+    expect(bad).toEqual([]);
+  });
+});
+
+// One real Spanish page, and an English twin made by hand, then broken one thing at a time.
+describe('twinProblems', () => {
+  const es = readPages('es').find((p) => p.file.endsWith('tree/hesed-jewish.md'))!;
+  const enBody = [
+    'Below Chokhmah, on the right side of the drawing, comes the fourth sefirah: Chesed (<span lang="he" dir="rtl">חסד</span>).',
+    'Sha’arei Orah, *The Gates of Light*, by Yosef Gikatilla, explains the word. Chesed is what someone does without being bound by right: they do it because they want to, with nothing forcing them, out of kindness. It is the opposite of what is done from necessity. That is how, he says, God created the world: by chesed, lacking nothing, to do good to his creatures.',
+    'In the gate he gives to Chesed, Gikatilla speaks of the holy name El (<span lang="he" dir="rtl">א&quot;ל</span>). It is the name in charge of chesed and mercy, he writes, and the quality Abraham inherited. In the book’s introduction he tells it another way: Abraham took the right side, which is the quality of chesed.',
+    'Abraham, according to Gikatilla, served God from chesed. Nobody taught him. He had no teacher and no father to instruct him, and no prophet came to warn him. He looked, searched and understood by himself, until he came to know the kingdom of God. As God created the world by chesed, Abraham came to know his Creator by chesed.',
+    'Gikatilla gives each patriarch the name of his quality. Abraham is called chesed. Isaac, who took the left side, is called pachad (<span lang="he" dir="rtl">פחד</span>), “fear,” the word the JPS 1917 translation uses in Genesis 31:53: “the Fear of his father Isaac.” Jacob, who held both without leaning right or left, is called truth.',
+    'When Elijah, in the Tikunei ha-Zohar, tells God which part of the body each sefirah is, he starts with Chesed: “Chesed, the right arm.”',
+  ].join('\n\n');
+  const en: Page = {
+    file: 'src/content/pages/en/tree/hesed-jewish.md',
+    front: {
+      ...es.front, lang: 'en', title: 'Chesed', period: 'Yosef Gikatilla, 1260–1300; Tikunei ha-Zohar', meaning: 'Kindness', divine_name: 'א"ל', body: 'Right arm', status: 'draft',
+      sources: es.front.sources!.map((s) => (s.work === 'rv1909' ? { work: 'jps1917', locus: s.locus } : s)),
+    },
+    body: enBody,
+  };
+  const words = (s: string) => s.replace(/<[^>]*>/g, '').split(/\s+/).filter(Boolean).length;
+  const only = (page: Page, re: RegExp) => {
+    const got = twinProblems(es, page);
+    expect(got).toHaveLength(1);
+    expect(got[0]).toMatch(re);
+    expect(got[0]).toContain(page.file);
+  };
+
+  test('the real Spanish page is the one the checks expect', () => {
+    expect(es.body.split(/\n\s*\n/).length).toBe(6);
+    expect(es.front.sources!.some((s) => s.work === 'rv1909')).toBe(true);
+    expect(twinOf(en, readPages('es'))?.file).toBe(es.file);
+  });
+  test('the clean twin yields no problems', () => expect(twinProblems(es, en)).toEqual([]));
+  test('lens differs', () => only({ ...en, front: { ...en.front, lens: 'inner' } }, /lens/));
+  test('rv1909 left in the sources', () => only({ ...en, front: { ...en.front, sources: es.front.sources } }, /sources/));
+  test('jps1917 at the RV locus where the Hebrew has another', () => {
+    const sources = [...es.front.sources!.slice(0, 5), { work: 'tanakh-he', locus: 'Psalms 22:29' }, { work: 'jps1917', locus: 'Psalms 22:28' }];
+    const pair = { ...es, front: { ...es.front, sources: [...es.front.sources!.slice(0, 5), { work: 'tanakh-he', locus: 'Psalms 22:29' }, { work: 'rv1909', locus: 'Psalms 22:28' }] } };
+    expect(twinProblems(pair, { ...en, front: { ...en.front, sources: sources.map((s) => (s.locus === 'Psalms 22:28' ? { ...s, locus: 'Psalms 22:29' } : s)) } })).toEqual([]);
+    const got = twinProblems(pair, { ...en, front: { ...en.front, sources } });
+    expect(got).toHaveLength(1);
+    expect(got[0]).toMatch(/sources/);
+  });
+  test('a paragraph added', () => only({ ...en, body: `${enBody}\n\nOne more paragraph.` }, /paragraphs: 6 vs 7/));
+  test('a Hebrew span dropped', () => only({ ...en, body: enBody.replace(' (<span lang="he" dir="rtl">חסד</span>)', '') }, /hebrew/));
+  test('a Spanish name in the body', () => only({ ...en, body: enBody.replace('Chesed (', 'Jésed (') }, /Spanish/));
+  test('Spanish quotation marks in the body', () => only({ ...en, body: enBody.replace('“Chesed, the right arm.”', '«Chesed, the right arm.»') }, /Spanish/));
+  test('the word «según» in the body', () => only({ ...en, body: enBody.replace('according to', 'según') }, /Spanish/));
+  test('a Spanish name in the title', () => only({ ...en, front: { ...en.front, title: 'Jésed' } }, /Spanish/));
+  test('status approved', () => only({ ...en, front: { ...en.front, status: 'approved' } }, /draft/));
+  test('the body padded to 1.3 times the Spanish word count', () => {
+    const pad = Array(Math.ceil(1.3 * words(es.body)) - words(enBody)).fill('word').join(' ');
+    only({ ...en, body: `${enBody} ${pad}` }, /words/);
+  });
+  test('a name that is the same in both languages is not flagged', () => expect(twinProblems(es, { ...en, body: enBody.replace('Chesed (', 'Hod (') })).toEqual([]));
+});
+
+describe('quoteProblems', () => {
+  const ex = (e: Partial<Excerpt>) => e as Excerpt;
+  const store: Record<string, Excerpt> = {
+    [excerptPath('levi-dogme-rituel', 'Chapter 1')]: ex({ work: 'levi-dogme-rituel', locus: 'Chapter 1', text: 'La Couronne, le pouvoir équilibrant.', translation: { by: 'model', checked_by: null, es: 'La Corona, el poder que equilibra.', en: 'The Crown, the balancing power.' } }),
+    [excerptPath('mathers-kabbalah-unveiled', '1:1')]: ex({ work: 'mathers-kabbalah-unveiled', locus: '1:1', text: 'From the third cavity there go forth a thousand times a thousand conclaves and assemblies, wherein Daath, Knowledge, is contained and dwelleth.' }),
+    [excerptPath('tanakh-he', 'Genesis 31:53')]: ex({ work: 'tanakh-he', locus: 'Genesis 31:53', text: 'אֱלֹהֵי אַבְרָהָם וֵאלֹהֵי נָחוֹר יִשְׁפְּטוּ בֵינֵינוּ.' }),
+    [excerptPath('jps1917', 'Genesis 31:53')]: ex({ work: 'jps1917', locus: 'Genesis 31:53', text: 'The God of Abraham, and the God of Nahor, the God of their father, judge betwixt us.' }),
+  };
+  const read = (p: string) => store[p] ?? null;
+  const page = (work: string, locus: string, body: string, extra: Array<{ work: string; locus: string }> = []): Page => ({
+    file: 'src/content/pages/en/tree/x.md', front: { lang: 'en', sources: [{ work, locus }, ...extra] }, body,
+  });
+  const fr = '<blockquote lang="fr">La Couronne, le pouvoir équilibrant.</blockquote>';
+
+  test('quoteProblems: a translation under a quote must be the cited excerpt’s, verbatim', () => {
+    expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', `${fr}\n\n> The Crown, the balancing power.`), read)).toEqual([]);
+    const paraphrase = quoteProblems(page('levi-dogme-rituel', 'Chapter 1', `${fr}\n\n> The Crown, the power that balances.`), read);
+    expect(paraphrase).toHaveLength(1);
+    expect(paraphrase[0]).toContain('src/content/pages/en/tree/x.md');
+    expect(paraphrase[0]).toContain('levi-dogme-rituel');
+    const mathers = '<blockquote lang="en">From the third cavity there go forth a thousand times a thousand conclaves and assemblies, wherein […] Daath, Knowledge, is contained and dwelleth.</blockquote>';
+    expect(quoteProblems(page('mathers-kabbalah-unveiled', '1:1', `${mathers}\n\n> From the third cavity there go forth a thousand times a thousand conclaves and assemblies, wherein Daath, Knowledge, is contained and dwelleth.`), read)).toEqual([]);
+    const bible = '<blockquote lang="he" dir="rtl">אֱלֹהֵי אַבְרָהָם וֵאלֹהֵי נָחוֹר</blockquote>';
+    const cited = [{ work: 'jps1917', locus: 'Genesis 31:53' }];
+    expect(quoteProblems(page('tanakh-he', 'Genesis 31:53', `${bible}\n\n> The God of Abraham, and the God of Nahor, the God of their father, judge betwixt us.`, cited), read)).toEqual([]);
+    const reTranslated = quoteProblems(page('tanakh-he', 'Genesis 31:53', `${bible}\n\n> The God of Abraham and the God of Nahor judge between us.`, cited), read);
+    expect(reTranslated).toHaveLength(1);
+    expect(reTranslated[0]).toContain('tanakh-he');
+  });
+  test('a quote found in no cited excerpt is one problem, and a quote with no translation under it is another', () => {
+    expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', '<blockquote lang="fr">Une autre phrase.</blockquote>\n\n> Another sentence.'), read)).toHaveLength(1);
+    expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', `${fr}\n\nA paragraph.`), read)).toHaveLength(1);
+  });
+});
+
+describe('the English pages', () => {
+  const es = readPages('es');
+  const en = readPages('en');
+  const read = (p: string) => { try { return JSON.parse(readFileSync(p, 'utf8')) as Excerpt; } catch { return null; } };
+
+  test('every English page is the twin of a Spanish page, with no problems', () => {
+    const problems = en.flatMap((p) => {
+      const twin = twinOf(p, es);
+      return twin ? [...twinProblems(twin, p), ...quoteProblems(p, read)] : [`${p.file}: no Spanish twin`];
+    });
+    expect(problems).toEqual([]);
+  });
+
+  test('period lines naming Vital say "Isaac Luria, according to Chaim Vital"', () => {
+    expect(en.filter((p) => /Vital/.test(p.front.period ?? '') && !/Isaac Luria, according to Chaim Vital/.test(p.front.period ?? '')).map((p) => p.file)).toEqual([]);
+  });
+});

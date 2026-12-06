@@ -19,7 +19,8 @@ export type Work = {
   // Sources page shows beside the work, `sources.licence.<licence_note>` in the i18n files.
   licence_note?: string;
   retrieve?:
-    | { route: 'sefaria'; index: string; version?: string }
+    // `verses: 'bible'` is a Bible translation (JPS 1917): the locus is the verse itself ("Genesis 31:53"), not a node of `index`.
+    | { route: 'sefaria'; index: string; version?: string; verses?: 'bible' }
     // A Bible book on Wikisource: `verses` names the deterministic mapper from a locus ("Genesis 2:9") to its page.
     | { route: 'wikisource'; lang: 'he' | 'es'; verses: 'he' | 'rv1909' }
     // `url` is the citation page; `text_url` is the plain-text file the excerpt CLI fetches.
