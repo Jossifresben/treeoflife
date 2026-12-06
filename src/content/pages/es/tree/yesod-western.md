@@ -25,6 +25,10 @@ sources:
     locus: Table IV, col. CIII, key scale 1–10
   - work: mathers-kabbalah-unveiled
     locus: Book of Concealed Mystery, ch. I §34, note
+  - work: tikkunei-zohar
+    locus: 17a:9-17b:6
+  - work: shaarei-orah
+    locus: Second Gate, Ninth Sefirah 2
 meaning: Fundamento
 divine_name: 'שדי אל חי'
 body: Señal de la alianza santa
@@ -44,6 +48,6 @@ Y concluye: es lo que «llamamos en filosofía lo absoluto».
 
 Mathers cuenta que las dos sefirot anteriores produjeron Yesod, «el Fundamento o Base», y que con ella queda formada la tercera tríada. Dos nombres divinos la representan, El Jai, «el Poderoso Viviente», y Shadái; Crowley los junta en una sola casilla: <span lang="he" dir="rtl">שדי אל חי</span>.
 
-Mathers y Crowley coinciden en su astro, la Luna. *777* le asigna la esfera lunar, y una nota de Mathers lo dice a su modo: en Asiyá, uno de los cuatro mundos donde obran las sefirot, el Sol se refiere a Tiféret y la Luna a Yesod. Los cuatro nueves del tarot le vienen de la tabla de Crowley, y en la anatomía divina de esa tabla, Yesod es el *Signum fœderis sancti*, la señal de la alianza santa. En otra nota, Mathers explica que el «sendero del fundamento» es Yesod, el sexto miembro del Hijo, Microprosopus, y que «simboliza el poder reproductor».
+Mathers y Crowley coinciden en su astro, la Luna. *777* le asigna la esfera lunar, y una nota de Mathers lo dice a su modo: en Asiyá, uno de los cuatro mundos donde obran las sefirot, el Sol se refiere a Tiféret y la Luna a Yesod. Los cuatro nueves del tarot le vienen de la tabla de Crowley, y en otra tabla de *777*, la del cuerpo de Dios, Yesod es el *Signum fœderis sancti*, la señal de la alianza santa. En otra nota, Mathers explica que el «sendero del fundamento» es Yesod, el sexto miembro de Microprosopus, el hijo, y que «simboliza el poder reproductor».
 
-La señal de la alianza y el nombre El Jai están también en la Yesod de la lente Cabalá. No están allí la Luna, los nueves del tarot ni lo absoluto de Lévi.
+La lente Cabalá comparte con esta lectura la señal y el nombre. Para los Tikunei ha-Zohar, una obra de esa misma tradición, Yesod es el remate del cuerpo, «señal del pacto santo», y Yosef Gikatilla le da el nombre santo El Jai. No están allí la Luna, los nueves del tarot ni lo absoluto de Lévi.

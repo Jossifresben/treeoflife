@@ -19,8 +19,12 @@ sources:
     locus: Table I, cols. XIII and XIV, key scale 1–10
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
+  - work: mathers-kabbalah-unveiled
+    locus: Greater Holy Assembly §62, note
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Tiphereth
+  - work: shaarei-orah
+    locus: Fifth Gate, Sixth Sefirah 262
 meaning: Belleza
 divine_name: 'יהוה אלוה ודעת'
 body: Todo el cuerpo, desde la garganta hasta el miembro santo
@@ -34,7 +38,7 @@ Mathers ve en ella la sefirá que une, nacida de las dos que la preceden, y trad
 
 Luego la pone en un conjunto mayor. Junto con la cuarta, la quinta, la séptima, la octava y la novena, recibe el nombre de Rostro Menor, o Microprosopus, por oposición al Rostro Inmenso, que es uno de los nombres de Kéter. Esas seis sefirot se llaman entonces sus seis miembros, y a él se le llama también el Rey.
 
-En *777* el nombre divino aparece con otro delante: <span lang="he" dir="rtl">יהוה אלוה ודעת</span>. El Sol es su cielo, y su parte del cuerpo de Dios, «todo el cuerpo, desde la garganta hasta el miembro santo». La tabla de Crowley reserva para ella, en el tarot, los cuatro seises, «emperadores o príncipes». Y la columna dedicada a los senderos del Séfer Yetsirá, el *Libro de la formación*, la llama inteligencia «de la influencia mediadora».
+En *777* el nombre divino aparece con otro delante: <span lang="he" dir="rtl">יהוה אלוה ודעת</span>. El Sol es su cielo, y su parte del cuerpo de Dios, «todo el cuerpo, desde la garganta hasta el miembro santo». La tabla de Crowley reserva para ella, en el tarot, los cuatro seises, «emperadores o príncipes». Y la columna dedicada a los senderos del Libro de la Formación, el Séfer Yetsirá, la llama inteligencia «de la influencia mediadora».
 
 De mediación habla también Lévi. En la lista del capítulo X, la línea de Tiféret arranca así:
 
@@ -44,4 +48,4 @@ De mediación habla también Lévi. En la lista del capítulo X, la línea de Ti
 
 Y sigue: es «el intermediario entre la corona y el reino», «el principio mediador entre el creador y la creación».
 
-Gikatilla, en la lente Cabalá, explica Tiféret con el tronco de un árbol y con unas vestiduras; el Sol y los seises no aparecen en esa página. Tampoco la poesía, que Lévi celebra al final de su línea: «¡Qué idea sublime encontramos aquí de la poesía y de su soberano sacerdocio!»
+En la lente Cabalá, Tiféret se lee con Yosef Gikatilla. Para él, el tronco del árbol es <span lang="he" dir="rtl">יהו&quot;ה</span>, el nombre de Dios que se escribe con cuatro letras, y las vestiduras que Dios se pone cuando juzga se llaman todas *tiféret*. Ni el Sol ni los seises aparecen en esa lectura. Tampoco la poesía, que Lévi celebra al final de su línea: «¡Qué idea sublime encontramos aquí de la poesía y de su soberano sacerdocio!»

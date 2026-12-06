@@ -8,13 +8,15 @@ label: western-esoteric
 period: Éliphas Lévi, 2.ª ed., 1861; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
 sources:
   - work: levi-dogme-rituel
-    locus: Dogme, ch. III («Malkout appuyé sur Géburah…»)
+    locus: Dogme, ch. X, Malchut
   - work: levi-dogme-rituel
     locus: Dogme, ch. III («Le ternaire, étant le principe…»)
   - work: levi-dogme-rituel
     locus: Dogme, ch. III («Le mot sacré de Malkout…»)
   - work: levi-dogme-rituel
-    locus: Dogme, ch. X, Malchut
+    locus: Dogme, ch. III («Malkout appuyé sur Géburah…»)
+  - work: levi-dogme-rituel
+    locus: Dogme, ch. X («Au-dessus de Géburah et de Chesed…»)
   - work: mathers-kabbalah-unveiled
     locus: Introduction §51, p. 26
   - work: mathers-kabbalah-unveiled
@@ -24,9 +26,11 @@ sources:
   - work: crowley-777
     locus: Table I, cols. VI and VII, key scale 1–10
   - work: crowley-777
-    locus: Table I, cols. XIII and XIV, key scale 1–10
-  - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
+  - work: crowley-777
+    locus: Table I, cols. XIII and XIV, key scale 1–10
+  - work: shaarei-orah
+    locus: First Gate, Tenth Sefirah 19
   - work: mathers-kabbalah-unveiled
     locus: Introduction §51, p. 27
 meaning: Reino
@@ -36,13 +40,13 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Éliphas Lévi ve la décima sefirá, Maljut (<span lang="he" dir="rtl">מלכות</span>), en el templo de Salomón, con sus dos columnas. Lo escribe en el *Dogme*, que esta página toma de la segunda edición (1861). Lévi pertenece, como esta lectura entera, al esoterismo occidental, igual que Aleister Crowley, que dio a conocer las tablas de *777* en 1909, y, antes que ambos, S. L. MacGregor Mathers, con *The Kabbalah Unveiled* (1887). Esta es la frase de Lévi:
+Éliphas Lévi cierra con la décima sefirá, Maljut (<span lang="he" dir="rtl">מלכות</span>), la lista que da en su *Dogme*, en el capítulo X. Aquí se usa su segunda edición (1861). Al esoterismo occidental pertenecen Lévi y S. L. MacGregor Mathers, que en 1887 publicó *The Kabbalah Unveiled*, y, más tarde, Aleister Crowley, que dio a conocer las tablas de *777* en 1909. Esta es la línea de Lévi:
 
-<blockquote lang="fr">Malkout appuyé sur Géburah et sur Chesed, c'est le temple de Salomon ayant pour colonnes Jakin et Bohas.</blockquote>
+<blockquote lang="fr">Le Royaume, c'est l'univers, c'est la création tout entière, l'œuvre et le miroir de Dieu […]</blockquote>
 
-> Malkout apoyado en Géburah y en Chesed es el templo de Salomón, que tiene por columnas a Jakin y Bohas.
+> El Reino es el universo, es la creación entera, la obra y el espejo de Dios […]
 
-La escribe al comentar un versículo del Padrenuestro que, según él, la Vulgata no traduce. En ese versículo, dice, la palabra sagrada Malkout aparece «empleada en lugar de Keter, que es su correspondiente cabalístico», y junto a la balanza de Guevurá y Jésed da «la clave de bóveda de todo el templo cristiano». Más adelante, en la lista de las sefirot del capítulo X, define Maljut así: «El Reino es el universo, es la creación entera, la obra y el espejo de Dios».
+Pero en el capítulo III, Lévi habla de un versículo del Padrenuestro que, según él, la Vulgata no traduce. Allí, dice, la palabra sagrada Malkout aparece «empleada en lugar de Keter, que es su correspondiente cabalístico». Y escribe: «Malkout apoyado en Géburah y en Chesed es el templo de Salomón, que tiene por columnas a Jakin y Bohas». El capítulo X lo aclara. Por encima de Jésed y Guevurá, la cuarta y la quinta sefirot, «reside la corona suprema», a la que ese versículo da el nombre de Malchut. En la imagen del templo, lo que se apoya en las columnas es, pues, Kéter, la corona, y no la décima sefirá.
 
 Se la llama, recoge Mathers, Malkuth, «el Reino», y también la Reina, la Matrona, la Madre inferior, la Novia. La representa, dice, el nombre divino Adonai. En una nota a la Asamblea Santa Mayor añade que es también
 
@@ -50,8 +54,8 @@ Se la llama, recoge Mathers, Malkuth, «el Reino», y también la Reina, la Matr
 
 > la Isis, Rea, Ceridwen, Hertha, etc., de otras religiones; la Naturaleza, la Gran Madre de todos nosotros.
 
-La Maljut de la lente Cabalá, la de Gikatilla, es la puerta que lleva ante el Rey. Ni el Padrenuestro de Lévi ni las diosas de Mathers tienen sitio en ella.
+En *777*, la décima fila de la tabla I le da la esfera de los elementos, y la tabla IV, como porción del cuerpo de Dios, «la pequeña corona que está en Yesod». Del tarot, la tabla de Crowley trae para Maljut los cuatro dieces, «emperatrices o princesas».
 
-En *777*, la décima fila le da la esfera de los elementos y, como porción del cuerpo de Dios, «la pequeña corona que está en Yesod». Los cuatro dieces, «emperatrices o princesas», son sus cartas del tarot para la tabla de Crowley.
+La Maljut de la lente Cabalá es la de Yosef Gikatilla. Su nombre santo es también Adonai, el comienzo de las puertas por las que se entra al Nombre, y fuera de él no hay camino para ver el rostro del Rey. Las diosas de Mathers, los elementos y los dieces no aparecen en esa lente.
 
 Al llegar a Maljut, Mathers da una regla para todo el árbol. Cada sefirá, dice, es en cierto grado andrógina: femenina, receptiva, frente a la que la precede, y masculina, transmisora, frente a la que la sigue. Antes de Kéter no hay ninguna, y ninguna viene después de Maljut.

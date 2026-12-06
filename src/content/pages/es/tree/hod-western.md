@@ -23,6 +23,12 @@ sources:
     locus: Table I, cols. XIII and XIV, key scale 1–10
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
+  - work: mathers-kabbalah-unveiled
+    locus: Greater Holy Assembly §62, note
+  - work: shaarei-orah
+    locus: Third and Fourth Gates, Seventh and Eight Sefirah 28
+  - work: shaarei-orah
+    locus: Third and Fourth Gates, Seventh and Eight Sefirah 48
 meaning: Esplendor
 divine_name: 'אלהים צבאות'
 body: Pie izquierdo
@@ -34,8 +40,8 @@ S. L. MacGregor Mathers explica que las sefirot se dividen en tres columnas. A l
 
 Para Mathers, Hod es «Esplendor», una potencia femenina y pasiva. Le corresponde el nombre divino Elohim Tsevaot, «los Dioses de los Ejércitos», y en *777* ese nombre se escribe <span lang="he" dir="rtl">אלהים צבאות</span>. Entre los ángeles, le corresponden los Bené Elohim, «los hijos de los Dioses».
 
-Lévi la define con tres victorias que no terminan: «La Eternidad de las victorias del espíritu sobre la materia, del activo sobre el pasivo, de la vida sobre la muerte». La sefirá que Mathers describe como pasiva lleva así, en la línea de Lévi, la victoria del activo sobre el pasivo.
+Lévi la define con tres victorias que no terminan: «La Eternidad de las victorias del espíritu sobre la materia, del activo sobre el pasivo, de la vida sobre la muerte».
 
-En la lente Cabalá, Gikatilla hace de Hod el lugar de las alabanzas y una de las fuentes donde beben los profetas. Mercurio y el tarot entran en Hod con esta otra lectura.
+La lente Cabalá sigue a Yosef Gikatilla, para quien junto a Hod se dicen las alabanzas, y Nétsaj y Hod son el lugar de donde los profetas sacan su profecía. Mercurio y el tarot entran en Hod con esta otra lectura.
 
-Crowley pone a Hod en la octava fila de su tabla. Su palabra inglesa, *Splendour*, es la de Mathers, y su cielo, la esfera de Mercurio. La columna hebrea escribe Kojav (<span lang="he" dir="rtl">כוכב</span>), y Mathers explica la palabra: «la luz estelar». Sus cartas son los cuatro ochos, y su sitio entre los miembros de Dios, el *Pes sinister*, el pie izquierdo. Y en la columna XIII de *777*, que nombra los senderos según el Séfer Yetsirá o *Libro de la formación*, Hod es la inteligencia «absoluta o perfecta».
+Crowley pone a Hod en la octava fila de su tabla. Su palabra inglesa, *Splendour*, es la de Mathers, y su cielo, la esfera de Mercurio. La columna hebrea escribe Kojav (<span lang="he" dir="rtl">כוכב</span>), y Mathers explica la palabra: «la luz estelar». Sus cartas son los cuatro ochos, y su sitio entre los miembros de Dios, el *Pes sinister*, el pie izquierdo. Y en la columna XIII de *777*, que nombra los senderos según el Séfer Yetsirá o Libro de la Formación, Hod es la inteligencia «absoluta o perfecta».
