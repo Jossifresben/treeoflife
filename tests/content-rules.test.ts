@@ -79,11 +79,12 @@ describe('the real content', () => {
       expect(e.status, `${e.lang} ${key(e)}`).toBe('approved');
       expect(all.some((x) => x.lang !== e.lang && key(x) === key(e) && x.status === 'approved'), `${e.lang} ${key(e)} has no approved pair`).toBe(true);
     }
-    // Chapter 5 is approved in both languages (Jossi, 2026-12-06). Production publishes every page but the Who's who
-    // drafts (its page and the person entries), which await the editor's approval (whos-who plan, Task 4).
-    const whosWho = (e: PageData) => e.kind === 'person' || (e.kind === 'page' && e.id === 'whos-who');
-    expect(all.filter((e) => !live.includes(e)).filter((e) => !whosWho(e))).toEqual([]);
-    expect(live.filter(whosWho)).toEqual([]);
+    // Chapter 5 is approved in both languages (Jossi, 2026-12-06), and so are the 54 Who's who bios (Jossi, 2026-12-06:
+    // «bios approved»). Production publishes every page but the Who's who page pair, a draft that awaits the editor.
+    const whosWhoPage = (e: PageData) => e.kind === 'page' && e.id === 'whos-who';
+    expect(all.filter((e) => !live.includes(e)).filter((e) => !whosWhoPage(e))).toEqual([]);
+    expect(live.filter(whosWhoPage)).toEqual([]);
+    expect(live.filter((e) => e.kind === 'person')).toHaveLength(54);
   });
 
   // Rulings R47, R52: the translations left to review are the model translations with no `checked_by` in the excerpts the

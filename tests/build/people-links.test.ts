@@ -1,7 +1,7 @@
 // Who's who on the real site (spec 2026-12-06 whos-who §8, §9): the first mention of each person on a page links to
 // their entry on the Who's who page, never from a heading, a quote, a caption, a source footer or another link; the page
-// lists every live entry with its head line and the pages that name the person. Today every entry and the page itself
-// are drafts, so preview shows them all and production none.
+// lists every live entry as a bio: its name, head line and sentences. The bios are approved (Jossi, 2026-12-06) and the
+// page itself is a draft, so preview shows them all and production none: with no page live, no name links.
 import type { Element, Root } from 'hast';
 import { fromHtml } from 'hast-util-from-html';
 import { existsSync, readFileSync } from 'node:fs';
