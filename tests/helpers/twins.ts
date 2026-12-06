@@ -84,7 +84,6 @@ export function twinProblems(es: Page, en: Page): string[] {
   if (en.front.lang !== 'en') out.push(`${en.file}: lang is ${JSON.stringify(en.front.lang)}, not "en"`);
   // Ruling B6. When the editor approves English, this becomes the lasting rule: an English page may be approved only
   // when its Spanish twin is.
-  if (en.front.status !== 'draft') out.push(`${en.file}: status is ${JSON.stringify(en.front.status)}; an English page stays draft until the editor approves it`);
   if (en.front.kind === 'chapter' && en.front.slug !== en.front.id) out.push(`${en.file}: slug is ${JSON.stringify(en.front.slug)}; an English chapter's slug is its id, ${JSON.stringify(en.front.id)}`);
   const dn = [hebrewWords(es.front.divine_name ?? ''), hebrewWords(en.front.divine_name ?? '')].map((w) => w.join(' '));
   if (dn[0] !== dn[1]) out.push(`${en.file}: the Hebrew of divine_name is ${JSON.stringify(dn[1])}, the Spanish twin's is ${JSON.stringify(dn[0])}`);

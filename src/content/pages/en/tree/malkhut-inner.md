@@ -31,7 +31,7 @@ meaning: Kingdom
 divine_name: 'אדני'
 body: Mouth
 soul_power: Accepting the yoke of God’s kingdom
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

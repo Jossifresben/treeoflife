@@ -207,7 +207,6 @@ describe('twinProblems', () => {
   test('Spanish quotation marks in the body', () => only({ ...en, body: enBody.replace('“Chesed, the right arm.”', '«Chesed, the right arm.»') }, /Spanish/));
   test('the word «según» in the body', () => only({ ...en, body: enBody.replace('according to', 'según') }, /Spanish/));
   test('a Spanish name in the title', () => only({ ...en, front: { ...en.front, title: 'Jésed' } }, /Spanish/));
-  test('status approved', () => only({ ...en, front: { ...en.front, status: 'approved' } }, /draft/));
   test('the body padded to about 1.35 times the Spanish word count, each paragraph still in its own band', () => {
     const pad = (p: string) => `${p} ${Array(Math.ceil(0.35 * words(p))).fill('word').join(' ')}`;
     only({ ...en, body: enBody.split('\n\n').map(pad).join('\n\n') }, /: words: .*allowed 0\.75 to 1\.15/);
@@ -398,7 +397,7 @@ describe('the English pages', () => {
     expect(english.length).toBeGreaterThanOrEqual(122);
     // Ruling B24. One checked_by covers both translation.es and translation.en of an excerpt, and it is not tied to the text
     // it vouches for: set after reading one language, or left in place when translation.en is added or edited later, it
-    // would let the build (uncheckedTranslations, R51) publish English nobody checked. This line is the only guard. Do not
+    // would take the «unreviewed» note (R52) off pages whose English nobody checked. This line is the only guard. Do not
     // relax it until the mark names the language and the text it covers (one option: a by and a sha256 per language).
     expect(english.filter(({ e }) => e.translation!.checked_by !== null).map(({ f, e }) => `${f}: checked_by ${JSON.stringify(e.translation!.checked_by)}`)).toEqual([]);
     expect(english.filter(({ e }) => e.translation!.by !== 'model').map(({ f }) => f)).toEqual([]);

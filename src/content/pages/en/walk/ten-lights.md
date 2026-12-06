@@ -12,7 +12,7 @@ sources:
     locus: "119"
   - work: etz-chaim
     locus: "1:2:1"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

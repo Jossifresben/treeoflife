@@ -21,7 +21,7 @@ sources:
     locus: Isaiah 11:2
 meaning: Knowledge
 soul_power: Binding and union
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

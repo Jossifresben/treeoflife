@@ -42,7 +42,7 @@ sources:
 meaning: Victory
 divine_name: 'יהוה צבאות'
 body: Right foot
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

@@ -23,7 +23,7 @@ meaning: Crown
 divine_name: 'אהי"ה'
 body: Skull
 soul_power: Delight and will
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

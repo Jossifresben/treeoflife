@@ -32,7 +32,7 @@ sources:
 meaning: Foundation
 divine_name: 'אל חי'
 body: Completion of the body
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

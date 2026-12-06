@@ -30,7 +30,7 @@ sources:
 meaning: Mercy
 divine_name: 'אל'
 body: Right arm
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

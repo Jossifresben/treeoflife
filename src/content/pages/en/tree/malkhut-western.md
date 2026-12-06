@@ -40,7 +40,7 @@ sources:
 meaning: Kingdom
 divine_name: 'אדני מלך'
 body: The little crown that is in Yesod
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

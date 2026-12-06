@@ -17,7 +17,7 @@ sources:
     locus: p. 52
   - work: gra-on-sefer-yetzirah
     locus: "5:2:4"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

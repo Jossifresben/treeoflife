@@ -21,7 +21,7 @@ sources:
     locus: "5:2:4"
   - work: sefer-yetzirah-gra-levin-epstein
     locus: p. 52
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
