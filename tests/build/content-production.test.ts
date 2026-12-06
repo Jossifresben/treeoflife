@@ -1,5 +1,5 @@
 // The real content (src/content/pages, src/data/layouts) built in production mode by setup.ts, as `npm run build` builds it.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { builds } from './helpers';
@@ -13,5 +13,14 @@ describe('the real content in production', () => {
     expect(b.status, b.output).toBe(0);
     for (const p of ['es/index.html', 'en/index.html', 'es/fuentes/index.html', 'en/sources/index.html']) expect(existsSync(join(b.dir, p)), p).toBe(true);
     for (const p of ['es/arbol/keter', 'es/camino/antes-del-arbol', 'en/tree/keter', 'en/walk/before-the-tree']) expect(existsSync(join(b.dir, p, 'index.html')), p).toBe(true);
+  });
+  // Jossi, 2026-12-06: «The sephirots in the Tree view should be at top, followed by the images». The paths list follows.
+  test.each(['es', 'en'])('the %s home lists the sefirot first, then the images, then the paths', (lang) => {
+    const h = readFileSync(join(builds['real-production'].dir, lang, 'index.html'), 'utf8');
+    const at = (re: RegExp) => { const i = h.search(re); expect(i, String(re)).toBeGreaterThan(-1); return i; };
+    const sefirot = at(/<ul class="tree-index-sefirot"/), images = at(/<div class="lens-images-all"/), paths = at(/<ul class="tree-index-paths"/);
+    expect(sefirot).toBeLessThan(images);
+    expect(images).toBeLessThan(paths);
+    expect(h.slice(images, paths)).toMatch(/<figure class="historical-image"/);
   });
 });

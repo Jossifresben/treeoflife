@@ -71,7 +71,7 @@
   margin: var(--space-6) 0 var(--space-2);
 }
 .tree-index ul { list-style: none; padding: 0; }
-.tree-index ul:first-of-type { columns: 2; column-gap: var(--space-6); }
+.tree-index-sefirot { columns: 2; column-gap: var(--space-6); }
 .tree-index li { padding-block: 0.15em; break-inside: avoid; }
 .tree-index li > span { color: var(--ink-2); } /* no page yet */
 .tree-index [lang='he'] { font-size: 1.1em; }
@@ -119,13 +119,13 @@
 }
 .image-terms { font-size: var(--text-xs); }
 
-/* Home: one column on phones (title, lenses, tree, continue, images, list);
+/* Home: one column on phones (title, lenses, tree, continue, sefirot, images, paths);
    from 64rem the tree on the left, held in view, and the rest on the right. */
 @media (min-width: 64rem) {
   .tree-home {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: repeat(4, auto) 1fr;
+    grid-template-rows: repeat(5, auto) 1fr;
     column-gap: var(--space-12);
     align-items: start;
   }

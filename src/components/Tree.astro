@@ -1,8 +1,8 @@
 ---
 // The interactive tree. The server draws the Kabbalah lens and works out, for every lens, which page each
 // node and path links to; the island (tree.ts) only applies those tables. Without JS this is the whole tree.
-// variant 'home': title slot, lens buttons, diagram, below slot, the historical images beside each lens (LensImages) and
-// the text list, mounted by the script below.
+// variant 'home': title slot, lens buttons, diagram, below slot, the sefirot list, the historical images beside each lens
+// (LensImages) and the paths list, mounted by the script below. The two lists are the diagram's text alternative.
 // variant 'pane': the diagram alone, for the walk, which mounts it itself (walk.ts) and drives its state.
 import { getCollection } from 'astro:content';
 import '../styles/tree.css';
@@ -96,18 +96,22 @@ const links = lenses.jewish.links;
     })}
   </svg>
   {home && <slot name="below" />}
-  {home && <LensImages lang={lang} />}
   {home && (
     <div class="tree-index">
       <h2>{t(lang, 'tree.sefirot')}</h2>
-      <ul data-tree-list>
+      <ul class="tree-index-sefirot" data-tree-list>
         {sefirot.map((s) => {
           const Tag = links[s.id] ? 'a' : 'span';
           return <li><Tag data-id={s.id} href={links[s.id] ?? undefined}>{nm(s.id)}{' '}<span lang="he" dir="rtl">{s.he}</span></Tag></li>;
         })}
       </ul>
+    </div>
+  )}
+  {home && <LensImages lang={lang} />}
+  {home && (
+    <div class="tree-index">
       <h2>{t(lang, 'tree.paths')}</h2>
-      <ul data-tree-list>
+      <ul class="tree-index-paths" data-tree-list>
         {letters.map((l) => {
           const Tag = links[l.id] ? 'a' : 'span';
           return <li><Tag data-id={l.id} href={links[l.id] ?? undefined}><span lang="he" dir="rtl">{l.glyph}</span>{' '}<span class="line">{texts.jewish[shown.id][l.id].line}</span></Tag></li>;
