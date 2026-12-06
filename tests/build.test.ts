@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import names from '../src/data/names.json';
 import places from '../src/data/places.json';
 import sefirot from '../src/data/sefirot.json';
-import { missingExcerpts } from '../src/lib/excerpts';
+import { excerptPath, missingExcerpts } from '../src/lib/excerpts';
 import { t } from '../src/lib/i18n';
 import { brokenLinks } from '../src/lib/links';
 import { loadWorks, workById } from '../src/lib/works';
@@ -1013,6 +1013,41 @@ describe('the real content', () => {
       } else {
         expect(front.period, `${id}: does not carry the Tanya's date`).toContain(book!);
       }
+    }
+  });
+
+  // Task 9a of Plan 2a: six sefirot have their Hermética page in Spanish, built at the URL nodeUrl gives for the western
+  // lens (/es/arbol/<slug>/hermetica/). Each carries the label christian-cabala (Kircher) or western-esoteric (Lévi,
+  // Mathers, Crowley), shown in its provenance line with its period, and cites at least one work of the western
+  // tradition at a locus whose excerpt is on file. A passage quoted in its own language (French, English, Latin) is a
+  // blockquote that names the language, followed at once by its translation, so the stylesheet sets the translation in
+  // italics as it does under Hebrew. Task 9b adds the other five.
+  test('six sefirot have their Hermética page, labelled Christian Cabala or Western esoteric, citing a Western excerpt', () => {
+    const six = ['keter', 'hokhmah', 'binah', 'daat', 'hesed', 'gevurah'];
+    const es = names as Record<string, Record<'es' | 'en', { name: string; slug: string }>>;
+    const western = new Map(entries().filter((e) => e?.kind === 'sefirah' && e.lang === 'es' && e.lens === 'western').map((e) => [e.id!, e]));
+    const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const id of six) {
+      const front = western.get(id);
+      expect(front, `${id}: no Hermética file`).toBeDefined();
+      const url = nodeUrl('es', es[id].es.slug, 'western');
+      expect(url, id).toBe(`/es/arbol/${es[id].es.slug}/hermetica/`);
+      const page = join(outDir, url, 'index.html');
+      expect(existsSync(page), `${id}: no page at ${url}`).toBe(true);
+      const h = readFileSync(page, 'utf8');
+      expect(h, `${id}: ${url} is not titled ${es[id].es.name}`).toMatch(new RegExp(`<h1[^>]*>[\\s\\S]*?${es[id].es.name}[\\s\\S]*?</h1>`));
+      expect(['christian-cabala', 'western-esoteric'], `${id}: label ${front!.label}`).toContain(front!.label);
+      const provenance = h.match(/<aside class="provenance"[\s\S]*?<\/aside>/)?.[0];
+      expect(provenance, `${id}: ${url} has no provenance line`).toBeDefined();
+      expect(provenance, `${id}: ${url} does not show its label`)
+        .toMatch(new RegExp(`<span[^>]*data-label="${front!.label}"[^>]*>${esc(t('es', `label.${front!.label}`))}</span>`));
+      expect(provenance, `${id}: ${url} does not show its period`).toContain(`<span class="period">${front!.period}</span>`);
+      const cited = (front!.sources ?? []).filter((s) => workById(s.work).tradition === 'western' && s.locus && existsSync(excerptPath(s.work, s.locus)));
+      expect(cited.length, `${id}: cites no western work at a locus with an excerpt`).toBeGreaterThan(0);
+      // The page's own text: <main> up to the Zohar block, whose passage (a blockquote in the reader's language) is not a quote.
+      const body = (h.match(/<main[\s\S]*?<\/main>/)?.[0] ?? h).split('<div data-zohar-slot>')[0];
+      for (const m of body.matchAll(/<blockquote lang="(\w+)"[^>]*>[\s\S]*?<\/blockquote>\s*(<\w+)/g))
+        expect(m[2], `${id}: the ${m[1]} quote is not followed at once by its translation`).toBe('<blockquote');
     }
   });
 

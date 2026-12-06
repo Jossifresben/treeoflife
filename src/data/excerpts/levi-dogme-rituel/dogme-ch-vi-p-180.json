@@ -1,0 +1,15 @@
+{
+  "work": "levi-dogme-rituel",
+  "locus": "Dogme, ch. VI, p. 180",
+  "url": "https://archive.org/details/dogmeetrituelde00lvgoog",
+  "text_url": "https://archive.org/download/dogmeetrituelde00lvgoog/dogmeetrituelde00lvgoog_djvu.txt",
+  "retrieved": "2026-12-06",
+  "licence": "Public domain (19th century; author died 1875)",
+  "text": "Nécessité, liberté et raison, voilà le grand et suprême triangle des cabalistes, qui nomment la raison Keter, la nécessité Chocmah et la liberté Binah, dans leur premier ternaire divin.",
+  "sha256": "57fcce5e3c7e0f3fd3a7d4585809b780e67d133183ffd64f82d355aa9047c56d",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Necesidad, libertad y razón: he ahí el gran y supremo triángulo de los cabalistas, que llaman a la razón Keter, a la necesidad Chocmah y a la libertad Binah, en su primer ternario divino."
+  }
+}
