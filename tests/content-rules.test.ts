@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 import { versesDiffer } from '../scripts/excerpt-lib.mjs';
-import { excerptPath, type Excerpt } from '../src/lib/excerpts';
+import { assertTranslationsChecked, excerptPath, uncheckedTranslations, type Excerpt } from '../src/lib/excerpts';
 import { firstPublishedFrom } from '../scripts/fetch-first-published.mjs';
 import { recordPath } from '../scripts/fetch-records.mjs';
 import { published } from '../src/lib/publish';
@@ -35,12 +35,7 @@ describe('the real content', () => {
   // published, so a page publishes only once every model translation in the excerpts it cites carries `checked_by`. The
   // check runs on a pair made to fail, then on what production would publish from the real content (today, nothing).
   test('every excerpt a published page cites has its model translation checked', () => {
-    const unchecked = (pages: PageData[]) => pages.flatMap((e) => e.sources.filter((s) => s.locus && existsSync(excerptPath(s.work, s.locus)))
-      .filter((s) => {
-        const t = (JSON.parse(readFileSync(excerptPath(s.work, s.locus!), 'utf8')) as Excerpt).translation;
-        return t && !(typeof t.checked_by === 'string' && t.checked_by.trim());
-      })
-      .map((s) => `${e.lang}/${e.id}: ${s.work} ${s.locus}`));
+    const unchecked = (pages: PageData[]) => uncheckedTranslations(pages);
     const page = (lang: 'es' | 'en') => ({
       kind: 'sefirah', id: 'keter', lens: 'jewish', lang, title: 'Keter', status: 'approved', label: 'tradition', period: 'p',
       sources: [{ work: 'etz-chaim', locus: '1:2:1' }], drafted_by: 'claude', drafted_on: '2026-12-06',
@@ -49,6 +44,20 @@ describe('the real content', () => {
     expect(probe).toHaveLength(2);
     expect(unchecked(probe)).toEqual(['es/keter: etz-chaim 1:2:1', 'en/keter: etz-chaim 1:2:1']);
     expect(unchecked(published(entries() as unknown as PageData[], 'production'))).toEqual([]);
+  });
+
+  // Ruling R51: the build, not only this test, refuses them. The throw names every page and excerpt; a checked translation
+  // and an excerpt with no translation pass.
+  test('assertTranslationsChecked throws naming each page and excerpt with an unchecked model translation', () => {
+    const store: Record<string, Excerpt> = {
+      [excerptPath('etz-chaim', '1:2:1')]: { translation: { by: 'model', checked_by: null } } as Excerpt,
+      [excerptPath('etz-chaim', '1:2:2')]: { translation: { by: 'model', checked_by: 'Jossi Fresco' } } as Excerpt,
+      [excerptPath('rv1909', 'Gen 1:1')]: {} as Excerpt,
+    };
+    const read = (p: string) => store[p] ?? null;
+    const cite = (locus: string, work = 'etz-chaim') => ({ lang: 'es', id: 'keter', sources: [{ work, locus }] });
+    expect(() => assertTranslationsChecked([cite('1:2:1')], read)).toThrow(/ruling R47[\s\S]*es\/keter: etz-chaim 1:2:1/);
+    expect(() => assertTranslationsChecked([cite('1:2:2'), cite('Gen 1:1', 'rv1909'), cite('9:9')], read)).not.toThrow();
   });
 
   // Ruling R45 (final review I-5): the model never types a year. Each year in a page's period line is found in a stored,

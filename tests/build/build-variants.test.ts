@@ -54,6 +54,20 @@ describe('bad input fails the build', () => {
     expect(r.out).toMatch(/same path: en\/sources/);
   }, 120_000);
 
+  // Ruling R51: `npm run build` (what Render runs) refuses an approved pair that cites an unchecked model translation.
+  test('production refuses a published page citing an unchecked model translation, naming page and excerpt', () => {
+    const r = buildWith((content) => {
+      for (const lang of ['es', 'en']) {
+        const f = join(content, `${lang}/tree/hesed-jewish.md`);
+        writeFileSync(f, readFileSync(f, 'utf8').replace('work: pardes-rimonim\n    locus: "8:1"', 'work: etz-chaim\n    locus: "1:2:1"'));
+      }
+    }, 'production');
+    expect(r.status).not.toBe(0);
+    expect(r.out).toMatch(/ruling R47/);
+    expect(r.out).toMatch(/es\/hesed: etz-chaim 1:2:1/);
+    expect(r.out).toMatch(/en\/hesed: etz-chaim 1:2:1/);
+  }, 120_000);
+
   test('a typo in a section’s visual ids names the file and the id', () => {
     const r = buildWith((content) => {
       const f = join(content, 'en/walk/w1-a.md');

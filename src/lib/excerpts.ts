@@ -1,5 +1,6 @@
 // Excerpts: the passages the site cites, fetched once from their sources and stored in src/data/excerpts/.
 // The helpers are pure and live in scripts/excerpt-lib.mjs (the CLI shares them); this is the coverage check.
+import { existsSync, readFileSync } from 'node:fs';
 import { excerptPath, findQuote } from '../../scripts/excerpt-lib.mjs';
 import { hasWork, workById } from './works';
 
@@ -25,6 +26,32 @@ export type Excerpt = {
   // The text of a scan-route excerpt is the model's reading of a page image; `note` says how it departs from the print.
   transcription?: { by: 'model'; note?: string };
 };
+
+type Citing = { lang: string; id: string; sources: Array<{ work: string; locus?: string }> };
+
+const readExcerpt = (path: string): Excerpt | null => (existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as Excerpt) : null);
+
+/**
+ * Ruling R47: the citations in `pages` whose excerpt carries a model translation nobody has checked (no `checked_by`),
+ * as «lang/id: work locus». `read` returns the excerpt stored at a path, or null when there is none.
+ */
+export function uncheckedTranslations(pages: Citing[], read: (path: string) => Excerpt | null = readExcerpt): string[] {
+  return pages.flatMap((e) => e.sources.flatMap((s) => {
+    const t = s.locus ? read(excerptPath(s.work, s.locus))?.translation : undefined;
+    return t && !(typeof t.checked_by === 'string' && t.checked_by.trim()) ? [`${e.lang}/${e.id}: ${s.work} ${s.locus}`] : [];
+  }));
+}
+
+/**
+ * Ruling R51: the build enforces R47. Production refuses to publish a page that cites an unchecked model translation,
+ * and names each page and excerpt; the Sources page promises the editor checks every one before it is published.
+ */
+export function assertTranslationsChecked(pages: Citing[], read?: (path: string) => Excerpt | null): void {
+  const bad = uncheckedTranslations(pages, read);
+  if (bad.length) {
+    throw new Error(`Production would publish model translations nobody has checked (ruling R47); set checked_by in each excerpt or keep the page in draft:\n${bad.map((b) => `  - ${b}`).join('\n')}`);
+  }
+}
 
 /**
  * The primary citations in `entries` that have no excerpt: no locus, or no file at excerptPath(work, locus).
