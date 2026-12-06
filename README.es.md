@@ -32,7 +32,7 @@ nunca quedan en minoría.
 
 Una lectura guiada en cuatro capítulos. El texto avanza a un lado, y el árbol del otro cambia con él:
 
-1. **Antes del árbol:** el jardín, el árbol de la vida del Génesis y la luz anterior a todo lo creado (Isaac Luria, a
+1. **Qué es el Árbol de la Vida:** el jardín, el árbol de la vida del Génesis y la luz anterior a todo lo creado (Isaac Luria, a
    través del *Ets Jaim* de Jaim Vital).
 2. **Diez luces:** el árbol se arma sefirá a sefirá, derecha, izquierda y medio, y termina con la escondida Dáat.
 3. **Veintidós senderos:** los treinta y dos senderos del Séfer Yetsirá, las tres madres, las siete dobles y las doce

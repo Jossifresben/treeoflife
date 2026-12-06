@@ -29,7 +29,7 @@ licence. Beside the Kabbalah lens, images from the Jewish tradition are never ou
 
 A guided reading in four chapters. The text scrolls on one side, and the tree on the other changes with it:
 
-1. **Before the tree:** the garden, the tree of life in Genesis, and the light before anything was made (Luria, through
+1. **What the Tree of Life is:** the garden, the tree of life in Genesis, and the light before anything was made (Luria, through
    Chaim Vital’s *Etz Chaim*).
 2. **Ten lights:** the tree builds up sefirah by sefirah, right, left and middle, and ends with the hidden Da’at.
 3. **Twenty-two paths:** Sefer Yetzirah’s thirty-two paths, the three mothers, seven doubles and twelve simples, each

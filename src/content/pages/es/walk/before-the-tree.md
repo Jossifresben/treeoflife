@@ -3,7 +3,7 @@ kind: chapter
 id: before-the-tree
 slug: antes-del-arbol
 order: 1
-title: Antes del árbol
+title: Qué es el Árbol de la Vida
 lang: es
 label: tradition
 period: Biblia hebrea
@@ -21,10 +21,14 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
-El dibujo que acompaña este texto es el Árbol de la Vida de la Cabalá, la tradición mística judía. Unos círculos y las líneas que los unen.
+Este es el Árbol de la Vida de la Cabalá, la tradición mística judía. Unos círculos, las *sefirot*, y los senderos que los unen.
+
+Este sitio es una guía para quien quiera saber más. Se puede entrar de dos maneras: por este camino, que lo recorre en cuatro capítulos, o por el árbol, donde cada círculo tiene su propia página.
+
+En la vista del árbol, tres botones eligen la tradición desde la que se lee: la Cabalá, el jasidismo o la tradición hermética. Cada una lo explica con sus propios textos.
+
+Al pie de cada parte de este camino hay una línea que dice de dónde viene lo que acabas de leer: de qué tradición, de qué época, de qué textos. La página de fuentes reúne todas las obras citadas.
 
 El nombre es más antiguo que el dibujo. Las palabras «árbol de vida» ya están en la Biblia hebrea: en el relato del jardín, en el Génesis, y en el libro de Proverbios. La Cabalá llegó mucho después, con una pregunta propia.
-
-Al pie de cada parte de este camino hay una línea que dice de dónde viene lo que acabas de leer: de qué tradición, de qué época, de qué textos.
 
 Empecemos por el jardín.

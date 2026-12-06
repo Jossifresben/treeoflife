@@ -3,7 +3,7 @@ kind: chapter
 id: before-the-tree
 slug: before-the-tree
 order: 1
-title: Before the tree
+title: What the Tree of Life is
 lang: en
 label: tradition
 period: Hebrew Bible
@@ -21,10 +21,14 @@ status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-The drawing beside this text is the Tree of Life of Kabbalah, the Jewish mystical tradition. A few circles, and the lines that join them.
+This is the Tree of Life of Kabbalah, the Jewish mystical tradition. A few circles, the *sefirot*, and the paths that connect them.
+
+This site is a guide for anyone wanting to learn more. There are two ways in: this walk, which goes through it in four chapters, or the tree, where each circle has a page of its own.
+
+On the tree view, three buttons choose the tradition it is read from: Kabbalah, Hasidism or the Hermetic tradition. Each one explains it through its own texts.
+
+At the foot of each part of this walk, a line tells you the source of what you have just read: which tradition, which period, which texts. The Sources page lists every work cited.
 
 The name is older than the drawing. The words “tree of life” are already in the Hebrew Bible: in the story of the garden, in Genesis, and in the book of Proverbs. Kabbalah came much later, with a question of its own.
-
-At the foot of each part of this walk, a line tells you the source of what you have just read: which tradition, which period, which texts.
 
 Let’s start with the garden.
