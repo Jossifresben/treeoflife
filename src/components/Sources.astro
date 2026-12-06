@@ -17,7 +17,9 @@ const [zoharBefore, zoharAfter] = fill(t(lang, 'sources.zohar.text'), { commit: 
 <p><Editor lang={lang} /></p>
 <h2>{t(lang, 'sources.works')}</h2>
 <p>{t(lang, works.length ? 'sources.works.lede' : 'sources.works.none')}</p>
-{works.length > 0 && <ul>{works.map((id) => { const w = workById(id); return <li>{w.title[lang]}{w.author && <> ({w.author[lang]})</>}</li>; })}</ul>}
+{works.length > 0 && <ul>{works.map((id) => { const w = workById(id); return (
+  <li>{w.title[lang]}{w.author && <> ({w.author[lang]})</>}{w.licence_note && <>. <span class="licence-note">{t(lang, `sources.licence.${w.licence_note}`)}</span></>}</li>
+); })}</ul>}
 <h2>{t(lang, 'sources.other')}</h2>
 <ul>
   {fixed.map((f) => <>

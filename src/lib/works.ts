@@ -15,6 +15,9 @@ export type Work = {
   // date P577, else inception P571) and its year. Written by scripts/fetch-first-published.mjs, never by hand.
   first_published?: { qid: string; property: 'P577' | 'P571'; year: number };
   licence: string;
+  // A text the site quotes under a licence other than its own CC BY-SA (final review I-7): the key of the note the
+  // Sources page shows beside the work, `sources.licence.<licence_note>` in the i18n files.
+  licence_note?: string;
   retrieve?:
     | { route: 'sefaria'; index: string; version?: string }
     // A Bible book on Wikisource: `verses` names the deterministic mapper from a locus ("Genesis 2:9") to its page.

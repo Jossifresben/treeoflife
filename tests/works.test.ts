@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { firstPublishedFrom } from '../scripts/fetch-first-published.mjs';
 import { pageSchema } from '../src/lib/schema';
+import { t } from '../src/lib/i18n';
 import { localLocus } from '../src/lib/locus-words';
 import { citeLine, loadWorks, workById } from '../src/lib/works';
 
@@ -86,6 +87,16 @@ test('every Sefaria node name in the registry is given in both languages', () =>
     'Fifth Gate, Sixth Sefirah', 'Sixth Gate, Fifth Sefirah', 'Seventh Gate, Fourth Sefirah', 'Eight Gate, Third Sefirah',
     'Ninth Gate, Second Sefirah', 'Tenth Gate, First Sefirah',
   ]);
+});
+// Final review I-7: a work whose text the site quotes under a non-commercial licence (CC BY-NC), not the site's CC BY-SA,
+// carries a licence note, which the Sources page shows beside it in both languages.
+test('every non-commercial work carries a licence note, written in both languages', () => {
+  const nc = loadWorks().filter((w) => /\bCC[- ]BY[- ]NC\b/.test(w.licence));
+  expect(nc.map((w) => w.id).sort()).toEqual(expect.arrayContaining(['likkutei-torah', 'tanya']));
+  for (const w of nc) {
+    expect(w.licence_note, w.id).toBeTruthy();
+    for (const lang of ['es', 'en'] as const) expect(t(lang, `sources.licence.${w.licence_note}`), `${w.id} ${lang}`).toMatch(/CC BY-NC/);
+  }
 });
 test('schema accepts a registry id', () => expect(pageSchema.safeParse(validSefirah).success).toBe(true));
 test('schema rejects an unknown work id', () => expect(pageSchema.safeParse({ ...validSefirah, sources: [{ work: 'Zohar' }] }).success).toBe(false));
