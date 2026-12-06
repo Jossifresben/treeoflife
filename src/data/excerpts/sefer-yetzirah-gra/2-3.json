@@ -1,0 +1,15 @@
+{
+  "work": "sefer-yetzirah-gra",
+  "locus": "2:3",
+  "url": "https://www.sefaria.org/Sefer_Yetzirah_Gra_Version.2.3",
+  "retrieved": "2026-12-06",
+  "licence": "Public Domain",
+  "version": "Sefer Yetzirah, Warsaw 1884",
+  "text": "עשרים ושתים אותיות יסוד חקקן בקול חצבן ברוח קבען בפה בחמשה מקומות אחה\"ע בגרון גיכ\"ק בחיך דטלנ\"ת בלשון זסשר\"ץ בשינים בומ\"ף בשפתים:",
+  "sha256": "0479eab2408bc27380712c03ad68703e13f978edf1475a1be8a440c092bab843",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Veintidós letras de fundamento: las grabó en la voz, las talló en el aliento, las fijó en la boca, en cinco lugares: אחה\"ע en la garganta, גיכ\"ק en el paladar, דטלנ\"ת en la lengua, זסשר\"ץ en los dientes, בומ\"ף en los labios."
+  }
+}

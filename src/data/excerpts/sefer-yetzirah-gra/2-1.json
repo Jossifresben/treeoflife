@@ -1,0 +1,15 @@
+{
+  "work": "sefer-yetzirah-gra",
+  "locus": "2:1",
+  "url": "https://www.sefaria.org/Sefer_Yetzirah_Gra_Version.2.1",
+  "retrieved": "2026-12-06",
+  "licence": "Public Domain",
+  "version": "Sefer Yetzirah, Warsaw 1884",
+  "text": "עשרים ושתים אותיות יסוד שלש אמות ושבע כפולות ושתים עשרה פשוטות. שלש אמות אמ\"ש יסודן כף זכות וכף חובה ולשון חק מכריע בינתים. שלש אמות אמ\"ש מ' דוממת ש' שורקת א' אויר רוח מכריע בינתים:",
+  "sha256": "5c67287c73f0e0b1076d2bccf2cbabf24105dc7f3f019b2175cbd55268c884c3",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Veintidós letras de fundamento: tres madres, siete dobles y doce simples. Tres madres, אמ\"ש: su fundamento es un platillo de mérito y otro de culpa, y la lengua de la ley, que decide entre ellos. Tres madres, אמ\"ש: la mem calla, la shin silba, la álef es aire, aliento que decide entre las dos."
+  }
+}

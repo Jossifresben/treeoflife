@@ -1,0 +1,15 @@
+{
+  "work": "sefer-yetzirah-gra",
+  "locus": "2:2",
+  "url": "https://www.sefaria.org/Sefer_Yetzirah_Gra_Version.2.2",
+  "retrieved": "2026-12-06",
+  "licence": "Public Domain",
+  "version": "Sefer Yetzirah, Warsaw 1884",
+  "text": "עשרים ושתים אותיות יסוד חקקן חצבן צרפן שקלן והמירן וצר בהם את כל היצור ואת כל העתיד לצור:",
+  "sha256": "408b9622015b4554fc9e5b77ef2970a6ce86681b8ac91d791342b50a16e59dd4",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Veintidós letras de fundamento: las grabó, las talló, las combinó, las pesó y las intercambió, y formó con ellas todo lo formado y todo lo que se ha de formar."
+  }
+}

@@ -6,5 +6,10 @@
   "licence": "Public Domain",
   "version": "Sefer Yetzirah, Warsaw 1884",
   "text": "והן הן כו'. שחלק הארץ לי\"ב חלקים ולי\"ב נשיאים דס\"א נגד י\"ב שבטים כמ\"ש יצב גבולות עמים למספר בני ישראל וז\"ש הן הן גבולות עולם. והן בכל גשם וגשם י\"ב גבולין שלו כנ\"ל ונמצא בכל גשם כ\"ב אותיות ג' אמ\"ש בג' רחקים שלו וז' בג\"ד כפר\"ת בו\"ק ונקודה האמצעית וי\"ב פשוטות בי\"ב גבולי אלכסון. וכן בספירות כ\"ב צינורות ג' ברוחב א' מחכמה לבינה והוא הראש וא' מחסד לגבורה והוא הגויה וא' מנצח להוד והוא הבטן וז' באורך ביושר מכתר לת\"ת ומחכמה לחסד ומחסד לנצח ומבינה לגבורה ומגבורה להוד ומת\"ת ליסוד ומיסוד למלכות והמקבלין מהצינורות הן ז\"ת. וי\"ב הן אלכסונן ועיין בציור שציירתי: . ו' צינורות הן בז\"ת שהן ו' קצוות ו' צינורות מחו\"ב לכתר ולחו\"ג ולת\"ת וצריך לקרוא אותן ג\"כ בשם ו\"ק שהן מתערבין בת\"ת כמו ו\"ק שמתערבין ביסוד שע\"כ נקרא מערב וכן נק' ג\"כ ת\"ת מערב וכתר מעלה וחו\"ג מטה (אצ\"ל וכתר מזרח וחו\"ג מעלה ומטה, ש\"ל) וחו\"ב דרום וצפון ותמצא בכל רוח ד' גבולין ובהצטרפם י\"ב גבולין כנ\"ל:",
-  "sha256": "485615a6e6ef58ab173fd0e5c07f34886d85360cdb4b0619c232c2ea77091b23"
+  "sha256": "485615a6e6ef58ab173fd0e5c07f34886d85360cdb4b0619c232c2ea77091b23",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "[…] Y así en las sefirot, veintidós canales: tres a lo ancho, uno de Jojmá a Biná, que es la cabeza; uno de Jésed a Guevurá, que es el tronco; y uno de Nétsaj a Hod, que es el vientre. Y siete a lo largo, derechos: de Kéter a Tiféret, de Jojmá a Jésed, de Jésed a Nétsaj, de Biná a Guevurá, de Guevurá a Hod, de Tiféret a Yesod y de Yesod a Maljut; y los que reciben de los canales son las siete inferiores. Y doce son sus diagonales; y mira el dibujo que dibujé. […]"
+  }
 }

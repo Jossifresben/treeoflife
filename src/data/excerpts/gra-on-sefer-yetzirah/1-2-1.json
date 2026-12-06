@@ -1,0 +1,15 @@
+{
+  "work": "gra-on-sefer-yetzirah",
+  "locus": "1:2:1",
+  "url": "https://www.sefaria.org/HaGra_on_Sefer_Yetzirah_Gra_Version.1.2.1",
+  "retrieved": "2026-12-06",
+  "licence": "Public Domain",
+  "version": "Sefer Yetzirah, Warsaw 1884",
+  "text": "עשר כו'. הוא פי' היאך נמצאים ל\"ב ואמר עשר וכו' ועשרים ושתים כו' הרי ל\"ב:",
+  "sha256": "1403bbdd64a80268a77e92b5689f43c39b3a61124ece984e1a33b69826edfd46",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "«Diez», etc.: explica cómo se encuentran los treinta y dos. Dijo «diez…» y «veintidós…»: he aquí treinta y dos."
+  }
+}

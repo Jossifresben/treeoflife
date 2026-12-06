@@ -1,0 +1,15 @@
+{
+  "work": "sefer-yetzirah-gra",
+  "locus": "4:1",
+  "url": "https://www.sefaria.org/Sefer_Yetzirah_Gra_Version.4.1",
+  "retrieved": "2026-12-06",
+  "licence": "Public Domain",
+  "version": "Sefer Yetzirah, Warsaw 1884",
+  "text": "שבע כפולות בג\"ד כפר\"ת מתנהגות בשתי לשונות ב\"ב, ג\"ג, ד\"ד, כ\"כ, פ\"פ, ר\"ר, ת\"ת. תבנית רך וקשה גבור וחלש:",
+  "sha256": "0a955f35fdbe310c2aea4d2c0277bd02fecd1ec3798e016882f9ccc172b0dbf1",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Siete dobles, בג\"ד כפר\"ת, se conducen con dos lenguas: ב ב, ג ג, ד ד, כ כ, פ פ, ר ר, ת ת. Forma de blanda y dura, de fuerte y débil."
+  }
+}

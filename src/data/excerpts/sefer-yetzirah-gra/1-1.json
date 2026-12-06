@@ -1,0 +1,15 @@
+{
+  "work": "sefer-yetzirah-gra",
+  "locus": "1:1",
+  "url": "https://www.sefaria.org/Sefer_Yetzirah_Gra_Version.1.1",
+  "retrieved": "2026-12-06",
+  "licence": "Public Domain",
+  "version": "Sefer Yetzirah, Warsaw 1884",
+  "text": "בשלשים ושתים נתיבות פליאות חכמה חקק יה יהוה צבאות אלהי ישראל אלהים חיים ומלך עולם אל שדי רחום וחנון רם ונשא שוכן עד וקדוש שמו מרום וקדוש הוא וברא את עולמו בשלשה ספרים בספר וספר וספור:",
+  "sha256": "099aa94d5c96266dad8c0c526397ea71a2c7e7e9b1f03122e1fe0a45d299f961",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Con treinta y dos senderos maravillosos de sabiduría grabó"
+  }
+}

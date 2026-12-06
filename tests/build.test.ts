@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { parse as parseYaml } from 'yaml';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import gra from '../src/data/layouts/gra.json';
+import letters from '../src/data/letters.json';
 import names from '../src/data/names.json';
 import places from '../src/data/places.json';
 import sefirot from '../src/data/sefirot.json';
@@ -954,6 +956,73 @@ describe('the real content', () => {
     });
     expect([...shows[0]!].sort()).toEqual(['keter', 'malkhut']);
     expect([...shows.at(-1)!].sort()).toEqual([...ids].sort());
+  });
+
+  // Chapter 3 (Task 10a of Plan 2a): the same check for "Veintidós senderos", with three to five sections.
+  test('es/camino/veintidos-senderos/ lists its sections in order', () => {
+    const page = join(outDir, 'es/camino/veintidos-senderos/index.html');
+    expect(existsSync(page)).toBe(true);
+    const expected = entries()
+      .filter((e) => e?.kind === 'section' && e.lang === 'es' && e.chapter === 'twenty-two-paths')
+      .sort((a, b) => a.order! - b.order!)
+      .map((e) => e.id);
+    expect(expected.length).toBeGreaterThanOrEqual(3);
+    expect(expected.length).toBeLessThanOrEqual(5);
+    expect(order(readFileSync(page, 'utf8'))).toEqual(expected);
+  });
+
+  // Chapter 3 lights the paths as it names them, on the Gra's tree. Every section's visual is a tree on the Gra's layout
+  // whose ids are sefirot or letters; it shows what it highlights; each path it shows joins two circles it shows, by
+  // gra.json's wiring. The paths shown only grow, and end with all 22. Each of Sefer Yetzirah's three classes (letters.json)
+  // is lit on its own in some section: the three mothers, the seven doubles, the twelve simples.
+  test('es/camino/veintidos-senderos/ lights the paths as it names them: mothers, doubles, simples, then all 22', () => {
+    const h = readFileSync(join(outDir, 'es/camino/veintidos-senderos/index.html'), 'utf8');
+    const sefirotIds = sefirot.map((s) => s.id);
+    const letterIds = letters.map((l) => l.id);
+    const ends = new Map(gra.paths.map((p) => [p.letter, [p.from, p.to]]));
+    const visuals = order(h).map((id) => ({ id, v: visualOf(h, id) as { kind: string; show?: string[]; highlight?: string[]; layout?: string } }));
+    expect(visuals.length).toBeGreaterThanOrEqual(3);
+    let before: string[] = [];
+    for (const { id, v } of visuals) {
+      expect(v.kind, id).toBe('tree');
+      expect(v.layout ?? 'gra', `${id} draws another tree`).toBe('gra');
+      const show = v.show ?? [...sefirotIds, ...letterIds];
+      for (const x of [...show, ...(v.highlight ?? [])]) expect([...sefirotIds, ...letterIds], `${id}: "${x}"`).toContain(x);
+      for (const x of v.highlight ?? []) expect(show, `${id} highlights "${x}" but hides it`).toContain(x);
+      const paths = show.filter((x) => letterIds.includes(x));
+      for (const l of paths) for (const end of ends.get(l)!) expect(show, `${id} shows ${l} without ${end}`).toContain(end);
+      expect(paths, `${id} drops a path`).toEqual(expect.arrayContaining(before));
+      before = paths;
+    }
+    expect([...before].sort()).toEqual([...letterIds].sort());
+    for (const cls of ['mother', 'double', 'simple']) {
+      const members = letters.filter((l) => l.class === cls).map((l) => l.id).sort();
+      const lit = visuals.some(({ v }) => JSON.stringify((v.highlight ?? []).filter((x) => letterIds.includes(x)).sort()) === JSON.stringify(members));
+      expect(lit, `no section lights the ${cls} letters on their own`).toBe(true);
+    }
+  });
+
+  // Chapter 3's citations: every primary work it cites has a locus with an excerpt on file. A section that draws paths
+  // cites the Gra's figure, which the wiring follows (gra.json's `source`). The chapter cites each Sefer Yetzirah passage
+  // gra.json takes the element, planet and sign of each letter from; and it cites neither Luria nor a Western work.
+  test('es/camino/veintidos-senderos/ cites only loci with excerpts, the Gra’s figure wherever it draws paths, and the attributions’ passages', () => {
+    const own = entries().filter((e) => e?.lang === 'es' && (e.id === 'twenty-two-paths' || (e.kind === 'section' && e.chapter === 'twenty-two-paths')));
+    expect(own.length).toBeGreaterThanOrEqual(4);
+    const sources = own.flatMap((e) => (e.sources ?? []).map((s) => ({ ...s, page: e.id })));
+    for (const s of sources.filter((s) => workById(s.work).kind === 'primary')) {
+      expect(s.locus, `${s.page}: ${s.work} has no locus`).toBeTruthy();
+      expect(existsSync(excerptPath(s.work, s.locus!)), `${s.page}: no excerpt for ${s.work} ${s.locus}`).toBe(true);
+    }
+    const letterIds = letters.map((l) => l.id);
+    const h = readFileSync(join(outDir, 'es/camino/veintidos-senderos/index.html'), 'utf8');
+    for (const e of own.filter((e) => e.kind === 'section')) {
+      const v = visualOf(h, e.id!) as { show?: string[] };
+      if (!(v.show ?? letterIds).some((x) => letterIds.includes(x))) continue;
+      expect(e.sources, `${e.id} draws paths but does not cite the Gra's figure`).toContainEqual(gra.source);
+    }
+    for (const s of gra.supports.filter((s) => s.work === gra.attributions_source.work))
+      expect(sources.some((c) => c.work === s.work && c.locus === s.locus), `the chapter does not cite ${s.work} ${s.locus}`).toBe(true);
+    expect(sources.filter((s) => s.work === 'etz-chaim' || workById(s.work).tradition === 'western')).toEqual([]);
   });
 
   // Task 7 of Plan 2a: each of the eleven sefirot in sefirot.json has its Cabalá page in Spanish, built at the URL

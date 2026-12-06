@@ -1,0 +1,15 @@
+{
+  "work": "sefer-yetzirah-gra",
+  "locus": "5:2",
+  "url": "https://www.sefaria.org/Sefer_Yetzirah_Gra_Version.5.2",
+  "retrieved": "2026-12-06",
+  "licence": "Public Domain",
+  "version": "Sefer Yetzirah, Warsaw 1884",
+  "text": "שתים עשרה פשוטות ה' ו' ז', ח' ט' י', ל' נ' ס', ע' צ' ק', יסודן שנים עשר גבולי אלכסון, גבול מזרחית רומית גבול מזרחית צפונית גבול מזרחית תחתית, גבול דרומית רומית גבול דרומית מזרחית גבול דרומית תחתית, גבול מערבית רומית גבול מערבית דרומית גבול מערבית תחתית, גבול צפונית רומית גבול צפונית מערבית גבול צפונית תחתית, ומתרחבין והולכין עד עדי עד והן הן גבולות עולם:",
+  "sha256": "35a1a8a589084ffefe4c2b0025cfeb9dd05db419d9f6c8260c5bcdeed9f68b43",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Doce simples, ה ו ז, ח ט י, ל נ ס, ע צ ק: su fundamento son doce límites en diagonal. El límite de oriente y arriba, el de oriente y norte, el de oriente y abajo; el de sur y arriba, el de sur y oriente, el de sur y abajo; el de occidente y arriba, el de occidente y sur, el de occidente y abajo; el de norte y arriba, el de norte y occidente, el de norte y abajo. Y se ensanchan y siguen para siempre jamás, y ellos son los límites del mundo."
+  }
+}
