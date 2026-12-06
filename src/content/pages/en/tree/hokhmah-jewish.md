@@ -30,7 +30,7 @@ drafted_on: "2026-12-06"
 ---
 The JPS translation renders *chokhmah* (<span lang="he" dir="rtl">חכמה</span>) as “wisdom,” as in Proverbs 3:13: “Happy is the man that findeth wisdom.” Chokhmah is also the second sefirah, the one that opens the right side of the drawing, just below Keter.
 
-In Sha’arei Orah, *Gates of Light*, Joseph Gikatilla gives Chokhmah one of his gates, and in it he speaks of the holy name Yah (<span lang="he" dir="rtl">י&quot;ה</span>): the first two letters of the great name of God, <span lang="he" dir="rtl">יהו&quot;ה</span>. In the first of those letters, the yod (<span lang="he" dir="rtl">י</span>), he places two sefirot. The tip of the letter is Keter; the letter itself, Chokhmah.
+In Sha’arei Orah, *Gates of Light*, Joseph Gikatilla gives Chokhmah one of his gates, and in it he speaks of the holy name Yah (<span lang="he" dir="rtl">י&quot;ה</span>): the first two letters of the great name of God, <span lang="he" dir="rtl">יהו&quot;ה</span>. In the first of those letters, the Yod (<span lang="he" dir="rtl">י</span>), he places two sefirot. The tip of the letter is Keter; the letter itself, Chokhmah.
 
 Of Keter, Gikatilla writes, no one can contemplate anything, and so it is called Ayin (<span lang="he" dir="rtl">אין</span>), “there is none.” With Chokhmah, thought begins to spread and an order begins to show. It isn’t in plain view, but it isn’t wholly hidden either: here there is already room for a question. That is why, according to Gikatilla, the Torah calls it Yesh (<span lang="he" dir="rtl">יש</span>), “there is.” He himself describes it as “the head of emanation”: with it, what comes out of Keter begins to unfold, and nothing that comes after sets it a measure or a limit.
 

@@ -38,6 +38,6 @@ Gikatilla reads that verse as the story of the going out of Egypt. The children 
 
 For Gikatilla, Keter is so hidden that no one can contemplate it. That is why, he explains, it is called Ayin (<span lang="he" dir="rtl">אין</span>), “there is none.” To anyone who asks about it, the answer is *ayin*: there is no one who can enter its depth.
 
-Nor, for Gikatilla, does it have a letter of its own. He shares out the sefirot among the four letters of the great name of God, <span lang="he" dir="rtl">יהו&quot;ה</span>, and Keter gets only the tip of the first one, the yod (<span lang="he" dir="rtl">י</span>).
+Nor, for Gikatilla, does it have a letter of its own. He shares out the sefirot among the four letters of the great name of God, <span lang="he" dir="rtl">יהו&quot;ה</span>, and Keter gets only the tip of the first one, the Yod (<span lang="he" dir="rtl">י</span>).
 
 The Tikkunei ha-Zohar, a Kabbalah text, has a passage that begins “Elijah opened and said.” In Hebrew, Petach Eliyahu (<span lang="he" dir="rtl">פתח אליהו</span>). In it, Elijah speaks to God and names the sefirot as parts of a body. To Keter he gives the skull, *karkafta* (<span lang="he" dir="rtl">קרקפתא</span>).

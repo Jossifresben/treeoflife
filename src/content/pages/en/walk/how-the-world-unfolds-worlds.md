@@ -38,7 +38,7 @@ The Pardes Rimonim names four worlds: Atzilut, Beriah (<span lang="he" dir="rtl"
 
 <blockquote lang="he" dir="rtl">כֹּל הַנִּקְרָא בִשְׁמִי וְלִכְבוֹדִי בְּרָאתִיו יְצַרְתִּיו אַף עֲשִׂיתִיו.</blockquote>
 
-> Every one that is called by My name, and whom I have created for My glory, I have formed him, yea, I have made him.’
+> Every one that is called by My name, and whom I have created for My glory, I have formed him, yea, I have made him.
 
 The verse speaks of “every one that is called by My name,” and ends with three verbs: create, form and make. In them, in that order, Cordovero reads Beriah, Yetzirah and Asiyah.
 
