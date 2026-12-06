@@ -34,6 +34,11 @@ const readExcerpt = (path: string): Excerpt | null => (existsSync(path) ? (JSON.
 /**
  * Ruling R47: the citations in `pages` whose excerpt carries a model translation nobody has checked (no `checked_by`),
  * as «lang/id: work locus». `read` returns the excerpt stored at a path, or null when there is none.
+ *
+ * Ruling B24: one `checked_by` covers both `translation.es` and `translation.en`, whatever the citing page's language,
+ * and it is not tied to the text: a mark set after reading one language, or left in place when a translation is added
+ * or edited later, still passes here. Until the mark names the language and the text it covers (the editor's open
+ * question), tests/content-english.test.ts holds every `translation.en` at `checked_by: null`.
  */
 export function uncheckedTranslations(pages: Citing[], read: (path: string) => Excerpt | null = readExcerpt): string[] {
   return pages.flatMap((e) => e.sources.flatMap((s) => {

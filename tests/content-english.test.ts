@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { buildExcerpt, excerptPath as libExcerptPath } from '../scripts/excerpt-lib.mjs';
 import { excerptPath, type Excerpt } from '../src/lib/excerpts';
-import { quoteProblems, readPages, translatedExcerpts, twinOf, twinProblems, type Page } from './helpers/twins';
+import { inlineQuoteProblems, numberProblems, quoteProblems, readPages, translatedExcerpts, twinOf, twinProblems, type Page } from './helpers/twins';
 
 const rec = (f: string) => readFileSync(`tests/fixtures/excerpts/${f}`, 'utf8');
 const JPS = 'The Holy Scriptures: A New Translation (JPS 1917)';
@@ -35,6 +35,24 @@ describe('jps1917', () => {
     const e = await buildExcerpt({ work, locus: '1 Samuel 15:29', fetch: fakeFetch(body).f, now: '2026-12-06' });
     expect(e.text).toBe('I have gotten a man.');
     expect(e.url).toBe('https://www.sefaria.org/1_Samuel.15.29');
+  });
+
+  test('the Bible branch reads the locus before it asks: "Genesis 31.53" asks for the same verse, at the same URLs', async () => {
+    const { f, calls } = fakeFetch(rec('sefaria-jps1917-genesis-31-53.json'));
+    const e = await buildExcerpt({ work, locus: 'Genesis 31.53', fetch: f, now: '2026-12-06' });
+    expect(calls).toEqual([`https://www.sefaria.org/api/v3/texts/Genesis%2031%3A53?version=${encodeURIComponent(`english|${JPS}`)}`]);
+    expect(e.url).toBe('https://www.sefaria.org/Genesis.31.53');
+  });
+  test('the Bible branch refuses a version Sefaria served in place of the one asked for', async () => {
+    const body = JSON.stringify({ versions: [{ versionTitle: 'The Contemporary Torah, Jewish Publication Society, 2006', license: 'CC-BY-NC', text: 'The God of Abraham.' }] });
+    await expect(buildExcerpt({ work, locus: 'Genesis 31:53', fetch: fakeFetch(body).f, now: '2026-12-06' })).rejects.toThrow(/version/);
+  });
+  test('the Bible branch refuses a verse Sefaria has no text for', async () => {
+    await expect(buildExcerpt({ work, locus: 'Genesis 31:53', fetch: fakeFetch(JSON.stringify({ versions: [] })).f, now: '2026-12-06' })).rejects.toThrow(/no text/);
+  });
+  test('the Bible branch refuses a footnote it could not take out', async () => {
+    const body = JSON.stringify({ versions: [{ versionTitle: JPS, license: 'Public Domain', text: 'I have gotten<i class="footnote">Heb. <b>kanithi</b>.</i> a man.' }] });
+    await expect(buildExcerpt({ work, locus: 'Genesis 4:1', fetch: fakeFetch(body).f, now: '2026-12-06' })).rejects.toThrow(/footnote/);
   });
 
   test('the registry entry reads the way the route expects', () => {
@@ -114,10 +132,10 @@ describe('twinProblems', () => {
     expect(got[0]).not.toMatch(/undefined/);
   });
   test('a parsed visual object is compared by value: an identical one passes, a changed one is one message', () => {
-    const visual = { kind: 'scene', scene: 'unfold', show: ['keter', 'hokhmah'] } as unknown as string;
+    const visual = { kind: 'scene', scene: 'unfold', show: ['keter', 'hokhmah'] };
     const esV = { ...es, front: { ...es.front, visual } };
     expect(twinProblems(esV, { ...en, front: { ...en.front, visual: structuredClone(visual) } })).toEqual([]);
-    const changed = twinProblems(esV, { ...en, front: { ...en.front, visual: { kind: 'scene', scene: 'unfold', show: ['keter'] } as unknown as string } });
+    const changed = twinProblems(esV, { ...en, front: { ...en.front, visual: { kind: 'scene', scene: 'unfold', show: ['keter'] } } });
     expect(changed).toHaveLength(1);
     expect(changed[0]).toMatch(/visual/);
   });
@@ -128,19 +146,106 @@ describe('twinProblems', () => {
     expect(twinProblems(esQ, { ...en, body: `${enBody}\n\n${q}` })).toEqual([]);
     const kept = twinProblems(esQ, { ...en, body: `${enBody}\n\n${q}\n\n> the Great Mother of us all.` });
     expect(kept).toHaveLength(1);
-    expect(kept[0]).toMatch(/paragraphs: 8 vs 8 .*7 expected/);
+    expect(kept[0]).toMatch(/paragraphs: 7 vs 8 .*1 English quote/);
+  });
+  test('B15: a duplicate kept under an English quote cannot stand in for a paragraph dropped elsewhere', () => {
+    const q = '<blockquote lang="en">the Great Mother of us all.</blockquote>';
+    const esQ = { ...es, body: `${es.body.trimEnd()}\n\n${q}\n\n> la Gran Madre de todos nosotros.\n` };
+    const dropped = enBody.split('\n\n').filter((_, i) => i !== 3).join('\n\n');
+    const got = twinProblems(esQ, { ...en, body: `${dropped}\n\n${q}\n\n> the Great Mother of us all.` });
+    expect(got.length).toBeGreaterThan(0);
+    expect(got.join('\n')).toMatch(/paragraph 4/);
+  });
+  test('B15: an English quote with no Spanish translation is not paired with the translation of a later quote', () => {
+    const tail = ['<blockquote lang="en">the Great Mother of us all.</blockquote>', 'A paragraph between the two quotes, in prose that runs on for a while.', '<blockquote lang="fr">La Couronne.</blockquote>', '> The Crown.'];
+    const esT = { ...es, body: `${es.body.trimEnd()}\n\n${[...tail.slice(0, 1), 'Un párrafo entre las dos citas, en una prosa que se alarga un rato.', ...tail.slice(2)].join('\n\n')}\n` };
+    expect(twinProblems(esT, { ...en, body: `${enBody}\n\n${tail.join('\n\n')}` })).toEqual([]);
+    const got = twinProblems(esT, { ...en, body: `${enBody}\n\n${[tail[0], ...tail.slice(2)].join('\n\n')}` });
+    expect(got).toHaveLength(1);
+    expect(got[0]).toMatch(/paragraphs: 10 vs 9/);
+  });
+  test('a paragraph dropped and another added: the count holds, and the paragraphs no longer line up', () => {
+    const ps = enBody.split('\n\n');
+    const got = twinProblems(es, { ...en, body: [ps[0], 'A paragraph that is not in the Spanish, about as long as the one dropped at the end of the page.', ...ps.slice(1, 5)].join('\n\n') });
+    expect(got.length).toBeGreaterThan(0);
+    expect(got.every((m) => m.includes(en.file))).toBe(true);
+    expect(got.join('\n')).toMatch(/paragraph 2: words/);
+  });
+  test('two paragraphs swapped', () => {
+    const ps = enBody.split('\n\n');
+    const got = twinProblems(es, { ...en, body: [ps[0], ps[2], ps[1], ...ps.slice(3)].join('\n\n') });
+    expect(got.join('\n')).toMatch(/paragraph 2: hebrew/);
+    expect(got.join('\n')).toMatch(/paragraph 3: hebrew/);
+  });
+  test('a Hebrew span moved to another paragraph', () => {
+    const he = ' (<span lang="he" dir="rtl">פחד</span>)';
+    const got = twinProblems(es, { ...en, body: enBody.replace(he, '').replace('comes the fourth sefirah: Chesed', `comes the fourth sefirah: Chesed${he}`) });
+    expect(got).toHaveLength(2);
+    expect(got[0]).toMatch(/paragraph 1: hebrew/);
+    expect(got[1]).toMatch(/paragraph 5: hebrew/);
+  });
+  test('a prose paragraph cut to under 0.6 of its Spanish words, the page as a whole still in its band', () => {
+    const cut = enBody.replace('When Elijah, in the Tikunei ha-Zohar, tells God which part of the body each sefirah is, he starts with Chesed: “Chesed, the right arm.”', 'Elijah starts with Chesed: “Chesed, the right arm.”');
+    only({ ...en, body: cut }, /paragraph 6: words/);
+  });
+  test('a paragraph turned from a translation block into prose', () => {
+    const esT = { ...es, body: `${es.body.trimEnd()}\n\n<blockquote lang="fr">La Couronne.</blockquote>\n\n> La Corona.\n` };
+    const got = twinProblems(esT, { ...en, body: `${enBody}\n\n<blockquote lang="fr">La Couronne.</blockquote>\n\nThe Crown.` });
+    expect(got).toHaveLength(1);
+    expect(got[0]).toMatch(/paragraph 8 is prose, the Spanish twin's is translation/);
+    expect(twinProblems(esT, { ...en, body: `${enBody}\n\n<blockquote lang="fr">La Couronne.</blockquote>\n\n> The Crown.` })).toEqual([]);
   });
   test('a Hebrew span dropped', () => only({ ...en, body: enBody.replace(' (<span lang="he" dir="rtl">חסד</span>)', '') }, /hebrew/));
+  test('Hebrew outside a lang="he" element', () => only({ ...en, body: enBody.replace('comes the fourth sefirah: Chesed', 'comes the fourth sefirah: Chesed, חסד,') }, /Hebrew outside/));
+  test('the Hebrew of divine_name changed', () => only({ ...en, front: { ...en.front, divine_name: 'אל' } }, /divine_name/));
   test('a Spanish name in the body', () => only({ ...en, body: enBody.replace('Chesed (', 'Jésed (') }, /Spanish/));
+  test('a Spanish spelling of the tradition in the body', () => only({ ...en, body: enBody.replace('explains the word', 'explains the word for the Cabalá') }, /Spanish left in the body: Cabalá/));
+  test('Spanish quotation marks inside a French quote are Lévi’s, not Spanish', () => {
+    const fr = '<blockquote lang="fr">Le mot sacré de «Malkout».</blockquote>';
+    expect(twinProblems({ ...es, body: `${es.body.trimEnd()}\n\n${fr}\n` }, { ...en, body: `${enBody}\n\n${fr}` })).toEqual([]);
+  });
   test('Spanish quotation marks in the body', () => only({ ...en, body: enBody.replace('“Chesed, the right arm.”', '«Chesed, the right arm.»') }, /Spanish/));
   test('the word «según» in the body', () => only({ ...en, body: enBody.replace('according to', 'según') }, /Spanish/));
   test('a Spanish name in the title', () => only({ ...en, front: { ...en.front, title: 'Jésed' } }, /Spanish/));
   test('status approved', () => only({ ...en, front: { ...en.front, status: 'approved' } }, /draft/));
-  test('the body padded to 1.3 times the Spanish word count', () => {
-    const pad = Array(Math.ceil(1.3 * words(es.body)) - words(enBody)).fill('word').join(' ');
-    only({ ...en, body: `${enBody} ${pad}` }, /words/);
+  test('the body padded to about 1.35 times the Spanish word count, each paragraph still in its own band', () => {
+    const pad = (p: string) => `${p} ${Array(Math.ceil(0.35 * words(p))).fill('word').join(' ')}`;
+    only({ ...en, body: enBody.split('\n\n').map(pad).join('\n\n') }, /: words: .*allowed 0\.75 to 1\.15/);
   });
   test('a name that is the same in both languages is not flagged', () => expect(twinProblems(es, { ...en, body: enBody.replace('Chesed (', 'Hod (') })).toEqual([]));
+  test('an English chapter whose slug is not its id', () => {
+    const esC = readPages('es').find((p) => p.front.kind === 'chapter' && p.front.id === 'ten-lights')!;
+    const enC = readPages('en').find((p) => p.front.kind === 'chapter' && p.front.id === 'ten-lights')!;
+    expect(twinProblems(esC, enC)).toEqual([]);
+    const got = twinProblems(esC, { ...enC, front: { ...enC.front, slug: esC.front.slug } });
+    expect(got).toHaveLength(1);
+    expect(got[0]).toMatch(/slug is "diez-luces"/);
+  });
+});
+
+// Ruling B25: the numbers in an English body are its Spanish twin's.
+describe('numberProblems', () => {
+  const es = readPages('es').find((p) => p.file.endsWith('tree/hesed-jewish.md'))!;
+  const en = readPages('en').find((p) => p.file.endsWith('tree/hesed-jewish.md'))!;
+  test('the real pair has the same numbers', () => expect(numberProblems(es, en)).toEqual([]));
+  test('a changed number is one problem that names both', () => {
+    const got = numberProblems(es, { ...en, body: en.body.replace('Genesis 31:53', 'Genesis 31:54') });
+    expect(got).toHaveLength(1);
+    expect(got[0]).toMatch(/only in Spanish: 53; only in English: 54/);
+    expect(got[0]).toContain(en.file);
+  });
+  test('a number dropped where it occurs twice in the Spanish', () => {
+    const esTwice = { ...es, body: `${es.body.trimEnd()} 7, 7.\n` };
+    expect(numberProblems(esTwice, { ...en, body: `${en.body.trimEnd()} 7.\n` })[0]).toMatch(/only in Spanish: 7; only in English: none/);
+  });
+  test('a ruled exception passes, and an exception the text no longer needs is reported', () => {
+    const [esY, enY] = [{ ...es, body: `${es.body} 1909` }, { ...en, body: `${en.body} 1917` }];
+    expect(numberProblems(esY, enY)).toHaveLength(1);
+    expect(numberProblems(esY, enY, { es: ['1909'], en: ['1917'] })).toEqual([]);
+    const stale = numberProblems(es, en, { es: ['1909'] });
+    expect(stale).toHaveLength(1);
+    expect(stale[0]).toMatch(/exception lists 1909 \(Spanish\)/);
+  });
 });
 
 describe('quoteProblems', () => {
@@ -164,7 +269,8 @@ describe('quoteProblems', () => {
     expect(paraphrase[0]).toContain('src/content/pages/en/tree/x.md');
     expect(paraphrase[0]).toContain('levi-dogme-rituel');
     const mathers = '<blockquote lang="en">From the third cavity there go forth a thousand times a thousand conclaves and assemblies, wherein […] Daath, Knowledge, is contained and dwelleth.</blockquote>';
-    expect(quoteProblems(page('mathers-kabbalah-unveiled', '1:1', `${mathers}\n\n> From the third cavity there go forth a thousand times a thousand conclaves and assemblies, wherein Daath, Knowledge, is contained and dwelleth.`), read)).toEqual([]);
+    const esMathers = page('mathers-kabbalah-unveiled', '1:1', `${mathers}\n\n> From the third cavity there go forth a thousand times a thousand conclaves and assemblies, wherein Daath, Knowledge, is contained and dwelleth.`);
+    expect(quoteProblems({ ...esMathers, front: { ...esMathers.front, lang: 'es' } }, read)).toEqual([]);
     const bible = '<blockquote lang="he" dir="rtl">אֱלֹהֵי אַבְרָהָם וֵאלֹהֵי נָחוֹר</blockquote>';
     const cited = [{ work: 'jps1917', locus: 'Genesis 31:53' }];
     expect(quoteProblems(page('tanakh-he', 'Genesis 31:53', `${bible}\n\n> The God of Abraham, and the God of Nahor, the God of their father, judge betwixt us.`, cited), read)).toEqual([]);
@@ -180,14 +286,40 @@ describe('quoteProblems', () => {
     expect(spaced[0]).toContain('src/content/pages/en/tree/x.md');
     expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', `${fr}\n\nA paragraph.\n\n> The Crown, the balancing power.`), read)).toHaveLength(1);
   });
-  test('B15: on an English page an English quote needs no block under it; on a Spanish page it still does', () => {
+  test('B15: on an English page an English quote takes no block under it; on a Spanish page it still needs one', () => {
     const mathers = '<blockquote lang="en">From the third cavity there go forth a thousand times a thousand conclaves and assemblies, wherein Daath, Knowledge, is contained and dwelleth.</blockquote>';
     expect(quoteProblems(page('mathers-kabbalah-unveiled', '1:1', `${mathers}\n\nA paragraph.`), read)).toEqual([]);
+    const dup = quoteProblems(page('mathers-kabbalah-unveiled', '1:1', `${mathers}\n\n> wherein Daath, Knowledge, is contained and dwelleth.`), read);
+    expect(dup).toHaveLength(1);
+    expect(dup[0]).toMatch(/takes none \(ruling B15\)/);
     const es = page('mathers-kabbalah-unveiled', '1:1', `${mathers}\n\nUn párrafo.`);
     expect(quoteProblems({ ...es, front: { ...es.front, lang: 'es' } }, read)).toHaveLength(1);
   });
+  test('a line under a translation without its own ">" (a Markdown lazy continuation) is a problem', () => {
+    expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', `${fr}\n\n> The Crown,\n> the balancing power.`), read)).toEqual([]);
+    const lazy = quoteProblems(page('levi-dogme-rituel', 'Chapter 1', `${fr}\n\n> The Crown,\nthe power that balances, as the model now puts it.`), read);
+    expect(lazy).toHaveLength(1);
+    expect(lazy[0]).toMatch(/the line "the power that balances, .*" follows a "> …" line without its own ">"/);
+    expect(lazy[0]).toContain('src/content/pages/en/tree/x.md');
+  });
+  test('the parts of an elided quote are found in order, and each is at least two words', () => {
+    expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', '<blockquote lang="fr">La Couronne, […] équilibrant.</blockquote>\n\n> The Crown, the balancing power.'), read)).toHaveLength(1);
+    expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', '<blockquote lang="fr">La Couronne, […] pouvoir équilibrant.</blockquote>\n\n> The Crown, the balancing power.'), read)).toEqual([]);
+    expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', '<blockquote lang="fr">le pouvoir équilibrant […] La Couronne,</blockquote>\n\n> The Crown, the balancing power.'), read)).toHaveLength(1);
+    expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', `${fr}\n\n> The […] power.`), read)).toHaveLength(1);
+  });
   test('a quote made only of elisions is not found', () => {
     expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', '<blockquote lang="fr">[…]</blockquote>\n\n> […]'), read)).toHaveLength(1);
+  });
+  test('an inline quote of four or more words is in a cited excerpt’s text or translation.en, ignoring case', () => {
+    const prose = (q: string) => page('levi-dogme-rituel', 'Chapter 1', `Lévi calls it “${q}” in his table.`);
+    expect(inlineQuoteProblems(prose('the crown, the balancing power.'), read)).toEqual([]);
+    expect(inlineQuoteProblems(prose('La Couronne, le pouvoir équilibrant'), read)).toEqual([]);
+    expect(inlineQuoteProblems(prose('the balancing crown'), read)).toEqual([]);
+    const made = inlineQuoteProblems(prose('the crown, the power that balances,'), read);
+    expect(made).toHaveLength(1);
+    expect(made[0]).toContain('src/content/pages/en/tree/x.md');
+    expect(inlineQuoteProblems({ ...prose('x'), body: `${fr}\n\n> The Crown, the power that balances.` }, read)).toEqual([]);
   });
 });
 
@@ -202,6 +334,21 @@ describe('the English pages', () => {
       return twin ? [...twinProblems(twin, p), ...quoteProblems(p, read)] : [`${p.file}: no Spanish twin`];
     });
     expect(problems).toEqual([]);
+  });
+
+  // Ruling B25: the digits of each English body are its Spanish twin's. These are the only exceptions, each by a ruling.
+  const NUMBER_EXCEPTIONS: Record<string, { es?: string[]; en?: string[]; ruling: string }> = {
+    'src/content/pages/en/tree/hesed-inner.md': { es: ['42', '2'], ruling: 'B10’s logic: the Spanish also names the Reina-Valera’s 42:2; JPS numbers as the Hebrew, 42:3' },
+    'src/content/pages/en/tree/malkhut-jewish.md': { es: ['22', '28'], ruling: 'B10: the Spanish «(22:28 en la Reina-Valera)» is dropped; JPS numbers as the Hebrew, 22:29' },
+    'src/content/pages/en/walk/before-the-tree-garden.md': { es: ['1909'], en: ['1917'], ruling: 'the Bible rule: the Reina-Valera of 1909 becomes the JPS translation of 1917' },
+  };
+  test('every number in an English body is in its Spanish twin, and the other way round (B25)', () => {
+    expect(Object.keys(NUMBER_EXCEPTIONS).filter((f) => !en.some((p) => p.file === f))).toEqual([]);
+    expect(en.flatMap((p) => numberProblems(twinOf(p, es)!, p, NUMBER_EXCEPTIONS[p.file]))).toEqual([]);
+  });
+
+  test('every inline quote of four or more words is in an excerpt the page cites', () => {
+    expect(en.flatMap((p) => inlineQuoteProblems(p, read))).toEqual([]);
   });
 
   test('period lines naming Vital say "Isaac Luria, according to Chaim Vital"', () => {
@@ -225,10 +372,13 @@ describe('the English pages', () => {
   // can show it once the editor checks it. That is each excerpt an English page cites whose Spanish is a model translation
   // (translation.es), save the works already in English (Mathers, Crowley: ruling B15), and each excerpt an English page
   // quotes in a blockquote that is neither English nor the Hebrew Bible (a Latin column of Crowley's: ruling B16).
-  // The editor decided (2026-12-06) to check the English at the end and not to be recorded as checker, so this plan sets
-  // no checked_by: every translation.en in the store has checked_by null until he says how a check is marked.
+  // The editor decided (2026-12-06) to check the English at the end ("No need to write my name as checker"), so this plan
+  // sets no checked_by: every translation.en in the store has checked_by null until he says how a check is marked.
+  // Works written in English, quoted as they are (B15). A new English-original work goes here. A Latin passage of one of
+  // them (Crowley's column CIII, B16) is caught by the blockquote loop below only when a page quotes it in a blockquote;
+  // one a page rests on without quoting it in a blockquote needs its translation.en all the same, as B16 gave it.
   const ENGLISH_WORKS = new Set(['mathers-kabbalah-unveiled', 'crowley-777']);
-  test('every excerpt an English page quotes in translation has translation.en, and none has checked_by set by this plan', () => {
+  test('every excerpt an English page quotes in translation has translation.en, and no translation.en is marked checked yet', () => {
     const missing = new Set<string>();
     for (const p of en) {
       for (const s of p.front.sources ?? []) {
@@ -246,6 +396,10 @@ describe('the English pages', () => {
       .filter((d) => d.isFile() && d.name.endsWith('.json')).map((d) => join(d.parentPath, d.name));
     const english = store.map((f) => ({ f, e: read(f)! })).filter(({ e }) => e.translation?.en !== undefined);
     expect(english.length).toBeGreaterThanOrEqual(122);
+    // Ruling B24. One checked_by covers both translation.es and translation.en of an excerpt, and it is not tied to the text
+    // it vouches for: set after reading one language, or left in place when translation.en is added or edited later, it
+    // would let the build (uncheckedTranslations, R51) publish English nobody checked. This line is the only guard. Do not
+    // relax it until the mark names the language and the text it covers (one option: a by and a sha256 per language).
     expect(english.filter(({ e }) => e.translation!.checked_by !== null).map(({ f, e }) => `${f}: checked_by ${JSON.stringify(e.translation!.checked_by)}`)).toEqual([]);
     expect(english.filter(({ e }) => e.translation!.by !== 'model').map(({ f }) => f)).toEqual([]);
   });
