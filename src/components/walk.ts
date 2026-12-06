@@ -60,6 +60,7 @@ export function mountWalk(page: HTMLElement, lang: Lang): void {
       for (const el of scenes) el.hidden = el.dataset.scene !== s?.scene;
       for (const el of figures) el.hidden = el.dataset.paneImage !== image;
       treeRoot.hidden = [...scenes, ...figures].some((el) => !el.hidden);
+      if (s?.scene === 'map') map?.shown();
     };
     show(null);
     let current: Element | null = null;
