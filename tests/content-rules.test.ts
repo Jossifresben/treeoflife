@@ -87,10 +87,10 @@ describe('the real content', () => {
       expect(all.some((x) => x.lang !== e.lang && key(x) === key(e) && x.status === 'approved'), `${e.lang} ${key(e)} has no approved pair`).toBe(true);
     }
     // Chapter 5 is approved in both languages (Jossi, 2026-12-06), and so are the 54 Who's who bios (Jossi, 2026-12-06:
-    // «bios approved»). Production publishes every page but the Who's who page pair, a draft that awaits the editor.
-    const whosWhoPage = (e: PageData) => e.kind === 'page' && e.id === 'whos-who';
-    expect(all.filter((e) => !live.includes(e)).filter((e) => !whosWhoPage(e))).toEqual([]);
-    expect(live.filter(whosWhoPage)).toEqual([]);
+    // «bios approved») and the Who's who page pair (Jossi, 2026-12-06: «who is who is reviewed and approved»).
+    // Production publishes every page.
+    expect(all.filter((e) => !live.includes(e)).map((e) => `${e.lang} ${key(e)}`)).toEqual([]);
+    expect(live.filter((e) => e.kind === 'page' && e.id === 'whos-who')).toHaveLength(2);
     expect(live.filter((e) => e.kind === 'person')).toHaveLength(54);
   });
 

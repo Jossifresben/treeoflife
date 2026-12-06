@@ -1,7 +1,7 @@
 // Who's who on the real site (spec 2026-12-06 whos-who §8, §9): the first mention of each person on a page links to
 // their entry on the Who's who page, never from a heading, a quote, a caption, a source footer or another link; the page
-// lists every live entry as a bio: its name, head line and sentences. The bios are approved (Jossi, 2026-12-06) and the
-// page itself is a draft, so preview shows them all and production none: with no page live, no name links.
+// lists every live entry as a bio: its name, head line and sentences. The bios and the page are approved (Jossi,
+// 2026-12-06: «bios approved»; «who is who is reviewed and approved»), so preview and production show the same.
 import type { Element, Root } from 'hast';
 import { fromHtml } from 'hast-util-from-html';
 import { existsSync, readFileSync } from 'node:fs';
@@ -66,16 +66,16 @@ describe.each(LANGS)('first-mention links (%s)', (lang) => {
     expect(bad).toEqual([]);
   });
 
-  test('preview: every person of the registry is linked somewhere', () => {
-    const ids = new Set(pages('real-preview', lang).flatMap((p) => personLinks(p.html).map((l) => decode(l.href).split('#')[1])));
+  test.each(['real-preview', 'real-production'] as const)('%s: every person of the registry is linked somewhere', (b) => {
+    const ids = new Set(pages(b, lang).flatMap((p) => personLinks(p.html).map((l) => decode(l.href).split('#')[1])));
     expect(ids.size).toBeGreaterThanOrEqual(PEOPLE.length);
   });
 
   // Each entry is the bio alone: the name, the head line and the drafted sentences. The pages that name the person and
   // the sources are not listed on it; About names the sources (Jossi, 2026-12-06: «these are distracting … keep just
   // the bios»).
-  test('preview: the Who\'s who page lists every person, each as a name, a head line and the bio, with no link', () => {
-    const h = readFileSync(fileOf('real-preview', WHOS_WHO[lang]), 'utf8');
+  test.each(['real-preview', 'real-production'] as const)('%s: the Who\'s who page lists every person, each as a name, a head line and the bio, with no link', (b) => {
+    const h = readFileSync(fileOf(b, WHOS_WHO[lang]), 'utf8');
     const articles = [...h.matchAll(/<article id="([^"]+)"[\s\S]*?<\/article>/g)];
     expect(articles.map((a) => a[1]).sort()).toEqual(PEOPLE.map((p) => p.id).sort());
     for (const [a, id] of articles) {
@@ -92,9 +92,9 @@ describe.each(LANGS)('first-mention links (%s)', (lang) => {
   });
 
   // Jossi, 2026-12-06: «it is not in the menu». The header menu links the page where it is live, before About.
-  test('preview: the header menu links the Who\'s who page, before About, marked current on the page itself', () => {
+  test.each(['real-preview', 'real-production'] as const)('%s: the header menu links the Who\'s who page, before About, marked current on the page itself', (b) => {
     const menu = (url: string) => {
-      const header = readFileSync(fileOf('real-preview', url), 'utf8').match(/<header class="site-header"[\s\S]*?<\/header>/)![0];
+      const header = readFileSync(fileOf(b, url), 'utf8').match(/<header class="site-header"[\s\S]*?<\/header>/)![0];
       return [...header.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)![1].matchAll(/<a ([^>]*)>([^<]*)<\/a>/g)].map(([, attrs, text]) => ({ attrs, text: decode(text) }));
     };
     const name = lang === 'es' ? 'Quién es quién' : 'Who\'s who';
@@ -107,12 +107,5 @@ describe.each(LANGS)('first-mention links (%s)', (lang) => {
     const link = menu(WHOS_WHO[lang]).find((a) => a.text === name)!;
     expect(link.attrs).toContain(`href="${WHOS_WHO[lang]}"`);
     expect(link.attrs).toContain('aria-current="page"');
-  });
-
-  test('production: no person link, no Who\'s who page, no link to it', () => {
-    const all = pages('real-production', lang);
-    expect(all.filter((p) => personLinks(p.html).length).map((p) => p.url)).toEqual([]);
-    expect(existsSync(fileOf('real-production', WHOS_WHO[lang]))).toBe(false);
-    expect(all.filter((p) => p.html.includes(`href="${WHOS_WHO[lang]}`)).map((p) => p.url)).toEqual([]);
   });
 });
