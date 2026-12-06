@@ -45,11 +45,13 @@ A guided reading in four chapters. The text scrolls on one side, and the tree on
 Each page gives the sefirah’s Hebrew name, its meaning, divine name and place in the body (in Hasidism, its power of
 the soul), a short text built from the sources, and the Zohar’s own symbols for it with a passage from the Zohar.
 
-### The twenty-two paths, in the Hermetic lens
+### The twenty-two paths
 
-In the Hermetic lens, a click on a path, on the tree or in the list below it, opens a window with that path’s entry:
-its letter, its planet or sign and its tarot trump as Crowley’s *777* tables them, and what Waite’s *Pictorial Key to
-the Tarot* says of the card. Each entry also has its own page.
+A click on a path, on the tree or in the list below it, opens a window with that path’s entry. In the Kabbalah and
+Hasidism lenses, the entry gives what Sefer Yetzirah, in the Gra’s version, forms with its letter (an element, planet or
+sign in the world, a season, day or month in the year, a part of the body in the soul) and where the Gra’s tree puts
+the path. In the Hermetic lens, it gives the letter, its planet or sign and its tarot trump as Crowley’s *777* tables
+them, and what Waite’s *Pictorial Key to the Tarot* says of the card. Each entry also has its own page.
 
 ### Sources
 
