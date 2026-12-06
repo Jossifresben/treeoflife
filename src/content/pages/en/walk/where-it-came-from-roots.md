@@ -31,4 +31,4 @@ The first pieces are older than the word Kabbalah. In the land of Israel and in 
 
 The Sefer Yetzirah is shorter and stranger. It speaks of ten sefirot and twenty-two letters, and says the world was formed with them. From it come the thirty-two paths of chapter three. No one has fixed its date. The kabbalists of the Middle Ages received it as an ancient book and commented on it as their own.
 
-Alexandria is on the map for Neoplatonism, the philosophy in which everything emanates from a One that is not diminished by giving. It resembles the emanation of the sefirot. Whether Kabbalah took the idea from there or drew it from older Jewish sources is exactly what Scholem and Idel argue over. The tag is influence debated.
+Alexandria is on the map for Neoplatonism, the philosophy in which everything emanates from a One that is not diminished by giving. It resembles the emanation of the sefirot. How much Kabbalah took from there, and how much from older Jewish sources, is debated: Idel gives those sources more weight than Scholem did. The tag is influence debated.

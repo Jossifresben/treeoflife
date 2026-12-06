@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
 title: "Árbol de la Vida / Tree of Life: a bilingual guide to the Kabbalistic Tree of Life"
-version: "1.0.1"
+version: "1.1.0"
 date-released: "2026-12-06"
 license:
   - MIT
@@ -12,6 +12,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24899326"
     description: "All versions (always resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.24906130"
+    description: "Version 1.1.0"
   - type: doi
     value: "10.5281/zenodo.24899463"
     description: "Version 1.0.1"
@@ -23,10 +26,10 @@ url: "https://etzhachaim.netlify.app"
 abstract: >-
   A bilingual (Spanish/English) guide to the Kabbalistic Tree of Life for curious readers who are not scholars. The
   tree is drawn through three lenses, Kabbalah, Hasidism and the Hermetic tradition, with a page for each sefirah in
-  each lens, a Hermetic entry for each of the twenty-two paths, and a guided walk in five chapters. Every claim rests on
+  each lens, a Hermetic entry for each of the twenty-two paths, and a story in five chapters. Every claim rests on
   a cited source: each primary citation points to an excerpt stored in the repository, and every date to a retrieved
   record that the tests check.
-keywords: [Kabbalah, Tree of Life, sefirot, Sefer Yetzirah, Zohar, Hasidism, Tanya, Hermeticism, Western esotericism, tarot, Christian Cabala, provenance, bilingual, digital humanities, Jewish mysticism, history of Kabbalah, Isaac Luria, Moses Cordovero, Joseph Gikatilla, Athanasius Kircher, Golden Dawn, historical maps, Cábala, Árbol de la Vida, jasidismo, humanidades digitales]
+keywords: [Kabbalah, Tree of Life, sefirot, Sefer Yetzirah, Zohar, Hasidism, Tanya, Hermeticism, Western esotericism, tarot, Christian Cabala, provenance, bilingual, digital humanities, Jewish mysticism, history of Kabbalah, Isaac Luria, Moses Cordovero, Joseph Gikatilla, Athanasius Kircher, Golden Dawn, historical maps, Cábala, Árbol de la Vida, jasidismo, humanidades digitales, alchemy, alquimia, Aesch Mezareph]
 authors:
   - family-names: "Fresco Benaim"
     given-names: "Jose"

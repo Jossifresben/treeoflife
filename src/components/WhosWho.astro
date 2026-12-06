@@ -1,0 +1,62 @@
+---
+// The Who's who page's list (spec 2026-12-06 whos-who §8): each live person entry that some live page names, grouped by
+// birth century (historians last), earlier births first. Each entry is the bio alone: the name, a head line written by
+// code from the Wikidata record (ruling R45), and the drafted sentences. The pages that name the person and the sources
+// are not listed on it; About names the sources (Jossi, 2026-12-06: «these are distracting … keep just the bios»).
+// Who is named comes from running linkPeople over each live page's rendered Markdown, as the pages' links do.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { t, type Lang } from '../lib/i18n';
+import { linkPeople, matchersFor } from '../lib/link-people';
+import { mode } from '../lib/mode';
+import { byBirth, groupOf, lifeSpan, PEOPLE, personById, placesLine, shownPeople, shownRecord } from '../lib/people';
+import { allRoutes } from '../lib/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// The people some live page in this language names. The Who's who page itself names no one.
+const htmlOf = (e: CollectionEntry<'pages'>) => {
+  const h = e.rendered?.html;
+  if (h === undefined) throw new Error(`${e.id}: no rendered HTML to find the people it names`);
+  return `<div class="md">${h}</div>`;
+};
+const matchers = matchersFor(lang, PEOPLE);
+const named = new Set<string>();
+for (const r of await allRoutes()) {
+  const d = r.page.entry.data;
+  if (r.lang !== lang || (d.kind === 'page' && d.id === 'whos-who')) continue;
+  for (const id of linkPeople([r.page.entry, ...r.page.sections].map(htmlOf).join(''), matchers, () => '#').linked) named.add(id);
+}
+
+// The live entries that some page names.
+const all = await getCollection('pages');
+const shown = new Set(shownPeople(all.map((e) => e.data), mode(), lang, named));
+const entries = await Promise.all(all
+  .filter((e) => shown.has(e.data))
+  .map(async (e) => {
+    const d = e.data;
+    if (d.kind !== 'person') throw new Error('unreachable');
+    const p = personById(d.id);
+    const r = shownRecord(d.id);
+    return {
+      id: d.id, name: p.names[lang].name, draft: d.status === 'draft', record: r, group: groupOf(p, r, lang),
+      head: [lifeSpan(r, lang), placesLine(r, lang)].filter(Boolean).join(' · '),
+      Body: (await render(e)).Content,
+    };
+  }));
+const groups = [...new Map(entries.map((e) => [e.group.key, e.group])).values()].sort((a, b) => a.order - b.order)
+  .map((g) => ({ ...g, people: entries.filter((e) => e.group.key === g.key).sort((a, b) => byBirth(a.record, b.record)) }));
+---
+<div class="whos-who">
+  {groups.map((g) => (
+    <section class="people-group">
+      <h2>{g.heading}</h2>
+      {g.people.map((e) => (
+        <article id={e.id} class="person-entry">
+          <h3>{e.name}{e.draft && <> <span class="person-draft">{t(lang, 'people.draft')}</span></>}</h3>
+          <p class="person-head">{e.head}</p>
+          <e.Body />
+        </article>
+      ))}
+    </section>
+  ))}
+</div>

@@ -34,4 +34,4 @@ Moses Cordovero put the inheritance in order. In the *Pardes Rimonim*, the *Orch
 
 Isaac Luria came to Safed at the end of his life, taught for a short time and died in 1572. He left almost nothing in writing. What is known of his teaching comes from his student Chaim Vital: the contraction, the breaking of the vessels and the repair, also in chapter four. Vital’s version is the one that prevailed.
 
-From Safed the books traveled again, now in print, toward Italy and toward Poland.
+From Safed the books traveled again toward Italy and toward Poland: Cordovero’s in print, Luria’s, for a long time, in manuscript.

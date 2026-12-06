@@ -78,7 +78,7 @@ describe('fixtures, preview: drafts too, marked', () => {
     expect(sha256(join(outs.preview, 'images/fixture-kircher-plate.png'))).toBe(KIRCHER.file.sha256);
   });
   test('the walk’s chapters carry no images: they stand beside the lenses on the home tree only', () => {
-    expect(readFileSync(join(outs.preview, 'en/walk/walk-1/index.html'), 'utf8')).not.toMatch(GROUP);
+    expect(readFileSync(join(outs.preview, 'en/story/walk-1/index.html'), 'utf8')).not.toMatch(GROUP);
   });
 });
 

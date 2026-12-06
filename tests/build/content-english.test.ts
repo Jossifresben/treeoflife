@@ -42,8 +42,12 @@ describe('the English twins on the real preview build', () => {
   test('the real preview build succeeds', () => expect(b.status, b.output).toBe(0));
 
   test('every English page is built, its language link goes to its Spanish twin, and the twin’s comes back', () => {
-    expect(en).toHaveLength(117); // 56, the 22 Hermetic and the 22 Kabbalah letter entries, the About page and chapter 5’s 16 (2026-12-06)
+    // 56, the 22 Hermetic and the 22 Kabbalah letter entries, the About page and chapter 5’s 16 (2026-12-06); then the
+    // Who's who page and its 27 person entries (whos-who plan, Task 4).
+    expect(en).toHaveLength(145);
     const problems = en.flatMap((p) => {
+      // A person entry has no page of its own; people-links.test.ts checks it on the Who's who page.
+      if (p.front.kind === 'person') return [];
       const twin = twinOf(p, es);
       if (!twin) return [`${p.file}: no Spanish twin`];
       const [enUrl, esUrl] = [urlOf(p, en, 'en'), urlOf(twin, es, 'es')];
@@ -69,7 +73,7 @@ describe('the English twins on the real preview build', () => {
   test('the language links cross languages: Chesed (Hasidism) and the chapter Ten lights', () => {
     expect(languageLink(page('/en/tree/chesed/hasidism/'), 'es')).toBe('/es/arbol/jesed/jasidismo/');
     expect(languageLink(page('/es/arbol/jesed/jasidismo/'), 'en')).toBe('/en/tree/chesed/hasidism/');
-    expect(languageLink(page('/en/walk/ten-lights/'), 'es')).toBe('/es/camino/diez-luces/');
-    expect(languageLink(page('/es/camino/diez-luces/'), 'en')).toBe('/en/walk/ten-lights/');
+    expect(languageLink(page('/en/story/ten-lights/'), 'es')).toBe('/es/relato/diez-luces/');
+    expect(languageLink(page('/es/relato/diez-luces/'), 'en')).toBe('/en/story/ten-lights/');
   });
 });

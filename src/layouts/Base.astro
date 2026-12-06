@@ -22,6 +22,9 @@ const { lang, alt, title, wide, last } = Astro.props;
 // source lists (Jossi, 2026-12-06: «Instead of Sources, let's use About»).
 const pages = published((await getCollection('pages')).map((e) => e.data), mode());
 const about = pages.find((d) => d.kind === 'page' && d.id === 'about' && d.lang === lang);
+// Who's who: linked from the header menu and the footer, beside About, and only where it is published (spec 2026-12-06
+// whos-who §8 put it in the footer only; Jossi, 2026-12-06: «it is not in the menu»).
+const whosWho = pages.find((d) => d.kind === 'page' && d.id === 'whos-who' && d.lang === lang);
 const walk = walkOf(await allRoutes(), lang);
 const fullTitle = `${title ? `${title} · ` : ''}${t(lang, 'site.title')}`;
 ---
@@ -41,7 +44,8 @@ const fullTitle = `${title ? `${title} · ` : ''}${t(lang, 'site.title')}`;
     <slot name="head" />
   </head>
   <body>
-    <Header lang={lang} alt={alt} aboutHref={about && about.kind === 'page' ? `/${lang}/${about.slug}/` : undefined} walk={walk} />
+    <Header lang={lang} alt={alt} aboutHref={about && about.kind === 'page' ? `/${lang}/${about.slug}/` : undefined}
+      whosWhoHref={whosWho && whosWho.kind === 'page' ? `/${lang}/${whosWho.slug}/` : undefined} walk={walk} />
     <main class:list={[{ wide }]}>
       <slot />
     </main>
@@ -51,6 +55,7 @@ const fullTitle = `${title ? `${title} · ` : ''}${t(lang, 'site.title')}`;
       <p><DoiBadge lang={lang} /></p>
       <nav aria-label={t(lang, 'nav.footer')}>
         {about && about.kind === 'page' && <a href={`/${lang}/${about.slug}/`}>{t(lang, 'footer.about')}</a>}
+        {whosWho && whosWho.kind === 'page' && <a href={`/${lang}/${whosWho.slug}/`}>{t(lang, 'footer.whoswho')}</a>}
       </nav>
     </footer>
   </body>

@@ -41,5 +41,29 @@
   "wiki": {
     "es": "Christian Knorr von Rosenroth",
     "en": "Christian Knorr von Rosenroth"
+  },
+  "contested": {
+    "deathplace": [
+      {
+        "qid": "Q97101938",
+        "labels": {
+          "es": "Albershof Castle",
+          "en": "Albershof Castle"
+        },
+        "from": {
+          "es": "en"
+        }
+      },
+      {
+        "qid": "Q33499358",
+        "labels": {
+          "es": "Sulzbach",
+          "en": "Sulzbach"
+        },
+        "from": {
+          "es": "mul"
+        }
+      }
+    ]
   }
 }

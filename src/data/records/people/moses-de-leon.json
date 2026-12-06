@@ -35,5 +35,35 @@
   "wiki": {
     "es": "Mosé ben Sem Tob de León",
     "en": "Moses de León"
+  },
+  "contested": {
+    "born": [
+      {
+        "time": "+1250-01-01T00:00:00Z",
+        "precision": 9,
+        "circa": true
+      },
+      {
+        "time": "+1240-00-00T00:00:00Z",
+        "precision": 9,
+        "circa": true
+      }
+    ],
+    "birthplace": [
+      {
+        "qid": "Q11953",
+        "labels": {
+          "es": "Guadalajara",
+          "en": "Guadalajara"
+        }
+      },
+      {
+        "qid": "Q15699",
+        "labels": {
+          "es": "León",
+          "en": "León"
+        }
+      }
+    ]
   }
 }

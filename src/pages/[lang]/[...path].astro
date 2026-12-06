@@ -7,6 +7,8 @@ import ZoharBlock from '../../components/ZoharBlock.astro';
 import DraftBanner from '../../components/DraftBanner.astro';
 import Walk from '../../components/Walk.astro';
 import Sources from '../../components/Sources.astro';
+import PeopleLinks from '../../components/PeopleLinks.astro';
+import WhosWho from '../../components/WhosWho.astro';
 import body from '../../data/body.json';
 import { t, type Lang } from '../../lib/i18n';
 import { mode } from '../../lib/mode';
@@ -41,6 +43,8 @@ const { entry, sections, alt } = page;
 if (entry.data.kind === 'person') throw new Error(`A person entry has no page of its own: "${entry.data.id}"`);
 const { Content } = await render(entry);
 const chapter = entry.data.kind === 'chapter';
+// The Who's who page lists the people; it links none of them (spec 2026-12-06 whos-who §9).
+const whosWho = entry.data.kind === 'page' && entry.data.id === 'whos-who';
 // The label the home shows for this page if the reader leaves off here: a tree page names its lens.
 const last = entry.data.kind === 'sefirah' || entry.data.kind === 'letter' ? `${entry.data.title} · ${t(lang, `lens.${entry.data.lens}`)}` : entry.data.title;
 ---
@@ -52,15 +56,15 @@ const last = entry.data.kind === 'sefirah' || entry.data.kind === 'letter' ? `${
       <DraftBanner lang={lang} status={entry.data.status} />
       {entry.data.kind === 'sefirah' ? (
         <SefirahView lang={lang} data={entry.data}>
-          <Content />
+          <PeopleLinks lang={lang}><div class="md"><Content /></div></PeopleLinks>
           <ZoharBlock slot="zohar" lang={lang} id={entry.data.id} />
         </SefirahView>
       ) : entry.data.kind === 'letter' ? (
-        <LetterView lang={lang} data={entry.data}><Content /></LetterView>
+        <LetterView lang={lang} data={entry.data}><PeopleLinks lang={lang}><div class="md"><Content /></div></PeopleLinks></LetterView>
       ) : (
         <>
           <h1>{entry.data.title}</h1>
-          <Content />
+          {whosWho ? <><Content /><WhosWho lang={lang} /></> : <PeopleLinks lang={lang}><div class="md"><Content /></div></PeopleLinks>}
           {sources && <Sources lang={lang} works={sources.works} />}
         </>
       )}

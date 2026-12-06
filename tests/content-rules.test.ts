@@ -21,7 +21,7 @@ afterAll(() => rmSync(probe, { recursive: true, force: true }));
 // Ruling R45: the years a page may show are those in the stored records of the works it cites (their Sefaria index
 // record, src/data/records/, `npm run fetch:records`; their Wikidata first publication, tests/fixtures/wikidata/,
 // `npm run fetch:first-published`) and in the text of the excerpts it cites.
-const yearsIn = (s: string) => s.match(/(?<!\d)\d{4}(?!\d)/g) ?? [];
+const yearsIn = (s: string): string[] => s.match(/(?<!\d)\d{4}(?!\d)/g) ?? [];
 const recorded = (work: string): string[] => {
   const sefaria = existsSync(recordPath(work)) ? yearsIn(JSON.stringify(JSON.parse(readFileSync(recordPath(work), 'utf8')).record)) : [];
   const fp = workById(work).first_published;
@@ -39,6 +39,11 @@ const citedYears = (sources: Front['sources'] = []): string[] => [
 // src/data/records/eras/), of a work or excerpt it cites, or of the image its visual shows (the image's year and its
 // records). Any other number is written in words, and no century is typed: the eras strip computes it from the record.
 const CHAPTER_5 = 'where-it-came-from';
+// A span of time counted in words («dos siglos después», "a hundred years later") is a number too (final review I-3).
+const SPAN = new RegExp([
+  String.raw`\b(?:un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|veinte|treinta|cuarenta|cincuenta|cien|doscientos|trescientos|quinientos|mil|medio)\s+(?:siglos?|años|décadas|milenios?)\b`,
+  String.raw`\b(?:a|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|a hundred|hundred|a thousand|thousand|half a)\s+(?:centur(?:y|ies)|years|decades|millenni(?:um|a))\b`,
+].join('|'), 'gi');
 type Visual = { kind: string; scene?: string; step?: number; id?: string };
 function chapterFiveProblems(dir: string): string[] {
   return contentFiles(dir).flatMap((f) => {
@@ -58,6 +63,8 @@ function chapterFiveProblems(dir: string): string[] {
       ...yearsIn(shown).filter((y) => !known.has(y)).map((y) => `${f}: ${y} is in no record it rests on`),
       ...(shown.match(/\d+/g) ?? []).filter((n) => n.length !== 4).map((n) => `${f}: ${n} is not a year; write it in words`),
       ...(shown.match(/\bsiglos?\s+[IVXLC]+\b|\b\d+(?:st|nd|rd|th)\s+centur(?:y|ies)/gi) ?? []).map((c) => `${f}: «${c}» types a century`),
+      ...(image && !yearsIn(front.period ?? '').includes(String(image.year)) ? [`${f}: its period line does not give the image's year, ${image.year}`] : []),
+      ...(shown.match(SPAN) ?? []).map((c) => `${f}: «${c}» counts a span of time; tie it to a recorded year or leave it out`),
     ];
   });
 }
@@ -79,11 +86,12 @@ describe('the real content', () => {
       expect(e.status, `${e.lang} ${key(e)}`).toBe('approved');
       expect(all.some((x) => x.lang !== e.lang && key(x) === key(e) && x.status === 'approved'), `${e.lang} ${key(e)} has no approved pair`).toBe(true);
     }
-    // Chapter 5 is approved in both languages (Jossi, 2026-12-06). Production publishes every page but the Who's who
-    // drafts (its page and the person entries), which await the editor's approval (whos-who plan, Task 4).
-    const whosWho = (e: PageData) => e.kind === 'person' || (e.kind === 'page' && e.id === 'whos-who');
-    expect(all.filter((e) => !live.includes(e)).filter((e) => !whosWho(e))).toEqual([]);
-    expect(live.filter(whosWho)).toEqual([]);
+    // Chapter 5 is approved in both languages (Jossi, 2026-12-06), and so are the 54 Who's who bios (Jossi, 2026-12-06:
+    // «bios approved»). Production publishes every page but the Who's who page pair, a draft that awaits the editor.
+    const whosWhoPage = (e: PageData) => e.kind === 'page' && e.id === 'whos-who';
+    expect(all.filter((e) => !live.includes(e)).filter((e) => !whosWhoPage(e))).toEqual([]);
+    expect(live.filter(whosWhoPage)).toEqual([]);
+    expect(live.filter((e) => e.kind === 'person')).toHaveLength(54);
   });
 
   // Rulings R47, R52: the translations left to review are the model translations with no `checked_by` in the excerpts the
@@ -120,16 +128,29 @@ describe('the real content', () => {
     const page = (name: string, front: string, body: string, chapter = CHAPTER_5) =>
       writeFileSync(join(dir, `${name}.md`), `---\nchapter: ${chapter}\n${front}\n---\n${body}\n`);
     page('expulsion', 'visual:\n  kind: scene\n  scene: map\n  step: 4\nperiod: Edicto de Granada, 1492', 'En 1492 salieron de Castilla.<!-- PENDING: nota 22 -->');
-    page('kircher', 'visual:\n  kind: image\n  id: kircher-systema-sephiroticum\nsources:\n  - work: kircher-oedipus', 'Kircher lo publicó en 1652; la lámina es de 1653.');
+    page('kircher', 'visual:\n  kind: image\n  id: kircher-systema-sephiroticum\nperiod: Athanasius Kircher, 1653\nsources:\n  - work: kircher-oedipus', 'Kircher lo publicó en 1652; la lámina es de 1653.');
     page('bad', 'visual:\n  kind: scene\n  scene: map\n  step: 4\nperiod: Edicto de Granada, 1493', 'Hacia el siglo XV, 22 senderos; in the 15th century.');
     page('elsewhere', 'id: other', 'En 1999, 22 senderos, siglo XIII.', 'ten-lights');
+    // Final review I-1: Kircher's plate is of 1653; 1652 is tome I's first publication, a record of the work but not of
+    // the plate. An image section's period line gives the image's own year.
+    page('plate', 'visual:\n  kind: image\n  id: kircher-systema-sephiroticum\nperiod: Athanasius Kircher, 1652\nsources:\n  - work: kircher-oedipus', 'La lámina.');
+    // Final review I-3: a span of time in words is a number the model worked out.
+    page('spans', 'visual:\n  kind: scene\n  scene: map\n  step: 4', 'Dos siglos después, y cien años más tarde. For two centuries, a hundred years later, a century on.');
     const bad = join(dir, 'bad.md');
+    const plate = join(dir, 'plate.md');
+    const spans = join(dir, 'spans.md');
     expect(chapterFiveProblems(dir).sort()).toEqual([
       `${bad}: 15 is not a year; write it in words`,
       `${bad}: 1493 is in no record it rests on`,
       `${bad}: 22 is not a year; write it in words`,
       `${bad}: «15th century» types a century`,
       `${bad}: «siglo XV» types a century`,
+      `${plate}: its period line does not give the image's year, 1653`,
+      `${spans}: «Dos siglos» counts a span of time; tie it to a recorded year or leave it out`,
+      `${spans}: «cien años» counts a span of time; tie it to a recorded year or leave it out`,
+      `${spans}: «two centuries» counts a span of time; tie it to a recorded year or leave it out`,
+      `${spans}: «a hundred years» counts a span of time; tie it to a recorded year or leave it out`,
+      `${spans}: «a century» counts a span of time; tie it to a recorded year or leave it out`,
     ].sort());
     expect(chapterFiveProblems('src/content/pages')).toEqual([]);
   });

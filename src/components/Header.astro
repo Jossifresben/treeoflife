@@ -3,18 +3,20 @@
 // every page has a way back to it. At the right end: the language link (a plain link to `alt`, this page in the other
 // language) and the theme button, which renders hidden and is revealed and handled by the inline theme script in
 // <head> (ThemeScript), so without JS there is no dead control. About, which also holds the source lists, shows only where
-// an About page is published, like the footer's link. The home page skips its first-visit redirect for readers who come from inside the site
+// an About page is published, like the footer's link; so does Who's who, before it (Jossi, 2026-12-06: «it is not in the menu»). The home page skips its first-visit redirect for readers who come from inside the site
 // (cameFromSite in walk-progress.ts).
 import { otherLang, t, type Lang } from '../lib/i18n';
 import { homeUrl, SEGMENTS, type WalkStop } from '../lib/routes';
-interface Props { lang: Lang; alt: string; aboutHref?: string; walk: WalkStop[] }
-const { lang, alt, aboutHref, walk } = Astro.props;
+interface Props { lang: Lang; alt: string; aboutHref?: string; whosWhoHref?: string; walk: WalkStop[] }
+const { lang, alt, aboutHref, whosWhoHref, walk } = Astro.props;
 const other = otherLang(lang);
 const here = Astro.url.pathname;
 const home = homeUrl(lang);
+// The story (the chapters) comes first, then the tree (Jossi, 2026-12-06).
 const links = [
-  { key: 'tree', href: home, current: here === home || here.startsWith(`/${lang}/${SEGMENTS[lang].tree}/`) },
   walk[0] && { key: 'walk', href: walk[0].url, current: here.startsWith(`/${lang}/${SEGMENTS[lang].walk}/`) },
+  { key: 'tree', href: home, current: here === home || here.startsWith(`/${lang}/${SEGMENTS[lang].tree}/`) },
+  whosWhoHref && { key: 'whoswho', href: whosWhoHref, current: here === whosWhoHref },
   aboutHref && { key: 'about', href: aboutHref, current: here === aboutHref },
 ].filter((l): l is { key: string; href: string; current: boolean } => !!l);
 ---

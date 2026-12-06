@@ -22,7 +22,7 @@ const meta = (h: string, key: string) => {
 describe('link previews in production', () => {
   const pages: [string, Lang, string][] = [
     ['es/index.html', 'es', '/es/'], ['en/index.html', 'en', '/en/'],
-    ['es/arbol/keter/index.html', 'es', '/es/arbol/keter/'], ['en/walk/before-the-tree/index.html', 'en', '/en/walk/before-the-tree/'],
+    ['es/arbol/keter/index.html', 'es', '/es/arbol/keter/'], ['en/story/before-the-tree/index.html', 'en', '/en/story/before-the-tree/'],
     ['es/acerca/index.html', 'es', '/es/acerca/'],
   ];
   test.each(pages)('%s carries its language\'s card', (page, lang, path) => {

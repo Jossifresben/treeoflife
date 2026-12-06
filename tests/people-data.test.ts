@@ -4,7 +4,7 @@
 // never types a date or a place (ruling R45): the record says what Wikidata answered.
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { peopleFixturePath, peopleRecordPath, personRecordFrom } from '../scripts/fetch-people.mjs';
+import { peopleFixturePath, peopleRecordPath, personRecordFrom, placeIdsOf } from '../scripts/fetch-people.mjs';
 import people from '../src/data/people.json';
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
@@ -67,6 +67,28 @@ describe('personRecordFrom', () => {
   });
   test('throws on an item missing from the response', () => {
     expect(() => personRecordFrom({ entities: {} }, places, 'Q1', 'someone', 'https://x', '2026-12-06')).toThrow(/Q1/);
+  });
+  // Review (whos-who final, Important 2): with no preferred claim the first one is only the order Wikidata stores
+  // them in. A fact Wikidata contests is kept as contested, every claim, so the page shows the contest, not a pick.
+  test('claims that disagree, none preferred, are kept as contested, one per value, in Wikidata\'s order', () => {
+    const r = from(person({
+      P569: [time('+1250-01-01T00:00:00Z', 9, circa), time('+1240-00-00T00:00:00Z', 9, circa)],
+      P19: [place('Q10'), place('Q11')],
+    }));
+    expect(r.contested).toEqual({
+      born: [{ time: '+1250-01-01T00:00:00Z', precision: 9, circa: true }, { time: '+1240-00-00T00:00:00Z', precision: 9, circa: true }],
+      birthplace: [{ qid: 'Q10', labels: { es: 'Safed', en: 'Safed' } }, { qid: 'Q11', labels: { es: 'Damasco', en: 'Damascus' } }],
+    });
+    expect(r.born).toEqual({ time: '+1250-01-01T00:00:00Z', precision: 9, circa: true });
+  });
+  test('a preferred claim settles a contest, and claims that say the same are none', () => {
+    const preferred = { ...time('+1602-05-02T00:00:00Z', 11), rank: 'preferred' };
+    expect(from(person({ P569: [time('+1601-05-02T00:00:00Z', 11), preferred] })).contested).toBeUndefined();
+    expect(from(person({ P569: [time('+1542-00-00T00:00:00Z'), time('+1542-00-00T00:00:00Z')] })).contested).toBeUndefined();
+  });
+  test('the places response is asked for every contested place', () => {
+    const r = person({ P569: [time('+1542-00-00T00:00:00Z')], P19: [place('Q10'), place('Q11')], P20: [place('Q12')] });
+    expect(placeIdsOf(r, 'Q1')).toEqual(['Q10', 'Q11', 'Q12']);
   });
 });
 

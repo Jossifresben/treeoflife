@@ -1219,6 +1219,23 @@
           }
         }
       },
+      "Q15699": {
+        "id": "Q15699",
+        "labels": {
+          "es": {
+            "language": "es",
+            "value": "León"
+          },
+          "en": {
+            "language": "en",
+            "value": "León"
+          },
+          "mul": {
+            "language": "mul",
+            "value": "León"
+          }
+        }
+      },
       "Q476793": {
         "id": "Q476793",
         "labels": {

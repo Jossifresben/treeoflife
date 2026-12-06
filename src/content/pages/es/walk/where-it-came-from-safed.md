@@ -34,4 +34,4 @@ Moisés Cordovero ordenó lo heredado. En el *Pardes Rimonim*, el *Jardín de gr
 
 Isaac Luria llegó a Safed al final de su vida, enseñó poco tiempo y murió en 1572. No dejó casi nada escrito. Lo que se sabe de su enseñanza viene de su discípulo Jaim Vital: la contracción, la rotura de las vasijas y la reparación, también del capítulo cuatro. La versión de Vital es la que se impuso.
 
-Desde Safed, los libros volvieron a viajar, ahora impresos, hacia Italia y hacia Polonia.
+Desde Safed, los libros volvieron a viajar hacia Italia y hacia Polonia: los de Cordovero, impresos; los de Luria, durante mucho tiempo, en manuscritos.

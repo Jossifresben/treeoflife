@@ -35,5 +35,35 @@
   "wiki": {
     "es": "Israel ben Eliezer",
     "en": "Baal Shem Tov"
+  },
+  "contested": {
+    "born": [
+      {
+        "time": "+1698-08-27T00:00:00Z",
+        "precision": 11,
+        "circa": false
+      },
+      {
+        "time": "+1700-00-00T00:00:00Z",
+        "precision": 9,
+        "circa": false
+      }
+    ],
+    "birthplace": [
+      {
+        "qid": "Q2605020",
+        "labels": {
+          "es": "Okopi (Provincia de Ternópil)",
+          "en": "Okopy"
+        }
+      },
+      {
+        "qid": "Q10957559",
+        "labels": {
+          "es": "Principado de Moldavia",
+          "en": "Principality of Moldavia"
+        }
+      }
+    ]
   }
 }

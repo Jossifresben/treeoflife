@@ -37,27 +37,27 @@ describe('production', () => {
     expect(exists('es/arbol/jesed/hermetica/index.html')).toBe(false);
   });
   test('es and en chapters with the same slug both build', () => {
-    expect(html('es/camino/walk-1/index.html')).toContain('Chapter walk-1 es');
-    expect(html('en/walk/walk-1/index.html')).toContain('Chapter walk-1 en');
+    expect(html('es/relato/walk-1/index.html')).toContain('Chapter walk-1 es');
+    expect(html('en/story/walk-1/index.html')).toContain('Chapter walk-1 en');
   });
   test('chapter lists its sections in order', () => {
-    const h = html('en/walk/walk-1/index.html');
+    const h = html('en/story/walk-1/index.html');
     expect(h.indexOf('Section w1-a en')).toBeGreaterThan(-1);
     expect(h.indexOf('Section w1-b en')).toBeGreaterThan(h.indexOf('Section w1-a en'));
   });
   test('chapter with a half-approved section is absent', () => {
-    expect(exists('es/camino/walk-2/index.html')).toBe(false);
-    expect(exists('en/walk/walk-2/index.html')).toBe(false);
+    expect(exists('es/relato/walk-2/index.html')).toBe(false);
+    expect(exists('en/story/walk-2/index.html')).toBe(false);
   });
-  test('chapter lists published sections in order', () => expect(order(html('es/camino/walk-1/index.html'))).toEqual(['w1-a', 'w1-b', 'w1-c']));
+  test('chapter lists published sections in order', () => expect(order(html('es/relato/walk-1/index.html'))).toEqual(['w1-a', 'w1-b', 'w1-c']));
   test('each section carries its visual as JSON, or null', () => {
-    const h = html('en/walk/walk-1/index.html');
+    const h = html('en/story/walk-1/index.html');
     expect(visualOf(h, 'w1-a')).toEqual({ kind: 'tree', show: ['keter', 'hokhmah', 'binah', 'aleph'], highlight: ['hokhmah'], layout: 'kircher' });
     expect(visualOf(h, 'w1-b')).toEqual({ kind: 'scene', scene: 'map' });
     expect(h).toMatch(/<div data-visual="null">/);
   });
   test('the chapter and each section carry the provenance line: label, period, sources', () => {
-    for (const [file, lang, where] of [['en/walk/walk-1', 'en', 'Where this comes from:'], ['es/camino/walk-1', 'es', 'De dónde viene esto:']] as const) {
+    for (const [file, lang, where] of [['en/story/walk-1', 'en', 'Where this comes from:'], ['es/relato/walk-1', 'es', 'De dónde viene esto:']] as const) {
       const h = html(`${file}/index.html`);
       expect(h.match(/<aside class="provenance">/g), file).toHaveLength(4); // the chapter and its three sections
       expect(h.match(new RegExp(`${where} Zohar`, 'g')), file).toHaveLength(4);
@@ -67,7 +67,7 @@ describe('production', () => {
     }
   });
   test('an authorial section is a set-apart card with the signature and its label; others are not', () => {
-    for (const [file, lang] of [['en/walk/walk-1', 'en'], ['es/camino/walk-1', 'es']] as const) {
+    for (const [file, lang] of [['en/story/walk-1', 'en'], ['es/relato/walk-1', 'es']] as const) {
       const h = html(`${file}/index.html`);
       const sections = Object.fromEntries([...h.matchAll(/<section\b([^>]*data-section="([^"]+)"[^>]*)>([\s\S]*?)<\/section>/g)].map((m) => [m[2], { attrs: m[1], body: m[3] }]));
       expect(sections['w1-c'].attrs, file).toMatch(/class="is-authorial"/);
@@ -79,16 +79,16 @@ describe('production', () => {
       }
     }
   });
-  test('scenes render without JS', () => expect(html('es/camino/walk-1/index.html')).toMatch(/data-scene="map"[\s\S]*<svg/));
+  test('scenes render without JS', () => expect(html('es/relato/walk-1/index.html')).toMatch(/data-scene="map"[\s\S]*<svg/));
   test('the pane holds the tree, then only the scenes the chapter uses, none hidden', () => {
-    const h = html('en/walk/walk-1/index.html');
+    const h = html('en/story/walk-1/index.html');
     expect(scenes(h)).toEqual(['map']);
     expect(h).toMatch(/<div[^>]*class="walk-pane"[^>]*>\s*<div[^>]*data-tree-mount="manual"[\s\S]*<div[^>]*data-scene="map"/);
     expect(h).not.toMatch(/<[^>]*data-scene="[a-z]+"[^>]*\bhidden\b/);
   });
   test('the map: the land narrowed to 40°N, each place at its projected point, names and eras in the page language, the credit', () => {
-    const en = html('en/walk/walk-1/index.html');
-    const es = html('es/camino/walk-1/index.html');
+    const en = html('en/story/walk-1/index.html');
+    const es = html('es/relato/walk-1/index.html');
     expect(en).toContain(`<svg class="map-svg" viewBox="${VIEWBOX}"`);
     expect(en).toMatch(new RegExp(`<g class="map-land" transform="scale\\(${STRETCH} 1\\)">\\s*<path d="M`));
     for (const p of places as Array<(typeof places)[number] & { label?: Partial<LabelAnchor> & { named?: false } }>) {
@@ -112,7 +112,7 @@ describe('production', () => {
   });
   // Chapter 5 (2026-12-06): under the map, the eras in walk order, each with its name and the date its record gives.
   test('the map: the eras strip, in order, with names and dates in the page language; no place has a state without JS', () => {
-    for (const [lang, file] of [['en', 'en/walk/walk-1/index.html'], ['es', 'es/camino/walk-1/index.html']] as const) {
+    for (const [lang, file] of [['en', 'en/story/walk-1/index.html'], ['es', 'es/relato/walk-1/index.html']] as const) {
       const h = html(file);
       const strip = h.match(/<ol class="map-eras"[^>]*>([\s\S]*?)<\/ol>/)?.[1] ?? '';
       const items = [...strip.matchAll(/<li data-era="(\d+)"[^>]*>([\s\S]*?)<\/li>/g)];
@@ -156,24 +156,24 @@ describe('production', () => {
     expect(css).toMatch(/code\{[^}]*overflow-wrap:anywhere/);
   });
   test('the chapter pane is the bare tree, mounted by the walk', () => {
-    const h = html('en/walk/walk-1/index.html');
+    const h = html('en/story/walk-1/index.html');
     expect(h).toMatch(/<div[^>]*data-tree-mount="manual"[^>]*>\s*<svg[^>]*class="tree-svg"/);
     expect(h).not.toMatch(/<div[^>]*\bdata-tree-lenses\b/);
     expect(h).not.toMatch(/<ul[^>]*\bdata-tree-list\b/);
     expect(h).toMatch(/<script[^>]*type="module"/);
   });
   test('a lone chapter is chapter 1 of 1 and ends on the tree', () => {
-    const h = html('en/walk/walk-1/index.html');
-    expect(dots(h)).toEqual([{ href: '/en/walk/walk-1/', label: 'Chapter 1 of 1', current: true }]);
-    expect(dots(html('es/camino/walk-1/index.html'))[0].label).toBe('Capítulo 1 de 1');
+    const h = html('en/story/walk-1/index.html');
+    expect(dots(h)).toEqual([{ href: '/en/story/walk-1/', label: 'Chapter 1 of 1', current: true }]);
+    expect(dots(html('es/relato/walk-1/index.html'))[0].label).toBe('Capítulo 1 de 1');
     expect(h).not.toContain('rel="prev"');
     expect(h).toMatch(/<a[^>]*rel="next"[^>]*href="\/en\/"/);
     expect(h).toMatch(END);
   });
-  test('home offers the walk, and the continue line for each chapter', () => {
-    expect(html('en/index.html')).toMatch(/data-continue-slot[^>]*>\s*<a href="\/en\/walk\/walk-1\/">Take the walk<\/a>/);
-    expect(html('es/index.html')).toMatch(/data-continue-slot[^>]*>\s*<a href="\/es\/camino\/walk-1\/">Recorrer el camino<\/a>/);
-    expect(dataAttr(html('es/index.html'), 'continue')).toEqual([{ href: '/es/camino/walk-1/', text: 'Continuar el camino (1/1)' }]);
+  test('home offers the story, and the continue line for each chapter', () => {
+    expect(html('en/index.html')).toMatch(/data-continue-slot[^>]*>\s*<a href="\/en\/story\/walk-1\/">Read the story<\/a>/);
+    expect(html('es/index.html')).toMatch(/data-continue-slot[^>]*>\s*<a href="\/es\/relato\/walk-1\/">Leer el relato<\/a>/);
+    expect(dataAttr(html('es/index.html'), 'continue')).toEqual([{ href: '/es/relato/walk-1/', text: 'Seguir el relato (1/1)' }]);
   });
   test('about routes at its front-matter slug', () => {
     expect(html('es/acerca/index.html')).toContain('About es');
@@ -188,8 +188,8 @@ describe('production', () => {
       expect(root(html(page)), page).toMatch(/\sdata-letters(?:="")?[\s>]/);
       expect(html(page).match(/<text class="glyph"/g), page).toHaveLength(22);
     }
-    expect(root(html('en/walk/walk-1/index.html'))).toContain('data-tree-mount="manual"');
-    expect(root(html('en/walk/walk-1/index.html'))).not.toMatch(/\sdata-letters/);
+    expect(root(html('en/story/walk-1/index.html'))).toContain('data-tree-mount="manual"');
+    expect(root(html('en/story/walk-1/index.html'))).not.toMatch(/\sdata-letters/);
   });
   test('home renders the tree, its hidden lens buttons and the continue slot', () => {
     const h = html('en/index.html');
@@ -271,7 +271,7 @@ describe('production', () => {
   test('language switch links to the same page in the other language', () => {
     expect(html('en/tree/chesed/index.html')).toContain('href="/es/arbol/jesed/"');
     expect(html('es/arbol/jesed/jasidismo/index.html')).toContain('href="/en/tree/chesed/hasidism/"');
-    expect(html('es/camino/walk-1/index.html')).toContain('href="/en/walk/walk-1/"');
+    expect(html('es/relato/walk-1/index.html')).toContain('href="/en/story/walk-1/"');
     expect(html('es/acerca/index.html')).toContain('href="/en/about/"');
   });
   test('approved pages carry no draft banner', () => expect(html('en/tree/chesed/index.html')).not.toContain('data-draft'));

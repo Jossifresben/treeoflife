@@ -2,7 +2,7 @@
 kind: person
 id: baal-shem-tov
 lang: en
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 sources: []

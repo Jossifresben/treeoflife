@@ -35,5 +35,19 @@
   "wiki": {
     "es": "Abraham Abulafia",
     "en": "Abraham Abulafia"
+  },
+  "contested": {
+    "died": [
+      {
+        "time": "+1292-00-00T00:00:00Z",
+        "precision": 9,
+        "circa": false
+      },
+      {
+        "time": "+1291-01-01T00:00:00Z",
+        "precision": 9,
+        "circa": false
+      }
+    ]
   }
 }

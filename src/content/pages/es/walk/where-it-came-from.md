@@ -17,7 +17,7 @@ drafted_on: "2026-12-06"
 ---
 El árbol no apareció dibujado de una vez. Tiene una historia, y los eslabones de esa historia no aguantan el mismo peso. Unos pasan de maestro a discípulo y de libro a libro. Otros son parecidos que los historiadores todavía discuten. Otros llegaron mucho después y se apoyaron en el árbol desde fuera.
 
-Este capítulo recorre la cadena época por época. El mapa enciende los lugares de cada una, deja las anteriores como puntos tenues y, debajo, una franja ordena las épocas con su fecha.
+Este capítulo sigue la cadena época por época. El mapa enciende los lugares de cada una, deja las anteriores como puntos tenues y, debajo, una franja ordena las épocas con su fecha.
 
 Bajo el título de cada época, una etiqueta dice cómo se relaciona con lo que vino antes.
 

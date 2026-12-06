@@ -12,7 +12,7 @@ const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/M
 const PORT = 9337;
 const SHOTS = [
   { file: 'home-en.png', path: '/en/' },
-  { file: 'walk-es.png', path: '/es/camino/veintidos-senderos/', section: 'twenty-two-paths-figure' },
+  { file: 'walk-es.png', path: '/es/relato/veintidos-senderos/', section: 'twenty-two-paths-figure' },
 ];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

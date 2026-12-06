@@ -35,5 +35,35 @@
   "wiki": {
     "es": "Yosef ben Abraham Chicatella",
     "en": "Joseph ben Abraham Gikatilla"
+  },
+  "contested": {
+    "died": [
+      {
+        "time": "+1325-00-00T00:00:00Z",
+        "precision": 9,
+        "circa": true
+      },
+      {
+        "time": "+1325-01-01T00:00:00Z",
+        "precision": 9,
+        "circa": false
+      }
+    ],
+    "deathplace": [
+      {
+        "qid": "Q667682",
+        "labels": {
+          "es": "Peñafiel",
+          "en": "Peñafiel"
+        }
+      },
+      {
+        "qid": "Q984656",
+        "labels": {
+          "es": "Penafiel",
+          "en": "Penafiel"
+        }
+      }
+    ]
   }
 }

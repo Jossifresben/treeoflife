@@ -566,6 +566,19 @@
           }
         }
       },
+      "Q10957559": {
+        "id": "Q10957559",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Principality of Moldavia"
+          },
+          "es": {
+            "language": "es",
+            "value": "Principado de Moldavia"
+          }
+        }
+      },
       "Q1022485": {
         "id": "Q1022485",
         "labels": {
