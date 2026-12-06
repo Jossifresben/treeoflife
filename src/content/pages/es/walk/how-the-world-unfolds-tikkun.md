@@ -22,7 +22,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-<!-- PENDING R29: Kéter–Tiféret through Dáat and ת on the stem await Jossi's confirmation -->
+<!-- PENDING R29: the glyph readings ו ז ס כ, ב on one Kéter–Tiféret channel through Dáat, and ת on the stem await Jossi's confirmation -->
 
 Sobre la forma de las sefirot hubo entre los cabalistas una disputa enorme, y el Ets Jaim la recoge. Para unos, iban en fila, una encima de otra. Para otros, en tres líneas: derecha, izquierda y medio. Vital responde que «unos y otros son palabras del Dios vivo», porque cada forma pertenece a un momento. En los nekudim estaban en fila «antes de su reparación». Y «después de la reparación» quedaron en tres líneas.
 

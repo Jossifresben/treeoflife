@@ -23,6 +23,8 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
+<!-- PENDING R29: the glyph readings ו ז ס כ, ב on one Kéter–Tiféret channel through Dáat, and ת on the stem await Jossi's confirmation -->
+
 La primera frase del libro abre con un número:
 
 <blockquote lang="he" dir="rtl">בשלשים ושתים נתיבות פליאות חכמה</blockquote>

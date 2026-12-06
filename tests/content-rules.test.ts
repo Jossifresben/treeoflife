@@ -95,6 +95,21 @@ describe('the real content', () => {
     expect(markedOutsideDrafts('src/content/pages')).toEqual([]);
   });
 
+  // Final review I1 (ruling R29): the walk sections whose sentences rest on the model's reading of the Gra's figure carry
+  // the PENDING R29 marker, and the marker names the readings Jossi has still to confirm, for as long as gra.json is a
+  // draft (ruling R44). twenty-two-paths-mothers.md is not in the list: its three letters rest on the text (HaGra 5:2:4,
+  // SY 3:6-9), and their channels run across, so neither a glyph reading nor the side Jojmá takes moves them.
+  const R29_PAGES = ['twenty-two-paths', 'twenty-two-paths-thirty-two', 'twenty-two-paths-doubles', 'twenty-two-paths-simples',
+    'twenty-two-paths-figure', 'how-the-world-unfolds', 'how-the-world-unfolds-tikkun'];
+  test('while the Gra layout is a draft, every page resting on its reading carries a PENDING R29 marker that names it', () => {
+    const gra = JSON.parse(readFileSync('src/data/layouts/gra.json', 'utf8')) as { status: string };
+    expect(gra.status).toBe('draft');
+    for (const id of R29_PAGES) {
+      const marker = /<!-- PENDING R29: ([^>]*?) -->/.exec(readFileSync(`src/content/pages/es/walk/${id}.md`, 'utf8'))?.[1] ?? '';
+      for (const reading of ['ו ז ס כ', 'Kéter–Tiféret channel through Dáat', 'ת on the stem']) expect(marker, id).toContain(reading);
+    }
+  });
+
   // Each Bible work is cited under its own locus. Where the Hebrew and the Reina-Valera number a chapter differently,
   // a page that cites both under one locus quotes two different verses: refuse it.
   test('no page cites the Hebrew and the Reina-Valera under one locus where their numbering differs', () => {

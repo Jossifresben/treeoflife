@@ -20,7 +20,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-<!-- PENDING R29: Kéter–Tiféret through Dáat and ת on the stem await Jossi's confirmation -->
+<!-- PENDING R29: the glyph readings ו ז ס כ, ב on one Kéter–Tiféret channel through Dáat, and ת on the stem await Jossi's confirmation -->
 
 Los diez círculos, las *sefirot*, y las veintidós líneas ya están en el dibujo. Sigue abierta la pregunta del primer capítulo: cómo sale un mundo de lo infinito. *Sof* quiere decir «fin», y lo que no lo tiene es, para los cabalistas, Ein Sof (<span lang="he" dir="rtl">אין סוף</span>).
 

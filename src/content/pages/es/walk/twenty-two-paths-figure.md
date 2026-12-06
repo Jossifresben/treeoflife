@@ -21,7 +21,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-<!-- PENDING R29: Kéter–Tiféret through Dáat and ת on the stem await Jossi's confirmation -->
+<!-- PENDING R29: the glyph readings ו ז ס כ, ב on one Kéter–Tiféret channel through Dáat, and ת on the stem await Jossi's confirmation -->
 
 La figura aparece en su comentario, en el capítulo 5. Un discípulo del Gra cuenta que se halló al final del comentario y que la copiaron tal como la encontraron. Y confiesa que no entendía cómo encajaban en ella los doce límites en diagonal.
 

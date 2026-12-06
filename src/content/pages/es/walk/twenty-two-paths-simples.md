@@ -27,6 +27,8 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
+<!-- PENDING R29: the glyph readings ו ז ס כ, ב on one Kéter–Tiféret channel through Dáat, and ת on the stem await Jossi's confirmation -->
+
 Quedan doce, a las que el libro llama simples, *peshutot* (<span lang="he" dir="rtl">פשוטות</span>): he, vav, zain, jet, tet, yod, lámed, nun, sámej, áyin, tsadi y kof. El libro les da doce fundamentos, del habla a la risa. Entre ellos están el andar, la vista, el sueño y la ira.
 
 Les da también doce «límites en diagonal», que nombra uno por uno: oriente y arriba, oriente y norte, oriente y abajo, y así con el sur, el occidente y el norte. De ellos dice: «se ensanchan y siguen para siempre jamás, y ellos son los límites del mundo».

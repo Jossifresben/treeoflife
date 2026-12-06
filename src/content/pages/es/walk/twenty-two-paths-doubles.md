@@ -25,7 +25,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-<!-- PENDING R29: Kéter–Tiféret through Dáat and ת on the stem await Jossi's confirmation -->
+<!-- PENDING R29: the glyph readings ו ז ס כ, ב on one Kéter–Tiféret channel through Dáat, and ת on the stem await Jossi's confirmation -->
 
 El libro llama dobles, *kefulot* (<span lang="he" dir="rtl">כפולות</span>), a siete letras: bet, guímel, dálet, kaf, pe, resh y tav. Las escribe juntas, en dos grupos, <span lang="he" dir="rtl">בג&quot;ד כפר&quot;ת</span>, y dice que «se conducen con dos lenguas», una blanda y otra dura.
 
