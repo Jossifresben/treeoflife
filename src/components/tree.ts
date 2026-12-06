@@ -136,7 +136,12 @@ export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens }): 
     },
   };
 
-  for (const b of buttons) b.addEventListener('click', () => controller.setLens(b.dataset.lens as Lens));
+  // The lens buttons stay at the top as the page scrolls (tree.css), so a switch made far down brings the reader back
+  // to the top, to see the tree change.
+  for (const b of buttons) b.addEventListener('click', () => {
+    controller.setLens(b.dataset.lens as Lens);
+    if (scrollY > 0) scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  });
   group?.removeAttribute('hidden');
   render(false);
   return controller;
