@@ -22,8 +22,10 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Vital recoge en el Ets Jaim una gran discusión entre los cabalistas sobre la forma de las sefirot. Para unos, iban en fila, una encima de otra. Para otros, en tres líneas: derecha, izquierda y medio. La verdad, responde, es que «unos y otros son palabras del Dios vivo», porque cada forma pertenece a un momento. Las vasijas estaban en fila «antes de su reparación». Y «después de la reparación» quedaron en tres líneas.
+<!-- PENDING R29: Kéter–Tiféret through Dáat and ת on the stem await Jossi's confirmation -->
+
+Sobre la forma de las sefirot hubo entre los cabalistas una disputa enorme, y el Ets Jaim la recoge. Para unos, iban en fila, una encima de otra. Para otros, en tres líneas: derecha, izquierda y medio. Vital responde que «unos y otros son palabras del Dios vivo», porque cada forma pertenece a un momento. En los nekudim estaban en fila «antes de su reparación». Y «después de la reparación» quedaron en tres líneas.
 
 Reparación, en hebreo, es *tikún* (<span lang="he" dir="rtl">תיקון</span>).
 
-En el dibujo, el paso de la reparación pone las diez vasijas en las tres columnas del árbol y las une con veintidós canales. El trazado de esos canales es el del árbol del Gra, el del capítulo anterior. Cuatro de ellos terminan bajo Kéter, en Dáat, trazada otra vez con un borde discontinuo.
+En el paso de la reparación, el dibujo pone las diez vasijas en las tres columnas del árbol y las une con veintidós canales. Esos canales siguen el árbol del Gra tal como lo dibuja el capítulo anterior. Cuatro de ellos terminan bajo Kéter, en Dáat, trazada otra vez con un borde discontinuo.
