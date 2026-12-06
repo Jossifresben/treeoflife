@@ -23,7 +23,7 @@ drafted_on: "2026-12-06"
 ---
 This is the Tree of Life of Kabbalah, the Jewish mystical tradition. A few circles, the *sefirot*, and the paths that connect them.
 
-This site is a guide for anyone wanting to learn more. There are two ways in: this walk, which goes through it in four chapters, or the tree, where each circle and each path has a page of its own.
+This site is a guide for anyone wanting to learn more. There are two ways in: this walk, which goes through it in five chapters, or the tree, where each circle and each path has a page of its own.
 
 On the tree view, three buttons choose the tradition it is read from: Kabbalah, the Hermetic tradition or Hasidism. Each one explains the sefirot and the paths that join them through its own texts, so the same tree reads three ways. A click on any sefirah or any path opens its explanation.
 

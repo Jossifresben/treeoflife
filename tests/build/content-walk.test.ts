@@ -1,5 +1,5 @@
 // The real content (src/content/pages), built in preview mode by setup.ts with no TOL_CONTENT_DIR or TOL_LAYOUTS_DIR:
-// it builds, every primary citation in it has an excerpt, and the walk's four chapters (Plan 2a, Tasks 5, 6, 10a, 10b).
+// it builds, every primary citation in it has an excerpt, and the walk's chapters (Plan 2a, Tasks 5, 6, 10a, 10b; chapter 5 plan).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';

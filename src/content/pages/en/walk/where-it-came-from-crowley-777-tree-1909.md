@@ -19,7 +19,7 @@ sources:
     locus: "Table I, col. VII, key scale 11–32"
   - work: crowley-777
     locus: "Table I, col. XIV, key scale 11–32"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

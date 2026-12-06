@@ -23,7 +23,7 @@ drafted_on: "2026-12-05"
 ---
 Este es el Árbol de la Vida de la Cabalá, la tradición mística judía. Unos círculos, las *sefirot*, y los senderos que los unen.
 
-Este sitio es una guía para quien quiera saber más. Se puede entrar de dos maneras: por este camino, que lo recorre en cuatro capítulos, o por el árbol, donde cada círculo y cada sendero tienen su propia página.
+Este sitio es una guía para quien quiera saber más. Se puede entrar de dos maneras: por este camino, que lo recorre en cinco capítulos, o por el árbol, donde cada círculo y cada sendero tienen su propia página.
 
 En la vista del árbol, tres botones eligen la tradición desde la que se lee: la Cabalá, la tradición hermética o el jasidismo. Cada una explica con sus propios textos las sefirot y los senderos que las unen, y así el mismo árbol se lee de tres maneras. Un clic en cualquier sefirá o en cualquier sendero abre su explicación.
 

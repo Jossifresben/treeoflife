@@ -20,7 +20,7 @@ sources:
   - work: waite-pictorial-key
     locus: Part II, § 3 (the Hebrew alphabet)
   - work: hanegraaff-western-esotericism
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
