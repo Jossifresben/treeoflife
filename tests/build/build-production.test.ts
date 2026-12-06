@@ -138,6 +138,17 @@ describe('production', () => {
     const fromBottom = Number(READING_LINE.match(/^-?\d+% \S+ -(\d+)% /)![1]);
     expect(Number(room![1])).toBeGreaterThan(fromBottom);
   });
+  // A letter page links the walk section that shows its tree (tree-links.ts). Live on a wide screen, that section must
+  // land just above the reading line, so the line falls in it and the pane shows its visual: at the top of the screen, a
+  // short section (Kircher's plate) left the line to the next one, and the pane showed the Hasidism map (Jossi, 2026-12-06).
+  test('live on a wide screen, a section reached by its anchor lands just above the reading line', () => {
+    const css = filesWith(outs.production, '.css').map((f) => readFileSync(f, 'utf8')).join('\n');
+    const margin = css.match(/\.walk-page\[data-live\] \.walk-text>section\{scroll-margin-top:(\d+)vh\}/);
+    expect(margin, 'a scroll-margin-top in vh on the live walk sections, for wide screens').not.toBeNull();
+    const fromTop = Number(READING_LINE.match(/^-(\d+)% /)![1]);
+    expect(Number(margin![1])).toBeLessThan(fromTop);
+    expect(Number(margin![1])).toBeGreaterThanOrEqual(fromTop - 10);
+  });
   test('running text breaks only at need; only code may break anywhere', () => {
     const css = filesWith(outs.production, '.css').map((f) => readFileSync(f, 'utf8')).join('\n');
     expect(css).toMatch(/main\{[^}]*overflow-wrap:break-word/);
