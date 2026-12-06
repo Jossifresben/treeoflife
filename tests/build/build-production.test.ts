@@ -143,6 +143,18 @@ describe('production', () => {
     expect(html('es/acerca/index.html')).toContain('About es');
     expect(html('en/about/index.html')).toContain('About en');
   });
+  // Jossi, 2026-12-06: «given that we list the paths and their letters, why not show the letters in the paths on the
+  // diagram?». The home tree's root carries data-letters from the server, so the letters show without JS; the walk's
+  // tree does not, and leaves them to its sections.
+  test('the home tree shows each path’s letter; the walk’s tree leaves them to its sections', () => {
+    const root = (h: string) => h.match(/<div class="tree[^"]*"[^>]*data-tree[^>]*>/)![0];
+    for (const page of ['en/index.html', 'es/index.html']) {
+      expect(root(html(page)), page).toMatch(/\sdata-letters(?:="")?[\s>]/);
+      expect(html(page).match(/<text class="glyph"/g), page).toHaveLength(22);
+    }
+    expect(root(html('en/walk/walk-1/index.html'))).toContain('data-tree-mount="manual"');
+    expect(root(html('en/walk/walk-1/index.html'))).not.toMatch(/\sdata-letters/);
+  });
   test('home renders the tree, its hidden lens buttons and the continue slot', () => {
     const h = html('en/index.html');
     expect(html('es/index.html')).toContain('Árbol de la Vida');

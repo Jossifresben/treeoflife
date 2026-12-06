@@ -52,7 +52,8 @@ function retarget(el: Element, href: string | null): void {
   if (href) node.setAttribute('href', href);
 }
 
-export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens }): TreeController {
+// letters: the letters' default when the state does not say (the home tree shows them; the walk's sections decide).
+export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens; letters?: boolean }): TreeController {
   const layouts = JSON.parse(root.dataset.layouts!) as Partial<Record<LayoutId, Layout>>;
   const lenses = JSON.parse(root.dataset.lenses!) as Record<Lens, LensTable>;
   const texts = JSON.parse(root.dataset.texts!) as Record<Lens, Partial<Record<LayoutId, Texts>>>;
@@ -101,7 +102,7 @@ export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens }): 
   function render(animate: boolean) {
     const target = state.layout && layouts[state.layout] ? state.layout : lenses[lens].layout;
     root.dataset.lens = lens;
-    root.toggleAttribute('data-letters', !!state.letters);
+    root.toggleAttribute('data-letters', !!(state.letters ?? opts.letters));
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.lens === lens));
     for (const el of root.querySelectorAll('svg [data-id], [data-tree-list] [data-id]'))
       retarget(el, lenses[lens].links[el.getAttribute('data-id')!] ?? null);

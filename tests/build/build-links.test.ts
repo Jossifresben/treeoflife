@@ -137,13 +137,14 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(h.includes('Rudolf Steiner, GA 353')).toBe(m === 'preview');
     expect(h).not.toContain('steiner-ga-353');
   });
-  // Ruling R15 (spec §8.5): the About page says who translated the quoted lines that are not Bible verses.
+  // Ruling R15 (spec §8.5): the About page says who translated the quoted lines that are not Bible verses. Jossi,
+  // 2026-12-06: «soften the editor-checks line»: under R52 pages are approved, and the translations are not all checked yet.
   test('the About page states that non-Bible quotes carry a model translation, in both languages', () => {
     const text = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&#39;|&#x27;/g, "'").replace(/\s+/g, ' ');
     expect(text(read(m, 'en/about/index.html'))).toContain(t('en', 'sources.translations'));
     expect(text(read(m, 'es/acerca/index.html'))).toContain(t('es', 'sources.translations'));
-    expect(t('en', 'sources.translations')).toBe("Quoted lines that are not Bible verses carry a translation made by a language model from the original. The site's editor checks it before each page is published.");
-    expect(t('es', 'sources.translations')).toBe('Las citas que no son versículos de la Biblia llevan una traducción hecha por un modelo de lenguaje a partir del original. El editor del sitio la revisa antes de publicar cada página.');
+    expect(t('en', 'sources.translations')).toBe("Quoted lines that are not Bible verses carry a translation made by a language model from the original. The site's editor approves each page before it is published, but not every translation has yet been checked line by line.");
+    expect(t('es', 'sources.translations')).toBe('Las citas que no son versículos de la Biblia llevan una traducción hecha por un modelo de lenguaje a partir del original. El editor del sitio aprueba cada página antes de publicarla, pero todavía no todas las traducciones se han revisado línea por línea.');
   });
   test('the About page wraps the full snapshot commit in <code>, in both languages', () => {
     for (const f of ['en/about', 'es/acerca']) expect(read(m, `${f}/index.html`)).toMatch(/<code[^>]*>20f2897cc62cb23ee1f7839e7372dff5a803c243<\/code>/);

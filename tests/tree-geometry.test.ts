@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import type { Layout } from '../src/lib/layouts';
-import { glyphPoints, interpolate, NODE_R, point, rewirePlan, type P } from '../src/lib/tree-geometry';
+import { glyphPoints, interpolate, NAME, NODE_R, point, rewirePlan, type P } from '../src/lib/tree-geometry';
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 const kircher = readJson('tests/fixtures/layouts/kircher.json') as Layout;
@@ -66,7 +66,7 @@ describe('glyphPoints', () => {
       expect(along, p.letter).toBeLessThan(0.8);
       for (const [x, y] of nodes) {
         expect(Math.hypot(q[0] - x, q[1] - y) - NODE_R, `${p.letter} too near a circle`).toBeGreaterThanOrEqual(22);
-        expect(Math.hypot(Math.max(Math.abs(q[0] - x) - 48, 0), Math.max(Math.abs(q[1] - y - 56) - 12, 0)), `${p.letter} too near a name`).toBeGreaterThanOrEqual(16);
+        expect(Math.hypot(Math.max(Math.abs(q[0] - x) - NAME.halfW, 0), Math.max(Math.abs(q[1] - y - NAME.dy) - NAME.halfH, 0)), `${p.letter} too near a name`).toBeGreaterThanOrEqual(16);
       }
     }
     const pts = Object.entries(g);

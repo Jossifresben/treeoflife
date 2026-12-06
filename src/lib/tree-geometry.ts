@@ -36,11 +36,16 @@ export function interpolate(p: P, q: P, t: number): P {
 }
 
 const dist = (p: P, q: P) => Math.hypot(p[0] - q[0], p[1] - q[1]);
-/** Where along a path its letter may sit, in the order tried: the middle first. */
-const SPOTS = [0.5, 0.42, 0.58, 0.34, 0.66, 0.27, 0.73] as const;
+/** Where along a path its letter may sit, in the order tried: the middle first, then outwards in steps of 2% of the
+ * line, to a quarter from each end. Fine steps let a letter settle in a narrow gap, such as the one between Keter's
+ * name and Da'at's circle on the Gra's Keter–Tiferet line. */
+const SPOTS: readonly number[] = [0.5, ...Array.from({ length: 12 }, (_, i) => (i + 1) / 50).flatMap((d) => [0.5 - d, 0.5 + d])];
 // The room a letter needs: from a circle's edge, from a sefirah's name (a box under its circle), from another letter.
 const CLEAR = { node: 22, name: 16, glyph: 40 } as const;
-const NAME = { dy: 56, halfW: 48, halfH: 12 } as const;
+/** A sefirah's name under its circle: its baseline (y, Tree.astro), and the box a letter keeps clear of (centre dy below
+ * the node's centre, half-width, half-height), sized for the 22px italic of tree.css (Jossi, 2026-12-06: «the
+ * transliterated names are too small»). */
+export const NAME = { y: 70, dy: 65, halfW: 46, halfH: 11 } as const;
 
 /**
  * Where each path's letter is drawn: on its line, at the first spot that clears every circle, every sefirah's name and

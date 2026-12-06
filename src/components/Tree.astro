@@ -16,7 +16,7 @@ import { LENSES, layoutForLens, type Lens } from '../lib/lenses';
 import { mode } from '../lib/mode';
 import { published } from '../lib/publish';
 import { urlOf } from '../lib/routes';
-import { DAAT_R, glyphPoints, NODE_R, point } from '../lib/tree-geometry';
+import { DAAT_R, glyphPoints, NAME, NODE_R, point } from '../lib/tree-geometry';
 interface Props { lang: Lang; class?: string; variant?: 'home' | 'pane' }
 const { lang, class: className, variant = 'home' } = Astro.props;
 const home = variant === 'home';
@@ -55,12 +55,14 @@ const texts = Object.fromEntries(LENSES.map((lens) => [lens, Object.fromEntries(
 }))]))])) as Record<Lens, Record<LayoutId, Record<string, { title: string; line: string; tarot?: string }>>>;
 
 const shown = layouts[lenses.jewish.layout]!;
-// Each path's letter, drawn on its line; hidden until a walk section asks for the letters (data-letters, tree.css).
+// Each path's letter, drawn on its line. The home tree shows them (Jossi, 2026-12-06: «given that we list the paths and
+// their letters, why not show the letters in the paths on the diagram?»), with or without JS; in the walk they stay
+// hidden until a section asks for them (data-letters, tree.css).
 const glyphAt = glyphPoints(shown);
 const glyphOf = Object.fromEntries(letters.map((l) => [l.id, l.glyph]));
 const links = lenses.jewish.links;
 ---
-<div class:list={['tree', className]} data-tree data-tree-mount={home ? undefined : 'manual'} data-lens="jewish"
+<div class:list={['tree', className]} data-tree data-tree-mount={home ? undefined : 'manual'} data-letters={home ? '' : undefined} data-lens="jewish"
   data-layouts={JSON.stringify(layouts)} data-lenses={JSON.stringify(lenses)} data-texts={JSON.stringify(texts)}>
   {home && <slot name="title" />}
   {home && (
@@ -96,7 +98,7 @@ const links = lenses.jewish.links;
         <Tag class={s.id === 'daat' ? 'node daat' : 'node'} data-id={s.id} href={links[s.id] ?? undefined} transform={`translate(${f(x)} ${f(y)})`}>
           <circle r={s.id === 'daat' ? DAAT_R : NODE_R} />
           <text class="he" lang="he" direction="rtl">{s.he}</text>
-          <text class="name" y="62">{nm(s.id)}</text>
+          <text class="name" y={NAME.y}>{nm(s.id)}</text>
         </Tag>
       );
     })}
@@ -132,5 +134,5 @@ const links = lenses.jewish.links;
   import type { Lang } from '../lib/i18n';
   const lang = document.documentElement.lang as Lang;
   for (const root of document.querySelectorAll<HTMLElement>('[data-tree]:not([data-tree-mount="manual"])'))
-    mountTree(root, { lang, lens: readLens(browserStorage()) ?? 'jewish' });
+    mountTree(root, { lang, lens: readLens(browserStorage()) ?? 'jewish', letters: true });
 </script>
