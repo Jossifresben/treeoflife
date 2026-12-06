@@ -4,7 +4,7 @@ import { ERAS, eraDateLabel, eraIndex } from '../../src/lib/eras';
 import { describe, expect, test } from 'vitest';
 import places from '../../src/data/places.json';
 import { t } from '../../src/lib/i18n';
-import { labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../../src/lib/map';
+import { type LabelAnchor, labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../../src/lib/map';
 import { READING_LINE } from '../../src/components/walk';
 import { dataAttr, decode, dots, END, exists, filesWith, html, order, outs, scenes, themeScripts, visualOf } from './helpers';
 
@@ -91,10 +91,10 @@ describe('production', () => {
     const es = html('es/camino/walk-1/index.html');
     expect(en).toContain(`<svg class="map-svg" viewBox="${VIEWBOX}"`);
     expect(en).toMatch(new RegExp(`<g class="map-land" transform="scale\\(${STRETCH} 1\\)">\\s*<path d="M`));
-    for (const p of places) {
+    for (const p of places as Array<(typeof places)[number] & { label?: Partial<LabelAnchor> & { named?: false } }>) {
       const point = project(p.lon, p.lat);
       const [x, y] = point.map((v, i) => +(v / [VIEW.width, VIEW.height][i] * 100).toFixed(2));
-      const { side, level } = labelAnchor(point);
+      const { side, level } = labelAnchor(point, p.label);
       const li = en.match(new RegExp(`<li[^>]*data-qid="${p.qid}"[^>]*>[\\s\\S]*?</li>`))?.[0] ?? '';
       expect(li, p.qid).toContain(`left:${x}%`);
       expect(li, p.qid).toContain(`top:${y}%`);
@@ -102,7 +102,11 @@ describe('production', () => {
       expect(li, p.qid).toContain(p.name.en);
       expect(li, p.qid).toContain(`data-era="${eraIndex(p.era)}"`);
       expect(es, p.qid).toContain(p.name.es);
+      // A dot set to go unnamed (places.src.json) keeps its name for screen readers only.
+      if (p.label?.named === false) expect(li, p.qid).toMatch(/data-named="false"[\s\S]*<span class="map-name visually-hidden">/);
+      else expect(li, p.qid).not.toContain('visually-hidden');
     }
+    expect(places.some((p) => (p as { label?: { named?: boolean } }).label?.named === false)).toBe(true);
     expect(en).toContain('Map: Natural Earth');
     expect(es).toContain('Mapa: Natural Earth');
   });

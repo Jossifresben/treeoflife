@@ -11,16 +11,19 @@ import land from '../../data/map/land.svg?raw';
 import places from '../../data/places.json';
 import { ERAS, eraDateLabel, eraIndex } from '../../lib/eras';
 import { t, type Lang } from '../../lib/i18n';
-import { labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../../lib/map';
+import { labelAnchor, project, STRETCH, VIEW, VIEWBOX, type LabelAnchor } from '../../lib/map';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
 const coast = [...land.matchAll(/\sd="([^"]+)"/g)].map((m) => m[1]);
 const pct = (v: number, of: number) => +((v / of) * 100).toFixed(2);
-// labelAnchor() says on which side of its dot, and at what height, a place's name stays on the map.
-const marks = places.map((p) => {
+// labelAnchor() says on which side of its dot, and at what height, a place's name stays on the map, unless the place
+// sets its own (`label`, for places of one era that stand close together).
+// A place set `named: false` keeps its dot and gives its name to screen readers only: in a tight cluster of one era
+// (Medinaceli, between Guadalajara and Zaragoza) no side of the dot is free on a phone.
+const marks = (places as Array<(typeof places)[number] & { label?: Partial<LabelAnchor> & { named?: false } }>).map((p) => {
   const point = project(p.lon, p.lat);
-  return { ...p, era: eraIndex(p.era), ...labelAnchor(point), left: pct(point[0], VIEW.width), top: pct(point[1], VIEW.height) };
+  return { ...p, era: eraIndex(p.era), ...labelAnchor(point, p.label), named: p.label?.named !== false, left: pct(point[0], VIEW.width), top: pct(point[1], VIEW.height) };
 });
 ---
 <div class="scene map-scene" data-scene="map">
@@ -30,8 +33,8 @@ const marks = places.map((p) => {
     </svg>
     <ol class="map-places">
       {marks.map((p) => (
-        <li data-qid={p.qid} data-era={p.era} data-side={p.side} data-level={p.level} style={`left:${p.left}%;top:${p.top}%`}>
-          <span class="map-name">{p.name[lang]}</span>
+        <li data-qid={p.qid} data-era={p.era} data-side={p.side} data-level={p.level} data-named={p.named ? undefined : 'false'} style={`left:${p.left}%;top:${p.top}%`}>
+          <span class:list={['map-name', { 'visually-hidden': !p.named }]}>{p.name[lang]}</span>
         </li>
       ))}
     </ol>

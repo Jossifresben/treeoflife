@@ -7,13 +7,60 @@ import { versesDiffer } from '../scripts/excerpt-lib.mjs';
 import { excerptPath, uncheckedTranslations, type Excerpt } from '../src/lib/excerpts';
 import { firstPublishedFrom } from '../scripts/fetch-first-published.mjs';
 import { recordPath } from '../scripts/fetch-records.mjs';
+import { eraRecordPath } from '../scripts/fetch-era-dates.mjs';
+import { ERAS } from '../src/lib/eras';
+import { recordNumbers } from '../src/lib/images';
 import { published } from '../src/lib/publish';
 import { workById } from '../src/lib/works';
 import type { PageData } from '../src/lib/schema';
-import { contentFiles, entries, frontOf } from './helpers/content';
+import { contentFiles, entries, frontOf, type Front } from './helpers/content';
 
 const probe = mkdtempSync(join(tmpdir(), 'tol-rules-'));
 afterAll(() => rmSync(probe, { recursive: true, force: true }));
+
+// Ruling R45: the years a page may show are those in the stored records of the works it cites (their Sefaria index
+// record, src/data/records/, `npm run fetch:records`; their Wikidata first publication, tests/fixtures/wikidata/,
+// `npm run fetch:first-published`) and in the text of the excerpts it cites.
+const yearsIn = (s: string) => s.match(/(?<!\d)\d{4}(?!\d)/g) ?? [];
+const recorded = (work: string): string[] => {
+  const sefaria = existsSync(recordPath(work)) ? yearsIn(JSON.stringify(JSON.parse(readFileSync(recordPath(work), 'utf8')).record)) : [];
+  const fp = workById(work).first_published;
+  const wikidata = fp ? [String(firstPublishedFrom(JSON.parse(readFileSync(`tests/fixtures/wikidata/${work}.json`, 'utf8')), fp.qid).year)] : [];
+  return [...sefaria, ...wikidata];
+};
+const citedYears = (sources: Front['sources'] = []): string[] => [
+  ...[...new Set(sources.map((s) => s.work))].flatMap(recorded),
+  ...sources.filter((s) => s.locus && existsSync(excerptPath(s.work, String(s.locus))))
+    .flatMap((s) => yearsIn((JSON.parse(readFileSync(excerptPath(s.work, String(s.locus)), 'utf8')) as Excerpt).text)),
+];
+
+// Chapter 5 (spec 2026-12-06 chapter 5 §5; ruling R45, Jossi's rule that the model never produces a number): each year
+// in a chapter 5 page, its period line or its text, is in a stored record: of its era (the map step its visual takes,
+// src/data/records/eras/), of a work or excerpt it cites, or of the image its visual shows (the image's year and its
+// records). Any other number is written in words, and no century is typed: the eras strip computes it from the record.
+const CHAPTER_5 = 'where-it-came-from';
+type Visual = { kind: string; scene?: string; step?: number; id?: string };
+function chapterFiveProblems(dir: string): string[] {
+  return contentFiles(dir).flatMap((f) => {
+    const text = readFileSync(f, 'utf8');
+    const front = frontOf(text);
+    if (front.id !== CHAPTER_5 && front.chapter !== CHAPTER_5) return [];
+    const v = front.visual as Visual | undefined;
+    const era = v?.kind === 'scene' && v.scene === 'map' && v.step !== undefined ? ERAS[v.step]?.id : undefined;
+    const image = v?.kind === 'image' ? JSON.parse(readFileSync(`src/data/images/${v.id}.json`, 'utf8')) as { year: number; records: string[] } : null;
+    const known = new Set([
+      ...citedYears(front.sources),
+      ...(era && existsSync(eraRecordPath(era)) ? yearsIn(readFileSync(eraRecordPath(era), 'utf8')) : []),
+      ...(image ? [String(image.year), ...image.records.flatMap((r) => [...recordNumbers(r)])] : []),
+    ]);
+    const shown = `${front.period ?? ''}\n${text.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/<!--[\s\S]*?-->/g, '')}`;
+    return [
+      ...yearsIn(shown).filter((y) => !known.has(y)).map((y) => `${f}: ${y} is in no record it rests on`),
+      ...(shown.match(/\d+/g) ?? []).filter((n) => n.length !== 4).map((n) => `${f}: ${n} is not a year; write it in words`),
+      ...(shown.match(/\bsiglos?\s+[IVXLC]+\b|\b\d+(?:st|nd|rd|th)\s+centur(?:y|ies)/gi) ?? []).map((c) => `${f}: «${c}» types a century`),
+    ];
+  });
+}
 
 describe('the real content', () => {
   // Final review I-3: the publishing gate over the real content. A page publishes only when its pair is approved in both
@@ -21,7 +68,7 @@ describe('the real content', () => {
   // production publishes every one. A page set back to draft takes its twin out with it.
   // The 22 Hermetic letter entries, drafted on 2026-12-06, were approved by Jossi the same day («approve the 22 Hermetic
   // entries»), so production again publishes every page.
-  test('production publishes only pairs approved in both languages: today, every real page', () => {
+  test('production publishes only pairs approved in both languages: today, every real page but chapter 5’s drafts', () => {
     const all = entries() as unknown as PageData[];
     expect(all.length).toBeGreaterThan(0);
     const live = published(all, 'production');
@@ -30,7 +77,12 @@ describe('the real content', () => {
       expect(e.status, `${e.lang} ${key(e)}`).toBe('approved');
       expect(all.some((x) => x.lang !== e.lang && key(x) === key(e) && x.status === 'approved'), `${e.lang} ${key(e)} has no approved pair`).toBe(true);
     }
-    expect(live).toHaveLength(all.length);
+    // Chapter 5 is drafted in Spanish and awaits Jossi's word (2026-12-06): until it and its English twin are approved,
+    // production leaves it out, and it is the only real content production leaves out.
+    const pending = all.filter((e) => e.id === CHAPTER_5 || (e.kind === 'section' && e.chapter === CHAPTER_5));
+    expect(pending.length).toBeGreaterThan(0);
+    expect(pending.filter((e) => e.status !== 'draft')).toEqual([]);
+    expect(live).toHaveLength(all.length - pending.length);
   });
 
   // Rulings R47, R52: the translations left to review are the model translations with no `checked_by` in the excerpts the
@@ -52,25 +104,33 @@ describe('the real content', () => {
   // Wikidata first publication (tests/fixtures/wikidata/, `npm run fetch:first-published`), or the text of an excerpt
   // the page cites. A year with no record leaves the page.
   test('every year in a period line is in a stored record of a work the page cites, or in an excerpt it cites', () => {
-    const yearsIn = (s: string) => s.match(/(?<!\d)\d{4}(?!\d)/g) ?? [];
-    const recorded = (work: string): string[] => {
-      const sefaria = existsSync(recordPath(work)) ? yearsIn(JSON.stringify(JSON.parse(readFileSync(recordPath(work), 'utf8')).record)) : [];
-      const fp = workById(work).first_published;
-      const wikidata = fp ? [String(firstPublishedFrom(JSON.parse(readFileSync(`tests/fixtures/wikidata/${work}.json`, 'utf8')), fp.qid).year)] : [];
-      return [...sefaria, ...wikidata];
-    };
-    const pages = entries();
+    const pages = entries().filter((e) => e.id !== CHAPTER_5 && e.chapter !== CHAPTER_5);
     expect(pages.filter((e) => yearsIn(e.period ?? '').length).length).toBeGreaterThan(0);
     const unbacked = pages.flatMap((e) => {
-      const sources = e.sources ?? [];
-      const known = new Set([
-        ...[...new Set(sources.map((s) => s.work))].flatMap(recorded),
-        ...sources.filter((s) => s.locus && existsSync(excerptPath(s.work, String(s.locus))))
-          .flatMap((s) => yearsIn((JSON.parse(readFileSync(excerptPath(s.work, String(s.locus)), 'utf8')) as Excerpt).text)),
-      ]);
+      const known = new Set(citedYears(e.sources));
       return yearsIn(e.period ?? '').filter((y) => !known.has(y)).map((y) => `${e.lang}/${e.id}${e.lens ? `-${e.lens}` : ''}: ${y}`);
     });
     expect(unbacked).toEqual([]);
+  });
+
+  test('chapter 5 shows only years from its records, writes other numbers in words and types no century', () => {
+    const dir = join(probe, 'chapter-5');
+    mkdirSync(dir);
+    const page = (name: string, front: string, body: string, chapter = CHAPTER_5) =>
+      writeFileSync(join(dir, `${name}.md`), `---\nchapter: ${chapter}\n${front}\n---\n${body}\n`);
+    page('expulsion', 'visual:\n  kind: scene\n  scene: map\n  step: 4\nperiod: Edicto de Granada, 1492', 'En 1492 salieron de Castilla.<!-- PENDING: nota 22 -->');
+    page('kircher', 'visual:\n  kind: image\n  id: kircher-systema-sephiroticum\nsources:\n  - work: kircher-oedipus', 'Kircher lo publicó en 1652; la lámina es de 1653.');
+    page('bad', 'visual:\n  kind: scene\n  scene: map\n  step: 4\nperiod: Edicto de Granada, 1493', 'Hacia el siglo XV, 22 senderos; in the 15th century.');
+    page('elsewhere', 'id: other', 'En 1999, 22 senderos, siglo XIII.', 'ten-lights');
+    const bad = join(dir, 'bad.md');
+    expect(chapterFiveProblems(dir).sort()).toEqual([
+      `${bad}: 15 is not a year; write it in words`,
+      `${bad}: 1493 is in no record it rests on`,
+      `${bad}: 22 is not a year; write it in words`,
+      `${bad}: «15th century» types a century`,
+      `${bad}: «siglo XV» types a century`,
+    ].sort());
+    expect(chapterFiveProblems('src/content/pages')).toEqual([]);
   });
 
   // A `<!-- CONFLICT: … -->` comment marks a draft whose retrieved text contradicts the spec (Plan 2a, «Contradictions»);

@@ -28,9 +28,11 @@ export function project(lon: number, lat: number): [x: number, y: number] {
 const EDGE = 0.15; // of the map's height
 export type LabelAnchor = { side: 'left' | 'right'; level: 'below' | 'middle' | 'above' };
 
-export function labelAnchor([x, y]: [number, number]): LabelAnchor {
+// Places of one era that stand close together set their own side or level in places.src.json (`label`), so their names
+// do not print over each other; what a place leaves unset still comes from where it stands.
+export function labelAnchor([x, y]: [number, number], set: Partial<LabelAnchor> = {}): LabelAnchor {
   return {
-    side: x > VIEW.width / 2 ? 'left' : 'right',
-    level: y < VIEW.height * EDGE ? 'below' : y > VIEW.height * (1 - EDGE) ? 'above' : 'middle',
+    side: set.side ?? (x > VIEW.width / 2 ? 'left' : 'right'),
+    level: set.level ?? (y < VIEW.height * EDGE ? 'below' : y > VIEW.height * (1 - EDGE) ? 'above' : 'middle'),
   };
 }

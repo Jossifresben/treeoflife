@@ -465,6 +465,21 @@
     "licence": "Copyrighted: cited for background, not quoted"
   },
   {
+    "id": "hanegraaff-western-esotericism",
+    "kind": "reference",
+    "tradition": "western",
+    "title": {
+      "es": "El esoterismo occidental: guía para perplejos",
+      "en": "Western Esotericism: A Guide for the Perplexed"
+    },
+    "author": {
+      "es": "Wouter J. Hanegraaff",
+      "en": "Wouter J. Hanegraaff"
+    },
+    "edition": "2013",
+    "licence": "Copyrighted: cited for background, not quoted"
+  },
+  {
     "id": "ricius-portae-lucis",
     "kind": "reference",
     "tradition": "western",
