@@ -5,6 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import people from '../data/people.json';
 import type { Lang } from './i18n';
+import type { PageData } from './schema';
 import { centuryOf, ordinal, roman, yearOf } from './wikidata-time';
 
 export type Person = {
@@ -101,4 +102,15 @@ export function groupOf(p: Person, r: PersonRecord, lang: Lang): { key: string; 
 export function byBirth(a: PersonRecord, b: PersonRecord): number {
   if (!a.born || !b.born) return a.born ? -1 : b.born ? 1 : 0;
   return yearOf(a.born) - yearOf(b.born) || a.born.time.localeCompare(b.born.time);
+}
+
+/**
+ * Where a name links (spec §9): the person's entry on the Who's who page, `/<lang>/<slug>/#<id>`, when that page and the
+ * entry are both live in `lang`; otherwise null, and the name stays text. `live` is the published entries.
+ */
+export function peopleHref(lang: Lang, live: PageData[]): (id: string) => string | null {
+  const page = live.find((d) => d.kind === 'page' && d.id === 'whos-who' && d.lang === lang);
+  if (!page || page.kind !== 'page') return () => null;
+  const entries = new Set(live.filter((d) => d.kind === 'person' && d.lang === lang).map((d) => d.id));
+  return (id) => (entries.has(id) ? `/${lang}/${page.slug}/#${id}` : null);
 }

@@ -1,0 +1,16 @@
+---
+// Who's who (spec 2026-12-06 whos-who §9): wraps a page's rendered text and links the first mention of each person to
+// their entry, inside the `.md` containers only. The page's parts (a chapter and its sections) sit in one wrapper, so
+// they count as one page. A person whose entry or Who's who page is not live stays text.
+import { getCollection } from 'astro:content';
+import type { Lang } from '../lib/i18n';
+import { linkPeople, matchersFor } from '../lib/link-people';
+import { mode } from '../lib/mode';
+import { PEOPLE, peopleHref } from '../lib/people';
+import { published } from '../lib/publish';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const live = published((await getCollection('pages')).map((e) => e.data), mode());
+const { html } = linkPeople(await Astro.slots.render('default'), matchersFor(lang, PEOPLE), peopleHref(lang, live));
+---
+<Fragment set:html={html} />

@@ -380,3 +380,23 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; 
 /* The moon while light is in effect, the sun while dark is (the script keeps aria-pressed true for dark) */
 .icon-sun, [data-theme-toggle][aria-pressed='true'] .icon-moon { display: none; }
 [data-theme-toggle][aria-pressed='true'] .icon-sun { display: block; }
+
+/* Who's who (spec 2026-12-06 whos-who §8, §9): a name links to its entry and still reads as text, with a thin dotted
+   underline, solid on hover. */
+.md a.person { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.md a.person:hover { text-decoration-style: solid; }
+.people-group > h2 { margin-top: var(--space-8); }
+.person-entry { margin-block: var(--space-6) var(--space-8); }
+.person-entry h3 { margin-bottom: var(--space-1); }
+.person-head { margin-bottom: var(--space-3); font-family: var(--font-text); font-size: var(--text-sm); color: var(--ink-2); }
+.person-named, .person-source { margin-bottom: var(--space-2); font-family: var(--font-text); font-size: var(--text-sm); color: var(--ink-2); }
+.person-draft {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  font-family: var(--font-text);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  vertical-align: middle;
+  background: var(--draft-bg);
+  color: var(--draft-ink);
+}

@@ -1,7 +1,8 @@
 // Who's who (spec 2026-12-06 whos-who §8): an entry's head line, its dates and its places, is written by code from the
 // person's Wikidata record (ruling R45), never typed. Entries are grouped by birth century, historians last.
 import { describe, expect, test } from 'vitest';
-import { byBirth, groupOf, lifeSpan, PEOPLE, personRecord, placesLine, shownRecord, wikiSnapshot, type PersonRecord } from '../src/lib/people';
+import { byBirth, groupOf, lifeSpan, PEOPLE, peopleHref, personRecord, placesLine, shownRecord, wikiSnapshot, type PersonRecord } from '../src/lib/people';
+import type { PageData } from '../src/lib/schema';
 
 const at = (time: string, precision = 9, circa = false) => ({ time, precision, circa });
 const place = (es: string, en: string) => ({ qid: 'Q1', labels: { es, en } });
@@ -91,5 +92,20 @@ describe('the records as the page shows them', () => {
   test('a snapshot where there is an article, null where there is none', () => {
     expect(wikiSnapshot('vital', 'es')?.lang).toBe('es');
     expect(wikiSnapshot('idel', 'es')).toBeNull();
+  });
+});
+
+describe('peopleHref', () => {
+  const common = { status: 'approved', drafted_by: 'claude', drafted_on: '2026-12-06', sources: [] } as const;
+  const page = (lang: 'es' | 'en', slug: string) =>
+    ({ ...common, kind: 'page', id: 'whos-who', slug, title: 'x', lang, label: 'authorial', period: 'x' }) as unknown as PageData;
+  const person = (id: string, lang: 'es' | 'en') => ({ ...common, kind: 'person', id, lang, wiki: ['en'] }) as unknown as PageData;
+  test('the entry on the Who\'s who page, when the page and the entry are live in that language', () => {
+    const live = [page('es', 'quien-es-quien'), person('vital', 'es'), person('luria', 'en')];
+    expect(peopleHref('es', live)('vital')).toBe('/es/quien-es-quien/#vital');
+    expect(peopleHref('es', live)('luria')).toBeNull();
+  });
+  test('null for everyone when the page is not live in that language', () => {
+    expect(peopleHref('en', [page('es', 'quien-es-quien'), person('vital', 'en')])('vital')).toBeNull();
   });
 });

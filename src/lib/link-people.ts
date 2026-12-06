@@ -120,5 +120,6 @@ export function linkPeople(
 
   const tree = fromHtml(html, { fragment: true });
   walk(tree, false, fresh());
-  return linked.length ? { html: toHtml(tree), linked } : { html, linked };
+  // Named references (&quot;, &amp;) keep attribute values as the rest of the site writes them.
+  return linked.length ? { html: toHtml(tree, { characterReferences: { useNamedReferences: true } }), linked } : { html, linked };
 }

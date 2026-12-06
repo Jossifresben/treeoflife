@@ -9,6 +9,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import '../styles/walk.css';
 import DraftBanner from './DraftBanner.astro';
 import HistoricalFigure from './HistoricalFigure.astro';
+import PeopleLinks from './PeopleLinks.astro';
 import Provenance from './Provenance.astro';
 import Tree from './Tree.astro';
 import BodyMaps from './scenes/BodyMaps.astro';
@@ -68,10 +69,12 @@ const figures = imageIds.map((id) => shown.find((i) => i.id === id)!);
       {figures.map((img) => <HistoricalFigure lang={lang} img={img} pane />)}
     </div>
     <article class="walk-text">
+      {/* One wrapper for the chapter and its sections, so the whole chapter counts as one page (whos-who §9). */}
+      <PeopleLinks lang={lang}>
       <div data-visual="null">
         <DraftBanner lang={lang} status={d.status} />
         <h1>{d.title}</h1>
-        <slot />
+        <div class="md"><slot /></div>
         <Provenance label={d.label} period={d.period} sources={d.sources} lang={lang} />
       </div>
       {steps.map(({ s, Body }) => (
@@ -83,11 +86,12 @@ const figures = imageIds.map((id) => shown.find((i) => i.id === id)!);
               {s.influences.map((i) => <li data-influence={i.label}><span class="influence-name">{i.name}</span> <span class="influence-label">{t(lang, `influence.${i.label}`)}</span></li>)}
             </ul>
           )}
-          <Body />
+          <div class="md"><Body /></div>
           {s.label === 'authorial' && <p class="signature">{t(lang, 'walk.signature')}</p>}
           <Provenance label={s.label} period={s.period} sources={s.sources} lang={lang} />
         </section>
       ))}
+      </PeopleLinks>
       {n === total && <div data-walk-end aria-hidden="true"></div>}
     </article>
     <nav class="walk-nav" aria-label={t(lang, 'walk.nav')}>

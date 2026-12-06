@@ -186,7 +186,8 @@ describe('the real content: the walk', () => {
     expect(repair, 'no section shows the repair step').toBeDefined();
     expect(repair!.sources, `${repair!.id} shows the channels but does not cite the Gra's figure`).toContainEqual(gra.source);
     const section = (id: string) => h.match(new RegExp(`<section[^>]*data-section="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
-    expect(section(repair!.id!), `${repair!.id} does not say whose tree the channels follow`).toMatch(/canales[\s\S]*?árbol del Gra/);
+    // Read as text: «Gra» may carry its Who's who link (whos-who plan, Task 6).
+    expect(section(repair!.id!).replace(/<[^>]+>/g, ''), `${repair!.id} does not say whose tree the channels follow`).toMatch(/canales[\s\S]*?árbol del Gra/);
     const verse = (work: string) => JSON.parse(readFileSync(excerptPath(work, 'Isaiah 43:7'), 'utf8')).text as string;
     const cites = (w: string) => own.some((e) => (e.sources ?? []).some((s) => s.work === w && s.locus === 'Isaiah 43:7'));
     expect(cites('tanakh-he') && cites('rv1909'), 'Isaiah 43:7 is not cited from both tanakh-he and rv1909').toBe(true);

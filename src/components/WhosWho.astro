@@ -1,0 +1,98 @@
+---
+// The Who's who page's list (spec 2026-12-06 whos-who §8): each live person entry that some live page names, grouped by
+// birth century (historians last), earlier births first. Each entry: the name, a head line written by code from the
+// Wikidata record (ruling R45), the drafted sentences, the pages that name the person, and the source line. «Aparece en»
+// comes from running linkPeople over each live page's rendered Markdown, so it lists exactly the pages that link here.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import sefirot from '../data/sefirot.json';
+import letters from '../data/letters.json';
+import { fill, t, type Lang } from '../lib/i18n';
+import { linkPeople, matchersFor } from '../lib/link-people';
+import { mode } from '../lib/mode';
+import { byBirth, groupOf, lifeSpan, PEOPLE, personById, placesLine, shownRecord, wikiSnapshot } from '../lib/people';
+import { published } from '../lib/publish';
+import { allRoutes, type Lens } from '../lib/routes';
+import { workById } from '../lib/works';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// The live pages in this language, in reading order: the walk, then the tree (sefirot, then letters, each by lens),
+// then the other pages. The Who's who page itself names no one.
+const LENSES: Lens[] = ['jewish', 'inner', 'western'];
+const rank = (d: CollectionEntry<'pages'>['data']): [number, number, number, string] => {
+  const lens = 'lens' in d ? LENSES.indexOf(d.lens) : 0;
+  switch (d.kind) {
+    case 'chapter': return [0, d.order, 0, ''];
+    case 'sefirah': return [1, sefirot.findIndex((s) => s.id === d.id), lens, ''];
+    case 'letter': return [2, letters.findIndex((l) => l.id === d.id), lens, ''];
+    case 'page': return [3, 0, 0, d.title];
+    default: return [4, 0, 0, ''];
+  }
+};
+const cmp = (a: ReturnType<typeof rank>, b: ReturnType<typeof rank>) =>
+  a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3].localeCompare(b[3], lang);
+const routes = (await allRoutes())
+  .filter((r) => r.lang === lang && !(r.page.entry.data.kind === 'page' && r.page.entry.data.id === 'whos-who'))
+  .sort((a, b) => cmp(rank(a.page.entry.data), rank(b.page.entry.data)));
+
+const htmlOf = (e: CollectionEntry<'pages'>) => {
+  const h = e.rendered?.html;
+  if (h === undefined) throw new Error(`${e.id}: no rendered HTML to find the people it names`);
+  return `<div class="md">${h}</div>`;
+};
+const labelOf = (d: CollectionEntry<'pages'>['data']) =>
+  d.kind === 'sefirah' || d.kind === 'letter' ? `${d.title} · ${t(lang, `lens.${d.lens}`)}` : 'title' in d ? d.title : d.id;
+const matchers = matchersFor(lang, PEOPLE);
+const named = new Map<string, Array<{ url: string; label: string }>>();
+for (const r of routes) {
+  const { linked } = linkPeople([r.page.entry, ...r.page.sections].map(htmlOf).join(''), matchers, () => '#');
+  for (const id of linked) named.set(id, [...(named.get(id) ?? []), { url: `/${lang}/${r.path}/`, label: labelOf(r.page.entry.data) }]);
+}
+
+// The live entries that some page names, with what each shows.
+const all = await getCollection('pages');
+const keep = new Set(published(all.map((e) => e.data), mode()));
+const date = new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const entries = await Promise.all(all
+  .filter((e) => keep.has(e.data) && e.data.kind === 'person' && e.data.lang === lang && named.has(e.data.id))
+  .map(async (e) => {
+    const d = e.data;
+    if (d.kind !== 'person') throw new Error('unreachable');
+    const p = personById(d.id);
+    const r = shownRecord(d.id);
+    return {
+      id: d.id, name: p.names[lang].name, draft: d.status === 'draft', record: r, group: groupOf(p, r, lang),
+      head: [lifeSpan(r, lang), placesLine(r, lang)].filter(Boolean).join(' · '),
+      Body: (await render(e)).Content,
+      named: named.get(d.id)!,
+      wiki: d.wiki.map((w) => {
+        const s = wikiSnapshot(d.id, w);
+        if (!s) throw new Error(`${d.id} (${lang}) cites Wikipedia (${w}), which has no article on this person`);
+        return { lang: w, url: s.url, revised: date.format(new Date(`${s.revised}T00:00:00Z`)) };
+      }),
+      works: [...new Set(d.sources.map((s) => s.work))].map((w) => workById(w).title[lang]), // two passages of one work: one name
+    };
+  }));
+const groups = [...new Map(entries.map((e) => [e.group.key, e.group])).values()].sort((a, b) => a.order - b.order)
+  .map((g) => ({ ...g, people: entries.filter((e) => e.group.key === g.key).sort((a, b) => byBirth(a.record, b.record)) }));
+---
+<div class="whos-who">
+  {groups.map((g) => (
+    <section class="people-group">
+      <h2>{g.heading}</h2>
+      {g.people.map((e) => (
+        <article id={e.id} class="person-entry">
+          <h3>{e.name}{e.draft && <> <span class="person-draft">{t(lang, 'people.draft')}</span></>}</h3>
+          <p class="person-head">{e.head}</p>
+          <e.Body />
+          <p class="person-named">{t(lang, 'people.named')}: {e.named.map((n, i) => <>{i > 0 && ' · '}<a href={n.url}>{n.label}</a></>)}</p>
+          <p class="person-source">
+            Wikidata <a href={e.record.url}>{e.record.qid}</a>
+            {e.wiki.map((w) => <> · Wikipedia ({w.lang}), <a href={w.url}>{fill(t(lang, 'people.revision'), { date: w.revised })}</a></>)}
+            {e.works.map((w) => <> · {w}</>)}
+          </p>
+        </article>
+      ))}
+    </section>
+  ))}
+</div>
