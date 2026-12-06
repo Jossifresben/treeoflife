@@ -15,7 +15,7 @@ const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 const realKircher = readJson('src/data/layouts/kircher.json') as Layout;
 const fixtureKircher = readJson('tests/fixtures/layouts/kircher.json') as Layout;
 const fixtureGra = readJson('tests/fixtures/layouts/gra.json') as Layout;
-const kircher = loadLayout('kircher')!;
+const kircher = readLayout('kircher')!; // read whatever its status: kircher.json is a draft (R48)
 const path = (l: Layout, letter: LetterId) => l.paths.find((p) => p.letter === letter)!;
 const clone = (): Layout => structuredClone(kircher);
 
@@ -47,7 +47,11 @@ describe('kircher', () => {
 
 describe('fixtures', () => {
   test('fixture gra is valid', () => expect(validateLayout(fixtureGra)).toEqual([]));
-  test('fixture kircher equals the real one', () => expect(fixtureKircher).toEqual(realKircher));
+  // The fixture is the real layout, approved, so the fixtures site builds in production (R48).
+  test('fixture kircher equals the real one, but approved', () => {
+    expect(fixtureKircher.status).toBe('approved');
+    expect({ ...fixtureKircher, status: realKircher.status }).toEqual(realKircher);
+  });
   test('fixture gra permutes five letters and leaves the rest', () => {
     const moved = fixtureGra.paths.filter((p) => {
       const k = path(fixtureKircher, p.letter);
@@ -98,9 +102,10 @@ describe('loadLayout validates what it reads', () => {
     expect(() => loadLayout('gra')).toThrow(/tarot\.no-such-card/);
   });
   test('the shipped and fixture layouts load', () => {
-    expect(loadLayout('kircher')).toEqual(realKircher);
+    expect(readLayout('kircher')).toEqual(realKircher);
     process.env.TOL_LAYOUTS_DIR = 'tests/fixtures/layouts';
     expect(loadLayout('gra')).toEqual(fixtureGra);
+    expect(loadLayout('kircher')).toEqual(fixtureKircher);
   });
 });
 
@@ -164,7 +169,14 @@ describe('validateLayout', () => {
 
 describe('lenses', () => {
   test('LENSES', () => expect([...LENSES]).toEqual(['jewish', 'inner', 'western']));
-  test('western is always kircher', () => expect(layoutForLens('western')).toBe('kircher'));
+  // In production an approved Kircher layout is needed: the fixture's (the real one is a draft, R48).
+  test('western is always kircher', () => {
+    process.env.TOL_LAYOUTS_DIR = 'tests/fixtures/layouts';
+    expect(layoutForLens('western')).toBe('kircher');
+    process.env.TOL_MODE = 'preview';
+    delete process.env.TOL_LAYOUTS_DIR;
+    expect(layoutForLens('western')).toBe('kircher');
+  });
   test('with gra present, jewish and inner use it', () => {
     process.env.TOL_LAYOUTS_DIR = 'tests/fixtures/layouts';
     expect(layoutForLens('jewish')).toBe('gra');
@@ -211,18 +223,25 @@ describe('the approval gate (R44)', () => {
     process.env.TOL_MODE = 'preview';
     expect(layoutForLens('western')).toBe('kircher');
   });
-  // R44: the Gra's wiring rests on the R29 reading of his figure, which awaits Jossi's confirmation; Kircher's rests on
-  // Plan 1's plate and on the 777 cells he signed off (ledger, 2026-12-05).
-  test('the shipped layouts: gra.json is a draft, kircher.json is approved', () => {
+  // R44, R48: a layout's status flips to approved only on Jossi's explicit word. The Gra's wiring rests on the R29 reading
+  // of his figure, which awaits his confirmation; his sign-off of the 777 cells (ledger L193) covers the cells, not
+  // Kircher's layout. So both shipped layouts are drafts, and the tests that need an approved layout use the fixtures.
+  test('the shipped layouts: gra.json and kircher.json are drafts; the fixture layouts are approved', () => {
     expect(readJson('src/data/layouts/gra.json').status).toBe('draft');
-    expect(readJson('src/data/layouts/kircher.json').status).toBe('approved');
+    expect(readJson('src/data/layouts/kircher.json').status).toBe('draft');
+    expect(readJson('tests/fixtures/layouts/gra.json').status).toBe('approved');
+    expect(readJson('tests/fixtures/layouts/kircher.json').status).toBe('approved');
   });
-  // I-3 of the final review: with the real data (no TOL_LAYOUTS_DIR) a production build cannot draw the Gra's tree.
-  test('production refuses the real gra.json with the named error, while it is a draft', () => {
+  // I-3 of the final review: with the real data (no TOL_LAYOUTS_DIR) a production build can draw neither tree.
+  test('production refuses the real gra.json and kircher.json with the named error, while they are drafts', () => {
     delete process.env.TOL_LAYOUTS_DIR;
     process.env.TOL_MODE = 'production';
     expect(loadLayout('gra')).toBeNull();
+    expect(loadLayout('kircher')).toBeNull();
     expect(() => layoutForLens('jewish')).toThrow('src/data/layouts/gra.json is a draft (status: draft): the gra layout awaits approval');
+    expect(() => layoutForLens('western')).toThrow('src/data/layouts/kircher.json is a draft (status: draft): the kircher layout awaits approval');
+    process.env.TOL_MODE = 'preview';
+    expect(layoutForLens('jewish')).toBe('gra');
     expect(layoutForLens('western')).toBe('kircher');
   });
 });
@@ -381,7 +400,7 @@ describe('the Gra’s tree', () => {
 // (1909), Table I, cols. VII and XIV, key scale 11–32, with col. II giving the letter of each row. The book is a scan
 // with no text layer, so each column is cited by its own excerpt, the model's transcription of one PDF page.
 describe('Kircher’s tree: attributions and tarot from 777 (1909)', () => {
-  const k = loadLayout('kircher')!;
+  const k = readLayout('kircher')!;
   const excerpt = (work: string, locus: string) => JSON.parse(readFileSync(excerptPath(work, locus), 'utf8')) as Excerpt;
   const COLS = [
     { locus: 'Table I, col. II, key scale 11–32', page: 19 },
