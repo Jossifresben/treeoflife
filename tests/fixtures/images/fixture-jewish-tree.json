@@ -1,0 +1,45 @@
+{
+  "id": "fixture-jewish-tree",
+  "status": "draft",
+  "work": "pardes-rimonim",
+  "locus": {
+    "es": "una página (fixture)",
+    "en": "a page (fixture)"
+  },
+  "year": 1548,
+  "label": "tradition",
+  "lenses": [
+    "jewish"
+  ],
+  "caption": {
+    "es": "Un árbol de prueba; la obra se compuso en 1548.",
+    "en": "A test tree; the work was composed in 1548."
+  },
+  "alt": {
+    "es": "Un cuadrado gris claro.",
+    "en": "A light grey square."
+  },
+  "credit": {
+    "es": "Imagen de prueba",
+    "en": "Test image"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://example.org/fixture-jewish-tree.png",
+    "sha1": "0000000000000000000000000000000000000000",
+    "how": "made by the test suite"
+  },
+  "file": {
+    "name": "fixture-jewish-tree.png",
+    "type": "image/png",
+    "sha256": "4171c245ea196ba444d523eeb3c861e252e149c5bff1a1f22490835f52bfe368",
+    "width": 4,
+    "height": 3
+  },
+  "records": [
+    "src/data/records/sefaria/pardes-rimonim.json"
+  ]
+}

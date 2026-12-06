@@ -91,3 +91,24 @@ describe('bad input fails the build', () => {
     expect(r.out).toMatch(/aleph: endpoint daat/);
   }, 120_000);
 });
+
+// Historical images (src/lib/images.ts): the build refuses a bad image file, naming it (tests/build/images.test.ts reads
+// the builds setup.ts makes; these change the fixtures' images, so they run here, one build at a time).
+describe('the build refuses a bad image file, naming it', () => {
+  const fixture = (id: string) => JSON.parse(readFileSync(`tests/fixtures/images/${id}.json`, 'utf8'));
+  test('a number no record holds (R45)', () => {
+    const r = buildWith((_, __, images) => {
+      const img = fixture('fixture-jewish-tree');
+      writeFileSync(join(images, 'fixture-jewish-tree.json'), JSON.stringify({ ...img, caption: { ...img.caption, en: 'A test tree, printed in 1592.' } }));
+    });
+    expect(r.status).not.toBe(0);
+    expect(r.out).toMatch(/fixture-jewish-tree\.json:[\s\S]*the number 1592 is in none of its records \(ruling R45\)/);
+  }, 120_000);
+  test('a non-Jewish image outnumbering the Jewish ones beside the Kabbalah lens', () => {
+    const r = buildWith((_, __, images) => {
+      writeFileSync(join(images, 'fixture-kircher-plate.json'), JSON.stringify({ ...fixture('fixture-kircher-plate'), lenses: ['western', 'jewish'] }));
+    }, 'production');
+    expect(r.status).not.toBe(0);
+    expect(r.out).toMatch(/beside the Kabbalah lens, 1 image\(s\) from outside the Jewish tradition outnumber 0 Jewish one\(s\): fixture-kircher-plate/);
+  }, 120_000);
+});

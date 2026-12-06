@@ -95,15 +95,16 @@ const dirs: string[] = [];
 export const mkTmp = () => { const d = mkdtempSync(join(tmpdir(), 'tol-err-')); dirs.push(d); return d; };
 export const removeTmp = () => { for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true }); };
 
-/** Builds the fixtures site (preview mode) with the given changes to its content or layouts; returns the output. */
-export function buildWith(change: (content: string, layouts: string) => void, mode: 'production' | 'preview' = 'preview'): { status: number | null; out: string; outDir: string } {
-  const [content, layouts, outDir] = [mkTmp(), mkTmp(), mkTmp()];
+/** Builds the fixtures site (preview mode) with the given changes to its content, layouts or images; returns the output. */
+export function buildWith(change: (content: string, layouts: string, images: string) => void, mode: 'production' | 'preview' = 'preview'): { status: number | null; out: string; outDir: string } {
+  const [content, layouts, images, outDir] = [mkTmp(), mkTmp(), mkTmp(), mkTmp()];
   cpSync('tests/fixtures/content', content, { recursive: true });
   cpSync('tests/fixtures/layouts', layouts, { recursive: true });
-  change(content, layouts);
+  cpSync('tests/fixtures/images', images, { recursive: true });
+  change(content, layouts, images);
   const r = spawnSync('npx', ['astro', 'build'], {
     encoding: 'utf8',
-    env: { ...process.env, TOL_CONTENT_DIR: content, TOL_LAYOUTS_DIR: layouts, TOL_MODE: mode, TOL_OUT_DIR: outDir },
+    env: { ...process.env, TOL_CONTENT_DIR: content, TOL_LAYOUTS_DIR: layouts, TOL_IMAGES_DIR: images, TOL_MODE: mode, TOL_OUT_DIR: outDir },
   });
   return { status: r.status, out: `${r.stderr}\n${r.stdout}`, outDir };
 }
