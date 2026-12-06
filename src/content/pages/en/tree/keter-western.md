@@ -39,12 +39,6 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
-  - work: aesch-mezareph
-    locus: "Title page, edited by"
-  - work: aesch-mezareph
-    locus: "Title page, editor"
-  - work: aesch-mezareph
-    locus: "Title page, preface by"
 meaning: Crown
 divine_name: 'אהיה'
 body: Skull

@@ -35,10 +35,6 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
-  - work: aesch-mezareph
-    locus: "Title page, edited by"
-  - work: aesch-mezareph
-    locus: "Title page, editor"
 meaning: Misericordia
 divine_name: 'אל'
 body: Brazo derecho

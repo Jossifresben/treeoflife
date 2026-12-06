@@ -43,10 +43,6 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
-  - work: aesch-mezareph
-    locus: "Title page, edited by"
-  - work: aesch-mezareph
-    locus: "Title page, editor"
 meaning: Esplendor
 divine_name: 'אלהים צבאות'
 body: Pie izquierdo

@@ -1,5 +1,7 @@
 // Fetches the passage a page cites and stores it as src/data/excerpts/<work>/<locus>.json.
-// Usage: npm run fetch:excerpt -- <work-id> <locus> [--quote "<exact span>"]
+// Usage: npm run fetch:excerpt -- <work-id> <locus> [--quote "<exact span>" [--through "<exact span>"]]
+// A url route stores the paragraph that holds the quote; with --through, the run of paragraphs from that one to the
+// first that holds the through span, one per line (a title page the text file breaks into one-line paragraphs).
 // A scan-route work (a scanned book with no text layer) is never downloaded. Name the local PDF (its sha256 must be the
 // registry's), the page, the transcription of what is cited (the model's reading of the page image), and optionally a
 // note on the transcription:
@@ -12,8 +14,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildExcerpt, excerptPath, excerptRoot } from './excerpt-lib.mjs';
 
-const USAGE = 'Usage: npm run fetch:excerpt -- <work-id> <locus> [--quote "<exact span>"] [--pdf <local.pdf> --page <n> (--text "<transcription>" | --text-file <path>) [--note "<note>"]]';
-const OPTIONS = ['--quote', '--pdf', '--page', '--text', '--text-file', '--note'];
+const USAGE = 'Usage: npm run fetch:excerpt -- <work-id> <locus> [--quote "<exact span>" [--through "<exact span>"]] [--pdf <local.pdf> --page <n> (--text "<transcription>" | --text-file <path>) [--note "<note>"]]';
+const OPTIONS = ['--quote', '--through', '--pdf', '--page', '--text', '--text-file', '--note'];
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,7 +37,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       text: opt['--text-file'] !== undefined ? readFileSync(resolve(opt['--text-file']), 'utf8') : opt['--text'],
       note: opt['--note'],
     };
-    const excerpt = await buildExcerpt({ work, locus, quote: opt['--quote'], fetch, now: new Date().toISOString().slice(0, 10), scan });
+    const excerpt = await buildExcerpt({ work, locus, quote: opt['--quote'], through: opt['--through'], fetch, now: new Date().toISOString().slice(0, 10), scan });
     const rel = excerptPath(workId, locus);
     const out = join(excerptRoot(root), rel);
     mkdirSync(dirname(out), { recursive: true });

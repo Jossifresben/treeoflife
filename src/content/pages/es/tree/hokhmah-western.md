@@ -39,10 +39,6 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
-  - work: aesch-mezareph
-    locus: "Title page, edited by"
-  - work: aesch-mezareph
-    locus: "Title page, editor"
 meaning: Sabiduría
 divine_name: 'יה'
 body: Cerebro derecho

@@ -44,10 +44,9 @@ const AESCH: Array<[string, string[], number]> = [
   ['Ch. I, Malkuth', ['Medicine of Metals'], 11],
   ['Ch. I, another order', ['all systems tend to the one truth'], 11],
   ['Ch. I, the second order', ['Salt is Chokmah', 'Sulphur is Binah', 'Tin and Copper', 'Jesod, Lead', 'Luna of the Wise Men'], 11],
-  ['Title page', ['1714'], 1],
-  ['Title page, edited by', ['EDITED BY'], 1],
-  ['Title page, editor', ['W. WYNN WESTCOTT'], 1],
-  ['Title page, preface by', ['SAPERE AUDE'], 1],
+  // The whole title page, one excerpt (Jossi, 2026-12-06): «EDITED BY» and Westcott's name on adjacent lines, the
+  // English of 1714, and the preface's signature.
+  ['Title page', ['Collectanea Hermetica\nEDITED BY\nW. WYNN WESTCOTT', 'AESCH MEZAREPH', 'Philalethes, 1714', 'SAPERE AUDE'], 1],
   ['Preface, Kabala Denudata', ['Knorr von Rosenroth', 'Sulzbach'], 3],
 ];
 
@@ -162,13 +161,13 @@ describe('the metals on the paths', () => {
 
 describe('the Aesch Mezareph on the sefirot', () => {
   const AESCH_LOCI = new Set(AESCH.map(([locus]) => locus));
-  // Design §6: the period line names the English of 1714 (the title page) and Westcott's edition (the title page's
-  // «EDITED BY» and his name, two lines of its text layer), without a year for the reprint.
+  // Design §6: the period line names the English of 1714 and Westcott's edition, without a year for the reprint. Both are
+  // on the title page, which each page cites once, as one excerpt (Jossi, 2026-12-06: no «Portada, edited by» beside it).
   test.each(TEN)("the Hermetic page of %s reads the Aesch Mezareph, and its period names the English of 1714 in Westcott's edition", (id) => {
     for (const lang of ['es', 'en'] as const) {
       const front = page(lang, `${id}-western`);
       const loci = (front.sources ?? []).filter((s) => s.work === 'aesch-mezareph').map((s) => String(s.locus));
-      for (const l of ['Title page', 'Title page, edited by', 'Title page, editor']) expect(loci, `${lang}: does not cite «${l}»`).toContain(l);
+      expect(loci.filter((l) => l.startsWith('Title page')), `${lang}: the title page, once`).toEqual(['Title page']);
       expect(loci.filter((l) => l.startsWith('Ch. I, ')), `${lang}: cites no locus of chapter I`).not.toEqual([]);
       expect(loci.filter((l) => !AESCH_LOCI.has(l)), `${lang}: a locus with no stored excerpt`).toEqual([]);
       expect(front.period, `${lang}: period`).toContain('1714');
@@ -179,7 +178,7 @@ describe('the Aesch Mezareph on the sefirot', () => {
   // Final review I-3: no stored record says Westcott wrote the preface; the title page signs it «Sapere Aude».
   test('Keter attributes the preface to its signature, «Sapere Aude», and cites the title page that carries it', () => {
     for (const lang of ['es', 'en'] as const) {
-      expect(cites(page(lang, 'keter-western'), 'aesch-mezareph', 'Title page, preface by'), lang).toBe(true);
+      expect(cites(page(lang, 'keter-western'), 'aesch-mezareph', 'Title page'), lang).toBe(true);
       expect(body(lang, 'keter-western'), lang).toContain('Sapere Aude');
       expect(body(lang, 'keter-western'), lang).not.toMatch(/Westcott (cuenta|writes)/);
     }

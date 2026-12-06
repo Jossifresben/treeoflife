@@ -37,10 +37,6 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
-  - work: aesch-mezareph
-    locus: "Title page, edited by"
-  - work: aesch-mezareph
-    locus: "Title page, editor"
 meaning: Belleza
 divine_name: 'יהוה אלוה ודעת'
 body: Todo el cuerpo, desde la garganta hasta el miembro santo

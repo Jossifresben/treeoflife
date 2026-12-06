@@ -10,7 +10,7 @@ export function wikisourceHeTitle(locus: string): string;
 export function wikisourceEsPage(locus: string): { page: string; chapter: number; verse: number };
 export function joinPageBreaks(paras: string[]): string[];
 export function wikisourceBookPage(locus: string, book: string, parts: Record<string, string>): string;
-export function buildExcerpt(o: { work: { id: string; licence?: string; retrieve?: unknown }; locus: string; quote?: string; fetch: (url: string, init?: any) => Promise<any>; now: string; scan?: { pdf: Uint8Array; page: number; text: string; note?: string } }): Promise<import('../src/lib/excerpts').Excerpt>;
+export function buildExcerpt(o: { work: { id: string; licence?: string; retrieve?: unknown }; locus: string; quote?: string; through?: string; fetch: (url: string, init?: any) => Promise<any>; now: string; scan?: { pdf: Uint8Array; page: number; text: string; note?: string } }): Promise<import('../src/lib/excerpts').Excerpt>;
 export function joinHyphens(t: string): string;
 export function textParagraphs(t: string): string[];
 export function paragraphs(html: string): string[];

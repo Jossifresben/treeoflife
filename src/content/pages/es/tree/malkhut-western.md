@@ -47,10 +47,6 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
-  - work: aesch-mezareph
-    locus: "Title page, edited by"
-  - work: aesch-mezareph
-    locus: "Title page, editor"
 meaning: Reino
 divine_name: 'אדני מלך'
 body: La pequeña corona que está en Yesod
