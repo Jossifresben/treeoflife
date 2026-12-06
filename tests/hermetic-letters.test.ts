@@ -54,14 +54,16 @@ describe("Waite's book, from rendered Wikisource pages", () => {
 });
 
 describe('the window on a path', () => {
-  const ids = new Set(['aleph', 'bet']);
-  test('opens only on a plain click, in the Hermetic lens, on a path with an entry', () => {
-    expect(entryFor({ lens: 'western', id: 'aleph', plain: true }, ids)).toBe('aleph');
-    expect(entryFor({ lens: 'jewish', id: 'aleph', plain: true }, ids)).toBeNull();
-    expect(entryFor({ lens: undefined, id: 'aleph', plain: true }, ids)).toBeNull();
-    expect(entryFor({ lens: 'western', id: 'aleph', plain: false }, ids)).toBeNull();
-    expect(entryFor({ lens: 'western', id: 'gimel', plain: true }, ids)).toBeNull();
-    expect(entryFor({ lens: 'western', id: null, plain: true }, ids)).toBeNull();
+  const keys = new Set(['western:aleph', 'western:bet', 'jewish:aleph']);
+  test('opens only on a plain click, on a path with an entry in the lens: Hermetic entries in the Hermetic lens, Kabbalah entries in the Kabbalah and Hasidism lenses', () => {
+    expect(entryFor({ lens: 'western', id: 'aleph', plain: true }, keys)).toBe('western:aleph');
+    expect(entryFor({ lens: 'jewish', id: 'aleph', plain: true }, keys)).toBe('jewish:aleph');
+    expect(entryFor({ lens: 'inner', id: 'aleph', plain: true }, keys)).toBe('jewish:aleph');
+    expect(entryFor({ lens: 'jewish', id: 'bet', plain: true }, keys)).toBeNull();
+    expect(entryFor({ lens: undefined, id: 'aleph', plain: true }, keys)).toBeNull();
+    expect(entryFor({ lens: 'western', id: 'aleph', plain: false }, keys)).toBeNull();
+    expect(entryFor({ lens: 'western', id: 'gimel', plain: true }, keys)).toBeNull();
+    expect(entryFor({ lens: 'western', id: null, plain: true }, keys)).toBeNull();
   });
 });
 

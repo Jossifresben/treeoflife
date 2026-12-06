@@ -49,11 +49,14 @@ Cada página da el nombre hebreo de la sefirá, su significado, su nombre divino
 jasidismo, su fuerza del alma), un texto breve construido a partir de las fuentes, y los símbolos que le da el Zohar,
 con un pasaje del Zohar.
 
-### Los veintidós senderos, en la lente hermética
+### Los veintidós senderos
 
-En la lente hermética, un clic en un sendero, sobre el árbol o en la lista que lo sigue, abre una ventana con la entrada
-de ese sendero: su letra, su planeta o signo y su arcano del tarot según las tablas del *777* de Crowley, y lo que dice
-de la carta *The Pictorial Key to the Tarot* de Waite. Cada entrada tiene además su propia página.
+Un clic en un sendero, sobre el árbol o en la lista que lo sigue, abre una ventana con la entrada de ese sendero. En las
+lentes de la Cabalá y del jasidismo, la entrada da lo que el Séfer Yetsirá, en la versión del Gra, forma con su letra
+(un elemento, planeta o signo en el mundo, una estación, un día o un mes en el año, una parte del cuerpo en el alma) y
+el lugar del sendero en el árbol del Gra. En la lente hermética, da la letra, su planeta o signo y su arcano del tarot
+según las tablas del *777* de Crowley, y lo que dice de la carta *The Pictorial Key to the Tarot* de Waite. Cada entrada
+tiene además su propia página.
 
 ### Acerca de
 

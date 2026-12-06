@@ -6,5 +6,11 @@
   "licence": "Public Domain",
   "version": "Sefer Yetzirah, Warsaw 1884",
   "text": "שלש אמות אמ\"ש בנפש זכר ונקבה ראש ובטן וגויה. ראש נברא מאש ובטן נברא ממים וגויה מרוח מכריע בינתים:\n(בבא א') המליך אות א' ברוח וקשר לו כתר וצרפן זה בזה וצר בהם אויר בעולם ורויה בשנה וגויה בנפש זכר באמ\"ש ונקבה באש\"ם:\n(בבא ב') המליך אות מ' במים וקשר לו כתר וצרפן זה בזה וצר בהם ארץ בעולם וקור בשנה ובטן בנפש זכר במא\"ש ונקבה במש\"א:\n(בבא ג') המליך אות ש' באש וקשר לו כתר וצרפן זה בזה וצר בהם (אש) שמים בעולם וחום בשנה וראש בנפש זכר בשא\"מ ונקבה בשמ\"א:",
-  "sha256": "4c8d09e7b1e99a6357f4c838156d5ea8bc454a3bf1edd1c63aa64c60e5e5682e"
+  "sha256": "4c8d09e7b1e99a6357f4c838156d5ea8bc454a3bf1edd1c63aa64c60e5e5682e",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Tres madres, אמ\"ש, en el alma, macho y hembra: cabeza, vientre y tronco. La cabeza fue creada de fuego, el vientre fue creado de agua, y el tronco, de aire, que decide entre ellos. (Parte 1) Hizo reinar la letra א sobre el aire, le ató una corona, las combinó una con otra y formó con ellas el aire en el mundo, lo templado en el año y el tronco en el alma, macho en אמ\"ש y hembra en אש\"ם. (Parte 2) Hizo reinar la letra מ sobre el agua, le ató una corona, las combinó una con otra y formó con ellas la tierra en el mundo, el frío en el año y el vientre en el alma, macho en מא\"ש y hembra en מש\"א. (Parte 3) Hizo reinar la letra ש sobre el fuego, le ató una corona, las combinó una con otra y formó con ellas (el fuego) los cielos en el mundo, el calor en el año y la cabeza en el alma, macho en שא\"מ y hembra en שמ\"א.",
+    "en": "Three mothers, אמ\"ש, in the soul, male and female: head, belly and trunk. The head was created from fire, the belly was created from water, and the trunk from air, which decides between them. (Part 1) He made the letter א king over air, bound a crown to it, combined them one with another, and formed with them air in the world, the temperate in the year and the trunk in the soul, male in אמ\"ש and female in אש\"ם. (Part 2) He made the letter מ king over water, bound a crown to it, combined them one with another, and formed with them earth in the world, cold in the year and the belly in the soul, male in מא\"ש and female in מש\"א. (Part 3) He made the letter ש king over fire, bound a crown to it, combined them one with another, and formed with them (fire) the heavens in the world, heat in the year and the head in the soul, male in שא\"מ and female in שמ\"א."
+  }
 }
