@@ -2,6 +2,7 @@
 // An English page adapts its Spanish twin. It keeps the paragraphs, the Hebrew, the quotes and the sources, in the same
 // order; it keeps no Spanish; and every quote's translation is the stored excerpt's, verbatim.
 import { existsSync, readFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { findQuote } from '../../scripts/excerpt-lib.mjs';
 import names from '../../src/data/names.json';
 import { excerptPath, type Excerpt } from '../../src/lib/excerpts';
@@ -52,7 +53,7 @@ export function twinProblems(es: Page, en: Page): string[] {
   const e = en.front as Record<string, unknown>;
   const s = es.front as Record<string, unknown>;
   for (const k of ['kind', 'id', 'lens', 'chapter', 'order', 'label', 'visual']) {
-    if (e[k] !== s[k]) out.push(`${en.file}: ${k} is ${JSON.stringify(e[k])}, the Spanish twin's is ${JSON.stringify(s[k])}`);
+    if (!isDeepStrictEqual(e[k], s[k])) out.push(`${en.file}: ${k} is ${JSON.stringify(e[k])}, the Spanish twin's is ${JSON.stringify(s[k])}`);
   }
   if (en.front.lang !== 'en') out.push(`${en.file}: lang is ${JSON.stringify(en.front.lang)}, not "en"`);
   if (en.front.status !== 'draft') out.push(`${en.file}: status is ${JSON.stringify(en.front.status)}; an English page stays draft until the editor approves it`);
@@ -64,9 +65,12 @@ export function twinProblems(es: Page, en: Page): string[] {
   if (orphan >= 0) out.push(`${en.file}: sources: the Spanish twin cites rv1909 ${esSources[orphan].locus} with no tanakh-he entry right before it, so there is no Hebrew locus for jps1917`);
   else if (showSources(want) !== showSources(got)) out.push(`${en.file}: sources are [${showSources(got)}], expected [${showSources(want)}] (each rv1909 becomes jps1917 at the Hebrew locus before it)`);
 
+  // Ruling B15: a quote already in English (Mathers, Crowley) takes no translation on the English page, so each such
+  // blockquote the Spanish follows with its `> …` translation is one paragraph fewer in English.
   const pe = paragraphs(es.body).length;
   const pn = paragraphs(en.body).length;
-  if (pe !== pn) out.push(`${en.file}: paragraphs: ${pe} vs ${pn} (Spanish vs English)`);
+  const enQuotes = (noComments(es.body).match(/<blockquote\b[^>]*\blang="en"[^>]*>[\s\S]*?<\/blockquote>[ \t]*\n(?:[ \t]*\n)?[ \t]*>/g) ?? []).length;
+  if (pe - enQuotes !== pn) out.push(`${en.file}: paragraphs: ${pe} vs ${pn} (Spanish vs English${enQuotes ? `; ${pe - enQuotes} expected, as ${enQuotes} English quote(s) take no translation` : ''})`);
 
   const he = hebrewOf(es.body);
   const hn = hebrewOf(en.body);
@@ -112,6 +116,7 @@ export function quoteProblems(en: Page, read: (path: string) => Excerpt | null):
     const hit = cited.find((c) => c.excerpt && foundIn(c.excerpt.text, quote));
     if (!hit?.excerpt) { out.push(`${en.file}: the quote "${short(quote)}" is not in the text of any excerpt the page cites`); continue; }
     const where = `${hit.work} ${hit.locus}`;
+    if (!translation && lang === 'en' && en.front.lang === 'en') continue; // B15: English quoted on an English page
     if (!translation) { out.push(`${en.file}: the quote "${short(quote)}" (${where}) has no translation block right under it`); continue; }
     if (lang === 'en') {
       if (!foundIn(hit.excerpt.text, translation)) out.push(`${en.file}: the English under the quote "${short(quote)}" is not the text of ${where}`);

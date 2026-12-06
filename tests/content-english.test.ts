@@ -112,7 +112,23 @@ describe('twinProblems', () => {
     expect(got[0]).toMatch(/sources.*no tanakh-he/);
     expect(got[0]).not.toMatch(/undefined/);
   });
+  test('a parsed visual object is compared by value: an identical one passes, a changed one is one message', () => {
+    const visual = { kind: 'scene', scene: 'unfold', show: ['keter', 'hokhmah'] } as unknown as string;
+    const esV = { ...es, front: { ...es.front, visual } };
+    expect(twinProblems(esV, { ...en, front: { ...en.front, visual: structuredClone(visual) } })).toEqual([]);
+    const changed = twinProblems(esV, { ...en, front: { ...en.front, visual: { kind: 'scene', scene: 'unfold', show: ['keter'] } as unknown as string } });
+    expect(changed).toHaveLength(1);
+    expect(changed[0]).toMatch(/visual/);
+  });
   test('a paragraph added', () => only({ ...en, body: `${enBody}\n\nOne more paragraph.` }, /paragraphs: 6 vs 7/));
+  test('B15: an English quote the Spanish follows with its translation takes none on the English page', () => {
+    const q = '<blockquote lang="en">the Great Mother of us all.</blockquote>';
+    const esQ = { ...es, body: `${es.body.trimEnd()}\n\n${q}\n\n> la Gran Madre de todos nosotros.\n` };
+    expect(twinProblems(esQ, { ...en, body: `${enBody}\n\n${q}` })).toEqual([]);
+    const kept = twinProblems(esQ, { ...en, body: `${enBody}\n\n${q}\n\n> the Great Mother of us all.` });
+    expect(kept).toHaveLength(1);
+    expect(kept[0]).toMatch(/paragraphs: 8 vs 8 .*7 expected/);
+  });
   test('a Hebrew span dropped', () => only({ ...en, body: enBody.replace(' (<span lang="he" dir="rtl">חסד</span>)', '') }, /hebrew/));
   test('a Spanish name in the body', () => only({ ...en, body: enBody.replace('Chesed (', 'Jésed (') }, /Spanish/));
   test('Spanish quotation marks in the body', () => only({ ...en, body: enBody.replace('“Chesed, the right arm.”', '«Chesed, the right arm.»') }, /Spanish/));
@@ -162,6 +178,12 @@ describe('quoteProblems', () => {
     expect(spaced).toHaveLength(1);
     expect(spaced[0]).toContain('src/content/pages/en/tree/x.md');
     expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', `${fr}\n\nA paragraph.\n\n> The Crown, the balancing power.`), read)).toHaveLength(1);
+  });
+  test('B15: on an English page an English quote needs no block under it; on a Spanish page it still does', () => {
+    const mathers = '<blockquote lang="en">From the third cavity there go forth a thousand times a thousand conclaves and assemblies, wherein Daath, Knowledge, is contained and dwelleth.</blockquote>';
+    expect(quoteProblems(page('mathers-kabbalah-unveiled', '1:1', `${mathers}\n\nA paragraph.`), read)).toEqual([]);
+    const es = page('mathers-kabbalah-unveiled', '1:1', `${mathers}\n\nUn párrafo.`);
+    expect(quoteProblems({ ...es, front: { ...es.front, lang: 'es' } }, read)).toHaveLength(1);
   });
   test('a quote made only of elisions is not found', () => {
     expect(quoteProblems(page('levi-dogme-rituel', 'Chapter 1', '<blockquote lang="fr">[…]</blockquote>\n\n> […]'), read)).toHaveLength(1);

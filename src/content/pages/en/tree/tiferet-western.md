@@ -42,7 +42,7 @@ Mathers sees in it the uniting sefirah, born of the two that come before it, and
 
 Then he places it in a larger whole. Together with the fourth, the fifth, the seventh, the eighth and the ninth, it is called the Lesser Countenance, or Microprosopus, in contrast to the Vast Countenance, which is one of the names of Keter. Those six sefirot are then called his six members, and he is also called the King.
 
-In *777* the divine name appears with another one in front of it: <span lang="he" dir="rtl">יהוה אלוה ודעת</span>. The Sun is its heaven, and its part of the body of God is “the whole body, from the throat to the holy member.” Crowley’s table keeps for it, in the tarot, the four Sixes, “Emperors or Princes.” And the column given to the paths of the Book of Formation, the Sefer Yetzirah, calls it the intelligence “of the Mediating Influence.”
+In *777* the divine name appears with another one in front of it: <span lang="he" dir="rtl">יהוה אלוה ודעת</span>. The Sun is its heaven, and its part of the body of God is the “whole body, from the throat to the holy member.” Crowley’s table reserves for it, in the tarot, the four Sixes, “Emperors or Princes.” And the column given to the paths of the Book of Formation, the Sefer Yetzirah, calls it the intelligence “of the Mediating Influence.”
 
 Lévi speaks of mediation too. In the list in chapter X, the line for Tiferet opens like this:
 

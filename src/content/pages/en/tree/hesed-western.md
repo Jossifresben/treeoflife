@@ -42,7 +42,7 @@ Crowley gives it the same divine name and, besides, a planet and cards that the 
 
 Lévi starts further back. The ancients, he relates, saw that in physics balance is the universal law, and that it comes from the apparent opposition of two forces. From there they moved on to metaphysical balance, and in God they recognized two properties that need each other: stability and motion, justice and love, severity and mercy. These are the two attributes that the Jewish kabbalists, he says, personify “in a way” under the names of Gevurah and Chesed.
 
-In his list of the sefirot, where he too spells it Chesed, the sefirah gets this line:
+In his list of the sefirot, Chesed gets this line:
 
 <blockquote lang="fr">La Miséricorde, seconde conception de la Sagesse, toujours bienveillante, parce qu'elle est forte.</blockquote>
 

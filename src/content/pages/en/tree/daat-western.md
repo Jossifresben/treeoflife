@@ -34,11 +34,9 @@ drafted_on: "2026-12-06"
 ---
 Almost everything this lens says about Da’at (<span lang="he" dir="rtl">דעת</span>) comes from *The Kabbalah Unveiled*, the book in which S. L. MacGregor Mathers put three books of the Zohar into English, in London, in 1887: the Book of Concealed Mystery, the Greater Holy Assembly and the Lesser Holy Assembly. It was, he says in the preface, “the first English translation” of those books, with a long introduction and notes of his own. It is a book of Western esotericism. The page’s other source, the *777* table that Aleister Crowley published in 1909, has no row for Da’at.
 
-The Greater Holy Assembly speaks of a skull with three cavities, in which the brain is contained. Of the third, in Mathers’s version:
+The Greater Holy Assembly speaks of a skull with three cavities, in which the brain is contained. Of the third, Mathers’s version says:
 
 <blockquote lang="en">From the third cavity there go forth a thousand times a thousand conclaves and assemblies, wherein […] Daath, Knowledge, is contained and dwelleth.</blockquote>
-
-> From the third cavity there go forth a thousand times a thousand conclaves and assemblies, wherein […] Daath, Knowledge, is contained and dwelleth.
 
 Mathers adds a footnote. According to the “Book of Concealed Mystery,” he reminds us, Da’at is “the conjunction of the second and third Sephiroth”: Wisdom and Understanding, that is, Chokhmah and Binah, the supernal Father and Mother. They are also the I and the H of IHVH, Mathers’s transcription of <span lang="he" dir="rtl">יהוה</span>, the four-letter divine name: its first letter and its second.
 

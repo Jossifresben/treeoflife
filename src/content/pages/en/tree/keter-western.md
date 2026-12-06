@@ -50,6 +50,6 @@ Mathers starts from the number. Keter is the one, “the Monad of Pythagoras,”
 
 The divine name attributed to it, Mathers notes, is Ehyeh, which Crowley’s table writes <span lang="he" dir="rtl">אהיה</span>. He calls it the name of the Father, and explains that it “signifies Existence.”
 
-In *777*, Keter has the first row. There, in the column of “The Ten Divisions of the Body of God,” it gets the *Cranium*, the skull. Its heaven is the sphere of the *Primum Mobile*, the first moving sphere, and its cards are the four Aces. The column of English names reads *Crown*.
+In *777*, Keter has the first row. There, in the column of “The Ten Divisions of the Body of God,” it gets the *Cranium*, the skull. Its heaven is the *Primum Mobile*, the first moved sphere, and its cards are the four Aces. The column of English names reads *Crown*.
 
 Neither the monad nor the Aces are on Keter’s Jewish pages.
