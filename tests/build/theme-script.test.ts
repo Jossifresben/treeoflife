@@ -8,7 +8,7 @@ describe('the theme script', () => {
   const src = () => themeScripts(html('es/arbol/jesed/index.html'))[0];
   type Handler = (e?: unknown) => void;
   // A fake page: the root element, a button, storage, matchMedia; returns what the script did.
-  function run(opts: { stored?: string | null; storage?: 'ok' | 'throws' | 'readonly'; dark?: boolean; ready?: boolean }) {
+  function run(opts: { stored?: string | null; storage?: 'ok' | 'throws' | 'readonly'; dark?: boolean; ready?: boolean; last?: string }) {
     const attrs = new Map<string, string>();
     const doc: Record<string, Handler[]> = {};
     const btn = { hidden: true, attrs: new Map<string, string>(), setAttribute(k: string, v: string) { this.attrs.set(k, v); }, closest(sel: string) { return sel.includes('data-theme-toggle') ? this : null; } };
@@ -19,13 +19,15 @@ describe('the theme script', () => {
     const document = {
       documentElement: root,
       readyState: opts.ready ? 'complete' : 'loading',
-      querySelector: (sel: string) => (sel.includes('data-theme-toggle') ? btn : null),
+      querySelector: (sel: string) => (sel.includes('data-theme-toggle') ? btn
+        : sel === 'meta[name="tol:last"]' && opts.last !== undefined ? { getAttribute: (k: string) => (k === 'content' ? opts.last : null) } : null),
       addEventListener: (t: string, f: Handler) => { (doc[t] ??= []).push(f); },
     };
     const sandbox = {
       document,
       matchMedia: () => ({ matches: !!opts.dark, addEventListener: () => {} }),
       get localStorage() { if (opts.storage === 'throws') throw new Error('SecurityError'); return storage; },
+      location: { pathname: '/en/tree/chesed/hasidism/' },
     };
     runInNewContext(src(), sandbox);
     return {
@@ -83,6 +85,14 @@ describe('the theme script', () => {
       expect(() => r.click(), storage).not.toThrow();
       expect(r.attrs.get('data-theme'), storage).toBe('dark');
     }
+  });
+  // The last page read, for the home's «Continue where you left off» (src/lib/last-page.ts).
+  test('a page that names itself in <meta name="tol:last"> is kept as the last page; one without is not', () => {
+    expect(JSON.parse(run({ last: 'Chesed · Hasidism' }).storage.getItem('tol:last')!)).toEqual({ path: '/en/tree/chesed/hasidism/', label: 'Chesed · Hasidism' });
+    expect(run({}).storage.getItem('tol:last')).toBeNull();
+  });
+  test('with storage blocked or full, keeping the last page throws nothing', () => {
+    for (const storage of ['throws', 'readonly'] as const) expect(() => run({ storage, last: 'Chesed · Hasidism' }), storage).not.toThrow();
   });
   test('a click elsewhere does nothing', () => {
     const r = run({ dark: false });

@@ -287,7 +287,7 @@ footer nav { display: flex; gap: var(--space-4); }
 footer a { color: var(--ink-2); }
 .editor a { overflow-wrap: anywhere; } /* the ORCID URL wraps at 320 px */
 
-/* Code (the Zohar snapshot commit): monospace, and a long hash may break anywhere rather than widen the page. */
+/* Code: monospace, and a long string may break anywhere rather than widen the page. */
 code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
 
 /* Header: the site title and the main links, a rule beneath (Museo). The nav wraps under the title on a phone. */

@@ -177,6 +177,28 @@ describe.each(['production', 'preview'] as const)('scripts in %s', (m) => {
   });
 });
 
+// The last page read (src/lib/last-page.ts): every walk chapter, tree page and About names itself in <meta name="tol:last">
+// before the theme script, which stores it; the home and the 404 page do not. The home carries the hidden link.
+describe.each(['production', 'preview'] as const)('the last page read in %s', (m) => {
+  const meta = (p: string) => read(m, p).match(/<meta name="tol:last" content="([^"]*)">/)?.[1];
+  test('each page names itself, a tree page with its lens; the home and the 404 page do not', () => {
+    expect(meta('en/tree/chesed/hasidism/index.html')).toBe('hesed inner en · Hasidism');
+    expect(meta('es/arbol/jesed/index.html')).toBe('hesed jewish es · Cabalá');
+    expect(meta('en/walk/walk-1/index.html')).toBeTruthy();
+    expect(meta('en/about/index.html')).toBe('About en');
+    expect(meta('en/index.html')).toBeUndefined();
+    expect(meta('404.html')).toBeUndefined();
+    const head = read(m, 'en/tree/chesed/index.html').split('</head>')[0];
+    expect(head.indexOf('<meta name="tol:last"')).toBeLessThan(head.indexOf('tol:theme'));
+  });
+  test('the home carries the link hidden, with its text and the walk to leave out', () => {
+    const p = read(m, 'en/index.html').match(/<p class="last-page"[^>]*>/)![0];
+    expect(p).toMatch(/\shidden[\s>]/);
+    expect(p).toContain('data-text="Continue where you left off: {page}"');
+    expect(p).toContain('data-walk="/en/walk/"');
+  });
+});
+
 describe.each(['production', 'preview'] as const)('the header controls in %s', (m) => {
   const header = (p: string) => read(m, p).match(/<header[\s\S]*?<\/header>/)![0];
   const link = (h: string) => h.match(/<a [^>]*\bhreflang="[^"]*"[^>]*>[\s\S]*?<\/a>/)![0];

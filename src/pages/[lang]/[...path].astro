@@ -8,22 +8,20 @@ import DraftBanner from '../../components/DraftBanner.astro';
 import Walk from '../../components/Walk.astro';
 import Sources from '../../components/Sources.astro';
 import body from '../../data/body.json';
-import snapshotMd from '../../data/zohar/SNAPSHOT.md?raw';
-import { type Lang } from '../../lib/i18n';
+import { t, type Lang } from '../../lib/i18n';
 import { mode } from '../../lib/mode';
 import { published } from '../../lib/publish';
 import { allRoutes, walkOf, type RoutePage, type WalkStop } from '../../lib/routes';
 import { loadLayout } from '../../lib/layouts';
-import { collectWorks, dataWorks, snapshotOf } from '../../lib/sources';
+import { collectWorks, dataWorks } from '../../lib/sources';
 
 export async function getStaticPaths() {
   const routes = await allRoutes();
   const { getCollection } = await import('astro:content');
   const live = published((await getCollection('pages')).map((e) => e.data), mode());
-  const snapshot = snapshotOf(snapshotMd);
   // The About page ends with the source lists: the works its language's pages cite, and the data the site uses.
   const sourcesFor = (lang: Lang) => ({
-    works: collectWorks(live, lang, dataWorks([loadLayout('gra'), loadLayout('kircher')], body, live, lang)), snapshot,
+    works: collectWorks(live, lang, dataWorks([loadLayout('gra'), loadLayout('kircher')], body, live, lang)),
   });
   return routes.map(({ lang, path, page }) => ({
     params: { lang, path },
@@ -36,13 +34,15 @@ export async function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const { page, walk, sources } = Astro.props as {
   page: RoutePage; walk: WalkStop[];
-  sources?: { works: string[]; snapshot: { commit: string; date: string } };
+  sources?: { works: string[] };
 };
 const { entry, sections, alt } = page;
 const { Content } = await render(entry);
 const chapter = entry.data.kind === 'chapter';
+// The label the home shows for this page if the reader leaves off here: a tree page names its lens.
+const last = entry.data.kind === 'sefirah' || entry.data.kind === 'letter' ? `${entry.data.title} · ${t(lang, `lens.${entry.data.lens}`)}` : entry.data.title;
 ---
-<Base lang={lang} alt={alt} title={entry.data.title} wide={chapter}>
+<Base lang={lang} alt={alt} title={entry.data.title} wide={chapter} last={last}>
   {chapter ? (
     <Walk lang={lang} entry={entry} sections={sections} walk={walk ?? []}><Content /></Walk>
   ) : (
@@ -59,7 +59,7 @@ const chapter = entry.data.kind === 'chapter';
         <>
           <h1>{entry.data.title}</h1>
           <Content />
-          {sources && <Sources lang={lang} works={sources.works} snapshot={sources.snapshot} />}
+          {sources && <Sources lang={lang} works={sources.works} />}
         </>
       )}
     </>

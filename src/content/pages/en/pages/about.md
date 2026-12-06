@@ -16,9 +16,9 @@ This site is a guide to the Tree of Life of Kabbalah for anyone who wants to kno
 
 What the site says comes from a cited source. At the foot of each text, a line tells you which tradition it comes from, which period and which works. Each quotation from a primary text points to an excerpt stored in the site’s repository, and automated tests check that the quotation is in that excerpt word for word.
 
-## Who makes it
+## Who designed it
 
-It is made by [Jossi Fresco](https://jossifresco.com), in Madrid. He edits the site and decides what is published. His ORCID iD is [https://orcid.org/0009-0000-2026-0836](https://orcid.org/0009-0000-2026-0836).
+It was designed by [Jossi Fresco](https://jossifresco.com), in Madrid. He edits the site and decides what is published. His ORCID iD is [https://orcid.org/0009-0000-2026-0836](https://orcid.org/0009-0000-2026-0836).
 
 ## How it was written
 

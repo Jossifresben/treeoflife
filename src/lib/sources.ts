@@ -29,11 +29,3 @@ export function dataWorks(
   return files.flatMap((f) => [f?.source?.work, f?.attributions_source?.work, ...(f?.supports ?? []).map((s) => s.work)]
     .filter((w): w is string => !!w?.trim()));
 }
-
-/** The zohar-symbols commit and snapshot date, read from the SNAPSHOT.md the import script writes. */
-export function snapshotOf(md: string): { commit: string; date: string } {
-  const commit = md.match(/zohar-symbols commit: `([0-9a-f]+)`/)?.[1];
-  const date = md.match(/Snapshot date: (\d{4}-\d{2}-\d{2})/)?.[1];
-  if (!commit || !date) throw new Error('src/data/zohar/SNAPSHOT.md has no commit or snapshot date');
-  return { commit, date };
-}

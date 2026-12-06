@@ -58,9 +58,9 @@ el lugar del sendero en el árbol del Gra. En la lente hermética, da la letra, 
 según las tablas del *777* de Crowley, y lo que dice de la carta *The Pictorial Key to the Tarot* de Waite. Cada entrada
 tiene además su propia página.
 
-### Acerca de
+### Sobre el sitio
 
-La página *Acerca de* dice qué es el sitio y quién lo hace, declara que sus textos, sus traducciones y su código se
+La página *Sobre el sitio* dice qué es el sitio y quién lo hace, declara que sus textos, sus traducciones y su código se
 escribieron con Claude Opus 5.5, y termina con las fuentes: todas las obras que cita el sitio y los datos y textos que
 usa.
 

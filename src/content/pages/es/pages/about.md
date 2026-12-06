@@ -2,7 +2,7 @@
 kind: page
 id: about
 slug: acerca
-title: Acerca de
+title: Sobre el sitio
 lang: es
 label: authorial
 period: Jossi Fresco, editor
@@ -16,9 +16,9 @@ Este sitio es una guía del Árbol de la Vida de la Cabalá para quien quiera co
 
 Lo que el sitio afirma viene de una fuente citada. Al pie de cada texto, una línea dice de qué tradición viene, de qué época y de qué obras. Cada cita de un texto primario remite a un extracto guardado en el repositorio del sitio, y unas pruebas automáticas comprueban que la cita está en ese extracto palabra por palabra.
 
-## Quién lo hace
+## Quién lo diseñó
 
-Lo hace [Jossi Fresco](https://jossifresco.com), desde Madrid. Él edita el sitio y decide qué se publica. Su ORCID es [https://orcid.org/0009-0000-2026-0836](https://orcid.org/0009-0000-2026-0836).
+Lo diseñó [Jossi Fresco](https://jossifresco.com), en Madrid. Él edita el sitio y decide qué se publica. Su ORCID es [https://orcid.org/0009-0000-2026-0836](https://orcid.org/0009-0000-2026-0836).
 
 ## Cómo se escribió
 

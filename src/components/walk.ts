@@ -76,7 +76,7 @@ export function mountWalk(page: HTMLElement, lang: Lang): void {
 
 /** Home: turn "Take the walk" into "Continue the walk (n/total)" when the reader left midway. */
 export function mountContinue(slot: HTMLElement): void {
-  const link = slot.querySelector('a');
+  const link = slot.querySelector<HTMLAnchorElement>(':scope > a');
   const n = continueTarget(readProgress(browserStorage()));
   const stop = n && (JSON.parse(slot.dataset.continue!) as Array<{ href: string; text: string }>)[n - 1];
   if (!link || !stop) return;

@@ -1,18 +1,16 @@
 ---
 // The two source lists at the foot of the About page (Jossi, 2026-12-06: «Instead of Sources, let's use About»): every
 // work the published pages cite, and the data and texts the site uses. The About text above them says who made the site.
-import { fill, t, type Lang } from '../lib/i18n';
+import { t, type Lang } from '../lib/i18n';
 import { workById } from '../lib/works';
-interface Props { lang: Lang; works: string[]; snapshot: { commit: string; date: string } }
-const { lang, works, snapshot } = Astro.props;
+interface Props { lang: Lang; works: string[] }
+const { lang, works } = Astro.props;
 const fixed = [
-  { key: 'zohar', href: 'https://zohar.digital/', text: '' },
+  { key: 'zohar', href: 'https://zohar.digital/', text: t(lang, 'sources.zohar.text') },
   { key: 'wikisource', href: 'https://he.wikisource.org/', text: t(lang, 'sources.wikisource.text') },
   { key: 'wikidata', href: 'https://www.wikidata.org/', text: t(lang, 'sources.wikidata.text') },
   { key: 'naturalearth', href: 'https://www.naturalearthdata.com/', text: t(lang, 'sources.naturalearth.text') },
 ];
-// The commit goes in <code> so the long hash can wrap on a narrow screen.
-const [zoharBefore, zoharAfter] = fill(t(lang, 'sources.zohar.text'), { commit: '\u0000', date: snapshot.date }).split('\u0000');
 ---
 <h2>{t(lang, 'sources.works')}</h2>
 <p>{t(lang, works.length ? 'sources.works.lede' : 'sources.works.none')}</p>
@@ -22,7 +20,7 @@ const [zoharBefore, zoharAfter] = fill(t(lang, 'sources.zohar.text'), { commit: 
 <h2>{t(lang, 'sources.other')}</h2>
 <ul>
   {fixed.map((f) => <>
-    <li><strong><a href={f.href}>{t(lang, `sources.${f.key}.name`)}</a></strong>. {f.key === 'zohar' ? <>{zoharBefore}<code>{snapshot.commit}</code>{zoharAfter}</> : f.text}</li>
+    <li><strong><a href={f.href}>{t(lang, `sources.${f.key}.name`)}</a></strong>. {f.text}</li>
     {/* Who translated the other quoted lines: stated beside the Zohar's own statement (ruling R15). */}
     {f.key === 'zohar' && <li>{t(lang, 'sources.translations')}</li>}
   </>)}

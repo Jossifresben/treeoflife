@@ -14,8 +14,10 @@ import '../styles/global.css';
 // title: the page's own title, shown before the site's (omit on the home page). wide: a page-wide <main> (home, walk).
 // Slot "head": what must run before the page draws (home's first-visit redirect).
 // alt: this page in the other language, for the header's language link.
-interface Props { lang: Lang; alt: string; title?: string; wide?: boolean }
-const { lang, alt, title, wide } = Astro.props;
+// last: the page's label for the home's «Continue where you left off» (src/lib/last-page.ts); a page without one (the
+// home, the 404 page) is never recorded.
+interface Props { lang: Lang; alt: string; title?: string; wide?: boolean; last?: string }
+const { lang, alt, title, wide, last } = Astro.props;
 // The About link shows only where an About page is published, so no page ever links to nothing. About also holds the
 // source lists (Jossi, 2026-12-06: «Instead of Sources, let's use About»).
 const pages = published((await getCollection('pages')).map((e) => e.data), mode());
@@ -34,6 +36,7 @@ const fullTitle = `${title ? `${title} · ` : ''}${t(lang, 'site.title')}`;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    {last && <meta name="tol:last" content={last} />}
     <ThemeScript />
     <slot name="head" />
   </head>

@@ -41,7 +41,6 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(h.indexOf('About body (en).')).toBeLessThan(h.indexOf('<h2>Works cited</h2>'));
     expect(h.match(/Pardes Rimonim/g)).toHaveLength(1);
     for (const s of ['zohar.digital', 'Wikisource', 'Wikidata', 'Natural Earth']) expect(h).toContain(s);
-    expect(h).toMatch(/20f2897c/);
     expect(read(m, 'es/acerca/index.html')).toContain('Pardes Rimonim');
   });
   test('every page has a header with the title linking home and the main links, in its language', () => {
@@ -50,9 +49,9 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
       ['en/tree/chesed', '/en/', 'Tree of Life', ['Tree', 'Walk', 'About']],
       ['en/about', '/en/', 'Tree of Life', ['Tree', 'Walk', 'About']],
       ['en/walk/walk-1', '/en/', 'Tree of Life', ['Tree', 'Walk', 'About']],
-      ['es/arbol/jesed', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Acerca']],
-      ['es/acerca', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Acerca']],
-      ['es/camino/walk-1', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Acerca']],
+      ['es/arbol/jesed', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Sobre el sitio']],
+      ['es/acerca', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Sobre el sitio']],
+      ['es/camino/walk-1', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Sobre el sitio']],
     ];
     for (const [page, home, title, names] of cases) {
       const h = header(`${page}/index.html`);
@@ -90,7 +89,7 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     const h = read(m, 'en/tree/chesed/index.html');
     expect(h).toMatch(/<footer>[\s\S]*<nav aria-label="About and sources">/);
     expect(h).toMatch(/<header[\s\S]*<nav aria-label="Main">/);
-    expect(read(m, 'es/arbol/jesed/index.html')).toMatch(/<footer>[\s\S]*<nav aria-label="Acerca y fuentes">/);
+    expect(read(m, 'es/arbol/jesed/index.html')).toMatch(/<footer>[\s\S]*<nav aria-label="Sobre el sitio y fuentes">/);
   });
   test('the licence name links to the licence in the footer and the Zohar block, in both languages', () => {
     const en = 'href="https://creativecommons.org/licenses/by-sa/4.0/"';
@@ -146,8 +145,15 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     expect(t('en', 'sources.translations')).toBe("Quoted lines that are not Bible verses carry a translation made by a language model from the original. The site's editor approves each page before it is published, but not every translation has yet been checked line by line.");
     expect(t('es', 'sources.translations')).toBe('Las citas que no son versículos de la Biblia llevan una traducción hecha por un modelo de lenguaje a partir del original. El editor del sitio aprueba cada página antes de publicarla, pero todavía no todas las traducciones se han revisado línea por línea.');
   });
-  test('the About page wraps the full snapshot commit in <code>, in both languages', () => {
-    for (const f of ['en/about', 'es/acerca']) expect(read(m, `${f}/index.html`)).toMatch(/<code[^>]*>20f2897cc62cb23ee1f7839e7372dff5a803c243<\/code>/);
+  // Jossi, 2026-12-06: the Zohar line drops «Ningún especialista las ha revisado» and the zohar-symbols commit
+  // (SNAPSHOT.md keeps it in the repository); it still says the passages are model translations.
+  test('the About page says the Zohar passages are model translations from zohar.digital, without the snapshot commit', () => {
+    expect(t('en', 'sources.zohar.text')).toBe('The Zohar passages and their interpretations shown on this site are model translations from zohar.digital.');
+    expect(t('es', 'sources.zohar.text')).toBe('Los pasajes del Zohar y sus interpretaciones que se muestran en este sitio son traducciones de modelo tomadas de zohar.digital.');
+    for (const f of ['en/about', 'es/acerca']) {
+      expect(read(m, `${f}/index.html`)).not.toContain('20f2897cc62cb23ee1f7839e7372dff5a803c243');
+      expect(read(m, `${f}/index.html`)).not.toMatch(/especialista|Specialists/);
+    }
   });
   test('every page carries the licence line; About, which holds the sources, is linked where published', () => {
     expect(read(m, 'en/about/index.html')).toMatch(/CC BY-SA 4\.0<\/a>, except where noted/);

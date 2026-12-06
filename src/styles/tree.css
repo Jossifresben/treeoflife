@@ -93,6 +93,9 @@
 }
 .tree-index ul { list-style: none; padding: 0; }
 .tree-index-sefirot { columns: 2; column-gap: var(--space-6); }
+/* More room between the name and its Hebrew (Jossi, 2026-12-06), as a wider space so the link's underline runs on:
+   each name is one word, so only that space grows. */
+.tree-index-sefirot li { word-spacing: 0.35em; }
 .tree-index li { padding-block: 0.15em; break-inside: avoid; }
 .tree-index li > span { color: var(--ink-2); } /* no page yet */
 .tree-index [lang='he'] { font-size: 1.15em; }
@@ -168,3 +171,6 @@
 
 /* Home: "Take the walk" (or where the reader left off), under the tree */
 [data-continue-slot] a { font-size: 1.25rem; font-style: italic; text-underline-offset: 4px; }
+/* …and the last page read, when it is not the walk (src/lib/last-page.ts) */
+[data-continue-slot] .last-page { margin-block: var(--space-2) 0; }
+[data-continue-slot] .last-page a { font-size: 1.05rem; }

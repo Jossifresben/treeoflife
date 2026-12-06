@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { collectWorks, dataWorks, snapshotOf } from '../src/lib/sources';
+import { collectWorks, dataWorks } from '../src/lib/sources';
 
 const e = (lang: 'es' | 'en', ...works: string[]) => ({ lang, sources: works.map((work) => ({ work })) });
 
@@ -28,14 +28,4 @@ describe('works cited in data files', () => {
       .toEqual(['w-src', 'w-attr', 'w-attr', 'w-sup']));
   test('collectWorks merges them with the front matter’s, once each', () =>
     expect(collectWorks([e('en', 'zohar', 'kircher-oedipus')], 'en', ['kircher-oedipus', 'steiner-ga-353'])).toEqual(['kircher-oedipus', 'steiner-ga-353', 'zohar']));
-});
-
-describe('snapshotOf', () => {
-  test('reads the commit and date out of SNAPSHOT.md', () => {
-    const md = '- zohar-symbols commit: `abc123`\n- Snapshot date: 2026-12-05\n';
-    expect(snapshotOf(md)).toEqual({ commit: 'abc123', date: '2026-12-05' });
-  });
-  test('throws when either is missing, rather than print a blank provenance', () => {
-    expect(() => snapshotOf('nothing')).toThrow();
-  });
 });

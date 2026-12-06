@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Tree from '../../components/Tree.astro';
 import PathDialog from '../../components/PathDialog.astro';
 import { fill, LANGS, otherLang, t, type Lang } from '../../lib/i18n';
-import { allRoutes, homeUrl, walkOf } from '../../lib/routes';
+import { allRoutes, homeUrl, SEGMENTS, walkOf } from '../../lib/routes';
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -49,6 +49,7 @@ const resume = walk.map((w, i) => ({ href: w.url, text: fill(t(lang, 'walk.conti
     <h1 slot="title">{t(lang, 'site.title')}</h1>
     <div slot="below" data-continue-slot data-continue={JSON.stringify(resume)}>
       {first && <a href={first}>{t(lang, 'walk.take')}</a>}
+      <p class="last-page" data-last-slot data-text={t(lang, 'home.last')} data-walk={`/${lang}/${SEGMENTS[lang].walk}/`} hidden><a href={homeUrl(lang)}></a></p>
     </div>
   </Tree>
   <PathDialog lang={lang} />
@@ -56,6 +57,9 @@ const resume = walk.map((w, i) => ({ href: w.url, text: fill(t(lang, 'walk.conti
 
 <script>
   import { mountContinue } from '../../components/walk';
+  import { mountLast } from '../../components/last-page';
   const slot = document.querySelector<HTMLElement>('[data-continue-slot]');
   if (slot) mountContinue(slot);
+  const last = document.querySelector<HTMLElement>('[data-last-slot]');
+  if (last) mountLast(last, document.documentElement.lang as 'es' | 'en');
 </script>
