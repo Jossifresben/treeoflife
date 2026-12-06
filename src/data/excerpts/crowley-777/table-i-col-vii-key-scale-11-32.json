@@ -1,0 +1,16 @@
+{
+  "work": "crowley-777",
+  "locus": "Table I, col. VII, key scale 11–32",
+  "url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_sha256": "aa57637fb1bb85e6dec6ff870ac9262b6bed5552c1805c3b3b29820a7914ede2",
+  "page": 18,
+  "retrieved": "2026-12-06",
+  "licence": "Published in 1909, it is public domain in the US; Crowley died in 1947, so it has been public domain in the EU and UK since 2018. The scan is The 100th Monkey Press's; the site cites cells of the book's tables, transcribed by a model, and does not show the scan",
+  "text": "Key Scale and col. VII. English of Col. VI.\n11 Air\n12 Mercury\n13 Luna\n14 Venus\n15 Aries\n16 Taurus\n17 Gemini\n18 Cancer\n19 Leo\n20 Virgo\n21 Jupiter\n22 Libra\n23 Water\n24 Scorpio\n25 Sagittarius\n26 Capricornus\n27 Mars\n28 Aquarius\n29 Pisces\n30 Sol\n31 Fire\n32 Saturn",
+  "sha256": "24052d700d09e16ecbcfa602a19416932f9534d2263ff3d631bbddbf5452176a",
+  "transcription": {
+    "by": "model",
+    "note": "dot leaders, and the triangles printed after the names of the signs, are not transcribed"
+  }
+}

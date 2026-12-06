@@ -1,0 +1,16 @@
+{
+  "work": "crowley-777",
+  "locus": "Table I, col. II, key scale 11–32",
+  "url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_sha256": "aa57637fb1bb85e6dec6ff870ac9262b6bed5552c1805c3b3b29820a7914ede2",
+  "page": 19,
+  "retrieved": "2026-12-06",
+  "licence": "Published in 1909, it is public domain in the US; Crowley died in 1947, so it has been public domain in the EU and UK since 2018. The scan is The 100th Monkey Press's; the site cites cells of the book's tables, transcribed by a model, and does not show the scan",
+  "text": "Key Scale (col. I) and col. II.* Hebrew Names of Numbers and Letters.\n11 אלף\n12 בית\n13 גמל\n14 דלת\n15 הה\n16 וו\n17 זין\n18 חית\n19 טית\n20 יוד\n21 כף\n22 למד\n23 מים\n24 נון\n25 סמך\n26 עין\n27 פה\n28 צדי\n29 קוף\n30 ריש\n31 שין\n32 תו",
+  "sha256": "d700c9b0d6f350aaca7c9153d31918bb64f6513646f9d71f29aafb88e6283f05",
+  "transcription": {
+    "by": "model",
+    "note": "dot leaders, and a former owner's handwritten transliterations beside the Hebrew, are not transcribed"
+  }
+}

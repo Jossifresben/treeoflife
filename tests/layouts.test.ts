@@ -331,3 +331,65 @@ describe('the Gra’s tree', () => {
     expect(ky < dy && dy < ty).toBe(true);
   });
 });
+
+// Task 9a of Plan 2a, rulings R26, R30, R31, R33: Kircher's tree takes its attributions and tarot from Crowley's 777
+// (1909), Table I, cols. VII and XIV, key scale 11–32, with col. II giving the letter of each row. The book is a scan
+// with no text layer, so each column is cited by its own excerpt, the model's transcription of one PDF page.
+describe('Kircher’s tree: attributions and tarot from 777 (1909)', () => {
+  const k = loadLayout('kircher')!;
+  const excerpt = (work: string, locus: string) => JSON.parse(readFileSync(excerptPath(work, locus), 'utf8')) as Excerpt;
+  const COLS = [
+    { locus: 'Table I, col. II, key scale 11–32', page: 19 },
+    { locus: 'Table I, col. VII, key scale 11–32', page: 18 },
+    { locus: 'Table I, col. XIV, key scale 11–32', page: 20 },
+  ];
+  // Key scale 11–32 only (the rows "31 bis" and "32 bis" are not cited): row number -> cell, as transcribed.
+  const rows = (locus: string) => new Map([...excerpt('crowley-777', locus).text.matchAll(/^(\d+) (.+)$/gm)]
+    .map(([, n, cell]) => [Number(n), cell.trim()] as const).filter(([n]) => n >= 11 && n <= 32));
+  // How the 1909 table names each letter (col. II), attribution (col. VII) and card (col. XIV), as the site's ids.
+  const LETTER: Record<string, LetterId> = {
+    'אלף': 'aleph', 'בית': 'bet', 'גמל': 'gimel', 'דלת': 'dalet', 'הה': 'he', 'וו': 'vav', 'זין': 'zayin', 'חית': 'het',
+    'טית': 'tet', 'יוד': 'yod', 'כף': 'kaf', 'למד': 'lamed', 'מים': 'mem', 'נון': 'nun', 'סמך': 'samekh', 'עין': 'ayin',
+    'פה': 'pe', 'צדי': 'tsadi', 'קוף': 'qof', 'ריש': 'resh', 'שין': 'shin', 'תו': 'tav',
+  };
+  const ATTR: Record<string, string> = {
+    Air: 'air', Water: 'water', Fire: 'fire', Mercury: 'mercury', Luna: 'moon', Venus: 'venus', Jupiter: 'jupiter',
+    Mars: 'mars', Sol: 'sun', Saturn: 'saturn', Aries: 'aries', Taurus: 'taurus', Gemini: 'gemini', Cancer: 'cancer',
+    Leo: 'leo', Virgo: 'virgo', Libra: 'libra', Scorpio: 'scorpio', Sagittarius: 'sagittarius', Capricornus: 'capricorn',
+    Aquarius: 'aquarius', Pisces: 'pisces',
+  };
+  const TAROT: Record<string, string> = {
+    'The Fool': 'fool', 'The Juggler': 'magician', 'The High Priestess': 'high-priestess', 'The Empress': 'empress',
+    'The Emperor': 'emperor', 'The Hierophant': 'hierophant', 'The Lovers': 'lovers', 'The Chariot': 'chariot',
+    Strength: 'strength', Hermit: 'hermit', 'Wheel of Fortune': 'wheel', Justice: 'justice', 'The Hanged Man': 'hanged-man',
+    Death: 'death', Temperance: 'temperance', 'The Devil': 'devil', 'The House of God': 'tower', 'The Star': 'star',
+    'The Moon': 'moon', 'The Sun': 'sun', 'The Angel or Last Judgment': 'judgement', 'The Universe': 'world',
+  };
+
+  test('cites 777, Table I, cols. VII and XIV, key scale 11–32, with the excerpts of cols. II, VII and XIV among its supports', () => {
+    expect(k.attributions_source).toEqual({ work: 'crowley-777', locus: 'Table I, cols. VII and XIV, key scale 11–32' });
+    const route = workById('crowley-777').retrieve as { route: string; url: string; pdf_url?: string; pdf_sha256: string };
+    expect(route.route).toBe('scan');
+    for (const { locus, page } of COLS) {
+      expect(k.supports, locus).toContainEqual(expect.objectContaining({ work: 'crowley-777', locus }));
+      expect(existsSync(excerptPath('crowley-777', locus)), locus).toBe(true);
+      const e = excerpt('crowley-777', locus);
+      expect(e, locus).toMatchObject({ page, url: route.url, pdf_url: route.pdf_url, pdf_sha256: route.pdf_sha256 });
+      expect(e.transcription?.by, locus).toBe('model');
+      expect(e.transcription, locus).not.toHaveProperty('checked_by');
+      expect([...rows(locus).keys()].sort((a, b) => a - b), locus).toEqual(Array.from({ length: 22 }, (_, i) => 11 + i));
+    }
+  });
+  test('each path’s attribution and tarot card are the ones 777 gives its letter’s row', () => {
+    const [letters2, attrs7, tarot14] = COLS.map((c) => rows(c.locus));
+    const byLetter = new Map([...letters2].map(([n, name]) => [LETTER[name], n]));
+    expect(byLetter.size).toBe(22);
+    for (const p of k.paths) {
+      const n = byLetter.get(p.letter);
+      expect(n, p.letter).toBeDefined();
+      expect(ATTR[attrs7.get(n!)!], `${p.letter}: col. VII row ${n} is "${attrs7.get(n!)}"`).toBe(p.attribution);
+      const card = tarot14.get(n!)!.split(/\s*—\s*/)[0];
+      expect(TAROT[card], `${p.letter}: col. XIV row ${n} is "${tarot14.get(n!)}"`).toBe(p.tarot);
+    }
+  });
+});

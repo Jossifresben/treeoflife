@@ -138,8 +138,9 @@ i, em, cite { font-style: italic; }
   font-weight: 400;
   line-height: 1.3;
 }
-/* A quoted Hebrew passage is followed by its translation, set in italics (Jossi, 2026-12-05) */
-blockquote[lang='he'] + blockquote { font-style: italic; }
+/* A passage quoted in its own language (the blockquote names it) is followed by its translation, set in italics:
+   under Hebrew (Jossi, 2026-12-05), and under French, English or Latin alike */
+blockquote[lang] + blockquote { font-style: italic; }
 
 /* Draft banner: preview builds only */
 [data-draft] {

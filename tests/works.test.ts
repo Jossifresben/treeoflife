@@ -84,3 +84,28 @@ test('every scan-route work names its landing page and the local PDF’s sha256,
     expect(x.retrieve.pdf_sha256, x.id).toMatch(/^[0-9a-f]{64}$/);
   }
 });
+// Task 9a of Plan 2a. 777 is cited from its first edition (1909), a scan with no text layer, through the scan route
+// (rulings R26, R30, R31, R33): the URL Jossi gave, never fetched, is both url and pdf_url, and the sha256 pins his copy.
+// Its edition line states only what the title page (PDF p. 7) shows.
+test('777 is the 1909 first edition, cited from The 100th Monkey Press scan through the scan route', () => {
+  const w = workById('crowley-777');
+  const PDF = 'https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf';
+  expect(w.retrieve).toEqual({ route: 'scan', url: PDF, pdf_url: PDF, pdf_sha256: 'aa57637fb1bb85e6dec6ff870ac9262b6bed5552c1805c3b3b29820a7914ede2' });
+  expect(w.edition).toMatch(/^777 vel Prolegomena Symbolica… London and Felling-on-Tyne, The Walter Scott Publishing Co\., Ltd\. 1909/);
+  expect(w.edition).not.toMatch(/1955|Revised/);
+  expect(w.licence).toMatch(/100th Monkey Press/);
+  expect(w.licence).not.toMatch(/1955/);
+});
+// The Hermetic sefirah pages date each reading from its work's edition line, so each line states what the retrieved
+// scan's title page shows: Kircher's Tomus II, pars prima (Classis IV, the Cabala, is in this part), and the
+// second edition of Lévi's Dogme et rituel, the one the Internet Archive's scans hold.
+test('the edition lines of Kircher and Lévi state the parts and editions their text files hold', () => {
+  const kircher = workById('kircher-oedipus');
+  expect(kircher.retrieve).toMatchObject({ route: 'url', text_url: 'https://archive.org/download/A027083/A027083_djvu.txt' });
+  expect(kircher.edition).toMatch(/pars prima/i);
+  expect(kircher.edition).toMatch(/1653/);
+  const levi = workById('levi-dogme-rituel');
+  expect(levi.edition).toMatch(/Deuxième édition/);
+  expect(levi.edition).toMatch(/1861/);
+  expect(levi.edition).not.toMatch(/1854|1856/);
+});

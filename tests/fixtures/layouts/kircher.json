@@ -6,8 +6,25 @@
   },
   "attributions_source": {
     "work": "crowley-777",
-    "locus": "attributions and tarot after the Golden Dawn, as tabulated in Crowley"
+    "locus": "Table I, cols. VII and XIV, key scale 11–32"
   },
+  "supports": [
+    {
+      "work": "crowley-777",
+      "locus": "Table I, col. II, key scale 11–32",
+      "what": "the letter of each row of the key scale, from אלף (11) to תו (32), PDF p. 19"
+    },
+    {
+      "work": "crowley-777",
+      "locus": "Table I, col. VII, key scale 11–32",
+      "what": "the element, planet or sign of each row, from Air (11) to Saturn (32), PDF p. 18"
+    },
+    {
+      "work": "crowley-777",
+      "locus": "Table I, col. XIV, key scale 11–32",
+      "what": "the tarot card of each row, from The Fool (11) to The Universe (32), PDF p. 20"
+    }
+  ],
   "nodes": {
     "keter": [
       0.5,

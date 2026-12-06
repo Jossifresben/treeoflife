@@ -284,12 +284,12 @@
       "es": "Athanasius Kircher",
       "en": "Athanasius Kircher"
     },
-    "edition": "Rome, 1653",
-    "licence": "Public domain (1653); the scan on the Internet Archive is a public-domain reproduction",
+    "edition": "Tomus II, pars prima, «complectens sex priores classes» (its Classis IV is the Cabala Hebraeorum); Rome, Ex Typographia Vitalis Mascardi, 1653, as the Internet Archive's record of item A027083 gives it (copy of the Biblioteca de la Universidad de Sevilla)",
+    "licence": "Public domain (1653); the Internet Archive item carries the Public Domain Mark 1.0",
     "retrieve": {
       "route": "url",
-      "url": "https://archive.org/details/AthanasiiKircheriOedipusAegyptiacusVolII1653",
-      "text_url": "https://archive.org/download/AthanasiiKircheriOedipusAegyptiacusVolII1653/Athanasii%20Kircheri%20-%20Oedipus%20Aegyptiacus%20Vol%20II%201653_djvu.txt"
+      "url": "https://archive.org/details/A027083",
+      "text_url": "https://archive.org/download/A027083/A027083_djvu.txt"
     }
   },
   {
@@ -304,12 +304,13 @@
       "es": "Aleister Crowley",
       "en": "Aleister Crowley"
     },
-    "edition": "777 Revised (1955), which reprints the 1909 tables",
-    "licence": "Only the 1909 text (777) is used; the 1955 additions are not quoted. Published in 1909, it is public domain in the US; Crowley died in 1947, so it has been public domain in the EU and UK since 2018",
+    "edition": "777 vel Prolegomena Symbolica… London and Felling-on-Tyne, The Walter Scott Publishing Co., Ltd. 1909 (the title page, PDF p. 7 of the scan)",
+    "licence": "Published in 1909, it is public domain in the US; Crowley died in 1947, so it has been public domain in the EU and UK since 2018. The scan is The 100th Monkey Press's; the site cites cells of the book's tables, transcribed by a model, and does not show the scan",
     "retrieve": {
-      "route": "url",
-      "url": "https://archive.org/details/Liber777Revised",
-      "text_url": "https://archive.org/download/Liber777Revised/Liber777revised_djvu.txt"
+      "route": "scan",
+      "url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+      "pdf_url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+      "pdf_sha256": "aa57637fb1bb85e6dec6ff870ac9262b6bed5552c1805c3b3b29820a7914ede2"
     }
   },
   {
@@ -344,7 +345,7 @@
       "es": "Éliphas Lévi",
       "en": "Éliphas Lévi"
     },
-    "edition": "Paris, 1854–56; 2nd ed. 1861",
+    "edition": "Deuxième édition très augmentée, tome premier: Dogme; Paris, Germer Baillière, 1861 (the title page of this Internet Archive scan; a title search of the Archive on 2026-12-06 found no scan of the first edition)",
     "licence": "Public domain (19th century; author died 1875)",
     "retrieve": {
       "route": "url",

@@ -1,0 +1,21 @@
+{
+  "work": "crowley-777",
+  "locus": "Table IV, col. CIII, key scale 1–10",
+  "url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_sha256": "aa57637fb1bb85e6dec6ff870ac9262b6bed5552c1805c3b3b29820a7914ede2",
+  "page": 36,
+  "retrieved": "2026-12-06",
+  "licence": "Published in 1909, it is public domain in the US; Crowley died in 1947, so it has been public domain in the EU and UK since 2018. The scan is The 100th Monkey Press's; the site cites cells of the book's tables, transcribed by a model, and does not show the scan",
+  "text": "Key Scale | col. CIII.* The Ten Divisions of the Body of God.\n1 Cranium\n2 Cerebrum dextrum\n3 Cerebrum sinistrum\n4 Brachium dextrum\n5 Brachium sinistrum\n6 Totum corpus a gutture usque ad membrum sanctum\n7 Pes dexter\n8 Pes sinister\n9 Signum fœderis sancti\n10 Corolla quæ est in Jesod",
+  "sha256": "24b867ae222836816dbf923765ad5fdfd8677e87f57a5f5712154c2428ba1a78",
+  "transcription": {
+    "by": "model",
+    "note": "dot leaders are not transcribed; a cell printed on two lines is given on one"
+  },
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Escala clave | col. CIII. Las diez divisiones del cuerpo de Dios.\n1 Cráneo\n2 Cerebro derecho\n3 Cerebro izquierdo\n4 Brazo derecho\n5 Brazo izquierdo\n6 Todo el cuerpo, desde la garganta hasta el miembro santo\n7 Pie derecho\n8 Pie izquierdo\n9 Señal de la alianza santa\n10 La pequeña corona que está en Yesod"
+  }
+}

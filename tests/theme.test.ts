@@ -36,3 +36,9 @@ test('the header strings exist in both languages', () => {
   expect(en['theme.dark']).toBe('Dark theme');
   expect(es['theme.dark']).toBe('Tema oscuro');
 });
+// A passage quoted in its own language is followed by its translation, set in italics: under Hebrew (Jossi, 2026-12-05)
+// and under French, English or Latin alike (Task 9a). The quoted passage names its language; the translation does not.
+test('the translation right after a quoted passage that names its language is set in italics, whatever the language', () => {
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  expect(css).toMatch(/(^|[\s,}])blockquote\[lang\]\s*\+\s*blockquote\s*\{\s*font-style:\s*italic;?\s*\}/m);
+});

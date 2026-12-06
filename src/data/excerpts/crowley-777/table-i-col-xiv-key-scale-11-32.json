@@ -1,0 +1,16 @@
+{
+  "work": "crowley-777",
+  "locus": "Table I, col. XIV, key scale 11–32",
+  "url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_sha256": "aa57637fb1bb85e6dec6ff870ac9262b6bed5552c1805c3b3b29820a7914ede2",
+  "page": 20,
+  "retrieved": "2026-12-06",
+  "licence": "Published in 1909, it is public domain in the US; Crowley died in 1947, so it has been public domain in the EU and UK since 2018. The scan is The 100th Monkey Press's; the site cites cells of the book's tables, transcribed by a model, and does not show the scan",
+  "text": "Key Scale and col. XIV. General Attribution of Tarot.\n11 The Fool—[Swords] Emperors or Princes\n12 The Juggler\n13 The High Priestess\n14 The Empress\n15 The Emperor\n16 The Hierophant\n17 The Lovers\n18 The Chariot\n19 Strength\n20 Hermit\n21 Wheel of Fortune\n22 Justice\n23 The Hanged Man—[Cups] Queens\n24 Death\n25 Temperance\n26 The Devil\n27 The House of God\n28 The Star\n29 The Moon\n30 The Sun\n31 The Angel or Last Judgment—[Wands] Kings or Knights\n32 The Universe",
+  "sha256": "58db17c786eed6196fb6ebd07875f6ccf4ac283270112f8ee2e4cc1e6269e552",
+  "transcription": {
+    "by": "model",
+    "note": "dot leaders are not transcribed; a cell printed on two lines is given on one, and the spaced dash of row 23 as the others"
+  }
+}
