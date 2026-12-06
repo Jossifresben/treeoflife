@@ -123,7 +123,8 @@ describe('the real content', () => {
   // two passages of Sha'ar HaHakdamot (Introductions 1:11-12) in which Vital names his master and his book.
   test('Vital is credited «Isaac Luria, según Jaim Vital», and a page that names Luria cites where Vital names him', () => {
     const pages = contentFiles('src/content/pages').map((f) => ({ f, text: readFileSync(f, 'utf8') })).map((p) => ({ ...p, front: frontOf(p.text) }));
-    expect(pages.filter(({ front }) => /Vital/.test(front.period ?? '') && !/Isaac Luria, según Jaim Vital/.test(front.period ?? '')).map(({ f }) => f)).toEqual([]);
+    // The English twins say it in English («Isaac Luria, according to Chaim Vital»); tests/content-english.test.ts checks them.
+    expect(pages.filter(({ front }) => front.lang !== 'en' && /Vital/.test(front.period ?? '') && !/Isaac Luria, según Jaim Vital/.test(front.period ?? '')).map(({ f }) => f)).toEqual([]);
     const cites = (front: (typeof pages)[number]['front'], locus: string) => !!front.sources?.some((s) => s.work === 'shaar-hahakdamot' && s.locus === locus);
     const naming = pages.filter(({ text }) => /Luria/.test(text));
     expect(naming.length).toBeGreaterThan(0);

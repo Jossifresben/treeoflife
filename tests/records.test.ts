@@ -23,7 +23,9 @@ describe('the Sefaria index records', () => {
     }
   });
   test('every Sefaria work a page or a data file cites has its record', () => {
-    const sefaria = citedWorkIds('.').filter((id) => workById(id).retrieve?.route === 'sefaria');
+    // A Bible version on Sefaria (jps1917) has no index record of its own: Sefaria indexes the Bible book by book, and
+    // api/v2/raw/index/Bible answers «No book named 'Bible'». No period line takes a year from a Bible version.
+    const sefaria = citedWorkIds('.').filter((id) => workById(id).retrieve?.route === 'sefaria' && !('verses' in (workById(id).retrieve ?? {})));
     expect(sefaria.length).toBeGreaterThan(0);
     for (const id of sefaria) expect(existsSync(recordPath(id)), id).toBe(true);
   });
