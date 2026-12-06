@@ -5,7 +5,7 @@ lens: western
 title: Guevurá
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Geburah
@@ -25,6 +25,8 @@ sources:
     locus: Table IV, col. CIII, key scale 1–10
   - work: crowley-777
     locus: Title page
+  - work: mathers-kabbalah-unveiled
+    locus: "Title page, imprint"
 meaning: Fuerza
 divine_name: 'אלהים גבור'
 body: Brazo izquierdo
@@ -32,7 +34,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Para Éliphas Lévi, la bondad exige rigor. Lo dice en su *Dogme*, que esta lente lee en la segunda edición. A su lado hablan dos autores más del esoterismo occidental: S. L. MacGregor Mathers, con *The Kabbalah Unveiled*, y Aleister Crowley, con las tablas de *777* (1909). En la lista de Lévi, la línea de Guevurá (<span lang="he" dir="rtl">גבורה</span>) es esta:
+Para Éliphas Lévi, la bondad exige rigor. Lo dice en su *Dogme*, que esta lente lee en la segunda edición. A su lado hablan dos autores más del esoterismo occidental: S. L. MacGregor Mathers, cuyo *The Kabbalah Unveiled* es de 1887, y Aleister Crowley, con las tablas de *777* (1909). En la lista de Lévi, la línea de Guevurá (<span lang="he" dir="rtl">גבורה</span>) es esta:
 
 <blockquote lang="fr">La Rigueur nécessitée par la Sagesse même et par la bonté. Souffrir le mal, c'est empêcher le bien.</blockquote>
 

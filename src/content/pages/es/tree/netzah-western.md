@@ -37,6 +37,8 @@ sources:
     locus: Dogme, ch. X («Réalisés, ils s'appellent…»)
   - work: crowley-777
     locus: Title page
+  - work: kircher-oedipus
+    locus: "Title page, imprint"
 meaning: Victoria
 divine_name: 'יהוה צבאות'
 body: Pie derecho

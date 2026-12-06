@@ -5,7 +5,7 @@ lens: western
 title: Jojmá
 lang: es
 label: western-esoteric
-period: Athanasius Kircher (Cábala cristiana); S. L. MacGregor Mathers; Aleister Crowley, 1909
+period: Athanasius Kircher (Cábala cristiana); S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
 sources:
   - work: kircher-oedipus
     locus: Classis IV, cap. VIII, § II (Chochma)
@@ -27,6 +27,10 @@ sources:
     locus: Introduction §43
   - work: crowley-777
     locus: Title page
+  - work: mathers-kabbalah-unveiled
+    locus: "Title page, imprint"
+  - work: kircher-oedipus
+    locus: "Title page, imprint"
 meaning: Sabiduría
 divine_name: 'יה'
 body: Cerebro derecho
@@ -44,4 +48,4 @@ Generación, Hijo y Tríada son vocabulario cristiano. Las páginas de Jojmá en
 
 Crowley la pone en su segunda fila. El cielo que le asigna, «la esfera del Zodíaco o de las estrellas fijas», queda cerca del de Kircher, para quien Dios derrama por ella su influjo sobre el firmamento, «la bóveda de las estrellas fijas». La tabla le da además el nombre divino Yah (<span lang="he" dir="rtl">יה</span>), los cuatro doses con «reyes o caballeros», y el *Cerebrum dextrum*, el lado derecho del cerebro.
 
-Mathers la leía de otro modo: una potencia masculina y activa, «el Padre activo y evidente», al que está unida la Madre, la tercera sefirá. Recoge además otro nombre suyo: AB, el Padre.
+Mathers, en 1887, la leía de otro modo: una potencia masculina y activa, «el Padre activo y evidente», al que está unida la Madre, la tercera sefirá. Recoge además otro nombre suyo: AB, el Padre.

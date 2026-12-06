@@ -309,7 +309,7 @@
       "es": "Athanasius Kircher",
       "en": "Athanasius Kircher"
     },
-    "edition": "First published 1652 (Wikidata Q475492, publication date P577). The text cited is Tomus Secundus, Pars Prima, «Complectens Sex priores Classes» (its Classis IV is the Cabala Hebraeorum); Romae, Ex Typographia Vitalis Mascardi, Anno MDCLIII (1653), as the title page of the scan (Internet Archive item A027083) reads",
+    "edition": "First published 1652 (Wikidata Q475492, publication date P577). The text cited is Tomus Secundus, Pars Prima, «Complectens Sex priores Classes» (its Classis IV is the Cabala Hebraeorum); Romae, Ex Typographia Vitalis Mascardi, Anno MDCLIII (1653), as the title page of the scan (Internet Archive item A027083) reads; its text layer gives the imprint as «Ex Typographia Vitalis Mafcardi> Anno M DG LIII.» (excerpt «Title page, imprint»)",
     "first_published": { "qid": "Q475492", "property": "P577", "year": 1652 },
     "licence": "Public domain (1653); the Internet Archive item carries the Public Domain Mark 1.0",
     "retrieve": {
@@ -351,7 +351,7 @@
       "es": "S. L. MacGregor Mathers",
       "en": "S. L. MacGregor Mathers"
     },
-    "edition": "London, 1887",
+    "edition": "London, 1887, as the imprint in the scan's text layer reads: «LONDON EN ORGE REDWAY 1887» (excerpt «Title page, imprint»)",
     "licence": "Public domain (1887; author died 1918)",
     "retrieve": {
       "route": "url",

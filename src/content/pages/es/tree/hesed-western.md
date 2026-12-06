@@ -5,7 +5,7 @@ lens: western
 title: Jésed
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Chesed
@@ -25,6 +25,8 @@ sources:
     locus: Dogme, ch. X («la sévérité et la miséricorde»)
   - work: crowley-777
     locus: Title page
+  - work: mathers-kabbalah-unveiled
+    locus: "Title page, imprint"
 meaning: Misericordia
 divine_name: 'אל'
 body: Brazo derecho
@@ -32,7 +34,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Misericordia: así traducen Jésed (<span lang="he" dir="rtl">חסד</span>) Éliphas Lévi, S. L. MacGregor Mathers y Aleister Crowley, tres autores del esoterismo occidental. De Lévi se cita el *Dogme* en su segunda edición; de Mathers, *The Kabbalah Unveiled*, y de Crowley, las tablas de *777*, que publicó en 1909.
+Misericordia: así traducen Jésed (<span lang="he" dir="rtl">חסד</span>) Éliphas Lévi, S. L. MacGregor Mathers y Aleister Crowley, tres autores del esoterismo occidental. De Lévi se cita el *Dogme* en su segunda edición; Mathers publicó *The Kabbalah Unveiled* en 1887, y Crowley sus tablas, *777*, en 1909.
 
 Mathers recoge dos nombres para ella: Chesed, «Misericordia o Amor», y Guedulá, «Grandeza o Magnificencia». Nace, dice, de la unión de Jojmá y Biná, y es una potencia masculina. El nombre divino que la representa es El (<span lang="he" dir="rtl">אל</span>), «el Poderoso».
 

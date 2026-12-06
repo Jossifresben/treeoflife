@@ -5,7 +5,7 @@ lens: western
 title: Tiféret
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
 sources:
   - work: mathers-kabbalah-unveiled
     locus: Introduction §47, p. 25
@@ -27,6 +27,8 @@ sources:
     locus: Fifth Gate, Sixth Sefirah 262
   - work: crowley-777
     locus: Title page
+  - work: mathers-kabbalah-unveiled
+    locus: "Title page, imprint"
 meaning: Belleza
 divine_name: 'יהוה אלוה ודעת'
 body: Todo el cuerpo, desde la garganta hasta el miembro santo
@@ -34,7 +36,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Cuando se unen la justicia y la misericordia, sale la belleza. Así llega S. L. MacGregor Mathers a la sexta sefirá, Tiféret (<span lang="he" dir="rtl">תפארת</span>), en *The Kabbalah Unveiled*, que apareció en Londres. Mathers escribe desde el esoterismo occidental, y a esa corriente pertenecen también las otras dos voces de esta página: Éliphas Lévi, cuyo *Dogme* se lee aquí según la segunda edición, y Aleister Crowley, que sacó *777* en 1909.
+Cuando se unen la justicia y la misericordia, sale la belleza. Así llega S. L. MacGregor Mathers a la sexta sefirá, Tiféret (<span lang="he" dir="rtl">תפארת</span>), en *The Kabbalah Unveiled*, que apareció en Londres en 1887. Mathers escribe desde el esoterismo occidental, y a esa corriente pertenecen también las otras dos voces de esta página: Éliphas Lévi, cuyo *Dogme* se lee aquí según la segunda edición, y Aleister Crowley, que sacó *777* en 1909.
 
 Mathers ve en ella la sefirá que une, nacida de las dos que la preceden, y traduce su nombre: «Belleza o Mansedumbre». Con ella, dice, se completa la segunda tríada. La representa el nombre divino Eloah va-Dáat.
 

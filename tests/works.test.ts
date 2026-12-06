@@ -63,6 +63,7 @@ test('citeLine gives a url or scan locus the site’s locus words in the page la
     ['mathers-kabbalah-unveiled', 'Preface', 'Prefacio'],
     ['crowley-777', 'Table I, cols. II, III and V, key scale 1–10', 'Tabla I, cols. II, III y V, escala clave 1–10'],
     ['crowley-777', 'Title page', 'Portada'],
+    ['mathers-kabbalah-unveiled', 'Title page, imprint', 'Portada, pie de imprenta'],
     ['levi-dogme-rituel', 'Dogme, ch. X («Mais Géburah et Chesed…»)', 'Dogme, cap. X («Mais Géburah et Chesed…»)'],
     ['levi-dogme-rituel', 'Dogme, ch. X, Jesod, continued', 'Dogme, cap. X, Jesod, continuación'],
     ['kircher-oedipus', 'Classis IV, cap. VIII, closing paragraph', 'Classis IV, cap. VIII, párrafo final'],

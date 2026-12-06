@@ -5,7 +5,7 @@ lens: western
 title: Maljut
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Malchut
@@ -35,6 +35,8 @@ sources:
     locus: Introduction §51, p. 27
   - work: crowley-777
     locus: Title page
+  - work: mathers-kabbalah-unveiled
+    locus: "Title page, imprint"
 meaning: Reino
 divine_name: 'אדני מלך'
 body: La pequeña corona que está en Yesod
@@ -42,7 +44,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Éliphas Lévi cierra con la décima sefirá, Maljut (<span lang="he" dir="rtl">מלכות</span>), la lista que da en su *Dogme*, en el capítulo X. Aquí se usa su segunda edición. Al esoterismo occidental pertenecen Lévi, S. L. MacGregor Mathers, que publicó *The Kabbalah Unveiled*, y Aleister Crowley, que dio a conocer las tablas de *777* en 1909. Esta es la línea de Lévi:
+Éliphas Lévi cierra con la décima sefirá, Maljut (<span lang="he" dir="rtl">מלכות</span>), la lista que da en su *Dogme*, en el capítulo X. Aquí se usa su segunda edición. Al esoterismo occidental pertenecen Lévi, S. L. MacGregor Mathers, que en 1887 publicó *The Kabbalah Unveiled*, y Aleister Crowley, que dio a conocer las tablas de *777* en 1909. Esta es la línea de Lévi:
 
 <blockquote lang="fr">Le Royaume, c'est l'univers, c'est la création tout entière, l'œuvre et le miroir de Dieu […]</blockquote>
 
