@@ -5,7 +5,7 @@ lens: western
 title: Guevurá
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, versión inglesa de 1714
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Geburah
@@ -26,9 +26,17 @@ sources:
   - work: crowley-777
     locus: "Table IV, col. CXXI, key scale 0–10"
   - work: crowley-777
+    locus: "Table III, col. LXXXI, key scale 12–32"
+  - work: aesch-mezareph
+    locus: "Ch. I, Geburah"
+  - work: aesch-mezareph
+    locus: "Ch. I, the second order"
+  - work: crowley-777
     locus: Title page
   - work: mathers-kabbalah-unveiled
     locus: "Title page, imprint"
+  - work: aesch-mezareph
+    locus: "Title page"
 meaning: Fuerza
 divine_name: 'אלהים גבור'
 body: Brazo izquierdo
@@ -48,3 +56,5 @@ Lévi ve a Guevurá y a Jésed como un par al que la corona sostiene desde lo al
 En la introducción de Mathers, Guevurá es «fuerza o fortaleza», y se la llama también Din, «Justicia», y Pajad, «Temor». Emana de Jésed, dice, como potencia femenina y pasiva. Uno de los nombres divinos que la representan, según Mathers, es el mismo que trae Crowley: Elohim Guibor (<span lang="he" dir="rtl">אלהים גבור</span>).
 
 A Marte, su planeta en la tabla de Crowley, la columna hebrea lo llama Madim (<span lang="he" dir="rtl">מאדים</span>); Mathers traduce «fuerza vehemente». *Strength*, fuerza, es la palabra inglesa de su casilla. El tarot le da los cuatro cincos, y el cuerpo de Dios, el *Brachium sinistrum*: el brazo izquierdo, frente al derecho de Jésed.
+
+Para el *Aesch Mezareph*, un texto alquímico que esta lente lee en la versión inglesa de 1714, el metal de Guevurá es el oro. Lo pone ahí «según la opinión más común de los cabalistas», y cita a Job: el oro viene del norte. Su sitio es ese «no solo por su color, sino por su calor y su azufre». El otro orden del mismo capítulo le deja el oro. *777* reparte los metales de otro modo: en su columna de los metales, el oro es de Resh, el sendero del Sol, y el hierro, de Pe, el sendero de Marte, que es el planeta de Guevurá en la tabla de Crowley.

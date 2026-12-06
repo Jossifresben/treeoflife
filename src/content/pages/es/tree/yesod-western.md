@@ -5,7 +5,7 @@ lens: western
 title: Yesod
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, versión inglesa de 1714
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Jesod
@@ -25,6 +25,10 @@ sources:
     locus: Table IV, col. CIII, key scale 1–10
   - work: crowley-777
     locus: "Table IV, col. CXXI, key scale 0–10"
+  - work: aesch-mezareph
+    locus: "Ch. I, Jesod"
+  - work: aesch-mezareph
+    locus: "Ch. I, the second order"
   - work: mathers-kabbalah-unveiled
     locus: Book of Concealed Mystery, ch. I §34, note
   - work: tikkunei-zohar
@@ -35,6 +39,8 @@ sources:
     locus: Title page
   - work: mathers-kabbalah-unveiled
     locus: "Title page, imprint"
+  - work: aesch-mezareph
+    locus: "Title page"
 meaning: Fundamento
 divine_name: 'שדי אל חי'
 body: Señal de la alianza santa
@@ -56,5 +62,7 @@ Y concluye: es lo que «llamamos en filosofía lo absoluto».
 Mathers cuenta que las dos sefirot anteriores produjeron Yesod, «el Fundamento o Base», y que con ella queda formada la tercera tríada. Dos nombres divinos la representan, El Jai, «el Poderoso Viviente», y Shadái; Crowley los junta en una sola casilla: <span lang="he" dir="rtl">שדי אל חי</span>.
 
 Mathers y Crowley coinciden en su astro, la Luna. *777* le asigna la esfera lunar, y una nota de Mathers lo dice a su modo: en Asiyá, uno de los cuatro mundos donde obran las sefirot, el Sol se refiere a Tiféret y la Luna a Yesod. Los cuatro nueves del tarot le vienen de la tabla de Crowley, y en otra tabla de *777*, la del cuerpo de Dios, Yesod es el *Signum fœderis sancti*, la señal de la alianza santa. En otra nota, Mathers explica que el «sendero del fundamento» es Yesod, el sexto miembro de Microprosopus, el hijo, y que «simboliza el poder reproductor».
+
+El *Aesch Mezareph*, un texto alquímico que esta lente lee en la versión inglesa de 1714, hace de Yesod la plata viva, el azogue. A esa plata, dice, se le da con propiedad el nombre de «viva», y esa agua viva es «el fundamento de toda la naturaleza y del arte metálico». Fundamento es lo que significa Yesod, y viviente es el Dios de El Jai. En otro orden del mismo capítulo, Yesod pasa a ser el plomo.
 
 La lente Cabalá comparte con esta lectura la señal y el nombre. Para los Tikunei ha-Zohar, una obra de esa misma tradición, Yesod es el remate del cuerpo, «señal del pacto santo», y Yosef Gikatilla le da el nombre santo El Jai. No están allí la Luna, los nueves del tarot ni lo absoluto de Lévi.

@@ -5,7 +5,7 @@ lens: western
 title: Hod
 lang: en
 label: western-esoteric
-period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714
 sources:
   - work: mathers-kabbalah-unveiled
     locus: Introduction §54
@@ -25,6 +25,10 @@ sources:
     locus: Table IV, col. CIII, key scale 1–10
   - work: crowley-777
     locus: "Table IV, col. CXXI, key scale 0–10"
+  - work: aesch-mezareph
+    locus: "Ch. I, Netzach and Hod"
+  - work: aesch-mezareph
+    locus: "Ch. I, the second order"
   - work: mathers-kabbalah-unveiled
     locus: Greater Holy Assembly §62, note
   - work: shaarei-orah
@@ -35,6 +39,8 @@ sources:
     locus: Title page
   - work: mathers-kabbalah-unveiled
     locus: "Title page, imprint"
+  - work: aesch-mezareph
+    locus: "Title page"
 meaning: Splendour
 divine_name: 'אלהים צבאות'
 body: Left foot
@@ -52,3 +58,5 @@ Lévi defines it by three victories that never end: “The Eternity of the victo
 The Kabbalah lens follows Joseph Gikatilla, for whom the thanksgivings are said beside Hod, and Netzach and Hod are the place from which the prophets draw their prophecy. Mercury and the tarot come into Hod with this other reading.
 
 Crowley puts Hod in the eighth row of his table. Its English word, *Splendour*, is Mathers’s, and its heaven is the sphere of Mercury. The Hebrew column writes Kokhav (<span lang="he" dir="rtl">כוכב</span>), and Mathers explains the word: “the stellar light.” Its cards are the four Eights, and its place among the members of God is the *Pes sinister*, the left foot. And in column XIII of *777*, which names the paths after the Sefer Yetzirah, or Book of Formation, Hod is the “Absolute or Perfect” intelligence.
+
+For the *Aesch Mezareph*, an alchemical text this lens reads in the English version of 1714, Hod has no metal of its own. It shares one with Netzach: the two sefirot “refer to the Hermaphroditic Brass,” and the two pillars of Solomon’s Temple, which refer to them, were of brass (1 Kings 7:15). In another order in the same chapter, Hod gets one of its own, copper, and Netzach tin.

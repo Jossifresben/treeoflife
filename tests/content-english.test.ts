@@ -378,7 +378,8 @@ describe('the English pages', () => {
   // Works written in English, quoted as they are (B15). A new English-original work goes here. A Latin passage of one of
   // them (Crowley's column CIII, B16) is caught by the blockquote loop below only when a page quotes it in a blockquote;
   // one a page rests on without quoting it in a blockquote needs its translation.en all the same, as B16 gave it.
-  const ENGLISH_WORKS = new Set(['mathers-kabbalah-unveiled', 'crowley-777', 'waite-pictorial-key']);
+  // The Aesch Mezareph is read in its English version of 1714 (alchemy design 2026-12-06).
+  const ENGLISH_WORKS = new Set(['mathers-kabbalah-unveiled', 'crowley-777', 'waite-pictorial-key', 'aesch-mezareph']);
   test('every excerpt an English page quotes in translation has translation.en, and no translation.en is marked checked yet', () => {
     const missing = new Set<string>();
     for (const p of en) {

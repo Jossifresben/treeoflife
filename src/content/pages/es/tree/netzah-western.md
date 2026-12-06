@@ -5,7 +5,7 @@ lens: western
 title: Nétsaj
 lang: es
 label: western-esoteric
-period: Athanasius Kircher (Cábala cristiana); Éliphas Lévi, 2.ª ed.; Aleister Crowley, 1909
+period: Athanasius Kircher (Cábala cristiana); Éliphas Lévi, 2.ª ed.; Aleister Crowley, 1909; Aesch Mezareph, versión inglesa de 1714
 sources:
   - work: kircher-oedipus
     locus: Classis IV, cap. VIII, § II (Netsah)
@@ -25,6 +25,10 @@ sources:
     locus: Table IV, col. CIII, key scale 1–10
   - work: crowley-777
     locus: "Table IV, col. CXXI, key scale 0–10"
+  - work: aesch-mezareph
+    locus: "Ch. I, Netzach and Hod"
+  - work: aesch-mezareph
+    locus: "Ch. I, the second order"
   - work: mathers-kabbalah-unveiled
     locus: Greater Holy Assembly §62, note
   - work: shaarei-orah
@@ -41,6 +45,8 @@ sources:
     locus: Title page
   - work: kircher-oedipus
     locus: "Title page, imprint"
+  - work: aesch-mezareph
+    locus: "Title page"
 meaning: Victoria
 divine_name: 'יהוה צבאות'
 body: Pie derecho
@@ -64,3 +70,5 @@ Lévi le dedica esta línea, en el décimo capítulo del *Dogme*:
 > La Victoria, es decir, el triunfo eterno de la inteligencia y de la justicia.
 
 Y la empareja con Hod. Jésed y Guevurá, explica, son dos principios que pueden mirarse en abstracto o en su realización. Realizados, escribe, «se llaman la estabilidad y el progreso, es decir, la eternidad y la victoria: Hod y Netsah».
+
+El *Aesch Mezareph*, un texto alquímico que esta lente lee en la versión inglesa de 1714, también las toma juntas: Nétsaj y Hod se refieren «al bronce hermafrodita». La prueba que da es el templo de Salomón, cuyas dos columnas, que se refieren a estas dos sefirot, eran de bronce (1 Reyes 7:15). En otro orden del mismo capítulo el par se separa: a Nétsaj le toca el estaño, y a Hod, el cobre.

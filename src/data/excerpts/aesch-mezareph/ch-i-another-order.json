@@ -1,0 +1,15 @@
+{
+  "work": "aesch-mezareph",
+  "locus": "Ch. I, another order",
+  "url": "https://archive.org/details/WestcottWWCollectaneaHermeticaVolume04",
+  "text_url": "https://archive.org/download/WestcottWWCollectaneaHermeticaVolume04/Westcott%20W%20W%20-%20Collectanea%20Hermetica%20-%20Volume%2004_djvu.txt",
+  "retrieved": "2026-12-06",
+  "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
+  "text": "Thus I have delivered to thee the Key to unlock many Secret Gates, and have opened the door to the inmost adyta of Nature. But if anyone hath placed those things in another order, I shall not contend with him, inasmuch as all systems tend to the one truth.",
+  "sha256": "ea08337abf80bf16f976bf27ac4b7344886d4f00becf9d93056458e594dcd72c",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Así te he entregado la llave para abrir muchas puertas secretas, y te he abierto la puerta de los santuarios más íntimos de la naturaleza. Pero si alguno ha puesto estas cosas en otro orden, no disputaré con él, por cuanto todos los sistemas tienden a la única verdad."
+  }
+}

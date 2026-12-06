@@ -5,7 +5,7 @@ lens: western
 title: Tiferet
 lang: en
 label: western-esoteric
-period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714
 sources:
   - work: mathers-kabbalah-unveiled
     locus: Introduction §47, p. 25
@@ -21,6 +21,10 @@ sources:
     locus: Table IV, col. CIII, key scale 1–10
   - work: crowley-777
     locus: "Table IV, col. CXXI, key scale 0–10"
+  - work: aesch-mezareph
+    locus: "Ch. I, Tiphereth"
+  - work: aesch-mezareph
+    locus: "Ch. I, the second order"
   - work: mathers-kabbalah-unveiled
     locus: Greater Holy Assembly §62, note
   - work: levi-dogme-rituel
@@ -31,6 +35,8 @@ sources:
     locus: Title page
   - work: mathers-kabbalah-unveiled
     locus: "Title page, imprint"
+  - work: aesch-mezareph
+    locus: "Title page"
 meaning: Beauty
 divine_name: 'יהוה אלוה ודעת'
 body: The whole body, from the throat to the holy member
@@ -54,5 +60,7 @@ Lévi speaks of mediation too. In the list in chapter X, the line for Tiferet op
 > Beauty, a luminous conception of balance in forms […]
 
 And it goes on: it is “the intermediary between the crown and the kingdom,” “the mediating principle between the creator and creation.”
+
+Mathers translated Tiferet “Beauty or Mildness.” The *Aesch Mezareph*, an alchemical text this lens reads in the English version of 1714, gives it iron, and the reason is war: Tiferet is “like a Man of War,” according to Exodus, and is named Seir Anpin “from his swift Anger.” Seir Anpin is Mathers’s Zawir Anpin, the Lesser Countenance. The other order in the same chapter leaves it iron.
 
 In the Kabbalah lens, Tiferet is read with Joseph Gikatilla. For him the trunk of the tree is <span lang="he" dir="rtl">יהו&quot;ה</span>, the name of God written with four letters, and the garments God puts on when he judges are all called *tiferet*. Neither the Sun nor the Sixes appear in that reading. Nor does poetry, which Lévi celebrates at the end of his line: “What a sublime idea of poetry and of its sovereign priesthood we find here!”

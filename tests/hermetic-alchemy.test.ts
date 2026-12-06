@@ -6,6 +6,7 @@ import { describe, expect, test } from 'vitest';
 import letters from '../src/data/letters.json';
 import sefirot from '../src/data/sefirot.json';
 import { excerptPath, type Excerpt } from '../src/lib/excerpts';
+import { hasWork, workById } from '../src/lib/works';
 import { contentFiles, frontOf, type Front } from './helpers/content';
 
 /** 777's key scale for the sefirot: 1–10 in order (Da'at has none). */
@@ -29,10 +30,49 @@ const keyLine = (text: string, key: number) => text.split('\n').find((l) => l.st
 const page = (lang: 'es' | 'en', file: string): Front => frontOf(readFileSync(`src/content/pages/${lang}/tree/${file}.md`, 'utf8'));
 const cites = (front: Front, work: string, locus: string) => (front.sources ?? []).some((s) => s.work === work && s.locus === locus);
 
+/** The Aesch Mezareph's stored paragraphs, each with words its text holds (checked against the page image, Task 2). */
+const AESCH: Array<[string, string[]]> = [
+  ['Ch. I, Kether', ['Metallic Root']],
+  ['Ch. I, Chokmah', ['Lead hath the place of Chokmah']],
+  ['Ch. I, Binah', ['Tin possesseth the place of Binah']],
+  ['Ch. I, Chesed', ['Silver is placed under the Classis of Chesed']],
+  ['Ch. I, Geburah', ['Gold is placed under Geburah']],
+  ['Ch. I, Tiphereth', ['Iron is referred to Tiphereth']],
+  ['Ch. I, Netzach and Hod', ['Hermaphroditic Brass']],
+  ['Ch. I, Jesod', ['Jesod is Argent vive']],
+  ['Ch. I, Malkuth', ['Medicine of Metals']],
+  ['Ch. I, the second order', ['Salt is Chokmah', 'Sulphur is Binah', 'Tin and Copper', 'Jesod, Lead', 'Luna of the Wise Men']],
+  ['Ch. I, another order', ['all systems tend to the one truth']],
+  ['Title page', ['1714']],
+  ['Preface, Kabala Denudata', ['Knorr von Rosenroth', 'Sulzbach']],
+];
+
 /** Every excerpt this work adds, as each task brings it in. */
-const NEW_EXCERPTS: Array<[string, string]> = [['crowley-777', CXXI], ['crowley-777', LXXXI]];
+const NEW_EXCERPTS: Array<[string, string]> = [
+  ['crowley-777', CXXI], ['crowley-777', LXXXI], ...AESCH.map(([locus]) => ['aesch-mezareph', locus] as [string, string]),
+];
 
 describe('the sources', () => {
+  test("aesch-mezareph is in the registry, on archive.org's text layer", () => {
+    expect(hasWork('aesch-mezareph')).toBe(true);
+    const w = workById('aesch-mezareph');
+    expect(w.kind).toBe('primary');
+    expect(w.tradition).toBe('western');
+    expect(w.retrieve).toEqual({
+      route: 'url',
+      url: 'https://archive.org/details/WestcottWWCollectaneaHermeticaVolume04',
+      text_url: 'https://archive.org/download/WestcottWWCollectaneaHermeticaVolume04/Westcott%20W%20W%20-%20Collectanea%20Hermetica%20-%20Volume%2004_djvu.txt',
+    });
+    // No record gives the reprint's year; the scan has no imprint (design §2).
+    expect(w.edition).not.toContain('1894');
+    expect(w.licence).not.toContain('1894');
+  });
+
+  test.each(AESCH)('the Aesch Mezareph at «%s» holds its words', (locus, words) => {
+    const e = excerpt('aesch-mezareph', locus);
+    for (const w of words) expect(e.text, locus).toContain(w);
+  });
+
   test('777 col. CXXI gives a grade on each key, 0 to 10', () => {
     const e = excerpt('crowley-777', CXXI);
     for (let key = 0; key <= 10; key++) expect(keyLine(e.text, key), `key ${key}`).toBeDefined();
@@ -110,5 +150,39 @@ describe('the metals on the paths', () => {
       const planet = body(lang, `${id}-western`).split(/\n\s*\n/).map((p) => p.trim()).filter((p) => p.startsWith('**'))[1];
       expect(planet?.toLowerCase(), `${lang}: the planet paragraph does not name «${metal}»`).toContain(metal);
     }
+  });
+});
+
+describe('the Aesch Mezareph on the sefirot', () => {
+  const AESCH_LOCI = new Set(AESCH.map(([locus]) => locus));
+  test.each(TEN)("the Hermetic page of %s reads the Aesch Mezareph, and its period names the English of 1714", (id) => {
+    for (const lang of ['es', 'en'] as const) {
+      const front = page(lang, `${id}-western`);
+      const loci = (front.sources ?? []).filter((s) => s.work === 'aesch-mezareph').map((s) => String(s.locus));
+      expect(loci, `${lang}: does not cite the title page`).toContain('Title page');
+      expect(loci.filter((l) => l.startsWith('Ch. I, ')), `${lang}: cites no locus of chapter I`).not.toEqual([]);
+      expect(loci.filter((l) => !AESCH_LOCI.has(l)), `${lang}: a locus with no stored excerpt`).toEqual([]);
+      expect(front.period, `${lang}: period`).toContain('1714');
+    }
+  });
+
+  test('no other page cites the Aesch Mezareph', () => {
+    const ours = new Set(TEN.flatMap((id) => (['es', 'en'] as const).map((lang) => `src/content/pages/${lang}/tree/${id}-western.md`)));
+    const others = contentFiles('src/content/pages').filter((f) => !ours.has(f))
+      .filter((f) => (frontOf(readFileSync(f, 'utf8')).sources ?? []).some((s) => s.work === 'aesch-mezareph'));
+    expect(others).toEqual([]);
+  });
+
+  // Review Focus 1: the text layer is OCR. An English page quotes the stored text verbatim, so a quote that crossed a
+  // damaged span would carry the damage onto the page: the strays Task 2 found, and a footnote numeral run into a line.
+  const STRAYS = [/[}^\\|]/, /ZEsch/, /Kahalah/, /\bi Kings/, /(?:^|[\s,])\d{1,2}\s+(?:[a-z]|\))/];
+  test.each(TEN)('no English quote on the Hermetic page of %s carries an OCR stray', (id) => {
+    const text = body('en', `${id}-western`);
+    const quotes = [
+      ...[...text.matchAll(/“([^”]+)”/g)].map((m) => m[1]),
+      ...[...text.matchAll(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/g)].map((m) => m[1]),
+      ...text.split('\n').filter((l) => l.startsWith('> ')).map((l) => l.slice(2)),
+    ];
+    expect(quotes.filter((q) => STRAYS.some((r) => r.test(q)))).toEqual([]);
   });
 });

@@ -1,0 +1,15 @@
+{
+  "work": "aesch-mezareph",
+  "locus": "Ch. I, Chesed",
+  "url": "https://archive.org/details/WestcottWWCollectaneaHermeticaVolume04",
+  "text_url": "https://archive.org/download/WestcottWWCollectaneaHermeticaVolume04/Westcott%20W%20W%20-%20Collectanea%20Hermetica%20-%20Volume%2004_djvu.txt",
+  "retrieved": "2026-12-06",
+  "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
+  "text": "Silver is placed under the Classis of Chesed, by all the Masters of the Kabalah, chiefly for its Colour and Use.",
+  "sha256": "124ec305dc8c5c15a9c840932f1f92e931d6d11780c1b7ea6aac3cb16c2ffd96",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "La plata se pone bajo la clase de Jésed, por todos los maestros de la Cabalá, sobre todo por su color y su uso."
+  }
+}

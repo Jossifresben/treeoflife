@@ -5,7 +5,7 @@ lens: western
 title: Keter
 lang: en
 label: western-esoteric
-period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Keter
@@ -27,10 +27,18 @@ sources:
     locus: Table IV, col. CIII, key scale 1–10
   - work: crowley-777
     locus: "Table IV, col. CXXI, key scale 0–10"
+  - work: aesch-mezareph
+    locus: "Ch. I, Kether"
+  - work: aesch-mezareph
+    locus: "Ch. I, the second order"
+  - work: aesch-mezareph
+    locus: "Preface, Kabala Denudata"
   - work: crowley-777
     locus: Title page
   - work: mathers-kabbalah-unveiled
     locus: "Title page, imprint"
+  - work: aesch-mezareph
+    locus: "Title page"
 meaning: Crown
 divine_name: 'אהיה'
 body: Skull
@@ -53,6 +61,8 @@ Mathers starts from the number. Keter is the one, “the Monad of Pythagoras,”
 
 The divine name attributed to it, Mathers notes, is Ehyeh, which Crowley’s table writes <span lang="he" dir="rtl">אהיה</span>. He calls it the name of the Father, and explains that it “signifies Existence.”
 
-In *777*, Keter has the first row. There, in the column of “The Ten Divisions of the Body of God,” it gets the *Cranium*, the skull. Its heaven is the *Primum Mobile*, the first moved sphere, and its cards are the four Aces. The column of English names reads *Crown*.
+In *777*, Keter has the first row. There, in the column of “The Ten Divisions of the Body of God,” it gets the *Cranium*, the skull. Its heaven is the *Primum Mobile*, the first moved sphere, and its cards are the four Aces. The column of English names reads *Crown*. And in the column of the grades of the Order, table IV gives it the highest, Ipsissimus: the ladder that begins in Malkhut ends here.
+
+To these three authors an alchemical text is added, the *Aesch Mezareph*, the “purifying fire.” In his preface, W. Wynn Westcott writes that the West knows it only through the Latin translation, incomplete, in Knorr von Rosenroth’s *Kabbala Denudata* (Sulzbach, 1677-84). This lens reads it in the English version of 1714, which Westcott reprinted. According to the text, the sefirot of Atzilut are also in Asiyah, and “the same in that Kingdom, which is commonly called the Mineral Kingdom.” In that kingdom Keter is the Metallic Root, which has “an occult Nature,” wrapped in great obscurity. From it all metals are born, as the other sefirot flow from Keter. Another order, in the same chapter, makes Keter the thick water.
 
 Neither the monad nor the Aces are on Keter’s pages in the Kabbalah and Hasidism lenses.
