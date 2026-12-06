@@ -1,6 +1,8 @@
 # Árbol de la Vida
 
-[English](README.md) · **Sitio en línea: [etzhachaim.netlify.app](https://etzhachaim.netlify.app)** · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24899326.svg)](https://doi.org/10.5281/zenodo.24899326)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24899326.svg)](https://doi.org/10.5281/zenodo.24899326)
+
+[English](README.md) · **Sitio en línea: [etzhachaim.netlify.app](https://etzhachaim.netlify.app)**
 
 Una guía bilingüe (español e inglés) del Árbol de la Vida de la Cabalá, escrita para lectores curiosos que no son
 académicos. Muestra el árbol, recorre de dónde viene y da a cada sefirá una página vista desde tres tradiciones: la
@@ -157,5 +159,5 @@ vistas previas de los enlaces usan la dirección que Netlify da a la compilació
 - Coordenadas de los lugares: Wikidata (CC0). Mapa base: Natural Earth (dominio público).
 - Tipografías (EB Garamond, Frank Ruhl Libre): SIL OFL 1.1, con sus licencias en `public/fonts`.
 
-Para citar este trabajo, consulta `CITATION.cff`. Cada versión se archiva en Zenodo: [10.5281/zenodo.24899326](https://doi.org/10.5281/zenodo.24899326)
-(todas las versiones; la versión 1.0.1 es [10.5281/zenodo.24899463](https://doi.org/10.5281/zenodo.24899463)).
+Para citar este trabajo, consulta `CITATION.cff` o usa su DOI, que siempre lleva a la versión más reciente archivada en
+Zenodo: [10.5281/zenodo.24899326](https://doi.org/10.5281/zenodo.24899326).

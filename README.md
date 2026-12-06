@@ -1,6 +1,8 @@
 # Tree of Life
 
-[Español](README.es.md) · **Live site: [etzhachaim.netlify.app](https://etzhachaim.netlify.app)** · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24899326.svg)](https://doi.org/10.5281/zenodo.24899326)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24899326.svg)](https://doi.org/10.5281/zenodo.24899326)
+
+[Español](README.es.md) · **Live site: [etzhachaim.netlify.app](https://etzhachaim.netlify.app)**
 
 A bilingual (Spanish and English) guide to the Kabbalistic Tree of Life, written for curious readers who are not
 scholars. It shows the tree, walks through where it comes from, and gives each sefirah a page seen through three
@@ -147,5 +149,5 @@ Link previews use the address Netlify gives the build (`URL`), else `https://etz
 - Place coordinates: Wikidata (CC0). Basemap: Natural Earth (public domain).
 - Fonts (EB Garamond, Frank Ruhl Libre): SIL OFL 1.1, with their licence files in `public/fonts`.
 
-To cite this work, see `CITATION.cff`. Every version is archived on Zenodo: [10.5281/zenodo.24899326](https://doi.org/10.5281/zenodo.24899326)
-(all versions; version 1.0.1 is [10.5281/zenodo.24899463](https://doi.org/10.5281/zenodo.24899463)).
+To cite this work, see `CITATION.cff`, or use its DOI, which always points to the latest version archived on Zenodo:
+[10.5281/zenodo.24899326](https://doi.org/10.5281/zenodo.24899326).
