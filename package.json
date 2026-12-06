@@ -15,7 +15,8 @@
     "fetch:records": "node scripts/fetch-records.mjs",
     "fetch:image-record": "node scripts/fetch-image-records.mjs",
     "host:image": "node scripts/host-image.mjs",
-    "build:basemap": "sh scripts/build-basemap.sh"
+    "build:basemap": "sh scripts/build-basemap.sh",
+    "og:images": "node scripts/og-images.mjs"
   },
   "engines": {
     "node": ">=22.23.4"

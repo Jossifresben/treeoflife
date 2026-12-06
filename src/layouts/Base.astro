@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import Licensed from '../components/Licensed.astro';
 import Editor from '../components/Editor.astro';
+import SocialMeta from '../components/SocialMeta.astro';
 import { t, type Lang } from '../lib/i18n';
 import { mode } from '../lib/mode';
 import { published } from '../lib/publish';
@@ -18,13 +19,15 @@ const { lang, alt, title, wide } = Astro.props;
 const pages = published((await getCollection('pages')).map((e) => e.data), mode());
 const about = pages.find((d) => d.kind === 'page' && d.id === 'about' && d.lang === lang);
 const walk = walkOf(await allRoutes(), lang);
+const fullTitle = `${title ? `${title} · ` : ''}${t(lang, 'site.title')}`;
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} · ` : ''}{t(lang, 'site.title')}</title>
+    <title>{fullTitle}</title>
+    <SocialMeta lang={lang} title={fullTitle} description={t(lang, 'site.description')} siteName={t(lang, 'site.title')} card={lang} imageAlt={t(lang, 'og.alt')} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

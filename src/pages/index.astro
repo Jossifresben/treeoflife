@@ -2,13 +2,17 @@
 import { homeUrl } from '../lib/routes';
 import { t } from '../lib/i18n';
 import ThemeScript from '../components/ThemeScript.astro';
+import SocialMeta from '../components/SocialMeta.astro';
+// The root page speaks both languages, English first as its title does: its link preview shows both titles.
+const title = `${t('en', 'site.title')} · ${t('es', 'site.title')}`;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t('en', 'site.title')} · {t('es', 'site.title')}</title>
+    <title>{title}</title>
+    <SocialMeta lang="en" title={title} description={`${t('en', 'site.description')} / ${t('es', 'site.description')}`} siteName={title} card="both" imageAlt={t('en', 'og.alt.both')} />
     <ThemeScript />
   </head>
   <body>

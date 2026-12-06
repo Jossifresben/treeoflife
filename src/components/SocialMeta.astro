@@ -1,0 +1,25 @@
+---
+// What a link preview shows: the meta description and the Open Graph and Twitter card tags. Every URL is absolute
+// on the site's address (astro.config.mjs `site`). The images are drawn by scripts/og-images.mjs into public/og/:
+// one per language, and one with both titles for the root page.
+import { OG, OG_LOCALE, ogImagePath, type OgCard } from '../lib/og';
+import type { Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; title: string; description: string; siteName: string; card: OgCard; imageAlt: string }
+const { lang, title, description, siteName, card, imageAlt } = Astro.props;
+const at = (path: string) => new URL(path, Astro.site).href;
+---
+<meta name="description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={at(Astro.url.pathname)} />
+<meta property="og:locale" content={OG_LOCALE[lang]} />
+<meta property="og:locale:alternate" content={OG_LOCALE[lang === 'es' ? 'en' : 'es']} />
+<meta property="og:image" content={at(ogImagePath(card))} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={String(OG.width)} />
+<meta property="og:image:height" content={String(OG.height)} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
