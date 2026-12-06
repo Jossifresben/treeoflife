@@ -91,6 +91,24 @@ describe.each(LANGS)('first-mention links (%s)', (lang) => {
     expect(about).toContain(`<a href="https://${lang}.wikipedia.org/">Wikipedia</a>`);
   });
 
+  // Jossi, 2026-12-06: «it is not in the menu». The header menu links the page where it is live, before About.
+  test('preview: the header menu links the Who\'s who page, before About, marked current on the page itself', () => {
+    const menu = (url: string) => {
+      const header = readFileSync(fileOf('real-preview', url), 'utf8').match(/<header class="site-header"[\s\S]*?<\/header>/)![0];
+      return [...header.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)![1].matchAll(/<a ([^>]*)>([^<]*)<\/a>/g)].map(([, attrs, text]) => ({ attrs, text: decode(text) }));
+    };
+    const name = lang === 'es' ? 'Quién es quién' : 'Who\'s who';
+    const about = lang === 'es' ? 'Sobre el sitio' : 'About';
+    for (const url of [`/${lang}/`, WHOS_WHO[lang]]) {
+      const texts = menu(url).map((a) => a.text);
+      expect(texts.indexOf(name), url).toBeGreaterThan(-1);
+      expect(texts.indexOf(name), url).toBe(texts.indexOf(about) - 1);
+    }
+    const link = menu(WHOS_WHO[lang]).find((a) => a.text === name)!;
+    expect(link.attrs).toContain(`href="${WHOS_WHO[lang]}"`);
+    expect(link.attrs).toContain('aria-current="page"');
+  });
+
   test('production: no person link, no Who\'s who page, no link to it', () => {
     const all = pages('real-production', lang);
     expect(all.filter((p) => personLinks(p.html).length).map((p) => p.url)).toEqual([]);
