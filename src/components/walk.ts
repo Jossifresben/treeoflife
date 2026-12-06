@@ -22,6 +22,11 @@ export function stateFor(v: Visual | null): TreeState {
   return v?.kind === 'tree' ? { show: v.show, highlight: v.highlight, layout: v.layout, letters: v.letters } : {};
 }
 
+/** The historical image a section's visual shows in the pane (chapter 5), by id; null for any other visual. */
+export function imageFor(v: Visual | null): string | null {
+  return v?.kind === 'image' ? v.id : null;
+}
+
 /** The scene a section's visual shows in place of the tree, at its step (none: the scene's last); null keeps the tree. */
 export function sceneFor(v: Visual | null): { scene: SceneId; step?: number } | null {
   return v?.kind === 'scene' ? { scene: v.scene, step: v.step } : null;
@@ -42,6 +47,7 @@ export function mountWalk(page: HTMLElement, lang: Lang): void {
     const scenes = [...page.querySelectorAll<HTMLElement>('[data-scene]')];
     const unfoldRoot = scenes.find((el) => el.dataset.scene === 'unfold');
     const unfold = unfoldRoot && mountUnfold(unfoldRoot);
+    const figures = [...page.querySelectorAll<HTMLElement>('[data-pane-image]')];
     const mapRoot = scenes.find((el) => el.dataset.scene === 'map');
     const map = mapRoot && mountMap(mapRoot);
     // One visual in the pane at a time. A scene's step (unfold, map) is set before it shows, so it appears without a fade.
@@ -50,8 +56,10 @@ export function mountWalk(page: HTMLElement, lang: Lang): void {
       if (s?.scene === 'unfold') unfold?.setStep(s.step);
       if (s?.scene === 'map') map?.setStep(s.step);
       tree.setState(stateFor(v));
+      const image = imageFor(v);
       for (const el of scenes) el.hidden = el.dataset.scene !== s?.scene;
-      treeRoot.hidden = scenes.some((el) => !el.hidden);
+      for (const el of figures) el.hidden = el.dataset.paneImage !== image;
+      treeRoot.hidden = [...scenes, ...figures].some((el) => !el.hidden);
     };
     show(null);
     let current: Element | null = null;

@@ -1,7 +1,10 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { z } from 'astro/zod';
 import letters from '../data/letters.json';
 import sefirot from '../data/sefirot.json';
 import { ERAS } from './eras';
+import { imagesDir } from './images';
 import { hasWork, workById } from './works';
 
 const slug = z.string().regex(/^[a-z0-9-]+$/);
@@ -28,13 +31,18 @@ const visual = z.union([
              highlight: z.array(z.string()).optional(), layout: z.enum(['gra', 'kircher']).optional(),
              letters: z.boolean().optional() }),   // letters: each path's Hebrew letter on its line
   z.object({ kind: z.literal('scene'), scene: z.enum(['unfold', 'map', 'body']), step: z.number().int().min(0).optional() }),
+  z.object({ kind: z.literal('image'), id: slug }),   // chapter 5: a historical image (src/data/images/<id>.json) in the pane
 ]);
+// Chapter 5: how an era relates to what came before it, one tag per influence (spec 2026-12-06 chapter 5 §2).
+export const INFLUENCE_LABELS = ['lineage', 'debated', 'parallel', 'modern'] as const;
+const influence = z.object({ name: z.string().trim().min(1), label: z.enum(INFLUENCE_LABELS) });
 const SEFIROT: string[] = sefirot.map((s) => s.id);
 const LETTERS: string[] = letters.map((l) => l.id);
 
 const entries = z.discriminatedUnion('kind', [
   z.object({ ...base, kind: z.literal('chapter'), order: z.number().int().min(1), slug }),
-  z.object({ ...base, kind: z.literal('section'), chapter: slug, order: z.number().int().min(1), visual: visual.optional() }),
+  z.object({ ...base, kind: z.literal('section'), chapter: slug, order: z.number().int().min(1), visual: visual.optional(),
+             influences: z.array(influence).min(1).optional() }),
   z.object({ ...base, kind: z.literal('sefirah'), lens: z.enum(['jewish', 'inner', 'western']),
              meaning: z.string().optional(), divine_name: z.string().optional(),   // spec §5.2 facts row
              body: z.string().optional(), soul_power: z.string().optional(),   // soul_power: Inner lens
@@ -51,6 +59,8 @@ export const pageSchema = entries.superRefine((d, ctx) => {
   if (d.kind === 'sefirah' && d.grade !== undefined && d.lens !== 'western')
     ctx.addIssue({ code: 'custom', path: ['grade'], message: `a grade belongs to the Hermetic lens (western), not ${d.lens}` });
   if (d.kind === 'letter' && !LETTERS.includes(d.id)) bad(['id'], d.id, 'a letter id (see src/data/letters.json)');
+  if (d.kind === 'section' && d.visual?.kind === 'image' && !existsSync(join(imagesDir(), `${d.visual.id}.json`)))
+    ctx.addIssue({ code: 'custom', path: ['visual', 'id'], message: `"${d.visual.id}" is not an image (see ${imagesDir()})` });
   // Chapter 5: the map steps by era, so its step must name one.
   if (d.kind === 'section' && d.visual?.kind === 'scene' && d.visual.scene === 'map' && d.visual.step !== undefined && d.visual.step >= ERAS.length)
     ctx.addIssue({ code: 'custom', path: ['visual', 'step'], message: `map step ${d.visual.step} is past the last era: there are ${ERAS.length} eras (see src/data/eras.json)` });

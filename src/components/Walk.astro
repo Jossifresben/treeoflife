@@ -1,18 +1,21 @@
 ---
 // One chapter of the walk: a bar kept in view (previous, the progress dots, next, and Skip), the text (chapter body,
 // then its published sections in order), the pane beside it, and at the end the way on (previous and next, by title). The pane holds the tree, then one of each scene
-// the sections use (unfold, map, body). Each part of the text carries the visual it shows in data-visual; the island
+// the sections use (unfold, map, body), then each historical image a section shows (chapter 5). A section may carry its
+// influences, tagged under its heading. Each part of the text carries the visual it shows in data-visual; the island
 // (walk.ts) shows the one in view and keeps the reader's place. Without JS this is a plain page: the full tree and
 // every scene in its final state.
 import { render, type CollectionEntry } from 'astro:content';
 import '../styles/walk.css';
 import DraftBanner from './DraftBanner.astro';
+import HistoricalFigure from './HistoricalFigure.astro';
 import Provenance from './Provenance.astro';
 import Tree from './Tree.astro';
 import BodyMaps from './scenes/BodyMaps.astro';
 import MapScene from './scenes/MapScene.astro';
 import Unfold from './scenes/Unfold.astro';
 import { fill, t, type Lang } from '../lib/i18n';
+import { loadImages, walkImageErrors } from '../lib/images';
 import { chapterUrl, homeUrl, type WalkStop } from '../lib/routes';
 interface Props {
   lang: Lang;
@@ -29,6 +32,13 @@ const total = walk.length;
 const [prev, next] = [walk[n - 2], walk[n]];
 const steps = await Promise.all(sections.map(async (s) => ({ s: s.data, Body: (await render(s)).Content })));
 const scenes = new Set(steps.flatMap(({ s }) => ('visual' in s && s.visual?.kind === 'scene' ? [s.visual.scene] : [])));
+// The images the sections show, each once, in the order first shown; a section whose image this build does not show
+// (a draft, in production) stops the build rather than leave the pane empty.
+const imageIds = [...new Set(steps.flatMap(({ s }) => ('visual' in s && s.visual?.kind === 'image' ? [s.visual.id] : [])))];
+const shown = imageIds.length ? loadImages() : [];
+const imageErrors = walkImageErrors(steps.map(({ s }) => s), shown);
+if (imageErrors.length) throw new Error(imageErrors.join('\n'));
+const figures = imageIds.map((id) => shown.find((i) => i.id === id)!);
 ---
 <div class="walk-page" data-walk data-chapter={n} data-total={total}>
   <div class="walk-bar">
@@ -52,6 +62,7 @@ const scenes = new Set(steps.flatMap(({ s }) => ('visual' in s && s.visual?.kind
       {scenes.has('unfold') && <Unfold lang={lang} />}
       {scenes.has('map') && <MapScene lang={lang} />}
       {scenes.has('body') && <BodyMaps lang={lang} />}
+      {figures.map((img) => <HistoricalFigure lang={lang} img={img} pane />)}
     </div>
     <article class="walk-text">
       <div data-visual="null">
@@ -64,6 +75,11 @@ const scenes = new Set(steps.flatMap(({ s }) => ('visual' in s && s.visual?.kind
         <section class:list={{ 'is-authorial': s.label === 'authorial' }} data-section={s.id} data-visual={JSON.stringify(('visual' in s && s.visual) || null)}>
           <DraftBanner lang={lang} status={s.status} />
           <h2>{s.title}</h2>
+          {'influences' in s && s.influences && (
+            <ul class="influences" aria-label={t(lang, 'influence.list')}>
+              {s.influences.map((i) => <li data-influence={i.label}><span class="influence-name">{i.name}</span> <span class="influence-label">{t(lang, `influence.${i.label}`)}</span></li>)}
+            </ul>
+          )}
           <Body />
           {s.label === 'authorial' && <p class="signature">{t(lang, 'walk.signature')}</p>}
           <Provenance label={s.label} period={s.period} sources={s.sources} lang={lang} />

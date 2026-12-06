@@ -1,6 +1,6 @@
 // Builds of the fixtures site with one change each, one at a time (two Astro builds at once trip over each other).
 // Builds that must fail, and say why: bad input is caught at build time, naming the file and the id.
-import { cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { buildWith, expectDaatWhereChannelsMeet, removeTmp } from './helpers';
@@ -115,5 +115,25 @@ describe('the build refuses a bad image file, naming it', () => {
     }, 'production');
     expect(r.status).not.toBe(0);
     expect(r.out).toMatch(/beside the Kabbalah lens, 1 image\(s\) from outside the Jewish tradition outnumber 0 Jewish one\(s\): fixture-kircher-plate/);
+  }, 120_000);
+});
+
+// Chapter 5: a historical image in the walk's pane, in production. Fixture chapter 2 ships once its draft section w2-a
+// is approved in both languages; w2-e, approved too, shows a draft image.
+describe('an image in the walk pane, in production', () => {
+  const both = (content: string, id: string) => [join(content, 'es/walk', `${id}.md`), join(content, 'en/walk', `${id}.md`)];
+  const approve = (content: string, id: string) =>
+    both(content, id).forEach((f) => writeFileSync(f, readFileSync(f, 'utf8').replace('status: draft', 'status: approved')));
+  test('production shows the approved image in the pane, and no draft image', () => {
+    const r = buildWith((content) => { approve(content, 'w2-a'); both(content, 'w2-e').forEach((f) => rmSync(f)); }, 'production');
+    expect(r.status, r.out).toBe(0);
+    const h = readFileSync(join(r.outDir, 'en/walk/walk-2/index.html'), 'utf8');
+    expect(h).toMatch(/<figure[^>]*data-pane-image="fixture-kircher-plate"/);
+    expect(h).not.toContain('data-pane-image="fixture-jewish-tree"');
+  }, 120_000);
+  test('production refuses an approved section that shows a draft image, naming both', () => {
+    const r = buildWith((content) => { approve(content, 'w2-a'); approve(content, 'w2-e'); }, 'production');
+    expect(r.status).not.toBe(0);
+    expect(r.out).toMatch(/(es|en)\/w2-e shows the image "fixture-jewish-tree"/);
   }, 120_000);
 });

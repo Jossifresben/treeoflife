@@ -9,7 +9,7 @@ import {
   commonsRecordFrom, extensionOf, imageSize, numbersIn, sha256Hex, wikidataRecordFrom,
 } from '../scripts/image-lib.mjs';
 import {
-  balanceErrors, imagesForLens, loadImages, readImages, recordNumbers, validateImage, type HistoricalImage,
+  balanceErrors, imagesForLens, loadImages, readImages, recordNumbers, validateImage, walkImageErrors, type HistoricalImage,
 } from '../src/lib/images';
 import { workById } from '../src/lib/works';
 
@@ -238,5 +238,20 @@ describe('imagesForLens', () => {
     const c = { ...structuredClone(fixtureKircher), id: 'c', year: 1700 };
     expect(imagesForLens([a, b, c], 'western').map((i) => i.id)).toEqual(['c', 'b', 'a']);
     expect(imagesForLens([a, b, c], 'inner')).toEqual([]);
+  });
+});
+
+// Chapter 5 (2026-12-06): a walk section shows an image in the pane only if this build shows that image. In production a
+// draft image is not shown, so an approved section that points at one must stop the build, naming both.
+describe('walkImageErrors', () => {
+  const sec = (id: string, image?: string) => ({ kind: 'section', lang: 'es', id, ...(image ? { visual: { kind: 'image', id: image } } : {}) });
+  const shown = [{ id: 'ricius-portae-lucis-title' }] as HistoricalImage[];
+  test('none when every image a section shows is among those shown', () =>
+    expect(walkImageErrors([sec('a', 'ricius-portae-lucis-title'), sec('b')] as never, shown)).toEqual([]));
+  test('one per section whose image is not shown (a draft, in production), naming section and image', () => {
+    const errors = walkImageErrors([sec('a', 'ricius-portae-lucis-title'), sec('where-it-came-from-safed', 'pardes-draft')] as never, shown);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain('es/where-it-came-from-safed');
+    expect(errors[0]).toContain('pardes-draft');
   });
 });
