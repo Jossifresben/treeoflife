@@ -1,0 +1,34 @@
+/* The Hermetic lens's window on a path (PathDialog.astro). The frame fills the dialog, so a click outside the frame is a
+   click on the backdrop (path-dialog.ts closes on it). */
+.path-dialog {
+  max-width: min(var(--measure), calc(100vw - 2 * var(--space-4)));
+  max-height: calc(100dvh - 2 * var(--space-6));
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.path-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+.path-dialog-frame { position: relative; padding: var(--space-6) var(--space-6) var(--space-4); }
+.path-dialog-close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--text-xl);
+  line-height: 1;
+  cursor: pointer;
+}
+.path-dialog-close:hover,
+.path-dialog-close:focus-visible { color: var(--ink); background: var(--surface); }
+.path-dialog h2 { margin-top: 0; padding-right: var(--space-8); }
+.path-dialog h2 [lang="he"] { font-family: var(--font-hebrew); color: var(--accent); }
+.path-dialog-page { margin-bottom: 0; }

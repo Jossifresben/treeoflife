@@ -1,0 +1,15 @@
+{
+  "work": "waite-pictorial-key",
+  "locus": "Part III, § 3 (The Magician)",
+  "url": "https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_3",
+  "retrieved": "2026-12-06",
+  "licence": "Public domain in the US: English Wikisource marks the work {{PD-US|1951}}. The site quotes Waite's text, not the plates; Wikisource page contributions are CC BY-SA 4.0",
+  "version": "English Wikisource",
+  "text": "1. The Magician.—Skill, diplomacy, address, subtlety; sickness, pain, loss, disaster, snares of enemies; self-confidence, will; the Querent, if male. Reversed: Physician, Magus, mental disease, disgrace, disquiet.",
+  "sha256": "b1ebef7cdd98a426051794b2a9d5dd6c7295c847f540320231d81bf30e219778",
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "1. El Mago.—Habilidad, diplomacia, destreza, sutileza; enfermedad, dolor, pérdida, desastre, trampas de enemigos; confianza en sí mismo, voluntad; el consultante, si es varón. Invertida: Médico, mago, enfermedad mental, deshonra, inquietud."
+  }
+}

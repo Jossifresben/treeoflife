@@ -1,0 +1,114 @@
+// The Hermetic lens's letter entries (2026-12-06): Waite's book read from rendered Wikisource pages, the 22 entries in
+// Spanish and English, and the window that shows one on the home tree (path-dialog.ts). The English entries' quotes are
+// checked with every other English page (tests/content-english.test.ts); the Spanish ones are checked here.
+import { existsSync, readFileSync } from 'node:fs';
+import { describe, expect, test } from 'vitest';
+import { buildExcerpt, joinPageBreaks, wikisourceBookPage } from '../scripts/excerpt-lib.mjs';
+import { entryFor } from '../src/components/path-dialog';
+import letters from '../src/data/letters.json';
+import { excerptPath, findQuote, type Excerpt } from '../src/lib/excerpts';
+import { workById } from '../src/lib/works';
+import { frontOf } from './helpers/content';
+
+const NOW = '2026-12-06';
+function fakeFetch(body: unknown) {
+  const urls: string[] = [];
+  const f = async (url: string) => {
+    urls.push(url);
+    return { ok: true, status: 200, statusText: 'OK', text: async () => JSON.stringify(body), json: async () => body };
+  };
+  return { f, urls };
+}
+
+describe("Waite's book, from rendered Wikisource pages", () => {
+  const work = workById('waite-pictorial-key');
+  const page = (html: string) => fakeFetch({ parse: { text: html } });
+
+  test('a locus names a part of the book that works.json maps to a subpage', () => {
+    expect(wikisourceBookPage('Part II, § 2 (The Magician)', 'The Pictorial Key to the Tarot', { 'Part II': 'Part 2' }))
+      .toBe('The Pictorial Key to the Tarot/Part 2');
+    expect(() => wikisourceBookPage('Part IV, § 1', 'The Pictorial Key to the Tarot', { 'Part II': 'Part 2' })).toThrow(/Part IV/);
+  });
+
+  test('a paragraph a page break split is joined again; one that ends a sentence is not', () => {
+    expect(joinPageBreaks(['She has the lunar crown and', 'the scroll in her hands.', 'Next one.', 'A new paragraph.']))
+      .toEqual(['She has the lunar crown and the scroll in her hands.', 'Next one.', 'A new paragraph.']);
+    expect(joinPageBreaks(['It ends with a quote.”', 'lower case after it'])).toEqual(['It ends with a quote.”', 'lower case after it']);
+  });
+
+  test('the excerpt is the whole paragraph that holds the quote, rejoined across a page break, with the page as its url', async () => {
+    const { f, urls } = page('<p>An earlier paragraph.</p><p>The card signifies the divine motive in man, and</p><p>reflects​ God.</p>');
+    const e = await buildExcerpt({ work, locus: 'Part II, § 2 (The Magician)', quote: 'the divine motive in man', fetch: f, now: NOW });
+    expect(e.text).toBe('The card signifies the divine motive in man, and reflects God.');
+    expect(e.url).toBe('https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_2');
+    expect(e.version).toBe('English Wikisource');
+    expect(urls).toHaveLength(1);
+    expect(new URL(urls[0]).searchParams.get('page')).toBe('The Pictorial Key to the Tarot/Part 2');
+  });
+
+  test('without --quote, or with a quote the page lacks, nothing is stored', async () => {
+    await expect(buildExcerpt({ work, locus: 'Part III, § 3 (The Fool)', fetch: page('<p>x</p>').f, now: NOW })).rejects.toThrow(/--quote/);
+    await expect(buildExcerpt({ work, locus: 'Part III, § 3 (The Fool)', quote: 'not on the page', fetch: page('<p>Folly, mania.</p>').f, now: NOW }))
+      .rejects.toThrow(/not found/i);
+  });
+});
+
+describe('the window on a path', () => {
+  const ids = new Set(['aleph', 'bet']);
+  test('opens only on a plain click, in the Hermetic lens, on a path with an entry', () => {
+    expect(entryFor({ lens: 'western', id: 'aleph', plain: true }, ids)).toBe('aleph');
+    expect(entryFor({ lens: 'jewish', id: 'aleph', plain: true }, ids)).toBeNull();
+    expect(entryFor({ lens: undefined, id: 'aleph', plain: true }, ids)).toBeNull();
+    expect(entryFor({ lens: 'western', id: 'aleph', plain: false }, ids)).toBeNull();
+    expect(entryFor({ lens: 'western', id: 'gimel', plain: true }, ids)).toBeNull();
+    expect(entryFor({ lens: 'western', id: null, plain: true }, ids)).toBeNull();
+  });
+});
+
+describe('the 22 Hermetic letter entries', () => {
+  const file = (lang: string, id: string) => `src/content/pages/${lang}/tree/${id}-western.md`;
+  const read = (p: string) => (existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as Excerpt) : null);
+
+  test.each(['es', 'en'])('every letter has a %s draft, by the model, citing Waite and the 777', (lang) => {
+    const problems = letters.flatMap(({ id }) => {
+      if (!existsSync(file(lang, id))) return [`${id}: no file`];
+      const f = frontOf(readFileSync(file(lang, id), 'utf8'));
+      const works = new Set(f.sources?.map((s) => s.work));
+      return [
+        ...(f.kind === 'letter' && f.id === id && f.lens === 'western' && f.lang === lang ? [] : [`${id}: front matter`]),
+        ...(f.status === 'draft' && f.drafted_by === 'claude-opus-5-5' ? [] : [`${id}: not a model draft`]),
+        ...(works.has('waite-pictorial-key') && works.has('crowley-777') ? [] : [`${id}: does not cite Waite and the 777`]),
+        ...(f.sources ?? []).filter((s) => !s.locus || !existsSync(excerptPath(s.work, String(s.locus)))).map((s) => `${id}: no excerpt for ${s.work} ${s.locus}`),
+      ];
+    });
+    expect(problems).toEqual([]);
+  });
+
+  // A Spanish entry quotes Waite in translation: each «…» of four or more words is in the Spanish stored with an excerpt
+  // the page cites (translation.es), so the quote and its source can be checked together.
+  test('every Spanish quote of four or more words is in the translation.es of an excerpt the page cites', () => {
+    let checked = 0;
+    const problems = letters.flatMap(({ id }) => {
+      const text = readFileSync(file('es', id), 'utf8');
+      const cited = (frontOf(text).sources ?? []).map((s) => read(excerptPath(s.work, String(s.locus)))?.translation?.es ?? '');
+      const body = text.replace(/^---\n[\s\S]*?\n---\n/, '');
+      const quotes = [...body.matchAll(/«([^»]+)»/g)].map((m) => m[1].trim().replace(/[.,;:]$/, ''))
+        .filter((q) => q.split(/\s+/).length >= 4);
+      checked += quotes.length;
+      return quotes.filter((q) => !cited.some((es) => findQuote(es.toLowerCase(), q.toLowerCase()) >= 0)).map((q) => `${id}: «${q}»`);
+    });
+    expect(problems).toEqual([]);
+    expect(checked).toBeGreaterThanOrEqual(60);
+  });
+
+  test('every Waite excerpt the entries cite has a Spanish translation, left for the editor to check', () => {
+    const loci = new Set(letters.flatMap(({ id }) => (frontOf(readFileSync(file('es', id), 'utf8')).sources ?? [])
+      .filter((s) => s.work === 'waite-pictorial-key').map((s) => String(s.locus))));
+    expect(loci.size).toBeGreaterThanOrEqual(45);
+    const bad = [...loci].filter((l) => {
+      const t = read(excerptPath('waite-pictorial-key', l))?.translation;
+      return !t?.es?.trim() || t.by !== 'model';
+    });
+    expect(bad).toEqual([]);
+  });
+});

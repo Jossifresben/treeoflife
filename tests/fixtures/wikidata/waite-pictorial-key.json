@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "Q1192538": {
+      "id": "Q1192538",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "The Pictorial Key to the Tarot"
+        }
+      },
+      "claims": {
+        "P577": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P577",
+              "hash": "8b3109d4f84465e88c5a10b3b1602060b7c87046",
+              "datavalue": {
+                "value": {
+                  "time": "+1910-00-00T00:00:00Z",
+                  "timezone": 0,
+                  "before": 0,
+                  "after": 0,
+                  "precision": 9,
+                  "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                },
+                "type": "time"
+              },
+              "datatype": "time"
+            },
+            "type": "statement",
+            "id": "Q1192538$9e4b7a0e-4f27-d0ae-ff4d-24b7353c55db",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "4b6b53115cefde278790818db06f45a9579aee2c",
+                "snaks": {
+                  "P6333": [
+                    {
+                      "snaktype": "value",
+                      "property": "P6333",
+                      "hash": "e8012e70caa2404675cc6d09f50f11d82ce6ecd6",
+                      "datavalue": {
+                        "value": {
+                          "text": "House of White Tarot Museum & Research Library",
+                          "language": "en"
+                        },
+                        "type": "monolingualtext"
+                      },
+                      "datatype": "monolingualtext"
+                    }
+                  ],
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "afa6989013691ff78a6160834a380111a5f88240",
+                      "datavalue": {
+                        "value": "https://waitesmith.org/index.php/the-pictorial-key-to-the-tarot/",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P6333",
+                  "P854"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "success": 1
+}

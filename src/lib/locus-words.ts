@@ -9,6 +9,7 @@ export const LOCUS_WORDS: Record<Lang, ReadonlyArray<readonly [stored: string, s
   es: [
     ['Introduction', 'Introducción'],
     ['Preface', 'Prefacio'],
+    ['Part', 'Parte'],
     ['Title page', 'Portada'],
     ['imprint', 'pie de imprenta'],
     ['closing paragraph', 'párrafo final'],

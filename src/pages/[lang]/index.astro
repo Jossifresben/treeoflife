@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Tree from '../../components/Tree.astro';
+import PathDialog from '../../components/PathDialog.astro';
 import { fill, LANGS, otherLang, t, type Lang } from '../../lib/i18n';
 import { allRoutes, homeUrl, walkOf } from '../../lib/routes';
 
@@ -50,6 +51,7 @@ const resume = walk.map((w, i) => ({ href: w.url, text: fill(t(lang, 'walk.conti
       {first && <a href={first}>{t(lang, 'walk.take')}</a>}
     </div>
   </Tree>
+  <PathDialog lang={lang} />
 </Base>
 
 <script>

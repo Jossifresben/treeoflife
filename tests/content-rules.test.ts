@@ -19,16 +19,20 @@ describe('the real content', () => {
   // Final review I-3: the publishing gate over the real content. A page publishes only when its pair is approved in both
   // languages. Jossi approved every page on 2026-12-06 («assume for now that everything has been reviewed and approved everywhere»), so
   // production publishes every one. A page set back to draft takes its twin out with it.
-  test('production publishes only pairs approved in both languages: today, all of the real pages', () => {
+  // The 22 Hermetic letter entries are drafts (2026-12-06), shown in preview only: every draft is one of them, and
+  // production publishes every other page.
+  test('production publishes only pairs approved in both languages: today, every real page but the letter drafts', () => {
     const all = entries() as unknown as PageData[];
     expect(all.length).toBeGreaterThan(0);
+    const drafts = all.filter((e) => e.status === 'draft');
+    expect(drafts.filter((e) => e.kind !== 'letter' || !('lens' in e) || e.lens !== 'western').map((e) => `${e.lang}/${e.id}`)).toEqual([]);
     const live = published(all, 'production');
     const key = (e: PageData) => `${e.kind}|${e.id}|${'lens' in e ? e.lens : ''}|${e.kind === 'section' ? e.chapter : ''}`;
     for (const e of live) {
       expect(e.status, `${e.lang} ${key(e)}`).toBe('approved');
       expect(all.some((x) => x.lang !== e.lang && key(x) === key(e) && x.status === 'approved'), `${e.lang} ${key(e)} has no approved pair`).toBe(true);
     }
-    expect(live).toHaveLength(all.length);
+    expect(live).toHaveLength(all.length - drafts.length);
   });
 
   // Rulings R47, R52: the translations left to review are the model translations with no `checked_by` in the excerpts the

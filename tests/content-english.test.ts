@@ -355,9 +355,10 @@ describe('the English pages', () => {
   });
 
   // Task 7: the plan is done when every approved Spanish page has exactly one English twin, at the Spanish file name.
-  test('all 56 Spanish pages have an English twin', () => {
-    expect(es).toHaveLength(56);
-    expect(en).toHaveLength(56);
+  // The 22 Hermetic letter entries (drafts, 2026-12-06) brought the count from 56 to 78.
+  test('all 78 Spanish pages have an English twin', () => {
+    expect(es).toHaveLength(78);
+    expect(en).toHaveLength(78);
     const lacking = es.flatMap((p) => {
       const twins = en.filter((x) => twinOf(x, [p]) === p);
       if (twins.length !== 1) return [`${p.file}: ${twins.length} English twins`];
@@ -376,7 +377,7 @@ describe('the English pages', () => {
   // Works written in English, quoted as they are (B15). A new English-original work goes here. A Latin passage of one of
   // them (Crowley's column CIII, B16) is caught by the blockquote loop below only when a page quotes it in a blockquote;
   // one a page rests on without quoting it in a blockquote needs its translation.en all the same, as B16 gave it.
-  const ENGLISH_WORKS = new Set(['mathers-kabbalah-unveiled', 'crowley-777']);
+  const ENGLISH_WORKS = new Set(['mathers-kabbalah-unveiled', 'crowley-777', 'waite-pictorial-key']);
   test('every excerpt an English page quotes in translation has translation.en, and no translation.en is marked checked yet', () => {
     const missing = new Set<string>();
     for (const p of en) {

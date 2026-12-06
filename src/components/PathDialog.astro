@@ -1,0 +1,50 @@
+---
+// The Hermetic lens's window on a path, on the home page beside the tree: one <dialog>, and one <template> for each
+// published Hermetic letter entry (a draft only in preview mode, marked as one), holding its text, its provenance and a
+// link to its own page. path-dialog.ts opens it when the reader clicks the path in the Hermetic lens.
+import { getCollection, render } from 'astro:content';
+import '../styles/path-dialog.css';
+import DraftBanner from './DraftBanner.astro';
+import Provenance from './Provenance.astro';
+import letters from '../data/letters.json';
+import { t, type Lang } from '../lib/i18n';
+import { mode } from '../lib/mode';
+import { published } from '../lib/publish';
+import { urlOf } from '../lib/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const all = await getCollection('pages');
+const live = new Set(published(all.map((e) => e.data), mode()));
+const items = await Promise.all(all
+  .filter((e) => live.has(e.data) && e.data.lang === lang && e.data.kind === 'letter' && e.data.lens === 'western')
+  .sort((a, b) => letters.findIndex((l) => l.id === a.data.id) - letters.findIndex((l) => l.id === b.data.id))
+  .map(async (e) => ({
+    data: e.data as Extract<typeof e.data, { kind: 'letter' }>,
+    glyph: letters.find((l) => l.id === e.data.id)!.glyph,
+    url: urlOf(e.data)!,
+    Content: (await render(e)).Content,
+  })));
+---
+{items.length > 0 && (
+  <dialog class="path-dialog" data-path-dialog aria-labelledby="path-dialog-title">
+    <div class="path-dialog-frame">
+      <button type="button" class="path-dialog-close" data-path-dialog-close aria-label={t(lang, 'path.close')}>×</button>
+      <div data-path-dialog-body></div>
+    </div>
+  </dialog>
+)}
+{items.map(({ data, glyph, url, Content }) => (
+  <template data-path-entry={data.id}>
+    <DraftBanner lang={lang} status={data.status} />
+    <h2 id="path-dialog-title"><span lang="he" dir="rtl">{glyph}</span> {data.title}</h2>
+    <div class="path-dialog-text"><Content /></div>
+    <Provenance label={data.label} period={data.period} sources={data.sources} lang={lang} />
+    <p class="path-dialog-page"><a href={url}>{t(lang, 'path.page')}</a></p>
+  </template>
+))}
+
+<script>
+  import { mountPathDialog } from './path-dialog';
+  mountPathDialog();
+</script>

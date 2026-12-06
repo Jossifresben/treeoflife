@@ -118,6 +118,31 @@ export function wikisourceEsPage(locus) {
   return { page: `Biblia Reina-Valera 1909/${book.es}/${chapter}`, chapter, verse };
 }
 
+/**
+ * "Part II, § 2 (The Magician)" -> "The Pictorial Key to the Tarot/Part 2": the Wikisource subpage of `book` that the
+ * locus's first part names, by the registry's `parts` table. Throws on a part the table does not map.
+ */
+export function wikisourceBookPage(locus, book, parts) {
+  const head = locus.split(',')[0].trim();
+  const sub = parts?.[head];
+  if (!sub) throw new Error(`The locus "${locus}" names no part of ${book} that src/data/works.json maps (${Object.keys(parts ?? {}).join(', ')})`);
+  return `${book}/${sub}`;
+}
+
+/**
+ * Rendered Wikisource pages split a paragraph that runs over a page break in two: the first part ends mid-sentence, with
+ * no closing punctuation, and the second starts in lower case. Joins each such pair; every other paragraph is kept.
+ */
+export function joinPageBreaks(paras) {
+  const out = [];
+  for (const p of paras) {
+    const prev = out[out.length - 1];
+    if (prev !== undefined && !/[.!?:;"”’)\]—]$/u.test(prev) && /^\p{Ll}/u.test(p)) out[out.length - 1] = `${prev} ${p}`;
+    else out.push(p);
+  }
+  return out;
+}
+
 /** The vocalized edition in a Hebrew Wikisource category extract: after "המהדורה המנוקדת:", up to the next edition heading. */
 export function vocalizedEdition(extract) {
   const lines = extract.split('\n').map((l) => l.trim());
@@ -223,6 +248,20 @@ export async function buildExcerpt({ work, locus, quote, fetch: fetchFn, now, sc
     text = rvVerse(data.parse?.wikitext?.['*'] ?? '', chapter, verse);
     url = `https://es.wikisource.org/wiki/${page.split('/').map((p) => encodeURIComponent(p.replace(/ /g, '_'))).join('/')}`;
     version = 'Reina-Valera 1909';
+  } else if (r.route === 'wikisource' && r.book) {
+    // A book Wikisource builds from its scan's pages, so it has no plain-text file: the rendered subpage the locus names,
+    // and in it the paragraph that holds the checked quote. A page break inside a paragraph leaves a zero-width space
+    // (Wikisource's page-number anchor), which is dropped, and may split the paragraph in two (joinPageBreaks).
+    if (!quote) throw new Error(`Work "${work.id}" is read from rendered Wikisource pages: pass --quote "<exact span>" so the excerpt is the paragraph you checked`);
+    const page = wikisourceBookPage(locus, r.book, r.parts);
+    const q = new URLSearchParams({ action: 'parse', prop: 'text', formatversion: '2', format: 'json', page });
+    const data = await getJson(fetchFn, `https://${r.lang}.wikisource.org/w/api.php?${q}`);
+    const paras = joinPageBreaks(paragraphs(data.parse?.text ?? '').map((p) => squash(p.replace(/\u200b/g, ''))).filter(Boolean));
+    const hit = paras.find((p) => findQuote(p, quote) >= 0);
+    if (!hit) throw new Error(`Quote not found in ${page}: "${quote}"`);
+    text = hit;
+    url = `https://${r.lang}.wikisource.org/wiki/${page.split('/').map((p) => encodeURIComponent(p.replace(/ /g, '_'))).join('/')}`;
+    version = `${r.lang === 'en' ? 'English' : r.lang} Wikisource`;
   } else if (r.route === 'url') {
     if (!quote) throw new Error(`Work "${work.id}" is a url route: pass --quote "<exact span>" so the excerpt is the passage you checked`);
     if (!r.text_url) throw new Error(`Work "${work.id}" has no text_url in src/data/works.json: the url route needs the plain-text file of the item`);

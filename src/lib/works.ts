@@ -23,6 +23,9 @@ export type Work = {
     | { route: 'sefaria'; index: string; version?: string; verses?: 'bible' }
     // A Bible book on Wikisource: `verses` names the deterministic mapper from a locus ("Genesis 2:9") to its page.
     | { route: 'wikisource'; lang: 'he' | 'es'; verses: 'he' | 'rv1909' }
+    // A book Wikisource builds from its scan's pages (Waite): `parts` maps the first part of a locus ("Part II") to the
+    // subpage of `book` that holds it ("Part 2"); the excerpt is the rendered paragraph that holds the checked quote.
+    | { route: 'wikisource'; lang: 'en'; book: string; parts: Record<string, string> }
     // `url` is the citation page; `text_url` is the plain-text file the excerpt CLI fetches.
     | { route: 'url'; url: string; text_url?: string }
     // A scanned book with no text layer (R26, R30, R31): `url` is the landing page; `pdf_sha256` is the sha256 of the

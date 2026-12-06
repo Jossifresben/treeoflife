@@ -78,6 +78,8 @@
   "letter.joins": "In {tree} it joins {a} and {b}.",
   "letter.attribution": "In {tree} it is attributed to {attr}.",
   "letter.tarot": "Tarot card",
+  "path.close": "Close",
+  "path.page": "Open this path’s page",
   "letter.path": "In {tree} it joins {a} and {b} and is attributed to {attr}.",
   "zohar.heading": "In the Zohar",
   "zohar.symbols": "Symbols the Zohar links to this sefirah",

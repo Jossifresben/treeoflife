@@ -341,6 +341,31 @@
     }
   },
   {
+    "id": "waite-pictorial-key",
+    "kind": "primary",
+    "tradition": "western",
+    "title": {
+      "es": "The Pictorial Key to the Tarot (La clave ilustrada del tarot)",
+      "en": "The Pictorial Key to the Tarot"
+    },
+    "author": {
+      "es": "Arthur Edward Waite",
+      "en": "Arthur Edward Waite"
+    },
+    "edition": "First published 1910 (Wikidata Q1192538, publication date P577). The text cited is English Wikisource's transcription of a reprint: The Pictorial Key to the Tarot, Being Fragments of a Secret Tradition under the Veil of Divination… London, William Rider & Son Limited, 1922, as the title page of the scan reads; its verso: «First Published 1910», «Reprinted 1922»",
+    "first_published": { "qid": "Q1192538", "property": "P577", "year": 1910 },
+    "licence": "Public domain in the US: English Wikisource marks the work {{PD-US|1951}}. The site quotes Waite's text, not the plates; Wikisource page contributions are CC BY-SA 4.0",
+    "retrieve": {
+      "route": "wikisource",
+      "lang": "en",
+      "book": "The Pictorial Key to the Tarot",
+      "parts": {
+        "Part II": "Part 2",
+        "Part III": "Part 3"
+      }
+    }
+  },
+  {
     "id": "mathers-kabbalah-unveiled",
     "kind": "primary",
     "tradition": "western",
