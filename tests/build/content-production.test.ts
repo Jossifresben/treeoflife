@@ -11,7 +11,7 @@ describe('the real content in production', () => {
   test('the build succeeds and publishes the tree and the walk in both languages', () => {
     const b = builds['real-production'];
     expect(b.status, b.output).toBe(0);
-    for (const p of ['es/index.html', 'en/index.html', 'es/fuentes/index.html', 'en/sources/index.html']) expect(existsSync(join(b.dir, p)), p).toBe(true);
+    for (const p of ['es/index.html', 'en/index.html', 'es/acerca/index.html', 'en/about/index.html']) expect(existsSync(join(b.dir, p)), p).toBe(true);
     for (const p of ['es/arbol/keter', 'es/camino/antes-del-arbol', 'en/tree/keter', 'en/walk/before-the-tree']) expect(existsSync(join(b.dir, p, 'index.html')), p).toBe(true);
   });
   // Jossi, 2026-12-06: «The sephirots in the Tree view should be at top, followed by the images»; later the same day,

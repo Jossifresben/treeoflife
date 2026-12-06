@@ -70,7 +70,7 @@ describe('cameFromSite', () => {
     ['an external referrer', 'https://other.example/es/arbol/jesed/', false],
     ['the root page (the language redirect)', `${o}/`, false],
     ['a node page', `${o}/es/arbol/jesed/`, true],
-    ['sources', `${o}/en/sources/`, true],
+    ['about', `${o}/en/about/`, true],
     ['a malformed string', 'ht!tp:// not a url', false],
   ])('%s', (_, referrer, want) => expect(cameFromSite(referrer, o)).toBe(want));
   test('never throws', () => expect(() => cameFromSite('::::', '')).not.toThrow());

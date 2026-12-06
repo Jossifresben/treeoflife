@@ -27,7 +27,7 @@ Este sitio es una guía para quien quiera saber más. Se puede entrar de dos man
 
 En la vista del árbol, tres botones eligen la tradición desde la que se lee: la Cabalá, la tradición hermética o el jasidismo. Cada una lo explica con sus propios textos.
 
-Al pie de cada parte de este camino hay una línea que dice de dónde viene lo que acabas de leer: de qué tradición, de qué época, de qué textos. La página de fuentes reúne todas las obras citadas.
+Al pie de cada parte de este camino hay una línea que dice de dónde viene lo que acabas de leer: de qué tradición, de qué época, de qué textos. La página *Acerca de* reúne todas las obras citadas.
 
 El nombre es más antiguo que el dibujo. Las palabras «árbol de vida» ya están en la Biblia hebrea: en el relato del jardín, en el Génesis, y en el libro de Proverbios. La Cabalá llegó mucho después, con una pregunta propia.
 

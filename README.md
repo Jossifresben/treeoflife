@@ -51,9 +51,10 @@ In the Hermetic lens, a click on a path, on the tree or in the list below it, op
 its letter, its planet or sign and its tarot trump as Crowley’s *777* tables them, and what Waite’s *Pictorial Key to
 the Tarot* says of the card. Each entry also has its own page.
 
-### Sources
+### About
 
-One page lists every work the site cites, with its edition, its licence and where the quoted text was taken from.
+The About page says what the site is and who makes it, declares that its texts, translations and code were written
+with Claude Opus 5.5, and ends with the sources: every work the site cites, and the data and texts it uses.
 
 ## How it is made
 

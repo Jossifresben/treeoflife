@@ -23,7 +23,7 @@ describe('link previews in production', () => {
   const pages: [string, Lang, string][] = [
     ['es/index.html', 'es', '/es/'], ['en/index.html', 'en', '/en/'],
     ['es/arbol/keter/index.html', 'es', '/es/arbol/keter/'], ['en/walk/before-the-tree/index.html', 'en', '/en/walk/before-the-tree/'],
-    ['es/fuentes/index.html', 'es', '/es/fuentes/'],
+    ['es/acerca/index.html', 'es', '/es/acerca/'],
   ];
   test.each(pages)('%s carries its language\'s card', (page, lang, path) => {
     const h = head(page);

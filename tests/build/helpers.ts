@@ -79,7 +79,7 @@ export function htmlFiles(dir: string): string[] {
     d.isDirectory() ? htmlFiles(join(dir, d.name)) : d.name.endsWith('.html') ? [join(dir, d.name)] : []);
 }
 export function nodeAndAboutPages(m: 'production' | 'preview'): string[] {
-  return ['es/arbol', 'en/tree', 'es/acerca', 'en/about', 'es/fuentes', 'en/sources'].flatMap((d) => (existsSync(join(outs[m], d)) ? htmlFiles(join(outs[m], d)) : []));
+  return ['es/arbol', 'en/tree', 'es/acerca', 'en/about'].flatMap((d) => (existsSync(join(outs[m], d)) ? htmlFiles(join(outs[m], d)) : []));
 }
 
 // The inline theme scripts of a page: no src, not a module, and about the stored theme.

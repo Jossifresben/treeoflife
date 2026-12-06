@@ -31,6 +31,7 @@ describe('the unfold scene on the Gra’s tree', () => {
 });
 
 describe('the header with About unpublished', () => {
+  // About holds the source lists too, so with it unpublished no page links to either.
   test('there is no About link in the header or the footer, and the other links remain', () => {
     const r = buildWith((content) => {
       const f = join(content, 'en/pages/about.md');
@@ -41,17 +42,18 @@ describe('the header with About unpublished', () => {
       const h = readFileSync(join(r.outDir, page, 'index.html'), 'utf8');
       expect(h, page).not.toContain(`href="${about}"`);
       expect(h, page).toMatch(/<header[\s\S]*<a class="site-title"/);
-      expect(h, page).toContain('/sources/'.replace('/sources/', page.startsWith('en') ? '/en/sources/' : '/es/fuentes/'));
+      expect(h, page).not.toMatch(/href="\/(?:en\/sources|es\/fuentes)\/"/);
+      expect(h, page).toContain(page.startsWith('en') ? 'href="/en/"' : 'href="/es/"');
     }
   }, 120_000);
 });
 
 describe('bad input fails the build', () => {
-  test('a page whose slug is the Sources route collides with it', () => {
-    const r = buildWith((content) => writeFileSync(join(content, 'en/pages/sources.md'), readFileSync(join(content, 'en/pages/about.md'), 'utf8')
-      .replace('id: about', 'id: sources').replace('slug: about', 'slug: sources')));
+  test('a page whose slug is About’s collides with it', () => {
+    const r = buildWith((content) => writeFileSync(join(content, 'en/pages/other.md'), readFileSync(join(content, 'en/pages/about.md'), 'utf8')
+      .replace('id: about', 'id: other')));
     expect(r.status).not.toBe(0);
-    expect(r.out).toMatch(/same path: en\/sources/);
+    expect(r.out).toMatch(/same path: en\/about/);
   }, 120_000);
 
   // Ruling R52 (replaces R51): `npm run build` (what Render and Netlify run) publishes an approved pair that cites an

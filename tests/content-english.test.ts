@@ -355,10 +355,10 @@ describe('the English pages', () => {
   });
 
   // Task 7: the plan is done when every approved Spanish page has exactly one English twin, at the Spanish file name.
-  // The 22 Hermetic letter entries (2026-12-06) brought the count from 56 to 78.
-  test('all 78 Spanish pages have an English twin', () => {
-    expect(es).toHaveLength(78);
-    expect(en).toHaveLength(78);
+  // The 22 Hermetic letter entries (2026-12-06) brought the count from 56 to 78, and the About page to 79.
+  test('all 79 Spanish pages have an English twin', () => {
+    expect(es).toHaveLength(79);
+    expect(en).toHaveLength(79);
     const lacking = es.flatMap((p) => {
       const twins = en.filter((x) => twinOf(x, [p]) === p);
       if (twins.length !== 1) return [`${p.file}: ${twins.length} English twins`];

@@ -1,13 +1,13 @@
 import type { CollectionEntry } from 'astro:content';
 import names from '../data/names.json';
-import { LANGS, otherLang, type Lang } from './i18n';
+import { otherLang, type Lang } from './i18n';
 import { mode } from './mode';
 import { published } from './publish';
 import type { PageData } from './schema';
 
 export const SEGMENTS = {
-  es: { tree: 'arbol', walk: 'camino', about: 'acerca', sources: 'fuentes', lens: { inner: 'jasidismo', western: 'hermetica' } },
-  en: { tree: 'tree', walk: 'walk', about: 'about', sources: 'sources', lens: { inner: 'hasidism', western: 'hermetic' } },
+  es: { tree: 'arbol', walk: 'camino', about: 'acerca', lens: { inner: 'jasidismo', western: 'hermetica' } },
+  en: { tree: 'tree', walk: 'walk', about: 'about', lens: { inner: 'hasidism', western: 'hermetic' } },
 } as const;
 
 export type Lens = 'jewish' | 'inner' | 'western';
@@ -43,9 +43,6 @@ export function urlOf(d: PageData): string | null {
     case 'section': return null;
   }
 }
-
-/** The generated Sources pages (src/pages/[lang]/[...path].astro), which no entry may take the path of. */
-export const sourcesPaths = (): Array<{ lang: Lang; path: string }> => LANGS.map((lang) => ({ lang, path: SEGMENTS[lang].sources }));
 
 export type WalkStop = { url: string; title: string };
 
@@ -90,6 +87,6 @@ export async function allRoutes(): Promise<Array<{ lang: Lang; path: string; pag
     const alt = byPair.get(`${otherLang(d.lang)}|${pairKey(d)}`) ?? homeUrl(otherLang(d.lang));
     routes.push({ lang: d.lang, path: url.replace(`/${d.lang}/`, '').replace(/\/$/, ''), page: { entry: e, sections, alt } });
   }
-  assertUniquePaths([...routes, ...sourcesPaths()]);
+  assertUniquePaths(routes);
   return routes;
 }

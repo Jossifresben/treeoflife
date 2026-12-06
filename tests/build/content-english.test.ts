@@ -19,6 +19,7 @@ function urlOf(p: Page, all: Page[], l: Lang): string {
   const f = p.front;
   if (f.kind === 'sefirah' || f.kind === 'letter') return nodeUrl(l, nameSlug(f.id!, l), f.lens as Lens);
   if (f.kind === 'chapter') return chapterUrl(l, slug(p)!);
+  if (f.kind === 'page') return `/${l}/${slug(p)!}/`;
   const chapter = all.find((c) => c.front.kind === 'chapter' && c.front.id === f.chapter);
   if (!chapter) throw new Error(`${p.file}: no chapter "${f.chapter}"`);
   return chapterUrl(l, slug(chapter)!);
@@ -41,7 +42,7 @@ describe('the English twins on the real preview build', () => {
   test('the real preview build succeeds', () => expect(b.status, b.output).toBe(0));
 
   test('every English page is built, its language link goes to its Spanish twin, and the twin’s comes back', () => {
-    expect(en).toHaveLength(78); // 56, and the 22 Hermetic letter entries (2026-12-06)
+    expect(en).toHaveLength(79); // 56, the 22 Hermetic letter entries and the About page (2026-12-06)
     const problems = en.flatMap((p) => {
       const twin = twinOf(p, es);
       if (!twin) return [`${p.file}: no Spanish twin`];

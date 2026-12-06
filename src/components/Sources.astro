@@ -1,7 +1,8 @@
 ---
+// The two source lists at the foot of the About page (Jossi, 2026-12-06: «Instead of Sources, let's use About»): every
+// work the published pages cite, and the data and texts the site uses. The About text above them says who made the site.
 import { fill, t, type Lang } from '../lib/i18n';
 import { workById } from '../lib/works';
-import Editor from './Editor.astro';
 interface Props { lang: Lang; works: string[]; snapshot: { commit: string; date: string } }
 const { lang, works, snapshot } = Astro.props;
 const fixed = [
@@ -13,8 +14,6 @@ const fixed = [
 // The commit goes in <code> so the long hash can wrap on a narrow screen.
 const [zoharBefore, zoharAfter] = fill(t(lang, 'sources.zohar.text'), { commit: '\u0000', date: snapshot.date }).split('\u0000');
 ---
-<h1>{t(lang, 'sources.title')}</h1>
-<p><Editor lang={lang} /></p>
 <h2>{t(lang, 'sources.works')}</h2>
 <p>{t(lang, works.length ? 'sources.works.lede' : 'sources.works.none')}</p>
 {works.length > 0 && <ul>{works.map((id) => { const w = workById(id); return (

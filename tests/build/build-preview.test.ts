@@ -138,7 +138,7 @@ describe('first-visit redirect', () => {
   test('it decides exactly as cameFromSite, for a first visit with empty storage', () => {
     const referrers: Array<[string, string]> = [
       ['no referrer', ''], ['an external site', 'https://other.example/es/arbol/jesed/'], ['the root redirect', `${ORIGIN}/`],
-      ['a node page', `${ORIGIN}/es/arbol/jesed/`], ['sources', `${ORIGIN}/en/sources/`], ['the other language’s home', `${ORIGIN}/en/`],
+      ['a node page', `${ORIGIN}/es/arbol/jesed/`], ['about', `${ORIGIN}/en/about/`], ['the other language’s home', `${ORIGIN}/en/`],
       ['a look-alike host', 'https://tree.example.evil.test/es/'], ['malformed', 'ht!tp:// not a url'], ['a path that only starts like one', `${ORIGIN}/espanol/`],
     ];
     for (const [name, r] of referrers) {
@@ -162,7 +162,7 @@ describe('first-visit redirect', () => {
 });
 
 describe.each(['production', 'preview'] as const)('scripts in %s', (m) => {
-  test('every sefirah, letter, about and sources page ships exactly one script: the inline theme script', () => {
+  test('every sefirah, letter and about page ships exactly one script: the inline theme script', () => {
     const files = nodeAndAboutPages(m);
     expect(files.length).toBeGreaterThanOrEqual(m === 'production' ? 8 : 12);
     const theme = themeScripts(html('index.html'))[0];
@@ -183,8 +183,8 @@ describe.each(['production', 'preview'] as const)('the header controls in %s', (
   test.each([
     ['en/tree/chesed/index.html', '/es/arbol/jesed/', 'es', 'Español', 'ES'],
     ['es/arbol/jesed/index.html', '/en/tree/chesed/', 'en', 'English', 'EN'],
-    ['en/sources/index.html', '/es/fuentes/', 'es', 'Español', 'ES'],
-    ['es/fuentes/index.html', '/en/sources/', 'en', 'English', 'EN'],
+    ['en/about/index.html', '/es/acerca/', 'es', 'Español', 'ES'],
+    ['es/acerca/index.html', '/en/about/', 'en', 'English', 'EN'],
     ['en/walk/walk-1/index.html', '/es/camino/walk-1/', 'es', 'Español', 'ES'],
     ['es/camino/walk-1/index.html', '/en/walk/walk-1/', 'en', 'English', 'EN'],
     ['en/index.html', '/es/', 'es', 'Español', 'ES'],
@@ -208,7 +208,7 @@ describe.each(['production', 'preview'] as const)('the header controls in %s', (
     expect(header('en/tree/chesed/index.html')).toMatch(/<button[\s\S]*<svg[^>]*aria-hidden="true"[^>]*focusable="false"[\s\S]*<svg[^>]*aria-hidden="true"/);
   });
   test('the body of a page no longer carries its own language switch', () => {
-    for (const p of ['en/tree/chesed/index.html', 'en/sources/index.html', 'en/walk/walk-1/index.html', 'en/index.html']) {
+    for (const p of ['en/tree/chesed/index.html', 'en/about/index.html', 'en/walk/walk-1/index.html', 'en/index.html']) {
       const h = read(m, p);
       expect(h.match(/hreflang=/g), p).toHaveLength(1);
     }

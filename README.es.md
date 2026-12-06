@@ -55,10 +55,11 @@ En la lente hermética, un clic en un sendero, sobre el árbol o en la lista que
 de ese sendero: su letra, su planeta o signo y su arcano del tarot según las tablas del *777* de Crowley, y lo que dice
 de la carta *The Pictorial Key to the Tarot* de Waite. Cada entrada tiene además su propia página.
 
-### Fuentes
+### Acerca de
 
-Una página reúne todas las obras que cita el sitio, con su edición, su licencia y el lugar del que se tomó el texto
-citado.
+La página *Acerca de* dice qué es el sitio y quién lo hace, declara que sus textos, sus traducciones y su código se
+escribieron con Claude Opus 5.5, y termina con las fuentes: todas las obras que cita el sitio y los datos y textos que
+usa.
 
 ## Cómo está hecho
 

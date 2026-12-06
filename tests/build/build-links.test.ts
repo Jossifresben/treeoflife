@@ -36,22 +36,23 @@ describe.each(['production', 'preview'] as const)('no third-party requests in %s
 
 describe.each(['production', 'preview'] as const)('links and sources in %s', (m) => {
   test(`every internal href resolves`, () => expect(brokenLinks(outs[m])).toEqual([]));
-  test('sources page lists Pardes Rimonim once, and the fixed sources', () => {
-    const h = read(m, 'en/sources/index.html');
+  test('the About page ends with the source lists: Pardes Rimonim once, and the fixed sources', () => {
+    const h = read(m, 'en/about/index.html');
+    expect(h.indexOf('About body (en).')).toBeLessThan(h.indexOf('<h2>Works cited</h2>'));
     expect(h.match(/Pardes Rimonim/g)).toHaveLength(1);
     for (const s of ['zohar.digital', 'Wikisource', 'Wikidata', 'Natural Earth']) expect(h).toContain(s);
     expect(h).toMatch(/20f2897c/);
-    expect(read(m, 'es/fuentes/index.html')).toContain('Pardes Rimonim');
+    expect(read(m, 'es/acerca/index.html')).toContain('Pardes Rimonim');
   });
   test('every page has a header with the title linking home and the main links, in its language', () => {
     const header = (p: string) => read(m, p).match(/<header class="site-header"[\s\S]*?<\/header>/)?.[0] ?? '';
     const cases: Array<[string, string, string, string[]]> = [
-      ['en/tree/chesed', '/en/', 'Tree of Life', ['Tree', 'Walk', 'Sources', 'About']],
-      ['en/sources', '/en/', 'Tree of Life', ['Tree', 'Walk', 'Sources', 'About']],
-      ['en/walk/walk-1', '/en/', 'Tree of Life', ['Tree', 'Walk', 'Sources', 'About']],
-      ['es/arbol/jesed', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Fuentes', 'Acerca']],
-      ['es/fuentes', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Fuentes', 'Acerca']],
-      ['es/camino/walk-1', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Fuentes', 'Acerca']],
+      ['en/tree/chesed', '/en/', 'Tree of Life', ['Tree', 'Walk', 'About']],
+      ['en/about', '/en/', 'Tree of Life', ['Tree', 'Walk', 'About']],
+      ['en/walk/walk-1', '/en/', 'Tree of Life', ['Tree', 'Walk', 'About']],
+      ['es/arbol/jesed', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Acerca']],
+      ['es/acerca', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Acerca']],
+      ['es/camino/walk-1', '/es/', 'Árbol de la Vida', ['Árbol', 'Camino', 'Acerca']],
     ];
     for (const [page, home, title, names] of cases) {
       const h = header(`${page}/index.html`);
@@ -62,7 +63,7 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
   });
   // Jossi's brand mark (2026-12-06): the favicon set and the manifest are linked from every page and shipped at the root.
   test('every page links the favicon set and manifest, and the files ship', () => {
-    for (const page of ['en/index.html', 'es/arbol/jesed/index.html', 'en/sources/index.html']) {
+    for (const page of ['en/index.html', 'es/arbol/jesed/index.html', 'en/about/index.html']) {
       const head = read(m, page).match(/<head>[\s\S]*?<\/head>/)![0];
       for (const tag of ['<link rel="icon" href="/favicon.ico" sizes="48x48">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="manifest" href="/site.webmanifest">']) expect(head, page).toContain(tag);
@@ -71,10 +72,10 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     const manifest = JSON.parse(readFileSync(join(outs[m], 'site.webmanifest'), 'utf8')) as { icons: Array<{ src: string }> };
     for (const { src } of manifest.icons) expect(existsSync(join(outs[m], src)), src).toBe(true);
   });
-  test('the header’s Walk link goes to chapter 1, Sources and About to their pages', () => {
+  test('the header’s Walk link goes to chapter 1, About to its page, and no link to a Sources page is left', () => {
     const h = read(m, 'en/tree/chesed/index.html').match(/<header[\s\S]*?<\/header>/)![0];
     expect(h).toContain('href="/en/walk/walk-1/"');
-    expect(h).toContain('href="/en/sources/"');
+    expect(h).not.toContain('href="/en/sources/"');
     expect(h).toContain('href="/en/about/"');
     expect(read(m, 'es/arbol/jesed/index.html').match(/<header[\s\S]*?<\/header>/)![0]).toContain('href="/es/camino/walk-1/"');
   });
@@ -82,7 +83,6 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     const cur = (p: string) => read(m, p).match(/<header[\s\S]*?<\/header>/)![0].match(/<a [^>]*aria-current="page"[^>]*>([^<]*)</)?.[1];
     expect(cur('en/tree/chesed/index.html')).toBe('Tree');
     expect(cur('en/walk/walk-1/index.html')).toBe('Walk');
-    expect(cur('en/sources/index.html')).toBe('Sources');
     expect(cur('en/about/index.html')).toBe('About');
     expect(read(m, 'en/tree/chesed/index.html').match(/<header[\s\S]*?<\/header>/)![0]).not.toMatch(/data-home|<script/);
   });
@@ -95,39 +95,33 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
   test('the licence name links to the licence in the footer and the Zohar block, in both languages', () => {
     const en = 'href="https://creativecommons.org/licenses/by-sa/4.0/"';
     const es = 'href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"';
-    for (const [file, href] of [['en/sources', en], ['en/tree/chesed', en], ['es/fuentes', es], ['es/arbol/jesed', es]] as const)
+    for (const [file, href] of [['en/about', en], ['en/tree/chesed', en], ['es/acerca', es], ['es/arbol/jesed', es]] as const)
       expect(read(m, `${file}/index.html`), file).toMatch(new RegExp(`<a ${href.replace(/[.]/g, '\\.')}[^>]*>CC BY-SA 4\\.0</a>`));
     const zoharNote = (h: string) => h.match(/<p class="zohar-note">[\s\S]*?<\/p>/)![0];
     expect(zoharNote(read(m, 'en/tree/chesed/index.html'))).toContain(`<a ${en}`);
     expect(zoharNote(read(m, 'es/arbol/jesed/index.html'))).toContain(`<a ${es}`);
   });
-  test('the site editor and his ORCID iD appear in every footer and on the sources page, in both languages', () => {
+  test('the site editor and his ORCID iD appear in every footer, in both languages', () => {
     const orcid = '<a href="https://orcid.org/0009-0000-2026-0836">https://orcid.org/0009-0000-2026-0836</a>';
     const footer = (h: string) => h.match(/<footer>[\s\S]*?<\/footer>/)![0];
-    const main = (h: string) => h.match(/<main[\s\S]*?<\/main>/)![0];
-    for (const [file, label] of [['en/tree/chesed', 'Site editor'], ['en/sources', 'Site editor'], ['es/arbol/jesed', 'Editor del sitio'], ['es/fuentes', 'Editor del sitio']] as const) {
+    for (const [file, label] of [['en/tree/chesed', 'Site editor'], ['en/about', 'Site editor'], ['es/arbol/jesed', 'Editor del sitio'], ['es/acerca', 'Editor del sitio']] as const) {
       const f = footer(read(m, `${file}/index.html`));
       expect(f, file).toContain(`${label}: Jossi Fresco`);
       expect(f, file).toContain(orcid);
-    }
-    for (const [file, label] of [['en/sources', 'Site editor'], ['es/fuentes', 'Editor del sitio']] as const) {
-      const h = main(read(m, `${file}/index.html`));
-      expect(h, file).toContain(`${label}: Jossi Fresco`);
-      expect(h, file).toContain(orcid);
     }
   });
   // The DOI badge (DoiBadge.astro) links to the DOI CITATION.cff gives, in every footer, with its title in the page's language.
   test('every footer carries the DOI badge, linking to the DOI in CITATION.cff', () => {
     const doi = /^doi:\s*"?([^"\n]+)"?/m.exec(readFileSync('CITATION.cff', 'utf8'))![1];
     const footer = (h: string) => h.match(/<footer>[\s\S]*?<\/footer>/)![0];
-    for (const [file, title] of [['en/tree/chesed', 'To cite this site'], ['en/sources', 'To cite this site'], ['es/arbol/jesed', 'Para citar este sitio'], ['es/fuentes', 'Para citar este sitio']] as const) {
+    for (const [file, title] of [['en/tree/chesed', 'To cite this site'], ['en/about', 'To cite this site'], ['es/arbol/jesed', 'Para citar este sitio'], ['es/acerca', 'Para citar este sitio']] as const) {
       const f = footer(read(m, `${file}/index.html`));
       expect(f, file).toMatch(new RegExp(`<a class="doi-badge" href="https://doi\\.org/${doi.replace(/[.]/g, '\\.')}" title="${title}[^"]*">`));
       expect(f, file).toContain(`<span class="doi-badge-value">${doi}</span>`);
     }
   });
-  test('the sources page also lists the works its data files cite, once each', () => {
-    const h = read(m, 'en/sources/index.html');
+  test('the About page also lists the works its data files cite, once each', () => {
+    const h = read(m, 'en/about/index.html');
     // Registry titles, not ids; Kircher's plate cites both layouts, so he appears once. The Crowley attributions are listed too.
     expect(h.match(/Oedipus Aegyptiacus, vol\. II/g)).toHaveLength(1);
     expect(h).toContain('777 (Liber 777)');
@@ -135,29 +129,34 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     // authors come in the page's language (Etz Chaim is cited by a fixture that only the preview build publishes)
     if (m === 'preview') {
       expect(h).toContain('Chaim Vital');
-      expect(read(m, 'es/fuentes/index.html')).toContain('Jaim Vital');
+      expect(read(m, 'es/acerca/index.html')).toContain('Jaim Vital');
     }
-    expect(read(m, 'es/fuentes/index.html')).toContain('Oedipus Aegyptiacus, vol. II');
+    expect(read(m, 'es/acerca/index.html')).toContain('Oedipus Aegyptiacus, vol. II');
     // body.json's works appear once a published section uses the body scene: in the preview build, not in production.
     expect(h.includes('Tikkunei ha-Zohar')).toBe(m === 'preview');
     expect(h.includes('Rudolf Steiner, GA 353')).toBe(m === 'preview');
     expect(h).not.toContain('steiner-ga-353');
   });
-  // Ruling R15 (spec §8.5): the Sources page says who translated the quoted lines that are not Bible verses.
-  test('the sources page states that non-Bible quotes carry a model translation, in both languages', () => {
+  // Ruling R15 (spec §8.5): the About page says who translated the quoted lines that are not Bible verses.
+  test('the About page states that non-Bible quotes carry a model translation, in both languages', () => {
     const text = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&#39;|&#x27;/g, "'").replace(/\s+/g, ' ');
-    expect(text(read(m, 'en/sources/index.html'))).toContain(t('en', 'sources.translations'));
-    expect(text(read(m, 'es/fuentes/index.html'))).toContain(t('es', 'sources.translations'));
+    expect(text(read(m, 'en/about/index.html'))).toContain(t('en', 'sources.translations'));
+    expect(text(read(m, 'es/acerca/index.html'))).toContain(t('es', 'sources.translations'));
     expect(t('en', 'sources.translations')).toBe("Quoted lines that are not Bible verses carry a translation made by a language model from the original. The site's editor checks it before each page is published.");
     expect(t('es', 'sources.translations')).toBe('Las citas que no son versículos de la Biblia llevan una traducción hecha por un modelo de lenguaje a partir del original. El editor del sitio la revisa antes de publicar cada página.');
   });
-  test('the sources page wraps the full snapshot commit in <code>, in both languages', () => {
-    for (const f of ['en/sources', 'es/fuentes']) expect(read(m, `${f}/index.html`)).toMatch(/<code[^>]*>20f2897cc62cb23ee1f7839e7372dff5a803c243<\/code>/);
+  test('the About page wraps the full snapshot commit in <code>, in both languages', () => {
+    for (const f of ['en/about', 'es/acerca']) expect(read(m, `${f}/index.html`)).toMatch(/<code[^>]*>20f2897cc62cb23ee1f7839e7372dff5a803c243<\/code>/);
   });
-  test('every page carries the licence line and a Sources link; About is linked where published', () => {
-    expect(read(m, 'en/sources/index.html')).toMatch(/CC BY-SA 4\.0<\/a>, except where noted/);
-    expect(read(m, 'es/fuentes/index.html')).toMatch(/CC BY-SA 4\.0<\/a>, salvo indicaci/);
-    expect(read(m, 'en/index.html')).toContain('href="/en/sources/"');
+  test('every page carries the licence line; About, which holds the sources, is linked where published', () => {
+    expect(read(m, 'en/about/index.html')).toMatch(/CC BY-SA 4\.0<\/a>, except where noted/);
+    expect(read(m, 'es/acerca/index.html')).toMatch(/CC BY-SA 4\.0<\/a>, salvo indicaci/);
+    expect(read(m, 'en/index.html')).not.toContain('href="/en/sources/"');
     expect(read(m, 'en/index.html')).toContain('href="/en/about/"');
+  });
+  // The Sources page's old addresses, cited in releases 1.0.0 and 1.0.1, lead to About (Netlify reads _redirects).
+  test('the old Sources addresses redirect to About', () => {
+    const rules = readFileSync(join(outs[m], '_redirects'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.trim().split(/\s+/));
+    expect(rules).toEqual([['/es/fuentes', '/es/acerca/', '301'], ['/en/sources', '/en/about/', '301']]);
   });
 });

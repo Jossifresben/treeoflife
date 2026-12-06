@@ -9,10 +9,10 @@ import Walk from '../../components/Walk.astro';
 import Sources from '../../components/Sources.astro';
 import body from '../../data/body.json';
 import snapshotMd from '../../data/zohar/SNAPSHOT.md?raw';
-import { LANGS, t, type Lang } from '../../lib/i18n';
+import { type Lang } from '../../lib/i18n';
 import { mode } from '../../lib/mode';
 import { published } from '../../lib/publish';
-import { allRoutes, SEGMENTS, walkOf, type RoutePage, type WalkStop } from '../../lib/routes';
+import { allRoutes, walkOf, type RoutePage, type WalkStop } from '../../lib/routes';
 import { loadLayout } from '../../lib/layouts';
 import { collectWorks, dataWorks, snapshotOf } from '../../lib/sources';
 
@@ -21,32 +21,27 @@ export async function getStaticPaths() {
   const { getCollection } = await import('astro:content');
   const live = published((await getCollection('pages')).map((e) => e.data), mode());
   const snapshot = snapshotOf(snapshotMd);
-  const sources = LANGS.map((lang) => ({
-    params: { lang, path: SEGMENTS[lang].sources },
+  // The About page ends with the source lists: the works its language's pages cite, and the data the site uses.
+  const sourcesFor = (lang: Lang) => ({
+    works: collectWorks(live, lang, dataWorks([loadLayout('gra'), loadLayout('kircher')], body, live, lang)), snapshot,
+  });
+  return routes.map(({ lang, path, page }) => ({
+    params: { lang, path },
     props: {
-      sources: { works: collectWorks(live, lang, dataWorks([loadLayout('gra'), loadLayout('kircher')], body, live, lang)), snapshot, alt: `/${LANGS.find((l) => l !== lang)}/${SEGMENTS[LANGS.find((l) => l !== lang)!].sources}/` },
+      page, walk: page.entry.data.kind === 'chapter' ? walkOf(routes, lang) : [],
+      sources: page.entry.data.kind === 'page' && page.entry.data.id === 'about' ? sourcesFor(lang) : undefined,
     },
   }));
-  const pages = routes.map(({ lang, path, page }) => ({
-    params: { lang, path },
-    props: { page, walk: page.entry.data.kind === 'chapter' ? walkOf(routes, lang) : [] },
-  }));
-  return [...pages, ...sources];
 }
 const lang = Astro.params.lang as Lang;
 const { page, walk, sources } = Astro.props as {
-  page?: RoutePage; walk?: WalkStop[];
-  sources?: { works: string[]; snapshot: { commit: string; date: string }; alt: string };
+  page: RoutePage; walk: WalkStop[];
+  sources?: { works: string[]; snapshot: { commit: string; date: string } };
 };
-const entry = page?.entry;
-const sections = page?.sections ?? [];
-const alt = page?.alt ?? '';
-const { Content } = entry ? await render(entry) : { Content: null };
-const chapter = entry?.data.kind === 'chapter';
+const { entry, sections, alt } = page;
+const { Content } = await render(entry);
+const chapter = entry.data.kind === 'chapter';
 ---
-{sources ? (
-  <Base lang={lang} alt={sources.alt} title={t(lang, 'sources.title')}><Sources lang={lang} works={sources.works} snapshot={sources.snapshot} /></Base>
-) : entry && Content && (
 <Base lang={lang} alt={alt} title={entry.data.title} wide={chapter}>
   {chapter ? (
     <Walk lang={lang} entry={entry} sections={sections} walk={walk ?? []}><Content /></Walk>
@@ -64,9 +59,9 @@ const chapter = entry?.data.kind === 'chapter';
         <>
           <h1>{entry.data.title}</h1>
           <Content />
+          {sources && <Sources lang={lang} works={sources.works} snapshot={sources.snapshot} />}
         </>
       )}
     </>
   )}
 </Base>
-)}
