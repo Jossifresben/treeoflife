@@ -24,7 +24,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-The vessels came out first. That is how Vital tells it of the *nekudim* (<span lang="he" dir="rtl">נקודים</span>), the “points,” as he calls the ten when they come out from Keter to Malkhut. In the nekudim, the ten vessels stood one below the other, and the light entered them from above. The first three could bear it and did not break. The seven after them could not. They are “the seven kings that reigned in the land of Edom,” and they broke and died.
+The vessels came out first. That is Vital’s account of the *nekudim* (<span lang="he" dir="rtl">נקודים</span>), the “points,” as he calls the ten when they come out from Keter to Malkhut. In the nekudim, the ten vessels stood one below the other, and the light entered them from above. The first three could bear it and did not break. The seven after them could not. They are “the seven kings that reigned in the land of Edom,” and they broke and died.
 
 Vital also says which seven they are. The first is Da’at (<span lang="he" dir="rtl">דעת</span>) and the last, Malkhut; Netzach and Hod, which are the two halves of the body, count together as one. At the step of the drawing that shows the breaking, Da’at has no vessel, and the seven that break run from Chesed to Malkhut.
 

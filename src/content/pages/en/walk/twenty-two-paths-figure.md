@@ -29,4 +29,4 @@ Four of the drawing’s twelve diagonals reach Da’at.
 
 The figure does not write the names of the sefirot, and, in our reading of the image, not all of its letters fall on a line. Setting it on this tree, with Chokhmah on the viewer’s right, and giving each letter its line is the site’s decision.
 
-The Hermetic lens uses another tree, and on it the letters are shared out differently.
+The Hermetic lens uses another tree, and on it the letters are placed differently.

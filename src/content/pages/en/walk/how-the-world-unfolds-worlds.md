@@ -34,7 +34,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-The Pardes Rimonim names four worlds: Atzilut, Beriah (<span lang="he" dir="rtl">בריאה</span>), Yetzirah (<span lang="he" dir="rtl">יצירה</span>) and Asiyah (<span lang="he" dir="rtl">עשיה</span>). Each one, Cordovero says, is more in view than the one before, and the last is the densest. He finds the order of the last three in a single verse, Isaiah 43:7:
+The Pardes Rimonim names four worlds: Atzilut, Beriah (<span lang="he" dir="rtl">בריאה</span>), Yetzirah (<span lang="he" dir="rtl">יצירה</span>) and Asiyah (<span lang="he" dir="rtl">עשיה</span>). Each one, Cordovero says, is more visible than the one before, and the last is the densest. He finds the order of the last three in a single verse, Isaiah 43:7:
 
 <blockquote lang="he" dir="rtl">כֹּל הַנִּקְרָא בִשְׁמִי וְלִכְבוֹדִי בְּרָאתִיו יְצַרְתִּיו אַף עֲשִׂיתִיו.</blockquote>
 

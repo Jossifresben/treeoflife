@@ -40,7 +40,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-A verse in 1 Chronicles, 29:11, lists what belongs to God:
+A verse, 1 Chronicles 29:11, lists what belongs to God:
 
 <blockquote lang="he" dir="rtl">לְךָ יְהֹוָה הַגְּדֻלָּה וְהַגְּבוּרָה וְהַתִּפְאֶרֶת וְהַנֵּצַח וְהַהוֹד כִּי כֹל בַּשָּׁמַיִם וּבָאָרֶץ לְךָ יְהֹוָה הַמַּמְלָכָה וְהַמִּתְנַשֵּׂא לְכֹל לְרֹאשׁ.</blockquote>
 

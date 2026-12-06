@@ -52,7 +52,7 @@ drafted_on: "2026-12-06"
 
 But in chapter III, Lévi speaks of a verse of the Lord’s Prayer that, by his account, the Vulgate does not translate. There, he says, the sacred word Malkout appears “used in place of Keter, which is its kabbalistic correspondent.” And he writes: “Malkout resting on Géburah and on Chesed is the temple of Solomon, which has Jakin and Bohas for its pillars.” Chapter X makes it clear. Above Chesed and Gevurah, the fourth and fifth sefirot, “dwells the supreme crown,” which that verse names Malchut. In the image of the temple, then, what rests on the pillars is Keter, the crown, and not the tenth sefirah.
 
-It is called, Mathers records, Malkuth, “the Kingdom,” and also the Queen, the Matrona, the inferior Mother, the Bride. It is represented, he says, by the divine name Adonai. In a note to the Greater Holy Assembly he adds that it is also
+Malkhut is called, Mathers records, Malkuth, “the Kingdom,” and also the Queen, the Matrona, the inferior Mother, the Bride. It is represented, he says, by the divine name Adonai. In a note to the Greater Holy Assembly he adds that it is also
 
 <blockquote lang="en">the Isis, Rhea, Ceridwen, Hertha, &c., of other religions; Nature, the Great Mother of us all.</blockquote>
 

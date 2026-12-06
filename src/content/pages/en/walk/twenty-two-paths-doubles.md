@@ -29,4 +29,4 @@ The book calls seven letters doubles, *kefulot* (<span lang="he" dir="rtl">כפ�
 
 Seven channels, according to the Gra, run straight down the length of the tree: three down the middle, from Keter to Malkhut, and two on each side. The drawing, made from his figure, puts one double on each.
 
-With each double, the book tells, a heavenly body was formed in the world. With Bet, the Moon; with Gimel, Mars; with Dalet, the Sun; with Kaf, Venus; with Pe, Mercury; with Resh, Saturn; and with Tav, Jupiter.
+With each double, the book says, a heavenly body was formed in the world. With Bet, the Moon; with Gimel, Mars; with Dalet, the Sun; with Kaf, Venus; with Pe, Mercury; with Resh, Saturn; and with Tav, Jupiter.

@@ -35,7 +35,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-A sentence in letter 15 of the Tanya, a book by Shneur Zalman of Liadi that Sefaria’s index assigns to Hasidism, says what is done in Malkhut (<span lang="he" dir="rtl">מלכות</span>): to accept upon oneself the yoke of God’s kingdom and of His service, and to serve Him as every servant serves his master, with terror and with fear.
+A sentence in letter 15 of the Tanya, a book by Shneur Zalman of Liadi that Sefaria’s index assigns to Hasidism, says what is done in Malkhut (<span lang="he" dir="rtl">מלכות</span>): to accept upon oneself the yoke of God’s kingdom and of his service, and to serve him as every servant serves his master, with terror and with fear.
 
 The same letter then tells apart kinds of fear and love, according to the aspect of God’s greatness the divine soul contemplates. One aspect, it says, makes terror and *pachad* (<span lang="he" dir="rtl">פחד</span>) fall upon the soul, and that is the lower *yirah* (<span lang="he" dir="rtl">יראה</span>), which is the aspect of Malkhut; from another comes the upper yirah, the one that is shame; and from others, the great love and the small love. *Pachad* and *yirah* are two Hebrew names for fear, and the JPS translation renders the *pachad* of Genesis 31:53 as “Fear.”
 

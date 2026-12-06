@@ -24,4 +24,4 @@ The Sefer Yetzirah (Book of Formation) says what was done with them:
 
 > Twenty-two letters of foundation: He engraved them, carved them, combined them, weighed them and exchanged them, and with them He formed all that is formed and all that is yet to be formed.
 
-A few lines further on, the book says where: he engraved them in the voice, carved them in the breath and set them in the mouth, in five places. The throat, the palate, the tongue, the teeth and the lips.
+A few lines further on, the book says where: they were engraved in the voice, carved in the breath and set in the mouth, in five places. The throat, the palate, the tongue, the teeth and the lips.

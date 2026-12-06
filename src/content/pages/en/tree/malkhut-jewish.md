@@ -42,7 +42,7 @@ Adonai, Gikatilla writes, is the name that is near to all creatures. Through it 
 
 Three names, he says, stand one above the other: Adonai below, the four-letter name in the middle, and Ehyeh, another holy name, above. What pours down from above comes down through channels to Adonai, which keeps it like a treasure.
 
-The Torah, according to Gikatilla, calls it *malkhut* because it governs all creatures: everything the King does, he does through it. He grounds this in a verse of the Psalms, 22:29:
+The Torah, according to Gikatilla, calls it *malkhut* because it governs all creatures: everything the King does, he does through it. He grounds this in Psalm 22:29:
 
 <blockquote lang="he" dir="rtl">כִּי לַיהֹוָה הַמְּלוּכָה וּמֹשֵׁל בַּגּוֹיִם.</blockquote>
 

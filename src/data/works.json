@@ -30,7 +30,7 @@
     "tradition": "jewish",
     "title": {
       "es": "Séfer Yetsirá, versión del Gra",
-      "en": "Sefer Yetzirah, Gra Version"
+      "en": "Sefer Yetzirah, the Gra’s version"
     },
     "edition": "Sefaria, index \"Sefer Yetzirah Gra Version\", version \"Sefer Yetzirah, Warsaw 1884\" (its source: National Library of Israel, NNL_ALEPH001310968). Sefaria's index of the Gra's commentary names this text as its base text (https://www.sefaria.org/api/v2/raw/index/HaGra_on_Sefer_Yetzirah_Gra_Version)",
     "licence": "Sefaria lists the version \"Sefer Yetzirah, Warsaw 1884\" as Public Domain",
@@ -46,7 +46,7 @@
     "tradition": "jewish",
     "title": {
       "es": "Comentario del Gra al Séfer Yetsirá",
-      "en": "HaGra on Sefer Yetzirah"
+      "en": "The Gra’s commentary on Sefer Yetzirah"
     },
     "author": {
       "es": "Eliyahu de Vilna, el Gra",
@@ -112,11 +112,11 @@
       "Introduction": { "es": "Introducción", "en": "Introduction" },
       "First Gate, Tenth Sefirah": { "es": "Primera puerta, décima sefirá", "en": "First Gate, Tenth Sefirah" },
       "Second Gate, Ninth Sefirah": { "es": "Segunda puerta, novena sefirá", "en": "Second Gate, Ninth Sefirah" },
-      "Third and Fourth Gates, Seventh and Eight Sefirah": { "es": "Tercera y cuarta puertas, séptima y octava sefirot", "en": "Third and Fourth Gates, Seventh and Eight Sefirah" },
+      "Third and Fourth Gates, Seventh and Eight Sefirah": { "es": "Tercera y cuarta puertas, séptima y octava sefirot", "en": "Third and Fourth Gates, Seventh and Eighth Sefirot" },
       "Fifth Gate, Sixth Sefirah": { "es": "Quinta puerta, sexta sefirá", "en": "Fifth Gate, Sixth Sefirah" },
       "Sixth Gate, Fifth Sefirah": { "es": "Sexta puerta, quinta sefirá", "en": "Sixth Gate, Fifth Sefirah" },
       "Seventh Gate, Fourth Sefirah": { "es": "Séptima puerta, cuarta sefirá", "en": "Seventh Gate, Fourth Sefirah" },
-      "Eight Gate, Third Sefirah": { "es": "Octava puerta, tercera sefirá", "en": "Eight Gate, Third Sefirah" },
+      "Eight Gate, Third Sefirah": { "es": "Octava puerta, tercera sefirá", "en": "Eighth Gate, Third Sefirah" },
       "Ninth Gate, Second Sefirah": { "es": "Novena puerta, segunda sefirá", "en": "Ninth Gate, Second Sefirah" },
       "Tenth Gate, First Sefirah": { "es": "Décima puerta, primera sefirá", "en": "Tenth Gate, First Sefirah" }
     }
@@ -165,7 +165,7 @@
     "tradition": "jewish",
     "title": {
       "es": "Sha’ar ha-Hakdamot (La puerta de las introducciones)",
-      "en": "Sha’ar HaHakdamot (Gate of Introductions)"
+      "en": "Sha’ar ha-Hakdamot (Gate of Introductions)"
     },
     "author": {
       "es": "Jaim Vital",
@@ -203,11 +203,11 @@
       "version": "hebrew|Kehot Publication Society"
     },
     "nodes": {
-      "Part I; Likkutei Amarim": { "es": "Primera parte, Likutei Amarim", "en": "Part I; Likkutei Amarim" },
-      "Part II; Shaar HaYichud VehaEmunah": { "es": "Segunda parte, Sha’ar ha-Yijud ve-ha-Emuná", "en": "Part II; Shaar HaYichud VehaEmunah" },
-      "Part III; Iggeret HaTeshuvah": { "es": "Tercera parte, Igueret ha-Teshuvá", "en": "Part III; Iggeret HaTeshuvah" },
-      "Part IV; Iggeret HaKodesh": { "es": "Cuarta parte, Igueret ha-Kódesh", "en": "Part IV; Iggeret HaKodesh" },
-      "Part V; Kuntres Acharon": { "es": "Quinta parte, Kuntrés Ajarón", "en": "Part V; Kuntres Acharon" }
+      "Part I; Likkutei Amarim": { "es": "Primera parte, Likutei Amarim", "en": "Part I, Likkutei Amarim" },
+      "Part II; Shaar HaYichud VehaEmunah": { "es": "Segunda parte, Sha’ar ha-Yijud ve-ha-Emuná", "en": "Part II, Shaar HaYichud VehaEmunah" },
+      "Part III; Iggeret HaTeshuvah": { "es": "Tercera parte, Igueret ha-Teshuvá", "en": "Part III, Iggeret HaTeshuvah" },
+      "Part IV; Iggeret HaKodesh": { "es": "Cuarta parte, Igueret ha-Kódesh", "en": "Part IV, Iggeret HaKodesh" },
+      "Part V; Kuntres Acharon": { "es": "Quinta parte, Kuntrés Ajarón", "en": "Part V, Kuntres Acharon" }
     }
   },
   {
@@ -231,7 +231,7 @@
       "version": "hebrew|Kehot Publication Society"
     },
     "nodes": {
-      "Sh'lach": { "es": "Shlaj", "en": "Sh'lach" }
+      "Sh'lach": { "es": "Shlaj", "en": "Sh’lach" }
     }
   },
   {

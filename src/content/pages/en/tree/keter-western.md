@@ -52,4 +52,4 @@ The divine name attributed to it, Mathers notes, is Ehyeh, which Crowley’s tab
 
 In *777*, Keter has the first row. There, in the column of “The Ten Divisions of the Body of God,” it gets the *Cranium*, the skull. Its heaven is the *Primum Mobile*, the first moved sphere, and its cards are the four Aces. The column of English names reads *Crown*.
 
-Neither the monad nor the Aces are on Keter’s Jewish pages.
+Neither the monad nor the Aces are on Keter’s pages in the Kabbalah and Hasidism lenses.
