@@ -15,14 +15,12 @@ sources:
     locus: "5:1"
   - work: waite-pictorial-key
     locus: "Part II, § 2 (The Hierophant)"
-  - work: waite-pictorial-key
-    locus: "Part III, § 3 (The Hierophant)"
   - work: crowley-777
     locus: "Title page"
 status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-**El Hierofante (5).** Vav une Jojmá con Jésed. El Hierofante de Waite lleva la triple corona y tiene a sus pies las llaves cruzadas; es el Papa de las barajas antiguas. «Es el poder rector de la religión exterior, como la Sacerdotisa es el genio que prevalece en el poder esotérico, retirado». En la lectura de cartas significa «Matrimonio, alianza, cautividad, servidumbre».
+**El Hierofante (5).** Vav une Jojmá con Jésed. El Hierofante de Waite lleva la triple corona y tiene a sus pies las llaves cruzadas; es el Papa de las barajas antiguas. «Es el poder rector de la religión exterior, como la Sacerdotisa es el genio que prevalece en el poder esotérico, retirado».
 
 **Tauro.** Vav es una de las doce simples, y el *777* le da Tauro.

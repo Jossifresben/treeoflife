@@ -86,6 +86,17 @@ describe('the 22 Hermetic letter entries', () => {
     expect(problems).toEqual([]);
   });
 
+  // The entries read the cards as Waite describes them (his Part II), not as he tells fortunes with them (Part III). Jossi,
+  // 2026-12-06, of «En la lectura de cartas, la misma carta quiere decir…»: "we do not need these".
+  test.each(['es', 'en'])("no %s entry gives a card's fortune-telling meaning, nor cites Waite's Part III", (lang) => {
+    const bad = letters.filter(({ id }) => {
+      const text = readFileSync(file(lang, id), 'utf8');
+      return /lectura de cartas|fortune-telling/i.test(text)
+        || (frontOf(text).sources ?? []).some((s) => s.work === 'waite-pictorial-key' && String(s.locus).startsWith('Part III'));
+    }).map(({ id }) => id);
+    expect(bad).toEqual([]);
+  });
+
   // A Spanish entry quotes Waite in translation: each «…» of four or more words is in the Spanish stored with an excerpt
   // the page cites (translation.es), so the quote and its source can be checked together.
   test('every Spanish quote of four or more words is in the translation.es of an excerpt the page cites', () => {
@@ -100,13 +111,15 @@ describe('the 22 Hermetic letter entries', () => {
       return quotes.filter((q) => !cited.some((es) => findQuote(es.toLowerCase(), q.toLowerCase()) >= 0)).map((q) => `${id}: «${q}»`);
     });
     expect(problems).toEqual([]);
-    expect(checked).toBeGreaterThanOrEqual(60);
+    // 44 since the fortune-telling meanings went (2026-12-06).
+    expect(checked).toBeGreaterThanOrEqual(44);
   });
 
   test('every Waite excerpt the entries cite has a Spanish translation, left for the editor to check', () => {
     const loci = new Set(letters.flatMap(({ id }) => (frontOf(readFileSync(file('es', id), 'utf8')).sources ?? [])
       .filter((s) => s.work === 'waite-pictorial-key').map((s) => String(s.locus))));
-    expect(loci.size).toBeGreaterThanOrEqual(45);
+    // 25 since the 22 Part III loci went with the fortune-telling meanings (2026-12-06).
+    expect(loci.size).toBeGreaterThanOrEqual(25);
     const bad = [...loci].filter((l) => {
       const t = read(excerptPath('waite-pictorial-key', l))?.translation;
       return !t?.es?.trim() || t.by !== 'model';
