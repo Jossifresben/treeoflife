@@ -37,6 +37,9 @@ const at = (id: SefirahId) => {
 };
 const vessels = TEN.map((id, i) => ({ upper: i < 3, p: at(id) })); // the upper three do not break
 const paths = gra.paths.map((p) => [at(p.from), at(p.to)] as const);
+// Da'at is not a vessel, but on the Gra's tree four channels end at its point and one runs through it. So the repair
+// step, which draws the channels, draws Da'at there as the tree does: a dashed circle, a little smaller (38 to 42 there).
+const daat = { p: at('daat'), r: f((R * 38) / 42) };
 
 // The breaking: the lower seven vessels in three shards each, falling apart, and the sparks they scatter.
 const rad = (deg: number) => (deg * Math.PI) / 180;
@@ -77,6 +80,7 @@ const bandTop = (i: number) => C - VOID + i * band;
           {n >= 2 && <line class="unfold-kav" x1={C} y1="30" x2={C} y2={kavEnd(n)} />}
           {n === 5 && paths.map(([[x1, y1], [x2, y2]]) => <line class="unfold-path" x1={x1} y1={y1} x2={x2} y2={y2} />)}
           {(n === 3 || n === 5) && vessels.map(({ p: [x, y] }) => <circle class:list={['unfold-vessel', { 'is-filled': n === 5 }]} cx={x} cy={y} r={R} />)}
+          {n === 5 && <circle class="unfold-daat" cx={daat.p[0]} cy={daat.p[1]} r={daat.r} />}
           {n === 4 && (
             <>
               {vessels.filter((v) => v.upper).map(({ p: [x, y] }) => <circle class="unfold-vessel" cx={x} cy={y} r={R} />)}

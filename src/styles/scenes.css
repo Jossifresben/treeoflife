@@ -43,6 +43,9 @@
 .unfold-path { stroke: var(--path); stroke-width: 1.2; }
 .unfold-vessel { fill: var(--bg); stroke: var(--ink-2); stroke-width: 1.6; }
 .unfold-vessel.is-filled { fill: var(--accent); stroke: var(--accent); }
+/* Da'at, drawn as the tree draws it (tree.css): no fill, dashed, in the tree's 6:5 dash-to-gap ratio, at a length that
+   still reads as dashes on a circle this small */
+.unfold-daat { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 2.4 2; }
 .unfold-shard { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
 .unfold-spark { fill: var(--accent); }
 .unfold-world { fill: var(--accent); }
