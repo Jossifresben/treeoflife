@@ -332,7 +332,7 @@
       "en": "Aleister Crowley"
     },
     "edition": "777 vel Prolegomena Symbolica… London and Felling-on-Tyne, The Walter Scott Publishing Co., Ltd. 1909 (the title page, PDF p. 7 of the scan)",
-    "licence": "Published in 1909, it is public domain in the US; Crowley died in 1947, so it has been public domain in the EU and UK since 2018. The scan is The 100th Monkey Press's; the site cites cells of the book's tables, transcribed by a model, and does not show the scan",
+    "licence": "Published in 1909, it is public domain in the US; Crowley died in 1947, so it has been public domain in the EU and UK since 2018. The scan is The 100th Monkey Press's; the site cites cells of the book's tables, transcribed by a model, and shows Jossi Fresco's crop of the Tree of Life plate from that scan (src/data/images/crowley-777-tree-1909.json)",
     "retrieve": {
       "route": "scan",
       "url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
