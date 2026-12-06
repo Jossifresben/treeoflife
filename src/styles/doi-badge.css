@@ -1,0 +1,12 @@
+/* The DOI badge in the footer (DoiBadge.astro): a dark "DOI" and the number beside it, in one rounded outline. */
+.doi-badge {
+  display: inline-flex;
+  border: 1px solid var(--ink-2);
+  border-radius: 3px;
+  overflow: hidden;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.doi-badge-key { padding: 0 var(--space-2); background: var(--ink-2); color: var(--bg); letter-spacing: 0.04em; }
+.doi-badge-value { padding: 0 var(--space-2); color: var(--ink-2); overflow-wrap: anywhere; }
+.doi-badge:hover .doi-badge-value, .doi-badge:focus-visible .doi-badge-value { color: var(--ink); text-decoration: underline; }

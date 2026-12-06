@@ -116,6 +116,16 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
       expect(h, file).toContain(orcid);
     }
   });
+  // The DOI badge (DoiBadge.astro) links to the DOI CITATION.cff gives, in every footer, with its title in the page's language.
+  test('every footer carries the DOI badge, linking to the DOI in CITATION.cff', () => {
+    const doi = /^doi:\s*"?([^"\n]+)"?/m.exec(readFileSync('CITATION.cff', 'utf8'))![1];
+    const footer = (h: string) => h.match(/<footer>[\s\S]*?<\/footer>/)![0];
+    for (const [file, title] of [['en/tree/chesed', 'To cite this site'], ['en/sources', 'To cite this site'], ['es/arbol/jesed', 'Para citar este sitio'], ['es/fuentes', 'Para citar este sitio']] as const) {
+      const f = footer(read(m, `${file}/index.html`));
+      expect(f, file).toMatch(new RegExp(`<a class="doi-badge" href="https://doi\\.org/${doi.replace(/[.]/g, '\\.')}" title="${title}[^"]*">`));
+      expect(f, file).toContain(`<span class="doi-badge-value">${doi}</span>`);
+    }
+  });
   test('the sources page also lists the works its data files cite, once each', () => {
     const h = read(m, 'en/sources/index.html');
     // Registry titles, not ids; Kircher's plate cites both layouts, so he appears once. The Crowley attributions are listed too.

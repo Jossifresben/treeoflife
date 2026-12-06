@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import Licensed from '../components/Licensed.astro';
 import Editor from '../components/Editor.astro';
+import DoiBadge from '../components/DoiBadge.astro';
 import SocialMeta from '../components/SocialMeta.astro';
 import { t, type Lang } from '../lib/i18n';
 import { mode } from '../lib/mode';
@@ -43,6 +44,7 @@ const fullTitle = `${title ? `${title} · ` : ''}${t(lang, 'site.title')}`;
     <footer>
       <p><Licensed lang={lang} text={t(lang, 'footer.licence')} /></p>
       <p><Editor lang={lang} /></p>
+      <p><DoiBadge lang={lang} /></p>
       <nav aria-label={t(lang, 'nav.footer')}>
         {about && about.kind === 'page' && <a href={`/${lang}/${about.slug}/`}>{t(lang, 'footer.about')}</a>}
         <a href={`/${lang}/${SEGMENTS[lang].sources}/`}>{t(lang, 'footer.sources')}</a>

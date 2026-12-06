@@ -148,4 +148,4 @@ Link previews use the address Netlify gives the build (`URL`), else `https://etz
 - Fonts (EB Garamond, Frank Ruhl Libre): SIL OFL 1.1, with their licence files in `public/fonts`.
 
 To cite this work, see `CITATION.cff`. Every version is archived on Zenodo: [10.5281/zenodo.24899326](https://doi.org/10.5281/zenodo.24899326)
-(all versions; version 1.0.0 is [10.5281/zenodo.24899327](https://doi.org/10.5281/zenodo.24899327)).
+(all versions; version 1.0.1 is [10.5281/zenodo.24899463](https://doi.org/10.5281/zenodo.24899463)).

@@ -1,0 +1,10 @@
+---
+// The site's DOI as a badge, in every footer: Zenodo's two-part badge, drawn in CSS with the site's own colours, so the
+// page loads nothing from Zenodo. It links to doi.org, which resolves to the latest archived version.
+import '../styles/doi-badge.css';
+import { DOI, doiUrl } from '../lib/doi';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<a class="doi-badge" href={doiUrl} title={t(lang, 'footer.doi')}><span class="doi-badge-key">DOI</span><span class="doi-badge-value">{DOI}</span></a>

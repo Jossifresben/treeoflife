@@ -158,4 +158,4 @@ vistas previas de los enlaces usan la dirección que Netlify da a la compilació
 - Tipografías (EB Garamond, Frank Ruhl Libre): SIL OFL 1.1, con sus licencias en `public/fonts`.
 
 Para citar este trabajo, consulta `CITATION.cff`. Cada versión se archiva en Zenodo: [10.5281/zenodo.24899326](https://doi.org/10.5281/zenodo.24899326)
-(todas las versiones; la versión 1.0.0 es [10.5281/zenodo.24899327](https://doi.org/10.5281/zenodo.24899327)).
+(todas las versiones; la versión 1.0.1 es [10.5281/zenodo.24899463](https://doi.org/10.5281/zenodo.24899463)).
