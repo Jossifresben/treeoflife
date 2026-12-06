@@ -1,6 +1,6 @@
 # Árbol de la Vida
 
-[English](README.md) · **Sitio en línea: [etzhachaim.netlify.app](https://etzhachaim.netlify.app)**
+[English](README.md) · **Sitio en línea: [etzhachaim.netlify.app](https://etzhachaim.netlify.app)** · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24899326.svg)](https://doi.org/10.5281/zenodo.24899326)
 
 Una guía bilingüe (español e inglés) del Árbol de la Vida de la Cabalá, escrita para lectores curiosos que no son
 académicos. Muestra el árbol, recorre de dónde viene y da a cada sefirá una página vista desde tres tradiciones: la
@@ -46,6 +46,12 @@ Una lectura guiada en cuatro capítulos. El texto avanza a un lado, y el árbol 
 Cada página da el nombre hebreo de la sefirá, su significado, su nombre divino y su lugar en el cuerpo (en el
 jasidismo, su fuerza del alma), un texto breve construido a partir de las fuentes, y los símbolos que le da el Zohar,
 con un pasaje del Zohar.
+
+### Los veintidós senderos, en la lente hermética
+
+En la lente hermética, un clic en un sendero, sobre el árbol o en la lista que lo sigue, abre una ventana con la entrada
+de ese sendero: su letra, su planeta o signo y su arcano del tarot según las tablas del *777* de Crowley, y lo que dice
+de la carta *The Pictorial Key to the Tarot* de Waite. Cada entrada tiene además su propia página.
 
 ### Fuentes
 
@@ -151,4 +157,5 @@ vistas previas de los enlaces usan la dirección que Netlify da a la compilació
 - Coordenadas de los lugares: Wikidata (CC0). Mapa base: Natural Earth (dominio público).
 - Tipografías (EB Garamond, Frank Ruhl Libre): SIL OFL 1.1, con sus licencias en `public/fonts`.
 
-Para citar este trabajo, consulta `CITATION.cff`.
+Para citar este trabajo, consulta `CITATION.cff`. Cada versión se archiva en Zenodo: [10.5281/zenodo.24899326](https://doi.org/10.5281/zenodo.24899326)
+(todas las versiones; la versión 1.0.0 es [10.5281/zenodo.24899327](https://doi.org/10.5281/zenodo.24899327)).
