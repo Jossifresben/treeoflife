@@ -13,7 +13,7 @@ period: Athanasius Kircher, 1652
 sources:
   - work: kircher-oedipus
     locus: "Title page, imprint"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---

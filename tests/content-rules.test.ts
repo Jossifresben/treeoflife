@@ -77,11 +77,11 @@ describe('the real content', () => {
       expect(e.status, `${e.lang} ${key(e)}`).toBe('approved');
       expect(all.some((x) => x.lang !== e.lang && key(x) === key(e) && x.status === 'approved'), `${e.lang} ${key(e)} has no approved pair`).toBe(true);
     }
-    // Chapter 5 is drafted in Spanish and awaits Jossi's word (2026-12-06): until it and its English twin are approved,
-    // production leaves it out, and it is the only real content production leaves out.
+    // Chapter 5's Spanish is approved (Jossi, 2026-12-06); its English twins follow (chapter 5 plan, Task 6). Until they
+    // are approved, production leaves the chapter out, and it is the only real content production leaves out.
     const pending = all.filter((e) => e.id === CHAPTER_5 || (e.kind === 'section' && e.chapter === CHAPTER_5));
     expect(pending.length).toBeGreaterThan(0);
-    expect(pending.filter((e) => e.status !== 'draft')).toEqual([]);
+    expect(pending.filter((e) => e.lang !== 'es' || e.status !== 'approved')).toEqual([]);
     expect(live).toHaveLength(all.length - pending.length);
   });
 

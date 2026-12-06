@@ -357,11 +357,11 @@ describe('the English pages', () => {
   // Task 7: the plan is done when every approved Spanish page has exactly one English twin, at the Spanish file name.
   // The 22 Hermetic letter entries (2026-12-06) brought the count from 56 to 78, the About page to 79 and the 22 Kabbalah
   // letter entries to 101.
-  // Chapter 5's Spanish pages are drafts awaiting Jossi's word (2026-12-06); their English twins follow his approval
-  // (chapter 5 plan, Task 6), so until then they are counted apart, and each must still be a draft.
+  // Chapter 5's Spanish pages are approved (Jossi, 2026-12-06); their English twins come in the chapter 5 plan's Task 6,
+  // so until then they are counted apart.
   test('all 101 Spanish pages have an English twin', () => {
     const chapterFive = (p: Page) => p.front.id === 'where-it-came-from' || p.front.chapter === 'where-it-came-from';
-    expect(es.filter(chapterFive).filter((p) => p.front.status !== 'draft').map((p) => p.file)).toEqual([]);
+    expect(es.filter(chapterFive).filter((p) => p.front.status !== 'approved').map((p) => p.file)).toEqual([]);
     expect(es.filter((p) => !chapterFive(p))).toHaveLength(101);
     expect(en).toHaveLength(101);
     const lacking = es.filter((p) => !chapterFive(p)).flatMap((p) => {
