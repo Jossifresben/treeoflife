@@ -1,7 +1,8 @@
 import { mode } from './mode';
 import { loadLayout, requireLayout, type LayoutId } from './layouts';
 
-export const LENSES = ['jewish', 'inner', 'western'] as const;
+// The order of the lens buttons and tabs (Jossi, 2026-12-06): Kabbalah, Hermetic, Hasidism.
+export const LENSES = ['jewish', 'western', 'inner'] as const;
 export type Lens = (typeof LENSES)[number];
 
 // The Hermetic lens draws Kircher's tree, the others the Gra's. Without the Gra's layout, preview falls back to Kircher's;

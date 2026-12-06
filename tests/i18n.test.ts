@@ -47,7 +47,7 @@ test('no Spanish string carries the English name "Hebrew Wikisource"', () => {
 test('the READMEs name the lenses as the site does, in their lens table', () => {
   for (const [lang, file] of [['en', 'README.md'], ['es', 'README.es.md']] as const) {
     const rows = [...readFileSync(file, 'utf8').matchAll(/^\| \*\*([^*]+)\*\* \|/gm)].map((m) => m[1]);
-    expect(rows, file).toEqual(['jewish', 'inner', 'western'].map((l) => t(lang, `lens.${l}`)));
+    expect(rows, file).toEqual(['jewish', 'western', 'inner'].map((l) => t(lang, `lens.${l}`)));
   }
 });
 test('the unused root.choose key is gone from both languages', () => {

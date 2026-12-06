@@ -25,7 +25,7 @@ This is the Tree of Life of Kabbalah, the Jewish mystical tradition. A few circl
 
 This site is a guide for anyone wanting to learn more. There are two ways in: this walk, which goes through it in four chapters, or the tree, where each circle has a page of its own.
 
-On the tree view, three buttons choose the tradition it is read from: Kabbalah, Hasidism or the Hermetic tradition. Each one explains it through its own texts.
+On the tree view, three buttons choose the tradition it is read from: Kabbalah, the Hermetic tradition or Hasidism. Each one explains it through its own texts.
 
 At the foot of each part of this walk, a line tells you the source of what you have just read: which tradition, which period, which texts. The Sources page lists every work cited.
 

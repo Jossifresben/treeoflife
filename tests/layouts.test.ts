@@ -168,7 +168,7 @@ describe('validateLayout', () => {
 });
 
 describe('lenses', () => {
-  test('LENSES', () => expect([...LENSES]).toEqual(['jewish', 'inner', 'western']));
+  test('LENSES', () => expect([...LENSES]).toEqual(['jewish', 'western', 'inner']));
   // In production an approved Kircher layout is needed: the fixture's (the real one is a draft, R48).
   test('western is always kircher', () => {
     process.env.TOL_LAYOUTS_DIR = 'tests/fixtures/layouts';

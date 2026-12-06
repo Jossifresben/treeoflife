@@ -4,7 +4,7 @@
 
 A bilingual (Spanish and English) guide to the Kabbalistic Tree of Life, written for curious readers who are not
 scholars. It shows the tree, walks through where it comes from, and gives each sefirah a page seen through three
-traditions, Kabbalah, Hasidism and the Hermetic tradition. Every claim rests on a cited source the reader can check.
+traditions, Kabbalah, the Hermetic tradition and Hasidism. Every claim rests on a cited source the reader can check.
 
 ![The home page: the tree drawn after the Gra, the lens buttons, the list of sefirot and the start of the paths](docs/screenshots/home-en.png)
 
@@ -17,8 +17,8 @@ The home page draws the ten sefirot, the hidden Da’at and the twenty-two paths
 | Lens | The tree it draws | What its pages read from |
 |---|---|---|
 | **Kabbalah** | The Gra’s tree, as printed with his commentary on Sefer Yetzirah | Gikatilla’s *Sha’arei Orah*, the *Tikkunei ha-Zohar*, Cordovero’s *Pardes Rimonim* |
-| **Hasidism** | The same tree | The *Tanya* and *Likkutei Torah*: each sefirah as a power of the soul |
 | **Hermetic** | Kircher’s tree (*Oedipus Aegyptiacus*) | Lévi, Mathers’ *Kabbalah Unveiled*, Crowley’s *777* |
+| **Hasidism** | The Gra’s tree, as in Kabbalah | The *Tanya* and *Likkutei Torah*: each sefirah as a power of the soul |
 
 When the lens changes, the circles and lines move to the other tree, and every link and caption changes with them.
 The lens buttons stay at the top of the window as you scroll. Below the tree come the sefirot, the twenty-two paths,

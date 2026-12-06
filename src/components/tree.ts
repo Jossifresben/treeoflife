@@ -15,7 +15,7 @@ type Texts = Record<string, { title: string; line: string; tarot?: string }>;
 
 const KEY = 'tol:lens';
 // Mirrors LENSES in lib/lenses.ts (tests/tree.test.ts checks every one round-trips).
-const LENS_IDS: readonly Lens[] = ['jewish', 'inner', 'western'];
+const LENS_IDS: readonly Lens[] = ['jewish', 'western', 'inner'];
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const DURATION = 600;
 
