@@ -396,7 +396,6 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; 
 .person-entry { margin-block: var(--space-6) var(--space-8); }
 .person-entry h3 { margin-bottom: var(--space-1); }
 .person-head { margin-bottom: var(--space-3); font-family: var(--font-text); font-size: var(--text-sm); color: var(--ink-2); }
-.person-named, .person-source { margin-bottom: var(--space-2); font-family: var(--font-text); font-size: var(--text-sm); color: var(--ink-2); }
 .person-draft {
   display: inline-block;
   padding: 0 var(--space-2);

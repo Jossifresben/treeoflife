@@ -71,17 +71,24 @@ describe.each(LANGS)('first-mention links (%s)', (lang) => {
     expect(ids.size).toBeGreaterThanOrEqual(PEOPLE.length);
   });
 
-  test('preview: the Who\'s who page lists every person, each with a head line and the pages that name them', () => {
+  // Each entry is the bio alone: the name, the head line and the drafted sentences. The pages that name the person and
+  // the sources are not listed on it; About names the sources (Jossi, 2026-12-06: «these are distracting … keep just
+  // the bios»).
+  test('preview: the Who\'s who page lists every person, each as a name, a head line and the bio, with no link', () => {
     const h = readFileSync(fileOf('real-preview', WHOS_WHO[lang]), 'utf8');
     const articles = [...h.matchAll(/<article id="([^"]+)"[\s\S]*?<\/article>/g)];
     expect(articles.map((a) => a[1]).sort()).toEqual(PEOPLE.map((p) => p.id).sort());
     for (const [a, id] of articles) {
       expect(a.match(/class="person-head"[^>]*>([^<]+)</)?.[1].trim(), `${id}: head line`).toBeTruthy();
-      expect(a.match(/class="person-named"[\s\S]*?<\/p>/)?.[0] ?? '', `${id}: named on`).toMatch(/<a href="\/[^"]+"/);
-      // The source line names each source once, though an entry may cite two passages of one work (Luria, Vital).
-      const parts = decode((a.match(/class="person-source"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '').replace(/<[^>]+>/g, '')).split('·').map((s) => s.trim());
-      expect(parts.filter((s, i) => parts.indexOf(s) !== i), `${id}: source line`).toEqual([]);
+      expect(a.match(/<p>[^<]{20,}/), `${id}: bio`).toBeTruthy();
+      expect(a, `${id}: a link in the entry`).not.toMatch(/<a\b/);
     }
+  });
+
+  test('preview: About names Wikidata and Wikipedia among the data the site uses', () => {
+    const about = readFileSync(fileOf('real-preview', lang === 'es' ? '/es/acerca/' : '/en/about/'), 'utf8');
+    expect(about).toMatch(/<a href="https:\/\/www\.wikidata\.org\/">Wikidata<\/a>/);
+    expect(about).toContain(`<a href="https://${lang}.wikipedia.org/">Wikipedia</a>`);
   });
 
   test('production: no person link, no Who\'s who page, no link to it', () => {
