@@ -14,7 +14,7 @@ import { LENSES, layoutForLens, type Lens } from '../lib/lenses';
 import { mode } from '../lib/mode';
 import { published } from '../lib/publish';
 import { urlOf } from '../lib/routes';
-import { point } from '../lib/tree-geometry';
+import { DAAT_R, NODE_R, point } from '../lib/tree-geometry';
 interface Props { lang: Lang; class?: string; variant?: 'home' | 'pane' }
 const { lang, class: className, variant = 'home' } = Astro.props;
 const home = variant === 'home';
@@ -86,7 +86,7 @@ const links = lenses.jewish.links;
       const [x, y] = point(shown, s.id as SefirahId);
       return (
         <Tag class={s.id === 'daat' ? 'node daat' : 'node'} data-id={s.id} href={links[s.id] ?? undefined} transform={`translate(${f(x)} ${f(y)})`}>
-          <circle r={s.id === 'daat' ? 38 : 42} />
+          <circle r={s.id === 'daat' ? DAAT_R : NODE_R} />
           <text class="he" lang="he" direction="rtl">{s.he}</text>
           <text class="name" y="62">{nm(s.id)}</text>
         </Tag>

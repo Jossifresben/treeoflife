@@ -440,7 +440,7 @@ describe('preview', () => {
     expect(steps).toEqual([0, 1, 2, 3, 4, 5, 6].map((n) => [n, n === 6]));
     expect(h).toMatch(/Tzimtzum, the withdrawal[\s\S]*?<span lang="he" dir="rtl">צמצום<\/span>/);
     expect(h).toMatch(/The breaking of the vessels, Shevirat ha-kelim[\s\S]*?<span lang="he" dir="rtl">שבירת הכלים<\/span>/);
-    for (const he of ['אצילות', 'בריאה', 'יצירה', 'עשייה']) expect(h).toContain(`<span lang="he" dir="rtl">${he}</span>`);
+    for (const he of ['אצילות', 'בריאה', 'יצירה', 'עשיה']) expect(h).toContain(`<span lang="he" dir="rtl">${he}</span>`);
     expect(htmlPreview('es/camino/walk-2/index.html')).toContain('Los cuatro mundos');
   });
   test('body maps: two figures with their regions, sefirah names from names.json', () => {
@@ -857,20 +857,30 @@ describe('hand-written content builds', () => {
   }, 120_000);
 });
 
-// Ruling R37: the unfold scene draws its vessels on the Gra's tree (gra.json). At the repair step, where it draws the
-// channels, four of them (ז ח ט י) end at Da'at's point and ב runs through it. So the scene draws Da'at there as the tree
-// draws it, a dashed circle with no fill, a little smaller than the others, and only at that step. The vessels stay ten.
+// The CSS a built page uses: its inlined <style> blocks and the stylesheets it links, read from the build in `outDir`.
+function cssOf(h: string, outDir: string) {
+  const inline = [...h.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+  const linked = [...h.matchAll(/<link\b[^>]*>/g)].map((m) => m[0])
+    .filter((tag) => /\brel="stylesheet"/.test(tag))
+    .map((tag) => readFileSync(join(outDir, /\bhref="([^"]+)"/.exec(tag)![1]), 'utf8'));
+  return [...inline, ...linked].join('\n');
+}
+
 /**
- * The unfold scene on a built page draws Da'at only at the repair step (5): one dashed, unfilled circle, a little smaller
- * than a vessel, where four of the 22 channels end (ז ח ט י) and one runs through (ב). The vessels stay ten.
+ * Ruling R37: the unfold scene draws its vessels on the Gra's tree (gra.json), and at the repair step (5), where it draws
+ * the channels, four of them end at Da'at's point (ז ח ט י) and one runs through it (ב). So on a built page the scene
+ * draws Da'at there, and only there, as the tree draws it: one unfilled circle with a dashed stroke, a little smaller
+ * than a vessel. The vessels stay ten. `outDir` is the build the page comes from, for the CSS it loads.
  */
-function expectDaatWhereChannelsMeet(h: string) {
+function expectDaatWhereChannelsMeet(h: string, outDir: string) {
   const layers = unfoldLayers(h);
   expect(layers.map((l) => l.n)).toEqual([0, 1, 2, 3, 4, 5, 6]);
   for (const l of layers) expect(l.els('unfold-daat'), `step ${l.n}`).toHaveLength(l.n === 5 ? 1 : 0);
   const repair = layers[5];
   expect(repair.els('unfold-vessel')).toHaveLength(10);
   const [daat] = repair.els('unfold-daat');
+  expect(daat.class, 'Da’at is drawn as a vessel').toBe('unfold-daat');
+  expect(daat.fill, 'Da’at is filled').toBeUndefined();
   const [x, y, r] = [Number(daat.cx), Number(daat.cy), Number(daat.r)];
   expect(r).toBeGreaterThan(0);
   expect(r).toBeLessThan(Number(repair.els('unfold-vessel')[0].r));
@@ -883,21 +893,25 @@ function expectDaatWhereChannelsMeet(h: string) {
     && Math.min(a[1], b[1]) < y && y < Math.max(a[1], b[1]));
   expect(ending, "channels ending at Da'at (ז ח ט י)").toHaveLength(4);
   expect(through, "channels through Da'at (ב)").toHaveLength(1);
-  // The tree's style (tree.css): no fill, a dashed stroke.
-  const rule = /\.unfold-daat\s*\{([^}]*)\}/.exec(readFileSync('src/styles/scenes.css', 'utf8'))?.[1] ?? '';
-  expect(rule).toMatch(/fill:\s*none/);
-  expect(rule).toMatch(/stroke-dasharray:\s*[\d.]+ [\d.]+/);
+  // The tree's style (tree.css), as the built page loads it: no fill, and a dash pattern of lengths above zero (a
+  // pattern of zeros, or none, draws a solid line).
+  const rule = /\.unfold-daat\s*\{([^}]*)\}/.exec(cssOf(h, outDir))?.[1] ?? '';
+  expect(rule, 'no .unfold-daat rule in the CSS the page loads').toMatch(/fill:\s*none/);
+  const dash = (/stroke-dasharray:\s*([^;}]+)/.exec(rule)?.[1] ?? '').trim().split(/[\s,]+/).filter(Boolean).map(Number);
+  expect(dash.length, 'Da’at’s stroke has no dash pattern').toBeGreaterThan(0);
+  for (const d of dash) expect(d, `stroke-dasharray: ${dash.join(' ')}`).toBeGreaterThan(0);
 }
 
 describe('the unfold scene on the Gra’s tree', () => {
-  let h = '';
+  let [h, out] = ['', ''];
   beforeAll(() => {
     const r = buildWith((_, layouts) => cpSync('src/data/layouts/gra.json', join(layouts, 'gra.json')));
     expect(r.status, r.out).toBe(0);
-    h = readFileSync(join(r.outDir, 'en/walk/walk-2/index.html'), 'utf8');
+    out = r.outDir;
+    h = readFileSync(join(out, 'en/walk/walk-2/index.html'), 'utf8');
   }, 120_000);
 
-  test("draws Da'at's dashed circle at the repair step, where the Gra's channels meet", () => expectDaatWhereChannelsMeet(h));
+  test("draws Da'at's dashed circle at the repair step, where the Gra's channels meet", () => expectDaatWhereChannelsMeet(h, out));
 });
 
 describe('the header with About unpublished', () => {
@@ -1130,13 +1144,14 @@ describe('the real content', () => {
     const cites = (w: string) => own.some((e) => (e.sources ?? []).some((s) => s.work === w && s.locus === 'Isaiah 43:7'));
     expect(cites('tanakh-he') && cites('rv1909'), 'Isaiah 43:7 is not cited from both tanakh-he and rv1909').toBe(true);
     expect(h).toContain(`<blockquote lang="he" dir="rtl">${verse('tanakh-he')}</blockquote>`);
-    expect(h).toMatch(new RegExp(`</blockquote>\\s*<blockquote>\\s*<p>${verse('rv1909')}</p>`));
+    const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    expect(h).toMatch(new RegExp(`</blockquote>\\s*<blockquote>\\s*<p>${esc(verse('rv1909'))}</p>`));
   });
 
   // Ruling R37 on the real page: the chapter's unfold scene draws the Gra's tree, and at the repair step Da'at's dashed
   // circle sits where four channels end and one runs through.
   test('es/camino/como-se-despliega-el-mundo/ draws Da’at’s dashed circle at the repair step', () =>
-    expectDaatWhereChannelsMeet(readFileSync(join(outDir, 'es/camino/como-se-despliega-el-mundo/index.html'), 'utf8')));
+    expectDaatWhereChannelsMeet(readFileSync(join(outDir, 'es/camino/como-se-despliega-el-mundo/index.html'), 'utf8'), outDir));
 
   // Task 7 of Plan 2a: each of the eleven sefirot in sefirot.json has its Cabalá page in Spanish, built at the URL
   // nodeUrl gives for its Spanish slug in names.json (/es/arbol/<slug>/), under its Spanish name from names.json.

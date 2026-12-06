@@ -3,6 +3,9 @@ import type { Layout, LetterId, SefirahId } from './layouts';
 
 export type P = [x: number, y: number];
 export const GRID = { w: 600, h: 800 } as const;
+/** The radius of a sefirah's circle on that grid, and Da'at's, a little smaller. The unfold scene keeps their ratio. */
+export const NODE_R = 42;
+export const DAAT_R = 38;
 
 /** A sefirah's position on the 600 × 800 grid. */
 export function point(l: Layout, id: SefirahId): P {

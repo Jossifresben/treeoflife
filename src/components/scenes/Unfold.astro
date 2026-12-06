@@ -1,5 +1,5 @@
 ---
-// The unfolding of the world after Luria, in seven static steps: Ein Sof's light, the tzimtzum (the void), the line,
+// The unfolding of the world in seven static steps: Ein Sof's light, the tzimtzum (the void), the line,
 // the vessels, their breaking, the repair, and the four worlds. Labels only; the walk's sections carry the text.
 // The walk shows one step at a time (unfold.ts cross-fades); without JS the last step shows.
 // The vessels sit where the sefirot sit on the Gra's tree, scaled into the void.
@@ -7,7 +7,7 @@ import '../../styles/scenes.css';
 import sefirot from '../../data/sefirot.json';
 import { t, type Lang } from '../../lib/i18n';
 import { loadLayout, type SefirahId } from '../../lib/layouts';
-import { GRID, point } from '../../lib/tree-geometry';
+import { DAAT_R, GRID, NODE_R, point } from '../../lib/tree-geometry';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
@@ -15,7 +15,8 @@ const gra = loadLayout('gra');
 if (!gra) throw new Error('The unfold scene draws the vessels on the Gra’s tree, and its layout (gra.json) is missing');
 
 const HE = ['אין סוף', 'צמצום', 'קו', 'כלים', 'שבירת הכלים', 'תיקון', null];
-const WORLDS = [['atzilut', 'אצילות'], ['beriah', 'בריאה'], ['yetzirah', 'יצירה'], ['asiyah', 'עשייה']] as const;
+// Asiyá as Pardes Rimonim 16:1:9 spells it, the form chapter 4 quotes (ruling R41).
+const WORLDS = [['atzilut', 'אצילות'], ['beriah', 'בריאה'], ['yetzirah', 'יצירה'], ['asiyah', 'עשיה']] as const;
 const STEPS = HE.map((_, n) => n);
 const LAST = STEPS.length - 1;
 
@@ -38,8 +39,8 @@ const at = (id: SefirahId) => {
 const vessels = TEN.map((id, i) => ({ upper: i < 3, p: at(id) })); // the upper three do not break
 const paths = gra.paths.map((p) => [at(p.from), at(p.to)] as const);
 // Da'at is not a vessel, but on the Gra's tree four channels end at its point and one runs through it. So the repair
-// step, which draws the channels, draws Da'at there as the tree does: a dashed circle, a little smaller (38 to 42 there).
-const daat = { p: at('daat'), r: f((R * 38) / 42) };
+// step, which draws the channels, draws Da'at there as the tree does: a dashed circle, smaller in the tree's own ratio.
+const daat = { p: at('daat'), r: f((R * DAAT_R) / NODE_R) };
 
 // The breaking: the lower seven vessels in three shards each, falling apart, and the sparks they scatter.
 const rad = (deg: number) => (deg * Math.PI) / 180;
