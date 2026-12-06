@@ -3,6 +3,7 @@
 // pages that cite it, since the excerpt store allows no excerpt that no page cites.
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
+import letters from '../src/data/letters.json';
 import sefirot from '../src/data/sefirot.json';
 import { excerptPath, type Excerpt } from '../src/lib/excerpts';
 import { contentFiles, frontOf, type Front } from './helpers/content';
@@ -12,6 +13,11 @@ const KEY_OF_SEFIRAH = (id: string) => sefirot.filter((s) => s.id !== 'daat').fi
 const TEN = sefirot.map((s) => s.id).filter((id) => id !== 'daat');
 
 const CXXI = 'Table IV, col. CXXI, key scale 0–10';
+const LXXXI = 'Table III, col. LXXXI, key scale 12–32';
+/** 777's key scale for the letters: 11–32 in order. */
+const KEY_OF_LETTER = (id: string) => 11 + letters.findIndex((l) => l.id === id);
+const DOUBLES = letters.filter((l) => l.class === 'double').map((l) => l.id);
+const body = (lang: 'es' | 'en', file: string) => readFileSync(`src/content/pages/${lang}/tree/${file}.md`, 'utf8').replace(/^---\n[\s\S]*?\n---\n?/, '');
 
 const excerpt = (work: string, locus: string): Excerpt => {
   const p = excerptPath(work, locus);
@@ -24,7 +30,7 @@ const page = (lang: 'es' | 'en', file: string): Front => frontOf(readFileSync(`s
 const cites = (front: Front, work: string, locus: string) => (front.sources ?? []).some((s) => s.work === work && s.locus === locus);
 
 /** Every excerpt this work adds, as each task brings it in. */
-const NEW_EXCERPTS: Array<[string, string]> = [['crowley-777', CXXI]];
+const NEW_EXCERPTS: Array<[string, string]> = [['crowley-777', CXXI], ['crowley-777', LXXXI]];
 
 describe('the sources', () => {
   test('777 col. CXXI gives a grade on each key, 0 to 10', () => {
@@ -36,6 +42,19 @@ describe('the sources', () => {
       [9, ['2°=9□ Theoricus']], [10, ['1°=10□ Zelator', '0°=0□ Neophyte']],
     ];
     for (const [key, cells] of GRADES) for (const c of cells) expect(keyLine(e.text, key), `key ${key}`).toContain(c);
+  });
+
+  test('777 col. LXXXI gives the seven metals on their keys, in English and in Spanish', () => {
+    const e = excerpt('crowley-777', LXXXI);
+    const METALS: Array<[number, string, string]> = [
+      [12, 'Mercury', 'Mercurio'], [13, 'Silver', 'Plata'], [14, 'Copper', 'Cobre'], [21, 'Tin', 'Estaño'],
+      [27, 'Iron', 'Hierro'], [30, 'Gold', 'Oro'], [32, 'Lead', 'Plomo'],
+    ];
+    expect(METALS.map(([k]) => k)).toEqual(DOUBLES.map(KEY_OF_LETTER));
+    for (const [key, en, es] of METALS) {
+      expect(e.text.split('\n'), `key ${key}`).toContain(`${key} ${en}`);
+      expect(e.translation?.es?.split('\n'), `key ${key} (es)`).toContain(`${key} ${es}`);
+    }
   });
 
   test('every new excerpt carries a model translation into Spanish and none into English', () => {
@@ -76,5 +95,20 @@ describe('the grades', () => {
 
   test("Da'at's Hermetic page carries no grade", () => {
     for (const lang of ['es', 'en'] as const) expect(page(lang, 'daat-western').grade).toBeUndefined();
+  });
+});
+
+describe('the metals on the paths', () => {
+  // Review Focus 4: each double letter's Hermetic entry names the metal on its own key's row, not another's.
+  test.each(DOUBLES)("the Hermetic entry of %s names its metal from col. LXXXI, in its planet paragraph", (id) => {
+    const e = excerpt('crowley-777', LXXXI);
+    for (const lang of ['es', 'en'] as const) {
+      expect(cites(page(lang, `${id}-western`), 'crowley-777', LXXXI), `${lang}: does not cite ${LXXXI}`).toBe(true);
+      const row = keyLine(lang === 'es' ? e.translation!.es! : e.text, KEY_OF_LETTER(id));
+      expect(row, `${lang}: no row for key ${KEY_OF_LETTER(id)}`).toBeDefined();
+      const metal = row!.split(' ').slice(1).join(' ').toLowerCase();
+      const planet = body(lang, `${id}-western`).split(/\n\s*\n/).map((p) => p.trim()).filter((p) => p.startsWith('**'))[1];
+      expect(planet?.toLowerCase(), `${lang}: the planet paragraph does not name «${metal}»`).toContain(metal);
+    }
   });
 });

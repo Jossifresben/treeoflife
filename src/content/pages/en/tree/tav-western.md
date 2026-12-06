@@ -11,6 +11,8 @@ sources:
     locus: "Table I, col. VII, key scale 11–32"
   - work: crowley-777
     locus: "Table I, col. XIV, key scale 11–32"
+  - work: crowley-777
+    locus: "Table III, col. LXXXI, key scale 12–32"
   - work: sefer-yetzirah-gra
     locus: "4:1"
   - work: waite-pictorial-key
@@ -19,10 +21,10 @@ sources:
     locus: "Part III, § 3 (The World)"
   - work: crowley-777
     locus: "Title page"
-status: approved
+status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
 **The World (21).** Tav is the last path, from Yesod to Malkhut, and it carries the last trump. Waite reads it as “the perfection and end of the Cosmos,” “the rapture of the universe when it understands itself in God,” and as the state of the soul in the consciousness of Divine Vision. In fortune-telling it means “Assured success, recompense, voyage.”
 
-**Saturn.** Tav is one of the seven doubles, and *777* gives it Saturn. Its table calls the card The Universe.
+**Saturn.** Tav is one of the seven doubles, and *777* gives it Saturn. Its table calls the card The Universe. Its metal, in *777*’s column of metals, is lead.
