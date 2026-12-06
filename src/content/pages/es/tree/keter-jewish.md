@@ -26,7 +26,7 @@ sources:
 meaning: Corona
 divine_name: 'אהי"ה'
 body: Cráneo
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---

@@ -32,7 +32,7 @@ sources:
 meaning: Fundamento
 divine_name: 'אל חי'
 body: Remate del cuerpo
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---

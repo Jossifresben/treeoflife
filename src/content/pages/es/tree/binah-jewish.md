@@ -28,7 +28,7 @@ sources:
 meaning: Inteligencia
 divine_name: 'נכתב יהו"ה ונקרא אלהים'
 body: Corazón
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---

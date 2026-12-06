@@ -24,7 +24,7 @@ sources:
 meaning: Hermosura
 divine_name: 'יהו"ה'
 body: Tronco
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
