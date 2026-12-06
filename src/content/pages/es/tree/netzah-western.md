@@ -1,0 +1,53 @@
+---
+kind: sefirah
+id: netzah
+lens: western
+title: Nétsaj
+lang: es
+label: western-esoteric
+period: Athanasius Kircher (Cábala cristiana), 1653; Éliphas Lévi, 2.ª ed., 1861; Aleister Crowley, 1909
+sources:
+  - work: kircher-oedipus
+    locus: Classis IV, cap. VIII, § II (Netsah)
+  - work: kircher-oedipus
+    locus: "Classis IV, cap. VIII, § II (Netsah: attributa)"
+  - work: kircher-oedipus
+    locus: "Classis IV, cap. VIII, § II (Netsah: Haniel)"
+  - work: kircher-oedipus
+    locus: Classis IV, cap. VIII, closing paragraph
+  - work: crowley-777
+    locus: Table I, cols. II, III and V, key scale 1–10
+  - work: crowley-777
+    locus: Table I, cols. VI and VII, key scale 1–10
+  - work: crowley-777
+    locus: Table I, cols. XIII and XIV, key scale 1–10
+  - work: crowley-777
+    locus: Table IV, col. CIII, key scale 1–10
+  - work: levi-dogme-rituel
+    locus: Dogme, ch. X, Netsah
+  - work: levi-dogme-rituel
+    locus: Dogme, ch. X («Mais Géburah et Chesed…»)
+  - work: levi-dogme-rituel
+    locus: Dogme, ch. X («Réalisés, ils s'appellent…»)
+meaning: Victoria
+divine_name: 'יהוה צבאות'
+body: Pie derecho
+status: draft
+drafted_by: claude-opus-5-5
+drafted_on: "2026-12-06"
+---
+Por Nétsaj (<span lang="he" dir="rtl">נצח</span>), escribe Athanasius Kircher, Dios influye en el cielo de Venus. Kircher, un autor de la Cábala cristiana, lo publicó en 1653, en Roma, en el segundo tomo de su *Oedipus Aegyptiacus*. En 1909, Aleister Crowley, ya del esoterismo occidental, pone a Nétsaj bajo el mismo planeta en las tablas de *777*. A esa segunda corriente pertenece también Éliphas Lévi, cuyo *Dogme* llega aquí con la segunda edición (1861).
+
+En la lista de Kircher, la séptima vestidura de Dios, o sefirá, se llama Netsah: «triunfo, victoria». Entre sus atributos están «pierna, pie, columna derecha, rueda grande». Es el canal por el que Dios influye en los Principados y, por medio de la Inteligencia Haniel, en Venus, y es «causa y origen de las plantas». Al cerrar ese capítulo, Kircher avisa de que seguirá exponiéndolo todo, como hasta entonces, a la manera de los rabinos.
+
+Crowley la coloca en la séptima fila. Su nombre inglés es *Victory*, y en el reparto del cuerpo divino le toca el *Pes dexter*, el pie derecho: pie y columna derecha estaban ya entre los atributos de Kircher. Los cuatro sietes del tarot se los da la tabla de Crowley; para la columna de los caminos del Séfer Yetsirá (*Libro de la formación*), es la inteligencia «oculta».
+
+También la lente Cabalá lee victoria en Nétsaj, y en el cuerpo le da las piernas, compartidas con Hod. En cambio, ni Venus, ni las plantas, ni los sietes aparecen allí.
+
+Lévi le dedica esta línea, en el décimo capítulo del *Dogme*:
+
+<blockquote lang="fr">La Victoire, c'est-à-dire le triomphe éternel de l'intelligence et de la justice.</blockquote>
+
+> La Victoria, es decir, el triunfo eterno de la inteligencia y de la justicia.
+
+Y la empareja con Hod. Jésed y Guevurá, explica, son dos principios que pueden mirarse en abstracto o en su realización. Realizados, escribe, «se llaman la estabilidad y el progreso, es decir, la eternidad y la victoria: Hod y Netsah».

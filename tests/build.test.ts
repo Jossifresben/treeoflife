@@ -1016,18 +1016,19 @@ describe('the real content', () => {
     }
   });
 
-  // Task 9a of Plan 2a: six sefirot have their Hermética page in Spanish, built at the URL nodeUrl gives for the western
-  // lens (/es/arbol/<slug>/hermetica/). Each carries the label christian-cabala (Kircher) or western-esoteric (Lévi,
-  // Mathers, Crowley), shown in its provenance line with its period, and cites at least one work of the western
-  // tradition at a locus whose excerpt is on file. A passage quoted in its own language (French, English, Latin) is a
-  // blockquote that names the language, followed at once by its translation, so the stylesheet sets the translation in
-  // italics as it does under Hebrew. Task 9b adds the other five.
-  test('six sefirot have their Hermética page, labelled Christian Cabala or Western esoteric, citing a Western excerpt', () => {
-    const six = ['keter', 'hokhmah', 'binah', 'daat', 'hesed', 'gevurah'];
+  // Tasks 9a and 9b of Plan 2a: all eleven sefirot have their Hermética page in Spanish, built at the URL nodeUrl gives
+  // for the western lens (/es/arbol/<slug>/hermetica/). Each carries the label christian-cabala (Kircher) or
+  // western-esoteric (Lévi, Mathers, Crowley), shown in its provenance line with its period, and cites at least one work
+  // of the western tradition at a locus whose excerpt is on file. A passage quoted in its own language (French, English,
+  // Latin) is a blockquote that names the language, followed at once by its translation, so the stylesheet sets the
+  // translation in italics as it does under Hebrew. 9a wrote the first six; 9b, tiferet to malkhut.
+  test('all eleven sefirot have their Hermética page, labelled Christian Cabala or Western esoteric, citing a Western excerpt', () => {
+    const eleven = ['keter', 'hokhmah', 'binah', 'daat', 'hesed', 'gevurah', 'tiferet', 'netzah', 'hod', 'yesod', 'malkhut'];
+    expect([...eleven].sort()).toEqual(sefirot.map((s) => s.id).sort());
     const es = names as Record<string, Record<'es' | 'en', { name: string; slug: string }>>;
     const western = new Map(entries().filter((e) => e?.kind === 'sefirah' && e.lang === 'es' && e.lens === 'western').map((e) => [e.id!, e]));
     const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    for (const id of six) {
+    for (const id of eleven) {
       const front = western.get(id);
       expect(front, `${id}: no Hermética file`).toBeDefined();
       const url = nodeUrl('es', es[id].es.slug, 'western');
