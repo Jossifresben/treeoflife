@@ -14,6 +14,7 @@
     "fetch:era-dates": "node scripts/fetch-era-dates.mjs",
     "fetch:people": "node scripts/fetch-people.mjs",
     "fetch:people-wiki": "node scripts/fetch-people-wiki.mjs",
+    "people:mentions": "node scripts/people-mentions.mjs",
     "fetch:first-published": "node scripts/fetch-first-published.mjs",
     "fetch:records": "node scripts/fetch-records.mjs",
     "fetch:image-record": "node scripts/fetch-image-records.mjs",
