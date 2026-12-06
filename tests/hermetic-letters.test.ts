@@ -69,14 +69,14 @@ describe('the 22 Hermetic letter entries', () => {
   const file = (lang: string, id: string) => `src/content/pages/${lang}/tree/${id}-western.md`;
   const read = (p: string) => (existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as Excerpt) : null);
 
-  test.each(['es', 'en'])('every letter has a %s draft, by the model, citing Waite and the 777', (lang) => {
+  test.each(['es', 'en'])('every letter has a %s entry, drafted by the model and approved, citing Waite and the 777', (lang) => {
     const problems = letters.flatMap(({ id }) => {
       if (!existsSync(file(lang, id))) return [`${id}: no file`];
       const f = frontOf(readFileSync(file(lang, id), 'utf8'));
       const works = new Set(f.sources?.map((s) => s.work));
       return [
         ...(f.kind === 'letter' && f.id === id && f.lens === 'western' && f.lang === lang ? [] : [`${id}: front matter`]),
-        ...(f.status === 'draft' && f.drafted_by === 'claude-opus-5-5' ? [] : [`${id}: not a model draft`]),
+        ...(f.status === 'approved' && f.drafted_by === 'claude-opus-5-5' ? [] : [`${id}: not an approved model draft`]),
         ...(works.has('waite-pictorial-key') && works.has('crowley-777') ? [] : [`${id}: does not cite Waite and the 777`]),
         ...(f.sources ?? []).filter((s) => !s.locus || !existsSync(excerptPath(s.work, String(s.locus)))).map((s) => `${id}: no excerpt for ${s.work} ${s.locus}`),
       ];

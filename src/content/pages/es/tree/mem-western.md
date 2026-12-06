@@ -19,7 +19,7 @@ sources:
     locus: "Part III, § 3 (The Hanged Man)"
   - work: crowley-777
     locus: "Title page"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
