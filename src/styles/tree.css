@@ -140,6 +140,16 @@
 }
 .image-terms { font-size: var(--text-xs); }
 
+/* Home: the lens buttons stay in view while the reader scrolls (Jossi, 2026-12-06), so the lens can change anywhere on
+   the page. A ground-coloured ring hides what scrolls behind the small gap above them. */
+.tree-home > .lens-tabs {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 2;
+  background: var(--bg);
+  box-shadow: 0 0 0 var(--space-2) var(--bg);
+}
+
 /* Home: one column on phones (title, lenses, tree, continue, sefirot, images, paths);
    from 64rem the tree on the left, held in view, and the rest on the right. */
 @media (min-width: 64rem) {

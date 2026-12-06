@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { builds } from './helpers';
+import { builds, cssOf } from './helpers';
 
 describe('the real content in production', () => {
   // Rulings R44, R52: both layouts are approved, and on 2026-12-06 Jossi approved every page («assume for now that
@@ -22,5 +22,13 @@ describe('the real content in production', () => {
     expect(sefirot).toBeLessThan(images);
     expect(images).toBeLessThan(paths);
     expect(h.slice(images, paths)).toMatch(/<figure class="historical-image"/);
+  });
+  // Jossi, 2026-12-06: the lens tabs «remain while scrolling down, so that users can switch tab without scrolling to the top».
+  test.each(['es', 'en'])('the %s home keeps its lens tabs in view while scrolling', (lang) => {
+    const dir = builds['real-production'].dir;
+    const css = cssOf(readFileSync(join(dir, lang, 'index.html'), 'utf8'), dir).replace(/\s+/g, '');
+    const rule = /\.tree-home>\.lens-tabs\{([^}]*)\}/.exec(css)?.[1] ?? '';
+    expect(rule).toContain('position:sticky');
+    expect(rule).toMatch(/background:var\(--bg\)/);
   });
 });
