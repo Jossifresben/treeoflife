@@ -7,6 +7,10 @@
   "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
   "text": "But the true Medicine of Metals is referred to Malkuth, for many Reasons ; because it represents the rest of the Natures under the Metamorphoses of Gold and Silver, right and left, Judgment and Mercy, 15 concerning which we will speak more largely elsewhere.",
   "sha256": "34c172db7e29e7709d5ab63330e3268af1a0e64c8b802c8993dbb138249626b2",
+  "ocr_check": {
+    "page": 11,
+    "note": "The numeral 15 is a footnote mark run into the line."
+  },
   "translation": {
     "by": "model",
     "checked_by": null,

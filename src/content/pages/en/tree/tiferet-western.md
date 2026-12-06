@@ -5,7 +5,7 @@ lens: western
 title: Tiferet
 lang: en
 label: western-esoteric
-period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714
+period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714, in W. Wynn Westcott’s edition
 sources:
   - work: mathers-kabbalah-unveiled
     locus: Introduction §47, p. 25
@@ -37,6 +37,10 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
+  - work: aesch-mezareph
+    locus: "Title page, edited by"
+  - work: aesch-mezareph
+    locus: "Title page, editor"
 meaning: Beauty
 divine_name: 'יהוה אלוה ודעת'
 body: The whole body, from the throat to the holy member

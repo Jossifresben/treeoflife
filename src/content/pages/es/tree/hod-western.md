@@ -5,7 +5,7 @@ lens: western
 title: Hod
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, versión inglesa de 1714
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, versión inglesa de 1714, en la edición de W. Wynn Westcott
 sources:
   - work: mathers-kabbalah-unveiled
     locus: Introduction §54
@@ -26,6 +26,8 @@ sources:
   - work: crowley-777
     locus: "Table IV, col. CXXI, key scale 0–10"
   - work: aesch-mezareph
+    locus: "Ch. I, Netzach and Hod, first part"
+  - work: aesch-mezareph
     locus: "Ch. I, Netzach and Hod"
   - work: aesch-mezareph
     locus: "Ch. I, the second order"
@@ -41,6 +43,10 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
+  - work: aesch-mezareph
+    locus: "Title page, edited by"
+  - work: aesch-mezareph
+    locus: "Title page, editor"
 meaning: Esplendor
 divine_name: 'אלהים צבאות'
 body: Pie izquierdo

@@ -30,21 +30,25 @@ const keyLine = (text: string, key: number) => text.split('\n').find((l) => l.st
 const page = (lang: 'es' | 'en', file: string): Front => frontOf(readFileSync(`src/content/pages/${lang}/tree/${file}.md`, 'utf8'));
 const cites = (front: Front, work: string, locus: string) => (front.sources ?? []).some((s) => s.work === work && s.locus === locus);
 
-/** The Aesch Mezareph's stored paragraphs, each with words its text holds (checked against the page image, Task 2). */
-const AESCH: Array<[string, string[]]> = [
-  ['Ch. I, Kether', ['Metallic Root']],
-  ['Ch. I, Chokmah', ['Lead hath the place of Chokmah']],
-  ['Ch. I, Binah', ['Tin possesseth the place of Binah']],
-  ['Ch. I, Chesed', ['Silver is placed under the Classis of Chesed']],
-  ['Ch. I, Geburah', ['Gold is placed under Geburah']],
-  ['Ch. I, Tiphereth', ['Iron is referred to Tiphereth']],
-  ['Ch. I, Netzach and Hod', ['Hermaphroditic Brass']],
-  ['Ch. I, Jesod', ['Jesod is Argent vive']],
-  ['Ch. I, Malkuth', ['Medicine of Metals']],
-  ['Ch. I, the second order', ['Salt is Chokmah', 'Sulphur is Binah', 'Tin and Copper', 'Jesod, Lead', 'Luna of the Wise Men']],
-  ['Ch. I, another order', ['all systems tend to the one truth']],
-  ['Title page', ['1714']],
-  ['Preface, Kabala Denudata', ['Knorr von Rosenroth', 'Sulzbach']],
+/** The Aesch Mezareph's stored paragraphs: words each holds, and the scan's PDF page it was checked against (Task 2). */
+const AESCH: Array<[string, string[], number]> = [
+  ['Ch. I, Kether', ['Metallic Root'], 10],
+  ['Ch. I, Chokmah', ['Lead hath the place of Chokmah'], 10],
+  ['Ch. I, Binah', ['Tin possesseth the place of Binah'], 10],
+  ['Ch. I, Chesed', ['Silver is placed under the Classis of Chesed'], 10],
+  ['Ch. I, Geburah', ['Gold is placed under Geburah'], 10],
+  ['Ch. I, Tiphereth', ['Iron is referred to Tiphereth'], 10],
+  ['Ch. I, Netzach and Hod, first part', ['Netzach and Hod are the two Median places'], 10],
+  ['Ch. I, Netzach and Hod', ['Hermaphroditic Brass'], 11],
+  ['Ch. I, Jesod', ['Jesod is Argent vive'], 11],
+  ['Ch. I, Malkuth', ['Medicine of Metals'], 11],
+  ['Ch. I, another order', ['all systems tend to the one truth'], 11],
+  ['Ch. I, the second order', ['Salt is Chokmah', 'Sulphur is Binah', 'Tin and Copper', 'Jesod, Lead', 'Luna of the Wise Men'], 11],
+  ['Title page', ['1714'], 1],
+  ['Title page, edited by', ['EDITED BY'], 1],
+  ['Title page, editor', ['W. WYNN WESTCOTT'], 1],
+  ['Title page, preface by', ['SAPERE AUDE'], 1],
+  ['Preface, Kabala Denudata', ['Knorr von Rosenroth', 'Sulzbach'], 3],
 ];
 
 /** Every excerpt this work adds, as each task brings it in. */
@@ -62,15 +66,18 @@ describe('the sources', () => {
       route: 'url',
       url: 'https://archive.org/details/WestcottWWCollectaneaHermeticaVolume04',
       text_url: 'https://archive.org/download/WestcottWWCollectaneaHermeticaVolume04/Westcott%20W%20W%20-%20Collectanea%20Hermetica%20-%20Volume%2004_djvu.txt',
+      // the scan's PDF, whose page images the OCR excerpts were checked against (design §6)
+      pdf_sha256: 'a51d045f167b00df68ed66a3a54fd0bda07bfe20770aaf9acea713fcc6ef3aa9',
     });
     // No record gives the reprint's year; the scan has no imprint (design §2).
     expect(w.edition).not.toContain('1894');
     expect(w.licence).not.toContain('1894');
   });
 
-  test.each(AESCH)('the Aesch Mezareph at «%s» holds its words', (locus, words) => {
+  test.each(AESCH)('the Aesch Mezareph at «%s» holds its words, checked against the page image', (locus, words, page) => {
     const e = excerpt('aesch-mezareph', locus);
     for (const w of words) expect(e.text, locus).toContain(w);
+    expect(e.ocr_check?.page, `${locus}: the PDF page`).toBe(page);
   });
 
   test('777 col. CXXI gives a grade on each key, 0 to 10', () => {
@@ -155,15 +162,51 @@ describe('the metals on the paths', () => {
 
 describe('the Aesch Mezareph on the sefirot', () => {
   const AESCH_LOCI = new Set(AESCH.map(([locus]) => locus));
-  test.each(TEN)("the Hermetic page of %s reads the Aesch Mezareph, and its period names the English of 1714", (id) => {
+  // Design §6: the period line names the English of 1714 (the title page) and Westcott's edition (the title page's
+  // «EDITED BY» and his name, two lines of its text layer), without a year for the reprint.
+  test.each(TEN)("the Hermetic page of %s reads the Aesch Mezareph, and its period names the English of 1714 in Westcott's edition", (id) => {
     for (const lang of ['es', 'en'] as const) {
       const front = page(lang, `${id}-western`);
       const loci = (front.sources ?? []).filter((s) => s.work === 'aesch-mezareph').map((s) => String(s.locus));
-      expect(loci, `${lang}: does not cite the title page`).toContain('Title page');
+      for (const l of ['Title page', 'Title page, edited by', 'Title page, editor']) expect(loci, `${lang}: does not cite «${l}»`).toContain(l);
       expect(loci.filter((l) => l.startsWith('Ch. I, ')), `${lang}: cites no locus of chapter I`).not.toEqual([]);
       expect(loci.filter((l) => !AESCH_LOCI.has(l)), `${lang}: a locus with no stored excerpt`).toEqual([]);
       expect(front.period, `${lang}: period`).toContain('1714');
+      expect(front.period, `${lang}: period`).toContain('W. Wynn Westcott');
     }
+  });
+
+  // Final review I-3: no stored record says Westcott wrote the preface; the title page signs it «Sapere Aude».
+  test('Keter attributes the preface to its signature, «Sapere Aude», and cites the title page that carries it', () => {
+    for (const lang of ['es', 'en'] as const) {
+      expect(cites(page(lang, 'keter-western'), 'aesch-mezareph', 'Title page, preface by'), lang).toBe(true);
+      expect(body(lang, 'keter-western'), lang).toContain('Sapere Aude');
+      expect(body(lang, 'keter-western'), lang).not.toMatch(/Westcott (cuenta|writes)/);
+    }
+  });
+
+  // Final review I-5: the stored second half of the Netzach and Hod paragraph names no sefirah; its first half does.
+  test.each(['netzah', 'hod'])('%s cites both halves of the Netzach and Hod paragraph, and calls the pillars no proof', (id) => {
+    for (const lang of ['es', 'en'] as const) {
+      for (const l of ['Ch. I, Netzach and Hod, first part', 'Ch. I, Netzach and Hod']) expect(cites(page(lang, `${id}-western`), 'aesch-mezareph', l), `${lang}: ${l}`).toBe(true);
+      expect(body(lang, `${id}-western`), lang).not.toMatch(/prueba|proof/i);
+    }
+  });
+
+  // Final review I-2: in the text the «one truth» line comes between the two orders, before the second.
+  test('Malkhut gives the «one truth» line before the second order, as the text does', () => {
+    for (const [lang, truth, second] of [['es', 'todos los sistemas tienden', 'la mujer metálica'], ['en', 'all systems tend', 'the Metallic Woman']] as const) {
+      const b = body(lang, 'malkhut-western');
+      expect(b.indexOf(truth), lang).toBeGreaterThan(-1);
+      expect(b.indexOf(truth), lang).toBeLessThan(b.indexOf(second));
+      expect(b, lang).not.toMatch(/Tras proponer los dos órdenes|Having set out both orders/);
+    }
+  });
+
+  // Final review I-6: «it is called the Father» is said of lead, not of Chokhmah.
+  test('Hokhmah says lead is called the «Father»', () => {
+    expect(body('es', 'hokhmah-western')).toContain('al plomo se le llama el «Padre»');
+    expect(body('en', 'hokhmah-western')).toContain('lead is called the “Father”');
   });
 
   test('no other page cites the Aesch Mezareph', () => {

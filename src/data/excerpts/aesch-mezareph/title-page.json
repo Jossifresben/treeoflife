@@ -7,6 +7,10 @@
   "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
   "text": "Translated by a Lover of Philalethes, 1714 PREFACE, NOTES AND EXPLANATIONS BY",
   "sha256": "e926752c7aceb9bcbf4aaa948027a7643a5f481dd3aa5fb3c26e00895ce7b2bf",
+  "ocr_check": {
+    "page": 1,
+    "note": "Matches the page image."
+  },
   "translation": {
     "by": "model",
     "checked_by": null,

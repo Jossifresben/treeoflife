@@ -7,6 +7,10 @@
   "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
   "text": "Thus I have delivered to thee the Key to unlock many Secret Gates, and have opened the door to the inmost adyta of Nature. But if anyone hath placed those things in another order, I shall not contend with him, inasmuch as all systems tend to the one truth.",
   "sha256": "ea08337abf80bf16f976bf27ac4b7344886d4f00becf9d93056458e594dcd72c",
+  "ocr_check": {
+    "page": 11,
+    "note": "Matches the page image; a handwritten mark over «adyta» is not in the text layer."
+  },
   "translation": {
     "by": "model",
     "checked_by": null,

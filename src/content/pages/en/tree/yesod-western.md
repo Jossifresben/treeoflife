@@ -5,7 +5,7 @@ lens: western
 title: Yesod
 lang: en
 label: western-esoteric
-period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714
+period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714, in W. Wynn Westcott’s edition
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Jesod
@@ -41,6 +41,10 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
+  - work: aesch-mezareph
+    locus: "Title page, edited by"
+  - work: aesch-mezareph
+    locus: "Title page, editor"
 meaning: Foundation
 divine_name: 'שדי אל חי'
 body: Token of the holy covenant

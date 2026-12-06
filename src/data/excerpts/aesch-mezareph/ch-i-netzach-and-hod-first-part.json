@@ -1,0 +1,19 @@
+{
+  "work": "aesch-mezareph",
+  "locus": "Ch. I, Netzach and Hod, first part",
+  "url": "https://archive.org/details/WestcottWWCollectaneaHermeticaVolume04",
+  "text_url": "https://archive.org/download/WestcottWWCollectaneaHermeticaVolume04/Westcott%20W%20W%20-%20Collectanea%20Hermetica%20-%20Volume%2004_djvu.txt",
+  "retrieved": "2026-12-06",
+  "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
+  "text": "Netzach and Hod are the two Median places of the",
+  "sha256": "08259761d01469566c34a8424fda1bdfe03fd08b86006835e89aba4a7c8641b4",
+  "ocr_check": {
+    "page": 10,
+    "note": "Matches the page image. The paragraph runs over the page break; its second part, on p. 11, is «Ch. I, Netzach and Hod»."
+  },
+  "translation": {
+    "by": "model",
+    "checked_by": null,
+    "es": "Nétsaj y Hod son los dos lugares medianos del […]"
+  }
+}

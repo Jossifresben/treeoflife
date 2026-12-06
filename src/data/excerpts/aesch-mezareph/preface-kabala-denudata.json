@@ -7,6 +7,10 @@
   "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
   "text": "The ZEsch Mezareph or Ash Metzareph, is only known to persons of Western Culture from the Latin Translation found in a fragmentary condition in the work entitled Kahalah Denudata by Knorr von Rosenroth, published at Sulzbach in 1677-84. These volumes have as a sub-title “ The Transcendental, Metaphysical and Theological Doctrines of the Hebrews ”, and they enshrine a Latin translation, with part of the Hebrew text and commentaries, of the great Sohar or ZOHAR, “The Book of Splendour” which is the most famous of all the Hebrew mystical codices of the Kabalah.",
   "sha256": "36dd2de3df13f50d0ca1910832bd7bf161769d2daa918e2e7b782b990e3605d5",
+  "ocr_check": {
+    "page": 3,
+    "note": "«ZEsch» is «Æsch» and «Kahalah» is «Kabalah» in the print; spaces inside the quotation marks are the text layer’s."
+  },
   "translation": {
     "by": "model",
     "checked_by": null,

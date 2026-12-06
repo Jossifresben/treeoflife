@@ -5,7 +5,7 @@ lens: western
 title: Kéter
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, versión inglesa de 1714
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, versión inglesa de 1714, en la edición de W. Wynn Westcott
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Keter
@@ -39,6 +39,12 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
+  - work: aesch-mezareph
+    locus: "Title page, edited by"
+  - work: aesch-mezareph
+    locus: "Title page, editor"
+  - work: aesch-mezareph
+    locus: "Title page, preface by"
 meaning: Corona
 divine_name: 'אהיה'
 body: Cráneo
@@ -63,6 +69,6 @@ El nombre divino que se le atribuye, recoge Mathers, es Ehyé, que la tabla de C
 
 En *777*, Kéter tiene la primera fila. Allí, en la columna de «las diez divisiones del cuerpo de Dios», le corresponde el *Cranium*, el cráneo. Su cielo es la esfera del *Primum Mobile*, el primer móvil, y sus cartas, los cuatro ases. En la columna de los nombres en inglés se lee *Crown*, corona. Y en la de los grados de la Orden, la tabla IV le da el más alto, Ipsissimus: aquí termina la escalera que empieza en Maljut.
 
-A esos tres autores se suma un texto alquímico, el *Aesch Mezareph*, el «fuego purificador». En su prefacio, W. Wynn Westcott cuenta que en Occidente solo se conoce por la traducción latina que recoge, incompleta, la *Kabbala Denudata* de Knorr von Rosenroth (Sulzbach, 1677-84). Esta lente lo lee en la versión inglesa de 1714, que Westcott reimprimió. Según el texto, las sefirot de Atsilut están también en Asiyá, «y aun en aquel reino que comúnmente se llama el reino mineral». En ese reino, Kéter es la raíz metálica, que tiene «una naturaleza oculta, envuelta en gran oscuridad». De ella nacen todos los metales, como de Kéter fluyen las demás sefirot. Otro orden, en el mismo capítulo, hace de Kéter el agua espesa.
+A esos tres autores se suma un texto alquímico, el *Aesch Mezareph*, el «fuego purificador». Esta lente lo lee en la versión inglesa de 1714, en la edición de W. Wynn Westcott. El prefacio de esa edición, firmado «Sapere Aude», cuenta que en Occidente solo se conoce por la traducción latina que recoge, incompleta, la *Kabbala Denudata* de Knorr von Rosenroth (Sulzbach, 1677-84). Según el texto, las sefirot de Atsilut están también en Asiyá, «y aun en aquel reino que comúnmente se llama el reino mineral». En ese reino, Kéter es la raíz metálica, que tiene «una naturaleza oculta, envuelta en gran oscuridad». De ella nacen todos los metales, como de Kéter fluyen las demás sefirot. Otro orden, en el mismo capítulo, hace de Kéter el agua espesa.
 
 Ni la mónada ni los ases están en las páginas judías de Kéter.

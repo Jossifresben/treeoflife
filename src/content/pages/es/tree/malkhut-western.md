@@ -5,7 +5,7 @@ lens: western
 title: Maljut
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, versión inglesa de 1714
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, versión inglesa de 1714, en la edición de W. Wynn Westcott
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Malchut
@@ -47,6 +47,10 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
+  - work: aesch-mezareph
+    locus: "Title page, edited by"
+  - work: aesch-mezareph
+    locus: "Title page, editor"
 meaning: Reino
 divine_name: 'אדני מלך'
 body: La pequeña corona que está en Yesod
@@ -71,7 +75,7 @@ Se la llama, recoge Mathers, Malkuth, «el Reino», y también la Reina, la Matr
 
 En *777*, la décima fila de la tabla I le da la esfera de los elementos, y la tabla IV, como porción del cuerpo de Dios, «la pequeña corona que está en Yesod». Del tarot, la tabla de Crowley trae para Maljut los cuatro dieces, «emperatrices o princesas». La tabla IV da también a cada sefirá un grado de la Orden: la escalera empieza aquí, con Zelator y Neophyte, y termina en Kéter, con Ipsissimus.
 
-El *Aesch Mezareph*, un texto alquímico que esta lente lee en la versión inglesa de 1714, refiere a Maljut «la verdadera medicina de los metales», porque representa a las demás naturalezas bajo las metamorfosis del oro y la plata, «derecha e izquierda, juicio y misericordia». En otro orden del mismo capítulo, Maljut es «la mujer metálica, y la luna de los sabios». Tras proponer los dos órdenes, el autor no pelea por ninguno: si alguien pone estas cosas en otro, «no disputaré con él, por cuanto todos los sistemas tienden a la única verdad».
+El *Aesch Mezareph*, un texto alquímico que esta lente lee en la versión inglesa de 1714, refiere a Maljut «la verdadera medicina de los metales», porque representa a las demás naturalezas bajo las metamorfosis del oro y la plata, «derecha e izquierda, juicio y misericordia». Luego el autor avisa que no peleará por ese orden: si alguien ha puesto estas cosas en otro, «no disputaré con él, por cuanto todos los sistemas tienden a la única verdad». Y propone él mismo un segundo orden, en el que Maljut es «la mujer metálica, y la luna de los sabios».
 
 La Maljut de la lente Cabalá es la de Yosef Gikatilla. Su nombre santo es también Adonai, el comienzo de las puertas por las que se entra al Nombre, y fuera de él no hay camino para ver el rostro del Rey. Las diosas de Mathers, los elementos y los dieces no aparecen en esa lente.
 

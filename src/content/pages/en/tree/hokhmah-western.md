@@ -5,7 +5,7 @@ lens: western
 title: Chokhmah
 lang: en
 label: western-esoteric
-period: Athanasius Kircher (Christian Cabala); S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714
+period: Athanasius Kircher (Christian Cabala); S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714, in W. Wynn Westcott’s edition
 sources:
   - work: kircher-oedipus
     locus: Classis IV, cap. VIII, § II (Chochma)
@@ -39,6 +39,10 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
+  - work: aesch-mezareph
+    locus: "Title page, edited by"
+  - work: aesch-mezareph
+    locus: "Title page, editor"
 meaning: Wisdom
 divine_name: 'יה'
 body: Right side of the brain
@@ -59,4 +63,4 @@ Crowley puts it in his second row. The heaven he assigns it, the “Sphere of th
 
 Mathers, in 1887, read it another way: a masculine, active potency, the “active and evident” Father, to whom the Mother, the third sefirah, is united. He also records another of its names: AB, the Father.
 
-The *Aesch Mezareph* gives Chokhmah a metal, lead, and says why: “Chokmah immediately proceeds from Kether, as it immediately comes from the Metallic Root.” In enigmatic similes, it adds, it is called the “Father” of the natures that follow. Mathers called it the same: AB, the Father. In another order in the same chapter, the first three sefirot are the fountains of metallic things, and Chokhmah gets salt.
+The *Aesch Mezareph* gives Chokhmah a metal, lead, and says why: “Chokmah immediately proceeds from Kether, as it immediately comes from the Metallic Root.” In enigmatic similes, it adds, lead is called the “Father” of the natures that follow. Mathers gives Chokhmah the same name: AB, the Father. In another order in the same chapter, the first three sefirot are the fountains of metallic things, and Chokhmah gets salt.

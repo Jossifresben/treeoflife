@@ -5,7 +5,7 @@ lens: western
 title: Jojmá
 lang: es
 label: western-esoteric
-period: Athanasius Kircher (Cábala cristiana); S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, versión inglesa de 1714
+period: Athanasius Kircher (Cábala cristiana); S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, versión inglesa de 1714, en la edición de W. Wynn Westcott
 sources:
   - work: kircher-oedipus
     locus: Classis IV, cap. VIII, § II (Chochma)
@@ -39,6 +39,10 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
+  - work: aesch-mezareph
+    locus: "Title page, edited by"
+  - work: aesch-mezareph
+    locus: "Title page, editor"
 meaning: Sabiduría
 divine_name: 'יה'
 body: Cerebro derecho
@@ -59,4 +63,4 @@ Crowley la pone en su segunda fila. El cielo que le asigna, «la esfera del Zod�
 
 Mathers, en 1887, la leía de otro modo: una potencia masculina y activa, «el Padre activo y evidente», al que está unida la Madre, la tercera sefirá. Recoge además otro nombre suyo: AB, el Padre.
 
-El *Aesch Mezareph* le da a Jojmá un metal, el plomo, y explica por qué: «Jojmá procede inmediatamente de Kéter, como el plomo procede inmediatamente de la raíz metálica». En los símiles enigmáticos, añade, se le llama el «Padre» de las naturalezas que siguen. Mathers la llamaba igual: AB, el Padre. En otro orden del mismo capítulo, las tres primeras sefirot son las fuentes de los metales, y a Jojmá le toca la sal.
+El *Aesch Mezareph* le da a Jojmá un metal, el plomo, y explica por qué: «Jojmá procede inmediatamente de Kéter, como el plomo procede inmediatamente de la raíz metálica». En los símiles enigmáticos, añade, al plomo se le llama el «Padre» de las naturalezas que siguen. Mathers da a Jojmá el mismo nombre: AB, el Padre. En otro orden del mismo capítulo, las tres primeras sefirot son las fuentes de los metales, y a Jojmá le toca la sal.

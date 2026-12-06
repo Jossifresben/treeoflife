@@ -7,6 +7,10 @@
   "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
   "text": "Gold is placed under Geburah, according to the most common Opinion of the Kabalists ; Job in c. 37, v. 22, also tells us that gold cometh from the north, 12 not only for its Colour, but for the sake of its Heat and Sulphur.",
   "sha256": "88808be13aad1f82054f7ef446eefd37510aded2c9f13aeadd71fbc4beb3e276",
+  "ocr_check": {
+    "page": 10,
+    "note": "The numeral 12 is a footnote mark run into the line."
+  },
   "translation": {
     "by": "model",
     "checked_by": null,

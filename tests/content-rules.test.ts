@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 import { versesDiffer } from '../scripts/excerpt-lib.mjs';
+import letters from '../src/data/letters.json';
+import sefirot from '../src/data/sefirot.json';
 import { excerptPath, uncheckedTranslations, type Excerpt } from '../src/lib/excerpts';
 import { firstPublishedFrom } from '../scripts/fetch-first-published.mjs';
 import { recordPath } from '../scripts/fetch-records.mjs';
@@ -30,10 +32,16 @@ describe('the real content', () => {
       expect(e.status, `${e.lang} ${key(e)}`).toBe('approved');
       expect(all.some((x) => x.lang !== e.lang && key(x) === key(e) && x.status === 'approved'), `${e.lang} ${key(e)} has no approved pair`).toBe(true);
     }
-    // 2026-12-06, the alchemy plan: the Hermetic pages it revises are drafts in both languages until Jossi approves them,
-    // so production leaves out those, and only those. Its Task 6 restores «every real page» on approval.
+    // 2026-12-06, the alchemy plan: the 34 Hermetic pages it revises (the ten sefirot but Da'at, the seven double letters,
+    // in both languages) are drafts until Jossi approves them, so production leaves out those, and only those. A stray
+    // draft fails here, and so does each approval: its Task 6 restores «every real page» (live is all) on approval.
+    const UNDER_REVIEW = [
+      ...sefirot.filter((s) => s.id !== 'daat').map((s) => `sefirah|${s.id}|western|`),
+      ...letters.filter((l) => l.class === 'double').map((l) => `letter|${l.id}|western|`),
+    ];
     const held = all.filter((e) => !live.includes(e));
-    expect(held.filter((e) => !('lens' in e && e.lens === 'western' && e.status === 'draft')).map((e) => `${e.lang} ${key(e)}`)).toEqual([]);
+    expect(held.map((e) => `${e.lang} ${key(e)}`).sort()).toEqual((['es', 'en'] as const).flatMap((lang) => UNDER_REVIEW.map((k) => `${lang} ${k}`)).sort());
+    expect(held.filter((e) => e.status !== 'draft').map((e) => `${e.lang} ${key(e)}`)).toEqual([]);
   });
 
   // Rulings R47, R52: the translations left to review are the model translations with no `checked_by` in the excerpts the

@@ -7,6 +7,10 @@
   "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
   "text": "Body, and the Seminal Receptacles, and refer to the Hermaphroditic Brass. So also the two Pillars of the Temple of Solomon (referring to these two Sephiroth) were made of Brass, i Kings, c. 7, v. 15.",
   "sha256": "625da890b7e21b88a839c04921978727890652bbc9c5ca5a43aa3c3432ba1499",
+  "ocr_check": {
+    "page": 11,
+    "note": "«i Kings» is the print’s old-style numeral: 1 Kings. The second part of a paragraph that begins on p. 10, stored as «Ch. I, Netzach and Hod, first part»."
+  },
   "translation": {
     "by": "model",
     "checked_by": null,

@@ -7,6 +7,10 @@
   "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
   "text": "Jesod is Argent vive. For to this, the name “ Living ” is Characteristically given ; and this Living— Water is in every case the Foundation of all Nature and of the Metallic Art.",
   "sha256": "aa4db51be4df4bf399fbf243c3aecfe26186a41dde6845a0ff943153df04150b",
+  "ocr_check": {
+    "page": 11,
+    "note": "A handwritten mark («14») follows each «Living» in the scan; the text layer reads the second as a dash («Living— Water»); spaces inside the quotation marks are the text layer’s."
+  },
   "translation": {
     "by": "model",
     "checked_by": null,

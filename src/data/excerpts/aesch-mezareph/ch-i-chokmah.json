@@ -7,6 +7,10 @@
   "licence": "Public domain: an English translation of 1714 (title page), reprinted with notes by W. Wynn Westcott, long dead. The scan and its text layer are archive.org’s",
   "text": "Lead hath the place of Chokmah, because Chokmah immediately proceeds from Kether, as it immediately comes from the Metallic Root, and in ^Enigmatic similes, it is called the “ Father ” of the following Natures.",
   "sha256": "004061b6c6f8af262f05c54f2eaf2ae64482ad2065c390ea0b7e0cea0f3bf4df",
+  "ocr_check": {
+    "page": 10,
+    "note": "«^Enigmatic» is «Ænigmatic» in the print; spaces inside the quotation marks are the text layer’s."
+  },
   "translation": {
     "by": "model",
     "checked_by": null,

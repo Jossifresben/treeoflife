@@ -5,7 +5,7 @@ lens: western
 title: Gevurah
 lang: en
 label: western-esoteric
-period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714
+period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714, in W. Wynn Westcott’s edition
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Geburah
@@ -37,6 +37,10 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
+  - work: aesch-mezareph
+    locus: "Title page, edited by"
+  - work: aesch-mezareph
+    locus: "Title page, editor"
 meaning: Strength
 divine_name: 'אלהים גבור'
 body: Left arm

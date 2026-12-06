@@ -5,7 +5,7 @@ lens: western
 title: Malkhut
 lang: en
 label: western-esoteric
-period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714
+period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909; Aesch Mezareph, English version of 1714, in W. Wynn Westcott’s edition
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Malchut
@@ -47,6 +47,10 @@ sources:
     locus: "Title page, imprint"
   - work: aesch-mezareph
     locus: "Title page"
+  - work: aesch-mezareph
+    locus: "Title page, edited by"
+  - work: aesch-mezareph
+    locus: "Title page, editor"
 meaning: Kingdom
 divine_name: 'אדני מלך'
 body: The little crown that is in Yesod
@@ -69,7 +73,7 @@ Malkhut is called, Mathers records, Malkuth, “the Kingdom,” and also the Que
 
 In *777*, the tenth row of table I gives it the sphere of the elements, and table IV, as its portion of the body of God, the “little crown that is in Yesod.” From the tarot, Crowley’s table gives Malkhut the four Tens, “Empresses or Princesses.” Table IV also gives each sefirah a grade of the Order: the ladder begins here, with Zelator and Neophyte, and ends in Keter, with Ipsissimus.
 
-The *Aesch Mezareph*, an alchemical text this lens reads in the English version of 1714, refers to Malkhut “the true Medicine of Metals,” because it represents the other natures under the metamorphoses of gold and silver, “right and left, Judgment and Mercy.” In another order in the same chapter, Malkhut is “the Metallic Woman, and the Luna of the Wise Men.” Having set out both orders, the author fights for neither: if anyone places these things in another, “I shall not contend with him, inasmuch as all systems tend to the one truth.”
+The *Aesch Mezareph*, an alchemical text this lens reads in the English version of 1714, refers to Malkhut “the true Medicine of Metals,” because it represents the other natures under the metamorphoses of gold and silver, “right and left, Judgment and Mercy.” Then the author warns that he will not fight for that order: if anyone has placed these things in another, “I shall not contend with him, inasmuch as all systems tend to the one truth.” And he offers a second order himself, in which Malkhut is “the Metallic Woman, and the Luna of the Wise Men.”
 
 The Malkhut of the Kabbalah lens is Joseph Gikatilla’s. Its holy name is Adonai too, the beginning of the gates through which one comes to the Name, and outside it there is no way to see the face of the King. Mathers’s goddesses, the elements and the Tens do not appear in that lens.
 
