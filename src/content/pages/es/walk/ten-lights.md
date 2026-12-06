@@ -6,12 +6,16 @@ order: 2
 title: Diez luces
 lang: es
 label: tradition
-period: Séfer ha-Bahir
+period: Séfer ha-Bahir; Isaac Luria, según Jaim Vital, 1570–1590
 sources:
   - work: bahir
     locus: "119"
   - work: etz-chaim
     locus: "1:2:1"
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:11"
+  - work: shaar-hahakdamot
+    locus: "Introductions 1:12"
 status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
