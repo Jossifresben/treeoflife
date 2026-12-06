@@ -1,0 +1,65 @@
+---
+kind: sefirah
+id: malkhut
+lens: western
+title: Malkhut
+lang: en
+label: western-esoteric
+period: Éliphas Lévi, 2nd ed.; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+sources:
+  - work: levi-dogme-rituel
+    locus: Dogme, ch. X, Malchut
+  - work: levi-dogme-rituel
+    locus: Dogme, ch. III («Le ternaire, étant le principe…»)
+  - work: levi-dogme-rituel
+    locus: Dogme, ch. III («Le mot sacré de Malkout…»)
+  - work: levi-dogme-rituel
+    locus: Dogme, ch. III («Malkout appuyé sur Géburah…»)
+  - work: levi-dogme-rituel
+    locus: Dogme, ch. X («Au-dessus de Géburah et de Chesed…»)
+  - work: mathers-kabbalah-unveiled
+    locus: Introduction §51, p. 26
+  - work: mathers-kabbalah-unveiled
+    locus: Greater Holy Assembly §982, note
+  - work: crowley-777
+    locus: Table I, cols. II, III and V, key scale 1–10
+  - work: crowley-777
+    locus: Table I, cols. VI and VII, key scale 1–10
+  - work: crowley-777
+    locus: Table IV, col. CIII, key scale 1–10
+  - work: crowley-777
+    locus: Table I, cols. XIII and XIV, key scale 1–10
+  - work: shaarei-orah
+    locus: First Gate, Tenth Sefirah 19
+  - work: mathers-kabbalah-unveiled
+    locus: Introduction §51, p. 27
+  - work: crowley-777
+    locus: Title page
+  - work: mathers-kabbalah-unveiled
+    locus: "Title page, imprint"
+meaning: Kingdom
+divine_name: 'אדני מלך'
+body: The little crown that is in Yesod
+status: draft
+drafted_by: claude-opus-5-5
+drafted_on: "2026-12-06"
+---
+Éliphas Lévi closes the list he gives in chapter X of his *Dogme* with the tenth sefirah, Malkhut (<span lang="he" dir="rtl">מלכות</span>). The second edition is used here. Lévi belongs to Western esotericism, and so do S. L. MacGregor Mathers, who published *The Kabbalah Unveiled* in 1887, and Aleister Crowley, who made the tables of *777* known in 1909. This is Lévi’s line:
+
+<blockquote lang="fr">Le Royaume, c'est l'univers, c'est la création tout entière, l'œuvre et le miroir de Dieu […]</blockquote>
+
+> The Kingdom is the universe, it is the whole of creation, the work and the mirror of God […]
+
+But in chapter III, Lévi speaks of a verse of the Lord’s Prayer that, by his account, the Vulgate does not translate. There, he says, the sacred word Malkout appears “used in place of Keter, which is its kabbalistic correspondent.” And he writes: “Malkout resting on Géburah and on Chesed is the temple of Solomon, which has Jakin and Bohas for its pillars.” Chapter X makes it clear. Above Chesed and Gevurah, the fourth and fifth sefirot, “dwells the supreme crown,” which that verse names Malchut. In the image of the temple, then, what rests on the pillars is Keter, the crown, and not the tenth sefirah.
+
+She is called, Mathers records, Malkuth, “the Kingdom,” and also the Queen, the Matrona, the inferior Mother, the Bride. She is represented, he says, by the divine name Adonai. In a note to the Greater Holy Assembly he adds that she is also
+
+<blockquote lang="en">the Isis, Rhea, Ceridwen, Hertha, &c., of other religions; Nature, the Great Mother of us all.</blockquote>
+
+> the Isis, Rhea, Ceridwen, Hertha, &c., of other religions; Nature, the Great Mother of us all.
+
+In *777*, the tenth row of table I gives it the sphere of the elements, and table IV, as its portion of the body of God, “the little crown that is in Yesod.” From the tarot, Crowley’s table brings Malkhut the four Tens, “Empresses or Princesses.”
+
+The Malkhut of the Kabbalah lens is Joseph Gikatilla’s. Its holy name is Adonai too, the beginning of the gates through which one enters to the Name, and outside it there is no way to see the face of the King. Mathers’s goddesses, the elements and the Tens do not appear in that lens.
+
+On reaching Malkhut, Mathers gives a rule for the whole tree. Each sefirah, he says, is in a certain degree androgynous: feminine, receptive, toward the one before it, and masculine, transmissive, toward the one after it. There is none before Keter, and none comes after Malkhut.
