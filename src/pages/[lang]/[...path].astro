@@ -10,7 +10,6 @@ import Sources from '../../components/Sources.astro';
 import body from '../../data/body.json';
 import snapshotMd from '../../data/zohar/SNAPSHOT.md?raw';
 import { LANGS, t, type Lang } from '../../lib/i18n';
-import { assertTranslationsChecked } from '../../lib/excerpts';
 import { mode } from '../../lib/mode';
 import { published } from '../../lib/publish';
 import { allRoutes, SEGMENTS, walkOf, type RoutePage, type WalkStop } from '../../lib/routes';
@@ -21,7 +20,6 @@ export async function getStaticPaths() {
   const routes = await allRoutes();
   const { getCollection } = await import('astro:content');
   const live = published((await getCollection('pages')).map((e) => e.data), mode());
-  if (mode() === 'production') assertTranslationsChecked(live);
   const snapshot = snapshotOf(snapshotMd);
   const sources = LANGS.map((lang) => ({
     params: { lang, path: SEGMENTS[lang].sources },

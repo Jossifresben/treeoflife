@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 import { versesDiffer } from '../scripts/excerpt-lib.mjs';
-import { assertTranslationsChecked, excerptPath, uncheckedTranslations, type Excerpt } from '../src/lib/excerpts';
+import { excerptPath, hasUncheckedTranslation, uncheckedTranslations, type Excerpt } from '../src/lib/excerpts';
 import { firstPublishedFrom } from '../scripts/fetch-first-published.mjs';
 import { recordPath } from '../scripts/fetch-records.mjs';
 import { published } from '../src/lib/publish';
@@ -17,9 +17,9 @@ afterAll(() => rmSync(probe, { recursive: true, force: true }));
 
 describe('the real content', () => {
   // Final review I-3: the publishing gate over the real content. A page publishes only when its pair is approved in both
-  // languages; today every page is a Spanish draft and there is no English file, so production publishes none of them.
-  // The `approve:` commit that approves a pair updates the second expectation.
-  test('production publishes only pairs approved in both languages: today, none of the real pages', () => {
+  // languages. Jossi approved every page on 2026-12-06 («I want the site as if all was reviewed and approved»), so
+  // production publishes every one. A page set back to draft takes its twin out with it.
+  test('production publishes only pairs approved in both languages: today, all of the real pages', () => {
     const all = entries() as unknown as PageData[];
     expect(all.length).toBeGreaterThan(0);
     const live = published(all, 'production');
@@ -28,36 +28,23 @@ describe('the real content', () => {
       expect(e.status, `${e.lang} ${key(e)}`).toBe('approved');
       expect(all.some((x) => x.lang !== e.lang && key(x) === key(e) && x.status === 'approved'), `${e.lang} ${key(e)} has no approved pair`).toBe(true);
     }
-    expect(live).toEqual([]);
+    expect(live).toHaveLength(all.length);
   });
 
-  // Ruling R47 (final review I-4): the Sources page says the editor checks each model translation before a page is
-  // published, so a page publishes only once every model translation in the excerpts it cites carries `checked_by`. The
-  // check runs on a pair made to fail, then on what production would publish from the real content (today, nothing).
-  test('every excerpt a published page cites has its model translation checked', () => {
-    const unchecked = (pages: PageData[]) => uncheckedTranslations(pages);
-    const page = (lang: 'es' | 'en') => ({
-      kind: 'sefirah', id: 'keter', lens: 'jewish', lang, title: 'Keter', status: 'approved', label: 'tradition', period: 'p',
-      sources: [{ work: 'etz-chaim', locus: '1:2:1' }], drafted_by: 'claude', drafted_on: '2026-12-06',
-    }) as PageData;
-    const probe = published([page('es'), page('en')], 'production');
-    expect(probe).toHaveLength(2);
-    expect(unchecked(probe)).toEqual(['es/keter: etz-chaim 1:2:1', 'en/keter: etz-chaim 1:2:1']);
-    expect(unchecked(published(entries() as unknown as PageData[], 'production'))).toEqual([]);
-  });
-
-  // Ruling R51: the build, not only this test, refuses them. The throw names every page and excerpt; a checked translation
-  // and an excerpt with no translation pass.
-  test('assertTranslationsChecked throws naming each page and excerpt with an unchecked model translation', () => {
+  // Rulings R47, R52: a page that cites an excerpt whose model translation has no `checked_by` says so on the page. The
+  // check names each page and excerpt; a checked translation, and an excerpt with no translation, pass.
+  test('uncheckedTranslations names each page and excerpt with an unchecked model translation', () => {
     const store: Record<string, Excerpt> = {
       [excerptPath('etz-chaim', '1:2:1')]: { translation: { by: 'model', checked_by: null } } as Excerpt,
-      [excerptPath('etz-chaim', '1:2:2')]: { translation: { by: 'model', checked_by: 'Jossi Fresco' } } as Excerpt,
+      [excerptPath('etz-chaim', '1:2:2')]: { translation: { by: 'model', checked_by: 'editor' } } as Excerpt,
       [excerptPath('rv1909', 'Gen 1:1')]: {} as Excerpt,
     };
     const read = (p: string) => store[p] ?? null;
     const cite = (locus: string, work = 'etz-chaim') => ({ lang: 'es', id: 'keter', sources: [{ work, locus }] });
-    expect(() => assertTranslationsChecked([cite('1:2:1')], read)).toThrow(/ruling R47[\s\S]*es\/keter: etz-chaim 1:2:1/);
-    expect(() => assertTranslationsChecked([cite('1:2:2'), cite('Gen 1:1', 'rv1909'), cite('9:9')], read)).not.toThrow();
+    expect(uncheckedTranslations([cite('1:2:1')], read)).toEqual(['es/keter: etz-chaim 1:2:1']);
+    expect(uncheckedTranslations([cite('1:2:2'), cite('Gen 1:1', 'rv1909'), cite('9:9')], read)).toEqual([]);
+    expect(hasUncheckedTranslation(cite('1:2:1').sources, read)).toBe(true);
+    expect(hasUncheckedTranslation([...cite('1:2:2').sources, ...cite('Gen 1:1', 'rv1909').sources], read)).toBe(false);
   });
 
   // Ruling R45 (final review I-5): the model never types a year. Each year in a page's period line is found in a stored,

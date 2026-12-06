@@ -48,14 +48,12 @@ export function uncheckedTranslations(pages: Citing[], read: (path: string) => E
 }
 
 /**
- * Ruling R51: the build enforces R47. Production refuses to publish a page that cites an unchecked model translation,
- * and names each page and excerpt; the Sources page promises the editor checks every one before it is published.
+ * Ruling R52 (Jossi, 2026-12-06: «I want the site as if all was reviewed and approved. I will later review»): production
+ * publishes pages that cite unchecked model translations, and each such page says so (Provenance.astro). It replaces R51,
+ * which refused them. Setting `checked_by` on an excerpt removes the note from the pages that cite it.
  */
-export function assertTranslationsChecked(pages: Citing[], read?: (path: string) => Excerpt | null): void {
-  const bad = uncheckedTranslations(pages, read);
-  if (bad.length) {
-    throw new Error(`Production would publish model translations nobody has checked (ruling R47); set checked_by in each excerpt or keep the page in draft:\n${bad.map((b) => `  - ${b}`).join('\n')}`);
-  }
+export function hasUncheckedTranslation(sources: Citing['sources'], read: (path: string) => Excerpt | null = readExcerpt): boolean {
+  return uncheckedTranslations([{ lang: '', id: '', sources }], read).length > 0;
 }
 
 /**

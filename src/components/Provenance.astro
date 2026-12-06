@@ -1,11 +1,14 @@
 ---
 import { t, type Lang } from '../lib/i18n';
 import { citeLine } from '../lib/works';
+import { hasUncheckedTranslation } from '../lib/excerpts';
 interface Props { label: string; period: string; sources: Array<{ work: string; locus?: string }>; lang: Lang }
 const { label, period, sources, lang } = Astro.props;
 const list = sources.map((s) => citeLine(lang, s)).join('; ');
+const unreviewed = hasUncheckedTranslation(sources); // ruling R52
 ---
 <aside class="provenance">
   <p><span class="label" data-label={label}>{t(lang, `label.${label}`)}</span> <span class="period">{period}</span></p>
   <p class="sources">{t(lang, 'prov.where')} {list}</p>
+  {unreviewed && <p class="unreviewed" data-unreviewed>{t(lang, 'prov.unreviewed')}</p>}
 </aside>

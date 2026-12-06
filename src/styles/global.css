@@ -219,6 +219,7 @@ h1 + h2 {
   color: var(--ink-2);
 }
 .provenance p { margin-bottom: var(--space-2); }
+.provenance .unreviewed { font-style: italic; }
 .provenance .label {
   display: inline-block;
   font-size: var(--text-xs);

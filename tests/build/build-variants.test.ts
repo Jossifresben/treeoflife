@@ -41,6 +41,7 @@ describe('the header with About unpublished', () => {
       const h = readFileSync(join(r.outDir, page, 'index.html'), 'utf8');
       expect(h, page).not.toContain(`href="${about}"`);
       expect(h, page).toMatch(/<header[\s\S]*<a class="site-title"/);
+      expect(h, page).not.toContain('data-unreviewed'); // Chesed cites no model translation here (R52)
       expect(h, page).toContain('/sources/'.replace('/sources/', page.startsWith('en') ? '/en/sources/' : '/es/fuentes/'));
     }
   }, 120_000);
@@ -54,18 +55,20 @@ describe('bad input fails the build', () => {
     expect(r.out).toMatch(/same path: en\/sources/);
   }, 120_000);
 
-  // Ruling R51: `npm run build` (what Render runs) refuses an approved pair that cites an unchecked model translation.
-  test('production refuses a published page citing an unchecked model translation, naming page and excerpt', () => {
+  // Ruling R52 (replaces R51): `npm run build` (what Render and Netlify run) publishes an approved pair that cites an
+  // unchecked model translation, and the page says the translation is not yet reviewed. (A page citing none says nothing:
+  // the About test above checks Chesed before this edit.)
+  test('production publishes a page citing an unchecked model translation and marks it, in each language', () => {
     const r = buildWith((content) => {
       for (const lang of ['es', 'en']) {
         const f = join(content, `${lang}/tree/hesed-jewish.md`);
         writeFileSync(f, readFileSync(f, 'utf8').replace('work: pardes-rimonim\n    locus: "8:1"', 'work: etz-chaim\n    locus: "1:2:1"'));
       }
     }, 'production');
-    expect(r.status).not.toBe(0);
-    expect(r.out).toMatch(/ruling R47/);
-    expect(r.out).toMatch(/es\/hesed: etz-chaim 1:2:1/);
-    expect(r.out).toMatch(/en\/hesed: etz-chaim 1:2:1/);
+    expect(r.status, r.out).toBe(0);
+    const note = (lang: 'es' | 'en') => (JSON.parse(readFileSync(`src/i18n/${lang}.json`, 'utf8')) as Record<string, string>)['prov.unreviewed'];
+    expect(readFileSync(join(r.outDir, 'en/tree/chesed/index.html'), 'utf8')).toContain(note('en'));
+    expect(readFileSync(join(r.outDir, 'es/arbol/jesed/index.html'), 'utf8')).toContain(note('es'));
   }, 120_000);
 
   test('a typo in a section’s visual ids names the file and the id', () => {

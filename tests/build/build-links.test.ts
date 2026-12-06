@@ -134,8 +134,8 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     const text = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&#39;|&#x27;/g, "'").replace(/\s+/g, ' ');
     expect(text(read(m, 'en/sources/index.html'))).toContain(t('en', 'sources.translations'));
     expect(text(read(m, 'es/fuentes/index.html'))).toContain(t('es', 'sources.translations'));
-    expect(t('en', 'sources.translations')).toBe("Quoted lines that are not Bible verses carry a translation made by a language model from the original. The site's editor checks it before each page is published.");
-    expect(t('es', 'sources.translations')).toBe('Las citas que no son versículos de la Biblia llevan una traducción hecha por un modelo de lenguaje a partir del original. El editor del sitio la revisa antes de publicar cada página.');
+    expect(t('en', 'sources.translations')).toBe("Quoted lines that are not Bible verses carry a translation made by a language model from the original. The site's editor is reviewing them; until then, each page that quotes an unreviewed translation says so.");
+    expect(t('es', 'sources.translations')).toBe('Las citas que no son versículos de la Biblia llevan una traducción hecha por un modelo de lenguaje a partir del original. El editor del sitio las está revisando; mientras tanto, cada página que cita una traducción sin revisar lo dice.');
   });
   test('the sources page wraps the full snapshot commit in <code>, in both languages', () => {
     for (const f of ['en/sources', 'es/fuentes']) expect(read(m, `${f}/index.html`)).toMatch(/<code[^>]*>20f2897cc62cb23ee1f7839e7372dff5a803c243<\/code>/);
