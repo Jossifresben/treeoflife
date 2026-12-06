@@ -1,0 +1,45 @@
+{
+  "id": "crowley-777-tree-1909",
+  "status": "draft",
+  "work": "crowley-777",
+  "locus": {
+    "es": "lámina del Árbol de la Vida, firmada «A.C. delt.»",
+    "en": "the Tree of Life plate, signed “A.C. delt.”"
+  },
+  "year": 1909,
+  "label": "western-esoteric",
+  "lenses": [
+    "western"
+  ],
+  "caption": {
+    "es": "Crowley dibujó este árbol para su libro, que salió en 1909. Cada sendero lleva la letra hebrea que le da la Golden Dawn: la misma que en el árbol de Kircher de la lente Hermética.",
+    "en": "Crowley drew this tree for his book, published in 1909. Each path carries the Hebrew letter the Golden Dawn gives it: the same as on Kircher’s tree in the Hermetic lens."
+  },
+  "alt": {
+    "es": "Dibujo a pluma del Árbol de la Vida: diez círculos numerados, cada uno con su nombre en letras latinas, de Kether arriba a Malkuth abajo, unidos por líneas de puntos que llevan cada una una letra hebrea. Abajo a la izquierda, «עץ חיים, the Tree of Life»; abajo a la derecha, la firma «A.C. delt.».",
+    "en": "Pen drawing of the Tree of Life: ten numbered circles, each named in Latin letters, from Kether at the top to Malkuth at the bottom, joined by dotted lines that each carry a Hebrew letter. Lower left, “עץ חיים, the Tree of Life”; lower right, the signature “A.C. delt.”"
+  },
+  "credit": {
+    "es": "Escaneo de la primera edición: The 100th Monkey Press; recorte de Jossi Fresco",
+    "en": "Scan of the first edition: The 100th Monkey Press; crop by Jossi Fresco"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain"
+  },
+  "source": {
+    "url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+    "sha256": "aa57637fb1bb85e6dec6ff870ac9262b6bed5552c1805c3b3b29820a7914ede2",
+    "how": "Jossi Fresco's crop of the plate on PDF page 4 of the scan (spec §11, added by him on 2026-12-05), hosted unchanged. The plate's printed caption was cropped off."
+  },
+  "file": {
+    "name": "crowley-777-tree-1909.png",
+    "type": "image/png",
+    "sha256": "4628d43b3b9c524893833ff04829ce2c9a9bba0727593b0f4fbe7031502c53da",
+    "width": 928,
+    "height": 1238
+  },
+  "records": [
+    "src/data/excerpts/crowley-777/title-page.json"
+  ]
+}

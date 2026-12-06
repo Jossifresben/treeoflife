@@ -1,0 +1,47 @@
+{
+  "id": "fixture-kircher-plate",
+  "status": "approved",
+  "work": "kircher-oedipus",
+  "locus": {
+    "es": "lámina del árbol (fixture)",
+    "en": "the tree plate (fixture)"
+  },
+  "year": 1652,
+  "label": "christian-cabala",
+  "lenses": [
+    "western"
+  ],
+  "layout": "kircher",
+  "caption": {
+    "es": "Una lámina de prueba, publicada en 1652.",
+    "en": "A test plate, published in 1652."
+  },
+  "alt": {
+    "es": "Un cuadrado gris oscuro.",
+    "en": "A dark grey square."
+  },
+  "credit": {
+    "es": "Imagen de prueba",
+    "en": "Test image"
+  },
+  "licence": {
+    "es": "Dominio público",
+    "en": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "source": {
+    "url": "https://example.org/fixture-kircher-plate.png",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "how": "made by the test suite"
+  },
+  "file": {
+    "name": "fixture-kircher-plate.png",
+    "type": "image/png",
+    "sha256": "02c0839c5542e05b144dfe83ac8a0220a2727be7062498d93cefa7f9903daf4c",
+    "width": 3,
+    "height": 4
+  },
+  "records": [
+    "tests/fixtures/wikidata/kircher-oedipus.json"
+  ]
+}
