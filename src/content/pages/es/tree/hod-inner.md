@@ -29,7 +29,7 @@ meaning: Honor
 divine_name: 'אלהים צבאות'
 body: Las dos piernas, con Nétsaj
 soul_power: Consejo
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---

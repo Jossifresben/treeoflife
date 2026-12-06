@@ -31,7 +31,7 @@ meaning: Victoria
 divine_name: 'יהוה צבאות'
 body: Las dos piernas, con Hod
 soul_power: Vencer y hacer frente
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---

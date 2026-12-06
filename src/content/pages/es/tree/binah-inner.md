@@ -31,7 +31,7 @@ meaning: Inteligencia
 divine_name: 'נכתב יהו"ה ונקרא אלהים'
 body: Corazón
 soul_power: Comprensión a fondo
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---

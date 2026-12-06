@@ -21,7 +21,7 @@ sources:
     locus: Isaiah 11:2
 meaning: Conocimiento
 soul_power: Atadura y unión
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---

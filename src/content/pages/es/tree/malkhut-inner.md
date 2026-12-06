@@ -31,7 +31,7 @@ meaning: Reino
 divine_name: 'אדני'
 body: Boca
 soul_power: Aceptar el yugo del reino de Dios
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---

@@ -31,7 +31,7 @@ meaning: Sabiduría
 divine_name: 'י"ה'
 body: Cerebro
 soul_power: Intelecto que concibe
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
 ---
