@@ -1,0 +1,23 @@
+{
+  "work": "tanya",
+  "url": "https://www.sefaria.org/api/v2/raw/index/Tanya",
+  "retrieved": "2026-12-06",
+  "record": {
+    "title": "Tanya",
+    "authors": [
+      "shneur-zalman-of-liadi"
+    ],
+    "enDesc": "Written by Rabbi Schneur Zalman of Liadi (1745–1812), the founder of Chabad Chasidism, Tanya is the foundational work of Chabad and presents the philosophy of the movement. Written in 5 sections, the Tanya provides an outline for living a spiritual Jewish life.",
+    "compDate": [
+      1786,
+      1796
+    ],
+    "compPlace": "Liozna",
+    "pubDate": [
+      1796
+    ],
+    "pubPlace": "Slavuta",
+    "hasErrorMargin": true,
+    "era": "AH"
+  }
+}

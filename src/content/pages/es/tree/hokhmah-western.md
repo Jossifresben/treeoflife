@@ -5,7 +5,7 @@ lens: western
 title: Jojmá
 lang: es
 label: western-esoteric
-period: Athanasius Kircher (Cábala cristiana), 1653; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Athanasius Kircher (Cábala cristiana); S. L. MacGregor Mathers; Aleister Crowley, 1909
 sources:
   - work: kircher-oedipus
     locus: Classis IV, cap. VIII, § II (Chochma)
@@ -25,6 +25,8 @@ sources:
     locus: Table IV, col. CIII, key scale 1–10
   - work: mathers-kabbalah-unveiled
     locus: Introduction §43
+  - work: crowley-777
+    locus: Title page
 meaning: Sabiduría
 divine_name: 'יה'
 body: Cerebro derecho
@@ -32,7 +34,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Hay aquí dos lecturas de Jojmá (<span lang="he" dir="rtl">חכמה</span>). La primera es de la Cábala cristiana: Athanasius Kircher la expone en el tomo II de su *Oedipus Aegyptiacus*, impreso en Roma en 1653, en la parte que titula *Cabala Hebraeorum*, la Cabalá de los hebreos. La segunda es del esoterismo occidental: la tabla *777* de Aleister Crowley, de 1909, y antes *The Kabbalah Unveiled*, de S. L. MacGregor Mathers, de 1887.
+Hay aquí dos lecturas de Jojmá (<span lang="he" dir="rtl">חכמה</span>). La primera es de la Cábala cristiana: Athanasius Kircher la expone en el tomo II de su *Oedipus Aegyptiacus*, impreso en Roma, en la parte que titula *Cabala Hebraeorum*, la Cabalá de los hebreos. La segunda es del esoterismo occidental: la tabla *777* de Aleister Crowley, de 1909, y *The Kabbalah Unveiled*, de S. L. MacGregor Mathers.
 
 Kircher dice exponerlo todo «según el pensamiento de los rabinos». Llama vestiduras a las sefirot, y la segunda es *Chochma*, la Sabiduría. Al presentarla introduce una precisión cristiana: se atribuye a la segunda emanación divina, escribe, «es decir, al Hijo», como la anterior al Padre y la siguiente al Espíritu Santo.
 
@@ -42,4 +44,4 @@ Generación, Hijo y Tríada son vocabulario cristiano. Las páginas de Jojmá en
 
 Crowley la pone en su segunda fila. El cielo que le asigna, «la esfera del Zodíaco o de las estrellas fijas», queda cerca del de Kircher, para quien Dios derrama por ella su influjo sobre el firmamento, «la bóveda de las estrellas fijas». La tabla le da además el nombre divino Yah (<span lang="he" dir="rtl">יה</span>), los cuatro doses con «reyes o caballeros», y el *Cerebrum dextrum*, el lado derecho del cerebro.
 
-Mathers, en 1887, la leía de otro modo: una potencia masculina y activa, «el Padre activo y evidente», al que está unida la Madre, la tercera sefirá. Recoge además otro nombre suyo: AB, el Padre.
+Mathers la leía de otro modo: una potencia masculina y activa, «el Padre activo y evidente», al que está unida la Madre, la tercera sefirá. Recoge además otro nombre suyo: AB, el Padre.

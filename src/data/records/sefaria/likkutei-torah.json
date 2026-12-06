@@ -1,0 +1,22 @@
+{
+  "work": "likkutei-torah",
+  "url": "https://www.sefaria.org/api/v2/raw/index/Likkutei_Torah",
+  "retrieved": "2026-12-06",
+  "record": {
+    "title": "Likkutei Torah",
+    "authors": [
+      "shneur-zalman-of-liadi"
+    ],
+    "enDesc": "Likkutei Torah is the second part of a 19th-century compilation of sermons by the first rebbe of the Chabad chasidic movement, Rabbi Shneur Zalman of Liadi. Covering the books of Leviticus, Numbers, and Deuteronomy, the work consists of biblical interpretations based in kabbalistic and chasidic teachings. Likkutei Torah was published by Rabbi Shneur Zalman’s grandson, Rabbi Menachem Mendel Schneersohn, the third rebbe of the Chabad movement.",
+    "compDate": [
+      1796,
+      1812
+    ],
+    "pubDate": [
+      1848
+    ],
+    "pubPlace": "Zhitomer/Warsaw",
+    "hasErrorMargin": true,
+    "era": "AH"
+  }
+}

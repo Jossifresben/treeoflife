@@ -5,7 +5,7 @@ lens: western
 title: Hod
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed., 1861; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers; Aleister Crowley, 1909
 sources:
   - work: mathers-kabbalah-unveiled
     locus: Introduction §54
@@ -29,6 +29,8 @@ sources:
     locus: Third and Fourth Gates, Seventh and Eight Sefirah 28
   - work: shaarei-orah
     locus: Third and Fourth Gates, Seventh and Eight Sefirah 48
+  - work: crowley-777
+    locus: Title page
 meaning: Esplendor
 divine_name: 'אלהים צבאות'
 body: Pie izquierdo
@@ -36,7 +38,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-S. L. MacGregor Mathers explica que las sefirot se dividen en tres columnas. A la izquierda queda la Columna del Juicio, con la tercera, la quinta y la octava, y la octava es Hod (<span lang="he" dir="rtl">הוד</span>). Lo cuenta en *The Kabbalah Unveiled* (Londres, 1887). Mathers es una de las tres voces del esoterismo occidental que leen Hod en esta página; las otras son Éliphas Lévi, del que se sigue la segunda edición (1861) del *Dogme*, y Aleister Crowley, autor de *777* (1909).
+S. L. MacGregor Mathers explica que las sefirot se dividen en tres columnas. A la izquierda queda la Columna del Juicio, con la tercera, la quinta y la octava, y la octava es Hod (<span lang="he" dir="rtl">הוד</span>). Lo cuenta en *The Kabbalah Unveiled*. Mathers es una de las tres voces del esoterismo occidental que leen Hod en esta página; las otras son Éliphas Lévi, del que se sigue la segunda edición del *Dogme*, y Aleister Crowley, autor de *777* (1909).
 
 Para Mathers, Hod es «Esplendor», una potencia femenina y pasiva. Le corresponde el nombre divino Elohim Tsevaot, «los Dioses de los Ejércitos», y en *777* ese nombre se escribe <span lang="he" dir="rtl">אלהים צבאות</span>. Entre los ángeles, le corresponden los Bené Elohim, «los hijos de los Dioses».
 

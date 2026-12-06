@@ -105,11 +105,11 @@ describe('the real content: the sefirah pages', () => {
       const cited = (front!.sources ?? []).filter((s) => workById(s.work).tradition === 'western' && s.locus && existsSync(excerptPath(s.work, s.locus)));
       expect(cited.length, `${id}: cites no western work at a locus with an excerpt`).toBeGreaterThan(0);
       // R34: the text of Lévi's Dogme on file is its second edition, so a page that cites it says so, in its period line
-      // and in its first paragraph, rather than giving 1861 as the year the reading arose.
+      // and in its first paragraph. R45: no stored record gives that edition's year, so the page gives none.
       if ((front!.sources ?? []).some((s) => s.work === 'levi-dogme-rituel')) {
-        expect(front!.period, `${id}: the period line does not name Lévi's second edition`).toContain('Éliphas Lévi, 2.ª ed., 1861');
+        expect(front!.period, `${id}: the period line does not name Lévi's second edition`).toContain('Éliphas Lévi, 2.ª ed.');
         const first = readFileSync(`src/content/pages/es/tree/${id}-western.md`, 'utf8').split(/^---$/m)[2].replace(/<!--[\s\S]*?-->/g, '').trim().split(/\n\s*\n/)[0];
-        expect(first, `${id}: the first paragraph does not name Lévi's second edition`).toContain('segunda edición (1861)');
+        expect(first, `${id}: the first paragraph does not name Lévi's second edition`).toContain('segunda edición');
       }
       // The page's own text: <main> up to the Zohar block, whose passage (a blockquote in the reader's language) is not a quote.
       const body = (h.match(/<main[\s\S]*?<\/main>/)?.[0] ?? h).split('<div data-zohar-slot>')[0];

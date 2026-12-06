@@ -1,0 +1,21 @@
+{
+  "work": "pardes-rimonim",
+  "url": "https://www.sefaria.org/api/v2/raw/index/Pardes_Rimmonim",
+  "retrieved": "2026-12-06",
+  "record": {
+    "title": "Pardes Rimmonim",
+    "authors": [
+      "moses-cordovero"
+    ],
+    "enDesc": "Pardes Rimmonim (Orchard of Pomegranates) is a primary text of Kabbalah composed by the Jewish mystic Moses ben Jacob Cordovero in Safed. It is composed of 13 gates or sections, each subdivided into chapters. He indicates in his introduction that the work is based upon notes he took during his study of the Zohar, a central work of Jewish mysticism, and was designed \"in order not to become lost and confused in its [the Zohar's] depths\". The work is an encyclopedic summary of Kabbalah, including an effort to \"elucidate all the tenets of the Kabbalah, such as the doctrines of the sefirot, emanation, the divine names, the import and significance of the alphabet, etc.\" Pardes Rimmonim was the first comprehensive exposition of medieval Kabbalah, though its rationally influenced scheme was superseded by the thought of subsequent 16th-century Safed kabbalist Isaac Luria.",
+    "compDate": [
+      1548
+    ],
+    "compPlace": "Safed",
+    "pubDate": [
+      1651
+    ],
+    "pubPlace": "Amsterdam",
+    "era": "RI"
+  }
+}

@@ -5,7 +5,10 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 import { versesDiffer } from '../scripts/excerpt-lib.mjs';
 import { excerptPath, type Excerpt } from '../src/lib/excerpts';
+import { firstPublishedFrom } from '../scripts/fetch-first-published.mjs';
+import { recordPath } from '../scripts/fetch-records.mjs';
 import { published } from '../src/lib/publish';
+import { workById } from '../src/lib/works';
 import type { PageData } from '../src/lib/schema';
 import { contentFiles, entries, frontOf } from './helpers/content';
 
@@ -46,6 +49,32 @@ describe('the real content', () => {
     expect(probe).toHaveLength(2);
     expect(unchecked(probe)).toEqual(['es/keter: etz-chaim 1:2:1', 'en/keter: etz-chaim 1:2:1']);
     expect(unchecked(published(entries() as unknown as PageData[], 'production'))).toEqual([]);
+  });
+
+  // Ruling R45 (final review I-5): the model never types a year. Each year in a page's period line is found in a stored,
+  // retrieved record of a work the page cites: its Sefaria index record (src/data/records/, `npm run fetch:records`), its
+  // Wikidata first publication (tests/fixtures/wikidata/, `npm run fetch:first-published`), or the text of an excerpt
+  // the page cites. A year with no record leaves the page.
+  test('every year in a period line is in a stored record of a work the page cites, or in an excerpt it cites', () => {
+    const yearsIn = (s: string) => s.match(/(?<!\d)\d{4}(?!\d)/g) ?? [];
+    const recorded = (work: string): string[] => {
+      const sefaria = existsSync(recordPath(work)) ? yearsIn(JSON.stringify(JSON.parse(readFileSync(recordPath(work), 'utf8')).record)) : [];
+      const fp = workById(work).first_published;
+      const wikidata = fp ? [String(firstPublishedFrom(JSON.parse(readFileSync(`tests/fixtures/wikidata/${work}.json`, 'utf8')), fp.qid).year)] : [];
+      return [...sefaria, ...wikidata];
+    };
+    const pages = entries();
+    expect(pages.filter((e) => yearsIn(e.period ?? '').length).length).toBeGreaterThan(0);
+    const unbacked = pages.flatMap((e) => {
+      const sources = e.sources ?? [];
+      const known = new Set([
+        ...[...new Set(sources.map((s) => s.work))].flatMap(recorded),
+        ...sources.filter((s) => s.locus && existsSync(excerptPath(s.work, String(s.locus))))
+          .flatMap((s) => yearsIn((JSON.parse(readFileSync(excerptPath(s.work, String(s.locus)), 'utf8')) as Excerpt).text)),
+      ]);
+      return yearsIn(e.period ?? '').filter((y) => !known.has(y)).map((y) => `${e.lang}/${e.id}${e.lens ? `-${e.lens}` : ''}: ${y}`);
+    });
+    expect(unbacked).toEqual([]);
   });
 
   // A `<!-- CONFLICT: … -->` comment marks a draft whose retrieved text contradicts the spec (Plan 2a, «Contradictions»);

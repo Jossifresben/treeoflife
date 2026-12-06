@@ -5,7 +5,7 @@ lens: western
 title: Dáat
 lang: es
 label: western-esoteric
-period: S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: S. L. MacGregor Mathers; Aleister Crowley, 1909
 sources:
   - work: mathers-kabbalah-unveiled
     locus: Title page
@@ -23,12 +23,14 @@ sources:
     locus: Lesser Holy Assembly §295
   - work: crowley-777
     locus: Table I, cols. XIII and XIV, key scale 1–10
+  - work: crowley-777
+    locus: Title page
 meaning: Conocimiento
 status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Casi todo lo que esta lente dice de Dáat (<span lang="he" dir="rtl">דעת</span>) viene de *The Kabbalah Unveiled*, el libro con que S. L. MacGregor Mathers puso en inglés, en Londres y en 1887, tres libros del Zohar: el Libro del Misterio Oculto, la Asamblea Santa Mayor y la Asamblea Santa Menor. Era, dice en el prefacio, «la primera traducción inglesa» de esos libros, con una introducción larga y notas suyas. Es un libro del esoterismo occidental. La otra fuente de la página, la tabla *777* que Aleister Crowley publicó en 1909, no tiene fila para Dáat.
+Casi todo lo que esta lente dice de Dáat (<span lang="he" dir="rtl">דעת</span>) viene de *The Kabbalah Unveiled*, el libro con que S. L. MacGregor Mathers puso en inglés, en Londres, tres libros del Zohar: el Libro del Misterio Oculto, la Asamblea Santa Mayor y la Asamblea Santa Menor. Era, dice en el prefacio, «la primera traducción inglesa» de esos libros, con una introducción larga y notas suyas. Es un libro del esoterismo occidental. La otra fuente de la página, la tabla *777* que Aleister Crowley publicó en 1909, no tiene fila para Dáat.
 
 La Asamblea Santa Mayor habla de un cráneo con tres cavidades, en las que está contenido el cerebro. De la tercera, en la versión de Mathers:
 

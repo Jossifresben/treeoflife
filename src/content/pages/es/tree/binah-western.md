@@ -5,7 +5,7 @@ lens: western
 title: Biná
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed., 1861; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers; Aleister Crowley, 1909
 sources:
   - work: mathers-kabbalah-unveiled
     locus: Introduction §44, p. 24
@@ -23,6 +23,8 @@ sources:
     locus: Table IV, col. CIII, key scale 1–10
   - work: levi-dogme-rituel
     locus: Dogme, ch. VI, p. 180
+  - work: crowley-777
+    locus: Title page
 meaning: Entendimiento
 divine_name: 'יהוה אלהים'
 body: Cerebro izquierdo
@@ -30,7 +32,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Dos rectas no encierran ningún espacio. Con esa imagen explica la tercera sefirá S. L. MacGregor Mathers en un libro de 1887 impreso en Londres, *The Kabbalah Unveiled*: Jojmá, el dos, es como dos líneas rectas, y nada puede hasta que el tres cierra el triángulo. Ese tres es Biná (<span lang="he" dir="rtl">בינה</span>), *the Understanding*, el entendimiento. Mathers es un autor del esoterismo occidental, igual que Éliphas Lévi, citado aquí por la segunda edición (1861) de su *Dogme*, y que Aleister Crowley, que publicó *777* en 1909.
+Dos rectas no encierran ningún espacio. Con esa imagen explica la tercera sefirá S. L. MacGregor Mathers en un libro impreso en Londres, *The Kabbalah Unveiled*: Jojmá, el dos, es como dos líneas rectas, y nada puede hasta que el tres cierra el triángulo. Ese tres es Biná (<span lang="he" dir="rtl">בינה</span>), *the Understanding*, el entendimiento. Mathers es un autor del esoterismo occidental, igual que Éliphas Lévi, citado aquí por la segunda edición de su *Dogme*, y que Aleister Crowley, que publicó *777* en 1909.
 
 Con Biná, dice Mathers, la «Trinidad superior» queda completa y a la vista. Se la llama también Ama, Madre, y Aima, «la gran Madre fecunda», unida para siempre a AB, el Padre. Entre sus nombres divinos, Mathers recoge Elohim, y la describe así:
 

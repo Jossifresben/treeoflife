@@ -5,7 +5,7 @@ lens: western
 title: Kéter
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed., 1861; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers; Aleister Crowley, 1909
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Keter
@@ -25,6 +25,8 @@ sources:
     locus: Table I, cols. XIII and XIV, key scale 1–10
   - work: crowley-777
     locus: Table IV, col. CIII, key scale 1–10
+  - work: crowley-777
+    locus: Title page
 meaning: Corona
 divine_name: 'אהיה'
 body: Cráneo
@@ -32,7 +34,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Esta es la Kéter del esoterismo occidental, en tres autores. Éliphas Lévi publicó su *Dogme* por primera vez en 1854, según Wikidata; aquí se cita la segunda edición (1861), aumentada. S. L. MacGregor Mathers sacó *The Kabbalah Unveiled* en Londres, en 1887, y Aleister Crowley imprimió en 1909 las tablas de *777*.
+Esta es la Kéter del esoterismo occidental, en tres autores. Éliphas Lévi publicó su *Dogme* por primera vez en 1854, según Wikidata; aquí se cita la segunda edición. S. L. MacGregor Mathers sacó *The Kabbalah Unveiled* en Londres, y Aleister Crowley imprimió en 1909 las tablas de *777*.
 
 La línea que Lévi le dedica a Kéter (<span lang="he" dir="rtl">כתר</span>) en el capítulo X de su libro dice así:
 

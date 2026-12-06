@@ -66,10 +66,15 @@ async function get(params) {
   return res.json();
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.argv[2] === '--search') {
+  // npm run fetch:first-published -- --search "<title>": lists the items Wikidata finds for a title (wbsearchentities),
+  // with their descriptions, so the item to date can be picked by its label. Writes nothing.
+  const found = await get({ action: 'wbsearchentities', search: process.argv[3] ?? '', language: 'en', type: 'item', limit: '10' });
+  for (const s of found.search ?? []) console.log(s.id, '|', s.label ?? '', '|', s.description ?? '');
+} else if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const [workId, qid] = process.argv.slice(2);
-  if (!workId || !/^Q\d+$/.test(qid ?? '')) throw new Error('Usage: npm run fetch:first-published -- <work-id> <qid>');
+  if (!workId || !/^Q\d+$/.test(qid ?? '')) throw new Error('Usage: npm run fetch:first-published -- <work-id> <qid> | --search "<title>"');
   const response = await get({ action: 'wbgetentities', ids: qid, props: 'claims|labels', languages: 'fr|es|en' });
   const value = firstPublishedFrom(response, qid);
   const worksPath = join(root, 'src/data/works.json');

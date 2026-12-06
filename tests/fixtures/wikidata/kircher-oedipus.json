@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "Q475492": {
+      "id": "Q475492",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Oedipus Aegyptiacus"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "Œdipus Ægyptiacus"
+        },
+        "es": {
+          "language": "es",
+          "value": "Oedipus Aegyptiacus"
+        }
+      },
+      "claims": {
+        "P577": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P577",
+              "hash": "4534e99a1b305bf8bbdd7c7f6c16ae53f3780f14",
+              "datavalue": {
+                "value": {
+                  "time": "+1652-00-00T00:00:00Z",
+                  "timezone": 0,
+                  "before": 0,
+                  "after": 0,
+                  "precision": 9,
+                  "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                },
+                "type": "time"
+              },
+              "datatype": "time"
+            },
+            "type": "statement",
+            "id": "Q475492$CA9A106B-F211-4E54-AC03-780C27650677",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "d4bd87b862b12d99d26e86472d44f26858dee639",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "f30cbd35620c4ea6d0633aaf0210a8916130469b",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 8447,
+                          "id": "Q8447"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "success": 1
+}

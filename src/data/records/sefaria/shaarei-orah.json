@@ -1,0 +1,23 @@
+{
+  "work": "shaarei-orah",
+  "url": "https://www.sefaria.org/api/v2/raw/index/Sha'arei_Orah",
+  "retrieved": "2026-12-06",
+  "record": {
+    "title": "Sha'arei Orah",
+    "authors": [
+      "yosef-giqatillah"
+    ],
+    "enDesc": "Sha'arei Orah, or Sefer HaOrah, (‎שערי אורה‎) is Joseph Gikatilla's most influential work. It discusses 300 ‎names of God and is organized into ten chapters, one for each sefirah. Each sefirah has one main ‎name but may have many others. Some names are associated with more than one sefirah. The ‎Arizal called it \"a key to understanding the mystical studies.\" The Vilna Gaon and Zundel Salant ‎recommended that their students study it.‎",
+    "compDate": [
+      1260,
+      1300
+    ],
+    "compPlace": "Middle-Age Spain",
+    "pubDate": [
+      1715
+    ],
+    "pubPlace": "Offenbach",
+    "hasErrorMargin": true,
+    "era": "RI"
+  }
+}

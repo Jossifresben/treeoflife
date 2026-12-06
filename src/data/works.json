@@ -307,7 +307,8 @@
       "es": "Athanasius Kircher",
       "en": "Athanasius Kircher"
     },
-    "edition": "Tomus Secundus, Pars Prima, «Complectens Sex priores Classes» (its Classis IV is the Cabala Hebraeorum); Romae, Ex Typographia Vitalis Mascardi, Anno MDCLIII (1653), as the title page of the scan (Internet Archive item A027083) reads",
+    "edition": "First published 1652 (Wikidata Q475492, publication date P577). The text cited is Tomus Secundus, Pars Prima, «Complectens Sex priores Classes» (its Classis IV is the Cabala Hebraeorum); Romae, Ex Typographia Vitalis Mascardi, Anno MDCLIII (1653), as the title page of the scan (Internet Archive item A027083) reads",
+    "first_published": { "qid": "Q475492", "property": "P577", "year": 1652 },
     "licence": "Public domain (1653); the Internet Archive item carries the Public Domain Mark 1.0",
     "retrieve": {
       "route": "url",

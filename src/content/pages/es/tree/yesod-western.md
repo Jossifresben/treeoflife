@@ -5,7 +5,7 @@ lens: western
 title: Yesod
 lang: es
 label: western-esoteric
-period: Éliphas Lévi, 2.ª ed., 1861; S. L. MacGregor Mathers, 1887; Aleister Crowley, 1909
+period: Éliphas Lévi, 2.ª ed.; S. L. MacGregor Mathers; Aleister Crowley, 1909
 sources:
   - work: levi-dogme-rituel
     locus: Dogme, ch. X, Jesod
@@ -29,6 +29,8 @@ sources:
     locus: 17a:9-17b:6
   - work: shaarei-orah
     locus: Second Gate, Ninth Sefirah 2
+  - work: crowley-777
+    locus: Title page
 meaning: Fundamento
 divine_name: 'שדי אל חי'
 body: Señal de la alianza santa
@@ -36,7 +38,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Éliphas Lévi termina su línea sobre la novena sefirá, Yesod (<span lang="he" dir="rtl">יסוד</span>), con una palabra de la filosofía: lo absoluto. Lévi es uno de los autores del esoterismo occidental, y su *Dogme* se lee aquí desde la segunda edición (1861). Hablan con él S. L. MacGregor Mathers, autor de *The Kabbalah Unveiled* (1887), y Aleister Crowley, cuyo *777* salió en 1909.
+Éliphas Lévi termina su línea sobre la novena sefirá, Yesod (<span lang="he" dir="rtl">יסוד</span>), con una palabra de la filosofía: lo absoluto. Lévi es uno de los autores del esoterismo occidental, y su *Dogme* se lee aquí desde la segunda edición. Hablan con él S. L. MacGregor Mathers, autor de *The Kabbalah Unveiled*, y Aleister Crowley, cuyo *777* salió en 1909.
 
 En el capítulo X del *Dogme*, esa línea empieza así:
 

@@ -5,7 +5,7 @@ lens: western
 title: Nétsaj
 lang: es
 label: western-esoteric
-period: Athanasius Kircher (Cábala cristiana), 1653; Éliphas Lévi, 2.ª ed., 1861; Aleister Crowley, 1909
+period: Athanasius Kircher (Cábala cristiana); Éliphas Lévi, 2.ª ed.; Aleister Crowley, 1909
 sources:
   - work: kircher-oedipus
     locus: Classis IV, cap. VIII, § II (Netsah)
@@ -35,6 +35,8 @@ sources:
     locus: Dogme, ch. X («Mais Géburah et Chesed…»)
   - work: levi-dogme-rituel
     locus: Dogme, ch. X («Réalisés, ils s'appellent…»)
+  - work: crowley-777
+    locus: Title page
 meaning: Victoria
 divine_name: 'יהוה צבאות'
 body: Pie derecho
@@ -42,7 +44,7 @@ status: draft
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-06"
 ---
-Por Nétsaj (<span lang="he" dir="rtl">נצח</span>), escribe Athanasius Kircher, Dios influye en el cielo de Venus. Kircher, un autor de la Cábala cristiana, lo publicó en 1653, en Roma, en el segundo tomo de su *Oedipus Aegyptiacus*. En 1909, Aleister Crowley, ya del esoterismo occidental, pone a Nétsaj bajo el mismo planeta en las tablas de *777*. A esa segunda corriente pertenece también Éliphas Lévi, cuyo *Dogme* llega aquí con la segunda edición (1861).
+Por Nétsaj (<span lang="he" dir="rtl">נצח</span>), escribe Athanasius Kircher, Dios influye en el cielo de Venus. Kircher, un autor de la Cábala cristiana, lo publicó en Roma, en el segundo tomo de su *Oedipus Aegyptiacus*. En 1909, Aleister Crowley, ya del esoterismo occidental, pone a Nétsaj bajo el mismo planeta en las tablas de *777*. A esa segunda corriente pertenece también Éliphas Lévi, cuyo *Dogme* llega aquí con la segunda edición.
 
 En la lista de Kircher, la séptima vestidura de Dios, o sefirá, se llama Netsah: «triunfo, victoria». Entre sus atributos están «pierna, pie, columna derecha, rueda grande». Es el canal por el que Dios influye en los Principados y, por medio de la Inteligencia Haniel, en Venus, y es «causa y origen de las plantas». Al cerrar ese capítulo, Kircher avisa de que seguirá exponiéndolo todo, como hasta entonces, conforme al pensamiento de los rabinos.
 

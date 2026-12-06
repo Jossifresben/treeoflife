@@ -1,0 +1,16 @@
+{
+  "work": "crowley-777",
+  "locus": "Title page",
+  "url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_url": "https://www.100thmonkeypress.com/biblio/acrowley/books/777_1909/777_text.pdf",
+  "pdf_sha256": "aa57637fb1bb85e6dec6ff870ac9262b6bed5552c1805c3b3b29820a7914ede2",
+  "page": 7,
+  "retrieved": "2026-12-06",
+  "licence": "Published in 1909, it is public domain in the US; Crowley died in 1947, so it has been public domain in the EU and UK since 2018. The scan is The 100th Monkey Press's; the site cites cells of the book's tables, transcribed by a model, and does not show the scan",
+  "text": "777 VEL PROLEGOMENA SYMBOLICA AD SYSTEMAM SCEPTICO-MYSTICAE VIAE EXPLICANDAE, FUNDAMENTUM HIEROGLYPHICUM SANCTISSIMORUM SCIENTIAE SUMMAE\nLondon and Felling-on-Tyne\nTHE WALTER SCOTT PUBLISHING CO., LTD.\n1909",
+  "sha256": "fdb0086fd856efbf61f86e0be254a5c56d1df6c64cf337c17cc519981004692d",
+  "transcription": {
+    "by": "model",
+    "note": "the title and the imprint; the line-end hyphen in SANC-TISSIMORUM is joined; the Hebrew motto, the price and «[All rights reserved]» are not transcribed; the year is printed in old-style figures"
+  }
+}

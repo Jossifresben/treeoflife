@@ -1,0 +1,21 @@
+{
+  "work": "tikkunei-zohar",
+  "url": "https://www.sefaria.org/api/v2/raw/index/Tikkunei_Zohar",
+  "retrieved": "2026-12-06",
+  "record": {
+    "title": "Tikkunei Zohar",
+    "authors": [],
+    "enDesc": "Tikkunei Zohar is a major kabbalistic text. Written mostly in Aramaic, it is a collection of 70 commentaries on the the first word of the Torah, \"Bereshit.\"",
+    "compDate": [
+      1100,
+      1400
+    ],
+    "compPlace": "Middle-Age Spain",
+    "pubDate": [
+      1557
+    ],
+    "pubPlace": "Mantua",
+    "hasErrorMargin": true,
+    "era": "AH"
+  }
+}

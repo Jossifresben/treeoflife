@@ -1,0 +1,22 @@
+{
+  "work": "gra-on-sefer-yetzirah",
+  "url": "https://www.sefaria.org/api/v2/raw/index/HaGra_on_Sefer_Yetzirah_Gra_Version",
+  "retrieved": "2026-12-06",
+  "record": {
+    "title": "HaGra on Sefer Yetzirah Gra Version",
+    "authors": [
+      "vilna-gaon"
+    ],
+    "compDate": [
+      1730,
+      1770
+    ],
+    "compPlace": "Vilna",
+    "pubDate": [
+      1806
+    ],
+    "pubPlace": "Grodno, Belarus",
+    "hasErrorMargin": true,
+    "era": "AH"
+  }
+}
