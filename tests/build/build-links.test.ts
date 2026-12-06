@@ -51,10 +51,21 @@ describe.each(['production', 'preview'] as const)('links and sources in %s', (m)
     ];
     for (const [page, home, title, names] of cases) {
       const h = header(`${page}/index.html`);
-      expect(h, page).toMatch(new RegExp(`<a class="site-title" href="${home}"[^>]*>${title}</a>`));
+      expect(h, page).toMatch(new RegExp(`<a class="site-title" href="${home}"[^>]*><svg class="site-mark"[^>]*aria-hidden="true"[\\s\\S]*?</svg><span>${title}</span></a>`));
       expect([...h.matchAll(/<nav[^>]*>([\s\S]*?)<\/nav>/g)][0][1].match(/<a [^>]*>([^<]*)<\/a>/g)!.map((a) => a.replace(/<[^>]+>/g, '')), page).toEqual(names);
       expect(h, page).toMatch(new RegExp(`<a href="${home}"[^>]*>${names[0]}</a>`));
     }
+  });
+  // Jossi's brand mark (2026-12-06): the favicon set and the manifest are linked from every page and shipped at the root.
+  test('every page links the favicon set and manifest, and the files ship', () => {
+    for (const page of ['en/index.html', 'es/arbol/jesed/index.html', 'en/sources/index.html']) {
+      const head = read(m, page).match(/<head>[\s\S]*?<\/head>/)![0];
+      for (const tag of ['<link rel="icon" href="/favicon.ico" sizes="48x48">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="manifest" href="/site.webmanifest">']) expect(head, page).toContain(tag);
+    }
+    for (const f of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest']) expect(existsSync(join(outs[m], f)), f).toBe(true);
+    const manifest = JSON.parse(readFileSync(join(outs[m], 'site.webmanifest'), 'utf8')) as { icons: Array<{ src: string }> };
+    for (const { src } of manifest.icons) expect(existsSync(join(outs[m], src)), src).toBe(true);
   });
   test('the header’s Walk link goes to chapter 1, Sources and About to their pages', () => {
     const h = read(m, 'en/tree/chesed/index.html').match(/<header[\s\S]*?<\/header>/)![0];

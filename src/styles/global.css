@@ -313,6 +313,9 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; 
   gap: var(--space-1) var(--space-6);
 }
 .site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   font-family: var(--font-serif);
   font-size: var(--text-lg);
   font-weight: 600;
@@ -320,6 +323,8 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; 
   text-decoration: none;
   margin-inline-end: auto;
 }
+/* The brand mark: the tree in currentColor, so it follows the theme; Da'at's dashed circle fills with the page colour. */
+.site-mark { height: 1.6em; width: auto; flex: none; }
 .site-header nav {
   display: flex;
   flex-wrap: wrap;
