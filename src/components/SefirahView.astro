@@ -15,7 +15,7 @@ const lens = data.lens as Lens;
 <LensTabs lang={lang} kind="sefirah" id={data.id} current={lens} />
 <dl class="facts">
   {data.meaning && <><dt>{t(lang, 'fact.meaning')}</dt><dd>{data.meaning}</dd></>}
-  {data.divine_name && <><dt>{t(lang, 'fact.divine_name')}</dt><dd class="he" lang="he" dir="rtl">{data.divine_name}</dd></>}
+  {data.divine_name && <><dt>{t(lang, 'fact.divine_name')}</dt><dd><span class="he" lang="he" dir="rtl">{data.divine_name}</span></dd></>}
   {data.body && <><dt>{t(lang, 'fact.body')}</dt><dd>{data.body}</dd></>}
   {lens === 'western' && data.grade && <><dt>{t(lang, 'fact.grade')}</dt><dd>{data.grade}</dd></>}
   {lens === 'inner' && data.soul_power && <><dt>{t(lang, 'fact.soul_power')}</dt><dd>{data.soul_power}</dd></>}

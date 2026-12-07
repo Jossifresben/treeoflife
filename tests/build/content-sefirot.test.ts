@@ -152,4 +152,19 @@ describe('the real content: the sefirah pages', () => {
     const english = lines.flatMap(({ f, text }) => LOCUS_WORDS.es.filter(([word]) => locusWordPattern(word).test(text)).map(([word]) => `${f.slice(outDir.length)}: ${word}`));
     expect(english).toEqual([]);
   });
+
+  // Jossi 2026-12-07: the divine name is Hebrew, but its row reads like the others, so the value sits at the start of
+  // its column. The dd keeps the page's direction; only the Hebrew inside it runs right to left.
+  test('the divine name sits at the start of its row, like the other facts', () => {
+    const rows = (['es', 'en'] as const).flatMap((lang) => {
+      const row = new RegExp(`<dt[^>]*>${t(lang, 'fact.divine_name')}</dt>\\s*<dd([^>]*)>([\\s\\S]*?)</dd>`, 'g');
+      return htmlFiles(join(outDir, lang)).flatMap((f) =>
+        [...readFileSync(f, 'utf8').matchAll(row)].map((m) => ({ f: f.slice(outDir.length), dd: m[1], inner: m[2] })));
+    });
+    expect(rows.length).toBeGreaterThanOrEqual(20);
+    for (const { f, dd, inner } of rows) {
+      expect(dd, `${f}: the divine name's dd turns the row right to left`).not.toMatch(/dir=/);
+      expect(inner, `${f}: the divine name is not set as Hebrew`).toMatch(/<span[^>]*lang="he"[^>]*dir="rtl"|<span[^>]*dir="rtl"[^>]*lang="he"/);
+    }
+  });
 });
