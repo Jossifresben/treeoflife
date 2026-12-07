@@ -34,6 +34,10 @@ describe('the theme script', () => {
       attrs, btn, order, storage: mem, doc,
       parsed: () => (doc.DOMContentLoaded ?? []).forEach((f) => f()),
       click: () => (doc.click ?? []).forEach((f) => f({ target: btn })),
+      // A click on a link marked data-lang-choice (the header's language link, the 404 page's two homes).
+      clickLang: (hreflang: string) => (doc.click ?? []).forEach((f) => f({ target: {
+        closest: (sel: string) => (sel.includes('data-lang-choice') ? { getAttribute: (k: string) => (k === 'hreflang' ? hreflang : null) } : null),
+      } })),
     };
   }
   test('a stored "dark" is applied before anything else runs', () => {
@@ -94,6 +98,26 @@ describe('the theme script', () => {
   test('with storage blocked or full, keeping the last page throws nothing', () => {
     for (const storage of ['throws', 'readonly'] as const) expect(() => run({ storage, last: 'Chesed · Hasidism' }), storage).not.toThrow();
   });
+  // The language the reader chose (Jossi, 2026-12-07: the root remembers it), for the root page's redirect.
+  test('a click on a language link keeps the language chosen; a click on the theme button keeps none', () => {
+    const r = run({});
+    r.clickLang('en');
+    expect(r.storage.getItem('tol:lang')).toBe('en');
+    r.clickLang('es');
+    expect(r.storage.getItem('tol:lang')).toBe('es');
+    const t = run({});
+    t.parsed();
+    t.click();
+    expect(t.storage.getItem('tol:lang')).toBeNull();
+  });
+  test('a language link to anything but es or en keeps nothing', () => {
+    const r = run({});
+    r.clickLang('fr');
+    expect(r.storage.getItem('tol:lang')).toBeNull();
+  });
+  test('with storage blocked or full, a click on a language link throws nothing', () => {
+    for (const storage of ['throws', 'readonly'] as const) expect(() => run({ storage }).clickLang('en'), storage).not.toThrow();
+  });
   test('a click elsewhere does nothing', () => {
     const r = run({ dark: false });
     r.parsed();
@@ -108,5 +132,45 @@ describe('the root page', () => {
     const head = html('index.html').split('</head>')[0];
     expect(themeScripts(head)).toHaveLength(1);
     expect(html('index.html')).toContain('location.replace');
+  });
+  // Where the root sends the reader: the language they chose with a language link (tol:lang), else the first of the
+  // browser's languages that the site has, else English.
+  const redirect = () => [...html('index.html').matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((x) => x[1]).filter((c) => c.includes('location.replace'));
+  function go(opts: { languages: string[]; chosen?: string; storage?: 'ok' | 'throws' }): string {
+    let to = '';
+    const storage = memStorage(opts.chosen ? { 'tol:lang': opts.chosen } : {});
+    runInNewContext(redirect()[0], {
+      navigator: { languages: opts.languages, language: opts.languages[0] },
+      get localStorage() { if (opts.storage === 'throws') throw new Error('SecurityError'); return storage; },
+      location: { replace: (u: string) => { to = u; } },
+    });
+    return to;
+  }
+  test('the root has one redirect script', () => expect(redirect()).toHaveLength(1));
+  test('a language the reader chose wins over the browser’s', () => {
+    expect(go({ languages: ['en-US', 'en'], chosen: 'es' })).toBe('/es/');
+    expect(go({ languages: ['es-ES', 'es'], chosen: 'en' })).toBe('/en/');
+  });
+  test('with no choice kept, the first of the browser’s languages the site has, else English', () => {
+    expect(go({ languages: ['fr-FR', 'es-ES', 'en'] })).toBe('/es/');
+    expect(go({ languages: ['en-GB', 'es'] })).toBe('/en/');
+    expect(go({ languages: ['fr-FR', 'de'] })).toBe('/en/');
+  });
+  test('a kept value that is neither language, or storage that throws, falls back to the browser', () => {
+    expect(go({ languages: ['es-MX'], chosen: 'fr' })).toBe('/es/');
+    expect(go({ languages: ['es-MX'], chosen: 'es', storage: 'throws' })).toBe('/es/');
+    expect(go({ languages: ['en-US'], storage: 'throws' })).toBe('/en/');
+  });
+});
+
+describe('the language links', () => {
+  test('the header’s language link and the 404 page’s two homes are marked as a language choice', () => {
+    for (const p of ['es/arbol/jesed/index.html', 'en/about/index.html', 'en/index.html']) {
+      const h = html(p).match(/<header[\s\S]*?<\/header>/)![0];
+      expect(h, p).toMatch(/<a [^>]*class="tool"[^>]*data-lang-choice[^>]*>|<a [^>]*data-lang-choice[^>]*class="tool"[^>]*>/);
+    }
+    const nf = html('404.html');
+    for (const l of ['es', 'en']) expect(nf, l).toMatch(new RegExp(`<a href="/${l}/" hreflang="${l}" data-lang-choice`));
   });
 });

@@ -3,7 +3,9 @@
 // the header's theme button once the page is parsed (the button renders hidden, so without JS there is no dead control
 // and the system theme applies), and handles the click through one delegated listener. It also keeps the last page read (tol:last,
 // src/lib/last-page.ts) when the page names itself in <meta name="tol:last">, which Base renders just before this
-// script; the home and the 404 page carry none. No external file.
+// script; the home and the 404 page carry none. And it keeps the language the reader chose (tol:lang) when they click a
+// link marked data-lang-choice (the header's language link, the 404 page's two homes), for the root page's redirect
+// (src/pages/index.astro; Jossi, 2026-12-07). No external file.
 // Storage may be missing, blocked or full: every access is wrapped, and the switch still works for the current page.
 // tests/build.test.ts runs this text in node:vm.
 ---
@@ -33,6 +35,12 @@
       if (last) localStorage.setItem('tol:last', JSON.stringify({ path: location.pathname, label: last.getAttribute('content') }));
     } catch (e) {}
     document.addEventListener('click', function (e) {
+      var l = e.target && e.target.closest && e.target.closest('a[data-lang-choice]');
+      if (l) {
+        var lang = l.getAttribute('hreflang');
+        if (lang === 'es' || lang === 'en') try { localStorage.setItem('tol:lang', lang); } catch (x) {}
+        return;
+      }
       var b = e.target && e.target.closest && e.target.closest('[data-theme-toggle]');
       if (!b) return;
       var next = dark() ? 'light' : 'dark';

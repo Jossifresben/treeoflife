@@ -20,12 +20,12 @@ import ThemeScript from '../components/ThemeScript.astro';
       <section lang="es">
         <h1>{t('es', '404.title')}</h1>
         <p>{t('es', '404.text')}</p>
-        <p><a href={homeUrl('es')} hreflang="es">{t('es', 'site.title')}</a></p>
+        <p><a href={homeUrl('es')} hreflang="es" data-lang-choice>{t('es', 'site.title')}</a></p>
       </section>
       <section lang="en">
         <h1>{t('en', '404.title')}</h1>
         <p>{t('en', '404.text')}</p>
-        <p><a href={homeUrl('en')} hreflang="en">{t('en', 'site.title')}</a></p>
+        <p><a href={homeUrl('en')} hreflang="en" data-lang-choice>{t('en', 'site.title')}</a></p>
       </section>
     </main>
   </body>
