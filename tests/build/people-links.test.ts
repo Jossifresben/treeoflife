@@ -4,7 +4,8 @@
 // already linked them (Jossi, 2026-12-07: «in these notes, we could link to Joseph in the who is who as well»); the page
 // lists every live entry as a bio: its name, head line and sentences. The page and the first 27 bios are approved (Jossi,
 // 2026-12-06: «bios approved»; «who is who is reviewed and approved»). Production shows and links only the people whose
-// pair of entries is approved; preview shows the drafts too (Ezra and Azriel of Girona, drafted 2026-12-07).
+// pair of entries is approved; preview shows the drafts too. Ezra and Azriel of Girona's bios, drafted 2026-12-07, were
+// approved the same day (Jossi: «Approve all four»).
 import type { Element, Root } from 'hast';
 import { fromHtml } from 'hast-util-from-html';
 import { existsSync, readFileSync } from 'node:fs';
