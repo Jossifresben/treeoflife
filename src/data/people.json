@@ -1,6 +1,8 @@
 [
   {"id": "shimon-bar-yochai", "qid": "Q557405", "omit": {"deathplace": "Wikidata gives Q30277, which is the year 161, not a place (2026-12-06)"}, "names": {"es": {"name": "Shimón bar Yojai", "match": ["Shimón bar Yojai"]}, "en": {"name": "Shimon bar Yochai", "match": ["Shimon bar Yochai"]}}},
   {"id": "isaac-the-blind", "qid": "Q927296", "names": {"es": {"name": "Isaac el Ciego", "match": ["Isaac el Ciego"]}, "en": {"name": "Isaac the Blind", "match": ["Isaac the Blind"]}}},
+  {"id": "ezra-of-girona", "qid": "Q95124523", "names": {"es": {"name": "Ezra de Gerona", "match": ["Ezra de Gerona"]}, "en": {"name": "Ezra of Girona", "match": ["Ezra of Girona"]}}},
+  {"id": "azriel-of-girona", "qid": "Q557882", "names": {"es": {"name": "Azriel de Gerona", "match": ["Azriel de Gerona"]}, "en": {"name": "Azriel of Girona", "match": ["Azriel of Girona"]}}},
   {"id": "nahmanides", "qid": "Q355455", "names": {"es": {"name": "Najmánides", "match": ["Moisés ben Najmán", "Najmánides"]}, "en": {"name": "Nachmanides", "match": ["Moses ben Nachman", "Nachmanides"]}}},
   {"id": "moses-de-leon", "qid": "Q456758", "names": {"es": {"name": "Moisés de León", "match": ["Moisés de León"]}, "en": {"name": "Moses de León", "match": ["Moses de León"]}}},
   {"id": "abulafia", "qid": "Q323448", "names": {"es": {"name": "Abraham Abulafia", "match": ["Abraham Abulafia", "Abulafia"]}, "en": {"name": "Abraham Abulafia", "match": ["Abraham Abulafia", "Abulafia"]}}},

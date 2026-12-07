@@ -1,0 +1,926 @@
+{
+  "person": {
+    "entities": {
+      "Q557882": {
+        "id": "Q557882",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Azriel"
+          },
+          "es": {
+            "language": "es",
+            "value": "Azriel de Gerona"
+          }
+        },
+        "claims": {
+          "P569": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "e26879ffe5650ef3e1ac46eb6db2df3d3f7ffd9c",
+                "datavalue": {
+                  "value": {
+                    "time": "+1160-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P31": [
+                  {
+                    "snaktype": "value",
+                    "property": "P31",
+                    "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 26961029,
+                        "id": "Q26961029"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P31"
+              ],
+              "id": "Q557882$A7A42795-416E-4AE5-8F9C-F9EF4FCE70BE",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "e8f25371d5db1cd5631470f67ee4f2bc3b44cbb7",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P227": [
+                      {
+                        "snaktype": "value",
+                        "property": "P227",
+                        "hash": "3be26f2f601ee65c98d7148bebc894e025ad19cd",
+                        "datavalue": {
+                          "value": "103580468",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "6b213bc2a77429977aa7ec96071ca3338ad8c9b3",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-14T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P227",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "39f4ec9395ce0d5e864cf114155425d73e75bcbb",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f98ec89708e8eab9511c049702ef59df0721d652",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 29861311,
+                            "id": "Q29861311"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3430": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3430",
+                        "hash": "be3509a921df09cd8f802dec1e341ef78dc4de38",
+                        "datavalue": {
+                          "value": "w64x5d1p",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "7bc4144663d5d2fc175df10674b1c7853252585a",
+                        "datavalue": {
+                          "value": "Azriel (Jewish mystic)",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3430",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "1c2748b8bee7b39fd833a939e62754608c052c97",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "565d07a7de85e48018dce2b518c479173ea9878a",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 89570027,
+                            "id": "Q89570027"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1580": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1580",
+                        "hash": "992d5704ba45e5569efdb171ae1b57e7f124a9f1",
+                        "datavalue": {
+                          "value": "a1131870",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "1259da6b8ea933f8cd92e09319c3f4803bd293ba",
+                        "datavalue": {
+                          "value": "Ezra ben Xelomó",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1580",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "b335ffe3868f4bd597053bd1f0fc485921016188",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "52c431c41b8a73130ff729f9b7027b9d19fffcd5",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 2664168,
+                            "id": "Q2664168"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1296": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1296",
+                        "hash": "998453ef5b7c9e44c479a5e27ce3d60cb8c5bb8f",
+                        "datavalue": {
+                          "value": "0025691",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "77382b335c86363955eaa103a60d0896a4ea5636",
+                        "datavalue": {
+                          "value": "‘Ezra ben Šelomó",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1296",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "87cfcc8d336d79c12b760cc307436810aded2934",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "36652acb3b591d852e55294ce860131f9cd71787",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 63411600,
+                            "id": "Q63411600"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P9037": [
+                      {
+                        "snaktype": "value",
+                        "property": "P9037",
+                        "hash": "8f82043b928b3a86b0405ea625424ad31bd0d0a0",
+                        "datavalue": {
+                          "value": "b902f7c5-b820-4aa6-9621-53b6c8ca4b30",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "17b1fa8897a0d5eca779b7e03dacc8227aa65e14",
+                        "datavalue": {
+                          "value": "Azriel z Gerony",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P9037",
+                    "P1810"
+                  ]
+                }
+              ]
+            },
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P569",
+                "hash": "59a0aecebb536db94327abd29a560551a511f3c1",
+                "datavalue": {
+                  "value": {
+                    "time": "+1175-00-00T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985786"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P1480": [
+                  {
+                    "snaktype": "value",
+                    "property": "P1480",
+                    "hash": "cb40f2027a88b8d23735681aaccba1069a574f54",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 5727902,
+                        "id": "Q5727902"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P1480"
+              ],
+              "id": "Q557882$2558135e-49f7-db79-3f4e-3d9bc61fcc21",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "ed567d9b5aae1ffb8d0f4a0b7c070d053fb95aa9",
+                  "snaks": {
+                    "P854": [
+                      {
+                        "snaktype": "value",
+                        "property": "P854",
+                        "hash": "dbc465a50c49440b0fd03e27366c72f3d068b721",
+                        "datavalue": {
+                          "value": "https://historia-hispanica.rah.es/biografias/19049",
+                          "type": "string"
+                        },
+                        "datatype": "url"
+                      }
+                    ],
+                    "P1476": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1476",
+                        "hash": "1ab38dd2455eacd1083b5d5c0ff240f3b707b4d8",
+                        "datavalue": {
+                          "value": {
+                            "text": "Historia Hispánica",
+                            "language": "es"
+                          },
+                          "type": "monolingualtext"
+                        },
+                        "datatype": "monolingualtext"
+                      }
+                    ],
+                    "P407": [
+                      {
+                        "snaktype": "value",
+                        "property": "P407",
+                        "hash": "ffe70325d10cfc55f0dca807ed80ca0b5b97c472",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 1321,
+                            "id": "Q1321"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "a52d1f9d1b542d7500e29b7a3027d3a9fc8c608b",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2025-07-18T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ],
+                    "P2093": [
+                      {
+                        "snaktype": "value",
+                        "property": "P2093",
+                        "hash": "f1ad32b7c1feffd49ae46653591b82d6e21cb693",
+                        "datavalue": {
+                          "value": "HI Iberia Ingeniería y Proyectos",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P854",
+                    "P1476",
+                    "P407",
+                    "P813",
+                    "P2093"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P570": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P570",
+                "hash": "013dddb8d2190041f9e4581b7cb21437ec93b545",
+                "datavalue": {
+                  "value": {
+                    "time": "+1238-01-01T00:00:00Z",
+                    "timezone": 0,
+                    "before": 0,
+                    "after": 0,
+                    "precision": 9,
+                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                  },
+                  "type": "time"
+                },
+                "datatype": "time"
+              },
+              "type": "statement",
+              "qualifiers": {
+                "P31": [
+                  {
+                    "snaktype": "value",
+                    "property": "P31",
+                    "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 26961029,
+                        "id": "Q26961029"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P1480": [
+                  {
+                    "snaktype": "value",
+                    "property": "P1480",
+                    "hash": "cb40f2027a88b8d23735681aaccba1069a574f54",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 5727902,
+                        "id": "Q5727902"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "qualifiers-order": [
+                "P31",
+                "P1480"
+              ],
+              "id": "Q557882$D1458AD0-710F-4BCD-A346-BE570FC77156",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "e8f25371d5db1cd5631470f67ee4f2bc3b44cbb7",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 36578,
+                            "id": "Q36578"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P227": [
+                      {
+                        "snaktype": "value",
+                        "property": "P227",
+                        "hash": "3be26f2f601ee65c98d7148bebc894e025ad19cd",
+                        "datavalue": {
+                          "value": "103580468",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "6b213bc2a77429977aa7ec96071ca3338ad8c9b3",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2015-10-14T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P227",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "39f4ec9395ce0d5e864cf114155425d73e75bcbb",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "f98ec89708e8eab9511c049702ef59df0721d652",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 29861311,
+                            "id": "Q29861311"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P3430": [
+                      {
+                        "snaktype": "value",
+                        "property": "P3430",
+                        "hash": "be3509a921df09cd8f802dec1e341ef78dc4de38",
+                        "datavalue": {
+                          "value": "w64x5d1p",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "7bc4144663d5d2fc175df10674b1c7853252585a",
+                        "datavalue": {
+                          "value": "Azriel (Jewish mystic)",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "e5f60ab0b03700bb883efce38f8022d023bc49fb",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2017-10-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P3430",
+                    "P1810",
+                    "P813"
+                  ]
+                },
+                {
+                  "hash": "1c2748b8bee7b39fd833a939e62754608c052c97",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "565d07a7de85e48018dce2b518c479173ea9878a",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 89570027,
+                            "id": "Q89570027"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1580": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1580",
+                        "hash": "992d5704ba45e5569efdb171ae1b57e7f124a9f1",
+                        "datavalue": {
+                          "value": "a1131870",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "1259da6b8ea933f8cd92e09319c3f4803bd293ba",
+                        "datavalue": {
+                          "value": "Ezra ben Xelomó",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1580",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "b335ffe3868f4bd597053bd1f0fc485921016188",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "52c431c41b8a73130ff729f9b7027b9d19fffcd5",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 2664168,
+                            "id": "Q2664168"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P1296": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1296",
+                        "hash": "998453ef5b7c9e44c479a5e27ce3d60cb8c5bb8f",
+                        "datavalue": {
+                          "value": "0025691",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "77382b335c86363955eaa103a60d0896a4ea5636",
+                        "datavalue": {
+                          "value": "‘Ezra ben Šelomó",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P1296",
+                    "P1810"
+                  ]
+                },
+                {
+                  "hash": "87cfcc8d336d79c12b760cc307436810aded2934",
+                  "snaks": {
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "36652acb3b591d852e55294ce860131f9cd71787",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 63411600,
+                            "id": "Q63411600"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P9037": [
+                      {
+                        "snaktype": "value",
+                        "property": "P9037",
+                        "hash": "8f82043b928b3a86b0405ea625424ad31bd0d0a0",
+                        "datavalue": {
+                          "value": "b902f7c5-b820-4aa6-9621-53b6c8ca4b30",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P1810": [
+                      {
+                        "snaktype": "value",
+                        "property": "P1810",
+                        "hash": "17b1fa8897a0d5eca779b7e03dacc8227aa65e14",
+                        "datavalue": {
+                          "value": "Azriel z Gerony",
+                          "type": "string"
+                        },
+                        "datatype": "string"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P248",
+                    "P9037",
+                    "P1810"
+                  ]
+                }
+              ]
+            }
+          ],
+          "P19": [
+            {
+              "mainsnak": {
+                "snaktype": "value",
+                "property": "P19",
+                "hash": "2fb5834c6a22140c4fc919f97952fca72238c241",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 7038,
+                    "id": "Q7038"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              },
+              "type": "statement",
+              "id": "Q557882$387A7053-5590-42E5-8390-EACE517668DF",
+              "rank": "normal",
+              "references": [
+                {
+                  "hash": "2b285d3cd0096dd5603e0175c6d61bd0b57b79a5",
+                  "snaks": {
+                    "P227": [
+                      {
+                        "snaktype": "value",
+                        "property": "P227",
+                        "hash": "3be26f2f601ee65c98d7148bebc894e025ad19cd",
+                        "datavalue": {
+                          "value": "103580468",
+                          "type": "string"
+                        },
+                        "datatype": "external-id"
+                      }
+                    ],
+                    "P248": [
+                      {
+                        "snaktype": "value",
+                        "property": "P248",
+                        "hash": "61cfaea163998911779c4b634aba7f200ab3e0d0",
+                        "datavalue": {
+                          "value": {
+                            "entity-type": "item",
+                            "numeric-id": 23833686,
+                            "id": "Q23833686"
+                          },
+                          "type": "wikibase-entityid"
+                        },
+                        "datatype": "wikibase-item"
+                      }
+                    ],
+                    "P813": [
+                      {
+                        "snaktype": "value",
+                        "property": "P813",
+                        "hash": "ce09935f461afb5b9c5d45a5a1243d184b3d28dc",
+                        "datavalue": {
+                          "value": {
+                            "time": "+2023-04-09T00:00:00Z",
+                            "timezone": 0,
+                            "before": 0,
+                            "after": 0,
+                            "precision": 11,
+                            "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                          },
+                          "type": "time"
+                        },
+                        "datatype": "time"
+                      }
+                    ]
+                  },
+                  "snaks-order": [
+                    "P227",
+                    "P248",
+                    "P813"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "sitelinks": {
+          "enwiki": {
+            "site": "enwiki",
+            "title": "Azriel of Gerona",
+            "badges": []
+          },
+          "eswiki": {
+            "site": "eswiki",
+            "title": "Azriel de Gerona",
+            "badges": []
+          }
+        }
+      }
+    }
+  },
+  "places": {
+    "entities": {
+      "Q7038": {
+        "id": "Q7038",
+        "labels": {
+          "en": {
+            "language": "en",
+            "value": "Girona"
+          },
+          "es": {
+            "language": "es",
+            "value": "Gerona"
+          }
+        }
+      }
+    }
+  }
+}

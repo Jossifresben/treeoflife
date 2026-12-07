@@ -43,9 +43,10 @@ describe('the snapshots on file', () => {
       expect(s.extract.trim().length).toBeGreaterThan(0);
     }
   });
-  test('Ricius, Idel and Chajes have no Spanish article; every person has an English one', () => {
+  // Ezra of Girona has no article in either language (Wikidata Q95124523, 2026-12-07): his entry rests on a work.
+  test('Ricius, Idel and Chajes have no Spanish article; Ezra of Girona has none at all; everyone else has an English one', () => {
     const noEs = people.filter((p) => readJson(peopleRecordPath(p.id)).wiki.es === null).map((p) => p.id);
-    expect(noEs).toEqual(['ricius', 'idel', 'chajes']);
-    expect(people.filter((p) => readJson(peopleRecordPath(p.id)).wiki.en === null)).toEqual([]);
+    expect(noEs).toEqual(['ezra-of-girona', 'ricius', 'idel', 'chajes']);
+    expect(people.filter((p) => readJson(peopleRecordPath(p.id)).wiki.en === null).map((p) => p.id)).toEqual(['ezra-of-girona']);
   });
 });

@@ -2,8 +2,9 @@
 // their entry on the Who's who page, never from a heading, a quote, a caption, the list of sources or another link. The
 // footer's period line (who the content comes from) links the people it names on its own count, even when the text above
 // already linked them (Jossi, 2026-12-07: «in these notes, we could link to Joseph in the who is who as well»); the page
-// lists every live entry as a bio: its name, head line and sentences. The bios and the page are approved (Jossi,
-// 2026-12-06: «bios approved»; «who is who is reviewed and approved»), so preview and production show the same.
+// lists every live entry as a bio: its name, head line and sentences. The page and the first 27 bios are approved (Jossi,
+// 2026-12-06: «bios approved»; «who is who is reviewed and approved»). Production shows and links only the people whose
+// pair of entries is approved; preview shows the drafts too (Ezra and Azriel of Girona, drafted 2026-12-07).
 import type { Element, Root } from 'hast';
 import { fromHtml } from 'hast-util-from-html';
 import { existsSync, readFileSync } from 'node:fs';
@@ -26,6 +27,8 @@ const pages = (b: Real, lang: 'es' | 'en') => {
   return htmlFiles(join(dir, lang)).map((f) => ({ url: `/${relative(dir, f).replace(/index\.html$/, '')}`, html: readFileSync(f, 'utf8') }));
 };
 const fileOf = (b: Real, url: string) => join(dirOf(b), url, 'index.html');
+const approved = (id: string) => LANGS.every((l) => /^status: approved$/m.test(readFileSync(`src/content/pages/${l}/people/${id}.md`, 'utf8')));
+const shownIds = (b: Real) => PEOPLE.map((p) => p.id).filter((id) => b === 'real-preview' || approved(id));
 
 // Each a.person on a page, with the tags and classes of its ancestors.
 function personLinks(html: string) {
@@ -64,9 +67,9 @@ describe.each(LANGS)('first-mention links (%s)', (lang) => {
     expect(bad).toEqual([]);
   });
 
-  // Each person the period line names, under a string the registry matches, links to their entry.
+  // Each person the build shows whom the period line names, under a string the registry matches, links to their entry.
   test.each(['real-preview', 'real-production'] as const)('%s: the footer\'s period line links the people it names', (b) => {
-    const matchers = matchersFor(lang, PEOPLE);
+    const matchers = matchersFor(lang, PEOPLE).filter(({ id }) => shownIds(b).includes(id));
     const missing = pages(b, lang).flatMap((p) => [...p.html.matchAll(/<span class="period[^"]*">([\s\S]*?)<\/span><\/p>/g)].flatMap((m) => {
       const text = decode(m[1].replace(/<[^>]+>/g, ''));
       const hrefs = personLinks(m[1]).map((l) => decode(l.href).split('#')[1]);
@@ -88,18 +91,18 @@ describe.each(LANGS)('first-mention links (%s)', (lang) => {
     expect(bad).toEqual([]);
   });
 
-  test.each(['real-preview', 'real-production'] as const)('%s: every person of the registry is linked somewhere', (b) => {
+  test.each(['real-preview', 'real-production'] as const)('%s: every person the build shows is linked somewhere', (b) => {
     const ids = new Set(pages(b, lang).flatMap((p) => personLinks(p.html).map((l) => decode(l.href).split('#')[1])));
-    expect(ids.size).toBeGreaterThanOrEqual(PEOPLE.length);
+    expect(shownIds(b).filter((id) => !ids.has(id))).toEqual([]);
   });
 
   // Each entry is the bio alone: the name, the head line and the drafted sentences. The pages that name the person and
   // the sources are not listed on it; About names the sources (Jossi, 2026-12-06: «these are distracting … keep just
   // the bios»).
-  test.each(['real-preview', 'real-production'] as const)('%s: the Who\'s who page lists every person, each as a name, a head line and the bio, with no link', (b) => {
+  test.each(['real-preview', 'real-production'] as const)('%s: the Who\'s who page lists every person the build shows, each as a name, a head line and the bio, with no link', (b) => {
     const h = readFileSync(fileOf(b, WHOS_WHO[lang]), 'utf8');
     const articles = [...h.matchAll(/<article id="([^"]+)"[\s\S]*?<\/article>/g)];
-    expect(articles.map((a) => a[1]).sort()).toEqual(PEOPLE.map((p) => p.id).sort());
+    expect(articles.map((a) => a[1]).sort()).toEqual(shownIds(b).sort());
     for (const [a, id] of articles) {
       expect(a.match(/class="person-head"[^>]*>([^<]+)</)?.[1].trim(), `${id}: head line`).toBeTruthy();
       expect(a.match(/<p>[^<]{20,}/), `${id}: bio`).toBeTruthy();

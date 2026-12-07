@@ -77,7 +77,8 @@ describe('the real content', () => {
   // entries»), so production again publishes every page.
   // The 34 Hermetic pages the alchemy work revised (the ten sefirot but Da'at, the seven double letters, in both
   // languages) were approved by Jossi on 2026-12-06 («Approve all 34»).
-  test('production publishes only pairs approved in both languages: today, every real page', () => {
+  // Ezra and Azriel of Girona's entries, drafted on 2026-12-07, wait for Jossi: production leaves out those four.
+  test('production publishes only pairs approved in both languages: today, every real page but four drafts', () => {
     const all = entries() as unknown as PageData[];
     expect(all.length).toBeGreaterThan(0);
     const live = published(all, 'production');
@@ -89,7 +90,8 @@ describe('the real content', () => {
     // Chapter 5 is approved in both languages (Jossi, 2026-12-06), and so are the 54 Who's who bios (Jossi, 2026-12-06:
     // «bios approved») and the Who's who page pair (Jossi, 2026-12-06: «who is who is reviewed and approved»).
     // Production publishes every page.
-    expect(all.filter((e) => !live.includes(e)).map((e) => `${e.lang} ${key(e)}`)).toEqual([]);
+    expect(all.filter((e) => !live.includes(e)).map((e) => `${e.lang} ${key(e)}`).sort()).toEqual(
+      ['en person|azriel-of-girona||', 'en person|ezra-of-girona||', 'es person|azriel-of-girona||', 'es person|ezra-of-girona||']);
     expect(live.filter((e) => e.kind === 'page' && e.id === 'whos-who')).toHaveLength(2);
     expect(live.filter((e) => e.kind === 'person')).toHaveLength(54);
   });

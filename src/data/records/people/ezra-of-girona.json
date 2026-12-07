@@ -1,0 +1,47 @@
+{
+  "kind": "wikidata",
+  "person": "ezra-of-girona",
+  "qid": "Q95124523",
+  "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q95124523%7CQ557882&props=claims%7Clabels%7Csitelinks&languages=es%7Cen&format=json&sitefilter=eswiki%7Cenwiki",
+  "retrieved": "2026-12-07",
+  "labels": {
+    "es": "Ezra de Girona",
+    "en": "Ezra ben Solomon"
+  },
+  "born": {
+    "time": "+1175-01-01T00:00:00Z",
+    "precision": 9,
+    "circa": false
+  },
+  "died": {
+    "time": "+1235-00-00T00:00:00Z",
+    "precision": 9,
+    "circa": false
+  },
+  "birthplace": {
+    "qid": "Q7038",
+    "labels": {
+      "es": "Gerona",
+      "en": "Girona"
+    }
+  },
+  "deathplace": null,
+  "wiki": {
+    "es": null,
+    "en": null
+  },
+  "contested": {
+    "died": [
+      {
+        "time": "+1235-00-00T00:00:00Z",
+        "precision": 9,
+        "circa": false
+      },
+      {
+        "time": "+1238-00-00T00:00:00Z",
+        "precision": 9,
+        "circa": false
+      }
+    ]
+  }
+}

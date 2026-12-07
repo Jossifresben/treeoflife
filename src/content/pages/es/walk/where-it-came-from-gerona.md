@@ -10,7 +10,7 @@ visual:
 title: Gerona
 lang: es
 label: tradition
-period: Ezra y Azriel de Gerona; Najmánides
+period: Ezra de Gerona; Azriel de Gerona; Najmánides
 influences:
   - name: Los cabalistas de Gerona
     label: lineage

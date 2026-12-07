@@ -10,7 +10,7 @@ visual:
 title: Girona
 lang: en
 label: tradition
-period: Ezra and Azriel of Girona; Nachmanides
+period: Ezra of Girona; Azriel of Girona; Nachmanides
 influences:
   - name: The kabbalists of Girona
     label: lineage

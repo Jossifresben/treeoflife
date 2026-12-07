@@ -356,11 +356,11 @@ describe('the English pages', () => {
 
   // Task 7: the plan is done when every approved Spanish page has exactly one English twin, at the Spanish file name.
   // The 22 Hermetic letter entries (2026-12-06) brought the count from 56 to 78, the About page to 79, the 22 Kabbalah
-  // letter entries to 101, chapter 5's sixteen pages (chapter 5 plan, Task 6) to 117, and Who's who (whos-who plan,
-  // Task 4: its page and the 27 person entries) to 145.
-  test('all 145 Spanish pages have an English twin', () => {
-    expect(es).toHaveLength(145);
-    expect(en).toHaveLength(145);
+  // letter entries to 101, chapter 5's sixteen pages (chapter 5 plan, Task 6) to 117, Who's who (whos-who plan,
+  // Task 4: its page and the 27 person entries) to 145, and Ezra and Azriel of Girona (Jossi, 2026-12-07) to 147.
+  test('all 147 Spanish pages have an English twin', () => {
+    expect(es).toHaveLength(147);
+    expect(en).toHaveLength(147);
     const lacking = es.flatMap((p) => {
       const twins = en.filter((x) => twinOf(x, [p]) === p);
       if (twins.length !== 1) return [`${p.file}: ${twins.length} English twins`];

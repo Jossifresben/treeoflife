@@ -55,7 +55,7 @@ const entries = z.discriminatedUnion('kind', [
   // comes from src/data/people.json and the entry has no footer. `wiki`: the Wikipedia snapshots its sentences rest on.
   z.object({ kind: z.literal('person'), id: slug, lang: z.enum(['es', 'en']), status: z.enum(['draft', 'approved']),
              drafted_by: z.string().min(1), drafted_on: drafted, sources: z.array(source),
-             wiki: z.array(z.enum(['es', 'en'])).min(1) }).strict(),
+             wiki: z.array(z.enum(['es', 'en'])) }).strict(),
 ]);
 
 // Ids that name a sefirah or a letter must be one the site has, or a typo would hide the tree or crash a page build.
@@ -66,6 +66,10 @@ export const pageSchema = entries.superRefine((d, ctx) => {
   if (d.kind === 'sefirah' && d.grade !== undefined && d.lens !== 'western')
     ctx.addIssue({ code: 'custom', path: ['grade'], message: `a grade belongs to the Hermetic lens (western), not ${d.lens}` });
   if (d.kind === 'letter' && !LETTERS.includes(d.id)) bad(['id'], d.id, 'a letter id (see src/data/letters.json)');
+  // A person entry rests on a Wikipedia snapshot; one with no article in either language rests on a work (Ezra of Girona,
+  // Jossi 2026-12-07).
+  if (d.kind === 'person' && d.wiki.length === 0 && d.sources.length === 0)
+    ctx.addIssue({ code: 'custom', path: ['wiki'], message: 'a person entry rests on a Wikipedia snapshot, or on a work when there is none' });
   if (d.kind === 'person' && !PEOPLE_IDS.includes(d.id)) bad(['id'], d.id, 'a person id (see src/data/people.json)');
   if (d.kind === 'section' && d.visual?.kind === 'image' && !existsSync(join(imagesDir(), `${d.visual.id}.json`)))
     ctx.addIssue({ code: 'custom', path: ['visual', 'id'], message: `"${d.visual.id}" is not an image (see ${imagesDir()})` });

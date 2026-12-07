@@ -41,6 +41,19 @@ describe('the person entries', () => {
   });
 });
 
+// Ezra of Girona has no Wikipedia article (Wikidata, 2026-12-07). His entry rests on the work the Girona section cites
+// for what it says of him, and says nothing of him that section does not (Jossi, 2026-12-07).
+describe('Ezra of Girona', () => {
+  test('rests on the work the Girona section cites, with no Wikipedia snapshot', () => {
+    for (const lang of LANGS) {
+      const { data } = read(join(dir(lang), 'ezra-of-girona.md'));
+      expect(data.wiki, lang).toEqual([]);
+      expect(data.sources, lang).toEqual([{ work: 'scholem-major-trends' }]);
+      expect(read(join('src/content/pages', lang, 'walk', 'where-it-came-from-gerona.md')).data.sources, lang).toEqual([{ work: 'scholem-major-trends' }]);
+    }
+  });
+});
+
 describe('the Who\'s who page', () => {
   test('a page pair, «Quién es quién» and "Who\'s who"', () => {
     expect(read('src/content/pages/es/pages/whos-who.md').data).toMatchObject({ kind: 'page', id: 'whos-who', slug: 'quien-es-quien', title: 'Quién es quién', lang: 'es' });

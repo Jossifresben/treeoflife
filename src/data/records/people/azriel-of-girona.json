@@ -1,0 +1,47 @@
+{
+  "kind": "wikidata",
+  "person": "azriel-of-girona",
+  "qid": "Q557882",
+  "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q95124523%7CQ557882&props=claims%7Clabels%7Csitelinks&languages=es%7Cen&format=json&sitefilter=eswiki%7Cenwiki",
+  "retrieved": "2026-12-07",
+  "labels": {
+    "es": "Azriel de Gerona",
+    "en": "Azriel"
+  },
+  "born": {
+    "time": "+1160-01-01T00:00:00Z",
+    "precision": 9,
+    "circa": false
+  },
+  "died": {
+    "time": "+1238-01-01T00:00:00Z",
+    "precision": 9,
+    "circa": true
+  },
+  "birthplace": {
+    "qid": "Q7038",
+    "labels": {
+      "es": "Gerona",
+      "en": "Girona"
+    }
+  },
+  "deathplace": null,
+  "wiki": {
+    "es": "Azriel de Gerona",
+    "en": "Azriel of Gerona"
+  },
+  "contested": {
+    "born": [
+      {
+        "time": "+1160-01-01T00:00:00Z",
+        "precision": 9,
+        "circa": false
+      },
+      {
+        "time": "+1175-00-00T00:00:00Z",
+        "precision": 9,
+        "circa": true
+      }
+    ]
+  }
+}

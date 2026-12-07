@@ -77,9 +77,11 @@ test('a person entry names a person of the registry, naming the id it does not k
   expect(r.success).toBe(false);
   expect(JSON.stringify(r.error?.issues)).toContain('nobody');
 });
-test('a person entry rests on at least one Wikipedia snapshot, of a known language', () => {
+// A person with no Wikipedia article in either language rests on a work instead (Ezra of Girona, Jossi 2026-12-07).
+test('a person entry rests on a Wikipedia snapshot of a known language, or on a work when it has none', () => {
   expect(pageSchema.safeParse({ ...validPerson, wiki: [] }).success).toBe(false);
   expect(pageSchema.safeParse({ ...validPerson, wiki: ['fr'] }).success).toBe(false);
+  expect(pageSchema.safeParse({ ...validPerson, wiki: [], sources: [{ work: 'scholem-major-trends' }] }).success).toBe(true);
 });
 test('a person entry has no title, label or period of its own', () => {
   expect(pageSchema.safeParse({ ...validPerson, title: 'Jaim Vital' }).success).toBe(false);

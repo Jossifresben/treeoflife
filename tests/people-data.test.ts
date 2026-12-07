@@ -29,7 +29,7 @@ const QIDS: Record<string, string> = {
   reuchlin: 'Q61067', ricius: 'Q84770', kircher: 'Q76738', 'knorr-von-rosenroth': 'Q63484', 'baal-shem-tov': 'Q319062',
   gra: 'Q279359', 'shneur-zalman': 'Q547033', levi: 'Q274681', blavatsky: 'Q189454', westcott: 'Q540538',
   mathers: 'Q705702', waite: 'Q553124', steiner: 'Q78484', crowley: 'Q172684', scholem: 'Q138850', idel: 'Q953339',
-  chajes: 'Q112562212',
+  chajes: 'Q112562212', 'ezra-of-girona': 'Q95124523', 'azriel-of-girona': 'Q557882',
 };
 
 describe('personRecordFrom', () => {
@@ -93,7 +93,8 @@ describe('personRecordFrom', () => {
 });
 
 describe('the registry', () => {
-  test('the 27 people of the spec, by id and Wikidata item', () => {
+  // The spec's 27, then Ezra and Azriel of Girona (Jossi, 2026-12-07: «add Ezra and Azriel of Girona to the who is who»).
+  test('the 29 people, by id and Wikidata item', () => {
     expect(Object.fromEntries(people.map((p) => [p.id, p.qid]))).toEqual(QIDS);
     expect(new Set(people.map((p) => p.id)).size).toBe(people.length);
     for (const p of people) expect(p.id).toMatch(/^[a-z0-9-]+$/);
