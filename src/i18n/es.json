@@ -84,6 +84,7 @@
   "letter.path": "En {tree} une {a} y {b}, y se le atribuye {attr}.",
   "zohar.heading": "En el Zohar",
   "zohar.symbols": "Símbolos que el Zohar vincula con esta sefirá",
+  "zohar.sefirah": "Todos los símbolos de esta sefirá, y las sefirot junto a las que aparece, en zohar.digital",
   "zohar.passage": "Un pasaje del Zohar",
   "zohar.interp_heading": "Qué significa este pasaje",
   "zohar.read_more": "Leer este pasaje en zohar.digital",

@@ -2,15 +2,18 @@
 import zohar from '../data/zohar/zohar.json';
 import Licensed from './Licensed.astro';
 import { t, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; id: string }
-const { lang, id } = Astro.props;
+import type { Lens } from '../lib/routes';
+interface Props { lang: Lang; id: string; lens: Lens }
+const { lang, id, lens } = Astro.props;
+// The Kabbalah lenses only: the Hermética pages show no Zohar block (Jossi, 2026-12-07).
+const shown = lens !== 'western';
 const node = (zohar.by_node as Record<string, any>)[id];
 const base = lang === 'es' ? 'https://zohar.digital/es' : 'https://zohar.digital';
 const p = node?.passage ?? null;
 // EB Garamond has no non-breaking hyphen (U+2011), which the imported text uses twice: a plain hyphen keeps it in the face.
 const interp = p ? p[`interp_${lang}`]?.replaceAll('\u2011', '-') : undefined;
 ---
-{node && p && (
+{shown && node && p && (
   <section class="zohar" aria-labelledby="zohar-h">
     <h2 id="zohar-h">{t(lang, 'zohar.heading')}</h2>
     <ul class="zohar-symbols" aria-label={t(lang, 'zohar.symbols')}>
@@ -21,6 +24,7 @@ const interp = p ? p[`interp_${lang}`]?.replaceAll('\u2011', '-') : undefined;
         </li>
       ))}
     </ul>
+    <p class="zohar-all"><a href={`${base}/sefirah/${id}`}>{t(lang, 'zohar.sefirah')}</a></p>
     <h3>{t(lang, 'zohar.passage')}</h3>
     <blockquote lang={lang}>{p[lang]}</blockquote>
     <p><a href={`${base}/passage/${p.id}`}>{t(lang, 'zohar.read_more')}</a> ({p.id})</p>

@@ -60,7 +60,7 @@ const last = entry.data.kind === 'sefirah' || entry.data.kind === 'letter' ? `${
       {entry.data.kind === 'sefirah' ? (
         <SefirahView lang={lang} data={entry.data}>
           <PeopleLinks lang={lang}><div class="md"><Content /></div></PeopleLinks>
-          <ZoharBlock slot="zohar" lang={lang} id={entry.data.id} />
+          <ZoharBlock slot="zohar" lang={lang} id={entry.data.id} lens={entry.data.lens} />
         </SefirahView>
       ) : entry.data.kind === 'letter' ? (
         <LetterView lang={lang} data={entry.data}><PeopleLinks lang={lang}><div class="md"><Content /></div></PeopleLinks></LetterView>

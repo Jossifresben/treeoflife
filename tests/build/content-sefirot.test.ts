@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import names from '../../src/data/names.json';
 import sefirot from '../../src/data/sefirot.json';
+import zohar from '../../src/data/zohar/zohar.json';
 import { excerptPath } from '../../src/lib/excerpts';
 import { t } from '../../src/lib/i18n';
 import { LOCUS_WORDS, locusWordPattern } from '../../src/lib/locus-words';
@@ -169,6 +170,30 @@ describe('the real content: the sefirah pages', () => {
     for (const { f, dd, inner } of rows) {
       expect(dd, `${f}: the divine name's dd turns the row right to left`).not.toMatch(/dir=/);
       expect(inner, `${f}: the divine name is not set as Hebrew`).toMatch(/<span[^>]*lang="he"[^>]*dir="rtl"|<span[^>]*dir="rtl"[^>]*lang="he"/);
+    }
+  });
+
+  // Jossi 2026-12-07 («Kabbalah lenses only»): the Zohar block sits on the Cabalá and Jasidismo pages of the ten sefirot
+  // the Zohar data covers, and links to the sefirah's own page on zohar.digital (all its symbols, and the sefirot it
+  // appears with); the Hermética pages show no Zohar block.
+  test('the Zohar block links to its sefirah on zohar.digital, on the Kabbalah lenses only', () => {
+    const all = names as Record<string, Record<'es' | 'en', { name: string; slug: string }>>;
+    const ids = Object.keys(zohar.by_node);
+    expect(ids).toHaveLength(10);
+    for (const lang of ['es', 'en'] as const) {
+      const base = lang === 'es' ? 'https://zohar.digital/es' : 'https://zohar.digital';
+      for (const id of ids) {
+        for (const lens of ['jewish', 'inner', 'western'] as const) {
+          const url = nodeUrl(lang, all[id][lang].slug, lens);
+          const block = readFileSync(join(outDir, url, 'index.html'), 'utf8').match(/<section class="zohar"[\s\S]*?<\/section>/)?.[0];
+          if (lens === 'western') {
+            expect(block, `${url}: a Zohar block on the Hermetic lens`).toBeUndefined();
+            continue;
+          }
+          expect(block, `${url}: no Zohar block`).toBeDefined();
+          expect(block, `${url}: no link to the sefirah on zohar.digital`).toContain(`href="${base}/sefirah/${id}"`);
+        }
+      }
     }
   });
 });
