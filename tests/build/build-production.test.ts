@@ -61,7 +61,7 @@ describe('production', () => {
       const h = html(`${file}/index.html`);
       expect(h.match(/<aside class="provenance">/g), file).toHaveLength(4); // the chapter and its three sections
       expect(h.match(new RegExp(`${where} Zohar`, 'g')), file).toHaveLength(4);
-      expect(h, file).toContain(`>${t(lang, 'label.tradition')}</span> <span class="period">Medieval`);
+      expect(h, file).toContain(`>${t(lang, 'label.tradition')}</span> <span class="period md">Medieval`);
       const chapter = h.slice(0, h.indexOf('data-section="w1-a"'));
       expect(chapter, file).toMatch(/Body of chapter walk-1[\s\S]*<aside class="provenance">/);
     }

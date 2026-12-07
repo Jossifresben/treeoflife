@@ -11,7 +11,11 @@ import { LOCUS_WORDS, locusWordPattern } from '../../src/lib/locus-words';
 import { nodeUrl } from '../../src/lib/routes';
 import { loadWorks, workById } from '../../src/lib/works';
 import { entries } from '../helpers/content';
-import { builds, htmlFiles } from './helpers';
+import { builds, decode, htmlFiles } from './helpers';
+
+// The text of a provenance line's period, its person links taken off (they link the people it names, Jossi 2026-12-07).
+const periodText = (provenance: string | undefined) =>
+  decode(provenance?.match(/<span class="period[^"]*">([\s\S]*?)<\/span><\/p>/)?.[1].replace(/<[^>]+>/g, '') ?? '');
 
 describe('the real content: the sefirah pages', () => {
   const outDir = builds['real-preview'].dir;
@@ -64,7 +68,7 @@ describe('the real content: the sefirah pages', () => {
       expect(provenance, `${id}: ${url} has no provenance line`).toBeDefined();
       expect(provenance, `${id}: ${url} does not show its label`)
         .toMatch(new RegExp(`<span[^>]*data-label="later"[^>]*>${esc(t('es', 'label.later'))}</span>`));
-      expect(provenance, `${id}: ${url} does not show its period`).toContain(`<span class="period">${front.period}</span>`);
+      expect(periodText(provenance), `${id}: ${url} does not show its period`).toBe(front.period);
       expect(front.period, `${id}: the period does not name Hasidism`).toContain('(jasidismo)');
       if (partIV.has(id)) {
         expect(front.sources?.some((s) => s.work === 'tanya' && s.locus?.startsWith('Part IV;')), `${id}: cites no Part IV`).toBe(true);
@@ -102,7 +106,7 @@ describe('the real content: the sefirah pages', () => {
       expect(provenance, `${id}: ${url} has no provenance line`).toBeDefined();
       expect(provenance, `${id}: ${url} does not show its label`)
         .toMatch(new RegExp(`<span[^>]*data-label="${front!.label}"[^>]*>${esc(t('es', `label.${front!.label}`))}</span>`));
-      expect(provenance, `${id}: ${url} does not show its period`).toContain(`<span class="period">${front!.period}</span>`);
+      expect(periodText(provenance), `${id}: ${url} does not show its period`).toBe(front!.period);
       const cited = (front!.sources ?? []).filter((s) => workById(s.work).tradition === 'western' && s.locus && existsSync(excerptPath(s.work, s.locus)));
       expect(cited.length, `${id}: cites no western work at a locus with an excerpt`).toBeGreaterThan(0);
       // R34: the text of Lévi's Dogme on file is its second edition, so a page that cites it says so, in its period line

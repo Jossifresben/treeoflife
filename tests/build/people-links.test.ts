@@ -1,5 +1,7 @@
 // Who's who on the real site (spec 2026-12-06 whos-who §8, §9): the first mention of each person on a page links to
-// their entry on the Who's who page, never from a heading, a quote, a caption, a source footer or another link; the page
+// their entry on the Who's who page, never from a heading, a quote, a caption, the list of sources or another link. The
+// footer's period line (who the content comes from) links the people it names on its own count, even when the text above
+// already linked them (Jossi, 2026-12-07: «in these notes, we could link to Joseph in the who is who as well»); the page
 // lists every live entry as a bio: its name, head line and sentences. The bios and the page are approved (Jossi,
 // 2026-12-06: «bios approved»; «who is who is reviewed and approved»), so preview and production show the same.
 import type { Element, Root } from 'hast';
@@ -7,6 +9,7 @@ import { fromHtml } from 'hast-util-from-html';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, test } from 'vitest';
+import { matchersFor } from '../../src/lib/link-people';
 import { PEOPLE } from '../../src/lib/people';
 import { builds, decode, htmlFiles } from './helpers';
 
@@ -39,6 +42,7 @@ function personLinks(html: string) {
   return out;
 }
 const hasClass = (e: Element, c: string) => Array.isArray(e.properties.className) && e.properties.className.includes(c);
+const inFooter = (ancestors: Element[]) => ancestors.some((a) => hasClass(a, 'provenance'));
 
 describe.each(LANGS)('first-mention links (%s)', (lang) => {
   test.each(['real-preview', 'real-production'] as const)('%s: every person link resolves to an entry on a built page', (b) => {
@@ -50,18 +54,36 @@ describe.each(LANGS)('first-mention links (%s)', (lang) => {
     expect(bad).toEqual([]);
   });
 
-  test.each(['real-preview', 'real-production'] as const)('%s: no page links one person twice', (b) => {
-    const twice = pages(b, lang).flatMap((p) => {
-      const hrefs = personLinks(p.html).map((l) => l.href);
-      return hrefs.filter((h, i) => hrefs.indexOf(h) !== i).map((h) => `${p.url} → ${h}`);
+  test.each(['real-preview', 'real-production'] as const)('%s: no page\'s text links one person twice, nor does one footer', (b) => {
+    const twice = (url: string, hrefs: string[]) => hrefs.filter((h, i) => hrefs.indexOf(h) !== i).map((h) => `${url} → ${h}`);
+    const bad = pages(b, lang).flatMap((p) => {
+      const links = personLinks(p.html);
+      const footers = [...p.html.matchAll(/<aside class="provenance"[\s\S]*?<\/aside>/g)].map((m) => personLinks(m[0]).map((l) => l.href));
+      return [...twice(p.url, links.filter((l) => !inFooter(l.ancestors)).map((l) => l.href)), ...footers.flatMap((f) => twice(`${p.url} (footer)`, f))];
     });
-    expect(twice).toEqual([]);
+    expect(bad).toEqual([]);
   });
 
-  test.each(['real-preview', 'real-production'] as const)('%s: no link sits in a heading, quote, caption, source footer or link', (b) => {
+  // Each person the period line names, under a string the registry matches, links to their entry.
+  test.each(['real-preview', 'real-production'] as const)('%s: the footer\'s period line links the people it names', (b) => {
+    const matchers = matchersFor(lang, PEOPLE);
+    const missing = pages(b, lang).flatMap((p) => [...p.html.matchAll(/<span class="period[^"]*">([\s\S]*?)<\/span><\/p>/g)].flatMap((m) => {
+      const text = decode(m[1].replace(/<[^>]+>/g, ''));
+      const hrefs = personLinks(m[1]).map((l) => decode(l.href).split('#')[1]);
+      return matchers
+        .filter(({ strings }) => strings.some((s) => new RegExp(`(?<![\\p{L}\\p{N}])${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(text)))
+        .filter(({ id }) => !hrefs.includes(id))
+        .map(({ id }) => `${p.url}: ${id}`);
+    }));
+    expect(missing).toEqual([]);
+    const tiferet = readFileSync(fileOf(b, lang === 'en' ? '/en/tree/tiferet/' : '/es/arbol/tiferet/'), 'utf8');
+    expect(tiferet.match(/<span class="period[^"]*">[\s\S]*?<\/span><\/p>/)?.[0]).toMatch(/<a class="person" href="[^"]*#gikatilla">(Joseph|Yosef) Gikatilla<\/a>/);
+  });
+
+  test.each(['real-preview', 'real-production'] as const)('%s: no link sits in a heading, quote, caption, the list of sources or a link', (b) => {
     const banned = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'figcaption', 'a']);
     const bad = pages(b, lang).flatMap((p) => personLinks(p.html)
-      .filter(({ ancestors }) => ancestors.some((a) => banned.has(a.tagName) || hasClass(a, 'provenance')))
+      .filter(({ ancestors }) => ancestors.some((a) => banned.has(a.tagName)) || (inFooter(ancestors) && !ancestors.some((a) => hasClass(a, 'period'))))
       .map(({ href }) => `${p.url} → ${href}`));
     expect(bad).toEqual([]);
   });
