@@ -1,11 +1,12 @@
 /* The walk (Walk.astro). Tokens only; light and dark follow tokens.css.
    Phones: one column, the pane above the text. While the island runs ([data-live]) the pane holds its place under
-   the bar at about 40% of the screen and the text scrolls under it, so the visual it drives stays in view; without
+   the bar at 55% of the screen (40% left the tree too small; Jossi, 2026-12-07) and the text scrolls under it, so the
+   visual it drives stays in view; walk.ts lowers the reading line to match (READING_LINE_PHONE). Without
    JS the page reads top to bottom. From 64rem: the text on the left, the pane on the right, held in view.
    The pane holds the tree and the chapter's scenes (scenes.css). Live, one of them shows and fills the pane, which is
    a size container for them; without JS all of them show, stacked, the tree at the pane's height. */
 
-.walk-page { --walk-bar: 3rem; --pane: 40svh; }
+.walk-page { --walk-bar: 3rem; --pane: 55svh; }
 
 /* The bar, kept in view: previous, the dots (the count on phones), next; Skip at the end */
 .walk-bar {
@@ -87,7 +88,7 @@
   font-size: var(--text-xs);
 }
 [data-walk-end] { height: 1px; }
-/* Live, room after the last section, more than the reading line's distance from the bottom (40%, walk.ts), so the last
+/* Live, room after the last section, more than the reading line's distance from the bottom (40%, 25% on phones; walk.ts), so the last
    section reaches the line and sets the pane however short it and the page are. Without JS there is no line. */
 .walk-page[data-live] .walk-text { padding-bottom: 50vh; }
 

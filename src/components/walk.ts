@@ -12,10 +12,17 @@ import { browserStorage, mountTree, type TreeState } from './tree';
 type Visual = NonNullable<Extract<PageData, { kind: 'section' }>['visual']>;
 type SceneId = Extract<Visual, { kind: 'scene' }>['scene'];
 
-// The reading line: a section sets the pane when it crosses a thin band a little below the middle of the screen,
-// which on phones is the upper part of the text showing under the pane. Live, walk.css leaves room after the last
-// section so it, too, can reach the line.
+// The reading line: a section sets the pane when it crosses a thin band a little below the middle of the screen.
+// On phones (PHONE, the query walk.css holds the pane in place with) the pane takes the top 55% under the bar, so the
+// line sits lower, in the upper part of the text showing under it. Live, walk.css leaves room after the last section
+// so it, too, can reach the line.
 export const READING_LINE = '-55% 0px -40% 0px';
+export const READING_LINE_PHONE = '-70% 0px -25% 0px';
+export const PHONE = '(width < 64rem)';
+
+export function readingLine(phone: boolean): string {
+  return phone ? READING_LINE_PHONE : READING_LINE;
+}
 
 /** The tree a section's visual asks for. A scene, like no visual, leaves the full tree (behind the scene). */
 export function stateFor(v: Visual | null): TreeState {
@@ -64,14 +71,23 @@ export function mountWalk(page: HTMLElement, lang: Lang): void {
     };
     show(null);
     let current: Element | null = null;
-    const steps = new IntersectionObserver((entries) => {
+    const onLine = (entries: IntersectionObserverEntry[]) => {
       for (const e of entries) {
         if (!e.isIntersecting || e.target === current) continue;
         current = e.target;
         show(JSON.parse((e.target as HTMLElement).dataset.visual!) as Visual | null);
       }
-    }, { rootMargin: READING_LINE });
-    for (const el of page.querySelectorAll('[data-visual]')) steps.observe(el);
+    };
+    // The line follows the layout: a tablet turned past 64rem moves the pane beside the text, and the line with it.
+    const phone = matchMedia(PHONE);
+    let steps: IntersectionObserver | null = null;
+    const watch = () => {
+      steps?.disconnect();
+      steps = new IntersectionObserver(onLine, { rootMargin: readingLine(phone.matches) });
+      for (const el of page.querySelectorAll('[data-visual]')) steps.observe(el);
+    };
+    watch();
+    phone.addEventListener('change', watch);
   }
 
   const end = page.querySelector('[data-walk-end]');

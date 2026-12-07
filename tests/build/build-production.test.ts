@@ -5,7 +5,7 @@ import { describe, expect, test } from 'vitest';
 import places from '../../src/data/places.json';
 import { t } from '../../src/lib/i18n';
 import { type LabelAnchor, labelAnchor, project, STRETCH, VIEW, VIEWBOX } from '../../src/lib/map';
-import { READING_LINE } from '../../src/components/walk';
+import { PHONE, READING_LINE, READING_LINE_PHONE } from '../../src/components/walk';
 import { dataAttr, decode, dots, END, exists, filesWith, html, order, outs, scenes, themeScripts, visualOf } from './helpers';
 
 describe('production', () => {
@@ -137,6 +137,32 @@ describe('production', () => {
     expect(room, 'a padding-bottom in vh on the live walk text').not.toBeNull();
     const fromBottom = Number(READING_LINE.match(/^-?\d+% \S+ -(\d+)% /)![1]);
     expect(Number(room![1])).toBeGreaterThan(fromBottom);
+  });
+  // On phones the pane holds the top of the screen under the bar and the text scrolls under it. The tree was too small
+  // there at 40% of the screen (Jossi, 2026-12-07: «on mobile we could make the tree bigger»), so the pane takes more
+  // than half; the reading line moves down with it, into the upper part of the text, or a section would set the pane
+  // while still hidden behind it.
+  test('on phones the pane takes more than half the screen, and the reading line sits just under it', () => {
+    const css = filesWith(outs.production, '.css').map((f) => readFileSync(f, 'utf8')).join('\n');
+    const pane = Number(css.match(/\.walk-page\{--walk-bar:3rem;--pane:(\d+)svh\}/)?.[1]);
+    expect(pane, 'the phone pane, in svh').toBeGreaterThanOrEqual(50);
+    // The bar is 3rem: 7.5% of a short phone 640px tall.
+    const paneEnd = pane + 7.5;
+    const fromTop = Number(READING_LINE_PHONE.match(/^-(\d+)% /)![1]);
+    expect(fromTop).toBeGreaterThan(paneEnd);
+    expect(fromTop).toBeLessThanOrEqual(paneEnd + 10);
+    const fromBottom = Number(READING_LINE_PHONE.match(/^-?\d+% \S+ -(\d+)% /)![1]);
+    const room = Number(css.match(/\.walk-page\[data-live\] \.walk-text\{[^}]*padding-bottom:(\d+)vh/)![1]);
+    expect(room).toBeGreaterThan(fromBottom);
+    // walk.ts picks the phone line with the same query walk.css uses to hold the pane in place.
+    expect(css).toContain(`@media ${PHONE.replace(/ /g, '')}{.walk-page[data-live] .walk-pane{`);
+  });
+  test('on phones the running text is a tad larger than on a computer', () => {
+    const css = filesWith(outs.production, '.css').map((f) => readFileSync(f, 'utf8')).join('\n');
+    const base = Number(css.match(/:root\{[^}]*--text-base:([\d.]+)rem/)![1]);
+    const phone = Number(css.match(/@media \(width<40rem\)\{:root\{--text-base:([\d.]+)rem\}\}/)?.[1]);
+    expect(phone, 'a phone --text-base in rem').toBeGreaterThan(base);
+    expect(phone).toBeLessThanOrEqual(base + 0.125);
   });
   // A letter page links the walk section that shows its tree (tree-links.ts). Live on a wide screen, that section must
   // land just above the reading line, so the line falls in it and the pane shows its visual: at the top of the screen, a

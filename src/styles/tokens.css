@@ -6,7 +6,8 @@
   color-scheme: light dark;
 
   /* Type: one face for everything, EB Garamond, and Frank Ruhl Libre for Hebrew (Claude design, 2026-12-06).
-     Sizes in rem on a 16px root: 15, 17, 18, 21, 26 and 48px on a computer. */
+     Sizes in rem on a 16px root: 15, 17, 18, 21, 26 and 48px on a computer. On phones the running text is 19px
+     (Jossi, 2026-12-07: a tad bigger for readability), below. */
   --font-text: 'EB Garamond', Garamond, Georgia, serif;
   --font-hebrew: 'Frank Ruhl Libre', 'Times New Roman', serif;
 
@@ -69,6 +70,11 @@
   --draft-ink: light-dark(#6b4a00, #e6c48a);
 
   --accent: var(--lens-jewish);
+}
+
+/* Phones: the running text one pixel larger, 19px (see Type above). */
+@media (width < 40rem) {
+  :root { --text-base: 1.1875rem; }
 }
 
 :root[data-theme='light'] { color-scheme: light; }

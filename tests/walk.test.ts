@@ -22,3 +22,9 @@ test('an image visual shows its image in the pane; any other visual shows none',
   expect(imageFor({ kind: 'scene', scene: 'map', step: 1 })).toBeNull();
   expect(imageFor(null)).toBeNull();
 });
+
+test('the reading line: lower on phones, where the pane holds the top of the screen', async () => {
+  const { readingLine, READING_LINE, READING_LINE_PHONE } = await import('../src/components/walk');
+  expect(readingLine(true)).toBe(READING_LINE_PHONE);
+  expect(readingLine(false)).toBe(READING_LINE);
+});
