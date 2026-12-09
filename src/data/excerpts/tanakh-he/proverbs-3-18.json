@@ -1,10 +1,10 @@
 {
   "work": "tanakh-he",
   "locus": "Proverbs 3:18",
-  "url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%9C%D7%99_%D7%92_%D7%99%D7%97",
-  "retrieved": "2026-12-05",
-  "licence": "Hebrew Wikisource: public-domain text; page contributions CC BY-SA 4.0",
-  "version": "Hebrew Wikisource, vocalized edition",
-  "text": "עֵץ חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ וְתֹמְכֶיהָ מְאֻשָּׁר.",
-  "sha256": "d92c4fd49f342fcd14fe24f6ec1d28eef01f3c94e7ad83a8e936cb69f88153e9"
+  "url": "https://www.sefaria.org/Proverbs.3.18",
+  "retrieved": "2026-12-09",
+  "licence": "CC-BY-SA",
+  "version": "Miqra according to the Masorah",
+  "text": "עֵץ־חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ וְתֹמְכֶיהָ מְאֻשָּׁר.",
+  "sha256": "89dd257aba1f5a289eee55cc5579b9e8d230b026f0759203cfd04dbacfb47301"
 }

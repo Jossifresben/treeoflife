@@ -42,7 +42,7 @@ drafted_on: "2026-12-06"
 ---
 A verse, 1 Chronicles 29:11, lists what belongs to God:
 
-<blockquote lang="he" dir="rtl">לְךָ יְהֹוָה הַגְּדֻלָּה וְהַגְּבוּרָה וְהַתִּפְאֶרֶת וְהַנֵּצַח וְהַהוֹד כִּי כֹל בַּשָּׁמַיִם וּבָאָרֶץ לְךָ יְהֹוָה הַמַּמְלָכָה וְהַמִּתְנַשֵּׂא לְכֹל לְרֹאשׁ.</blockquote>
+<blockquote lang="he" dir="rtl">לְךָ יְהֹוָה הַגְּדֻלָּה וְהַגְּבוּרָה וְהַתִּפְאֶרֶת וְהַנֵּצַח וְהַהוֹד כִּי־כֹל בַּשָּׁמַיִם וּבָאָרֶץ לְךָ יְהֹוָה הַמַּמְלָכָה וְהַמִּתְנַשֵּׂא לְכֹל לְרֹאשׁ.</blockquote>
 
 > Thine, O LORD, is the greatness, and the power, and the glory, and the victory, and the majesty; for all that is in the heaven and in the earth is Thine; Thine is the kingdom, O LORD, and Thou art exalted as head above all.
 

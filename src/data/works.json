@@ -255,14 +255,21 @@
     "kind": "primary",
     "tradition": "bible",
     "title": {
-      "es": "Tanaj (texto hebreo)",
-      "en": "Tanakh (Hebrew text)"
+      "es": "Tanaj, texto hebreo: Mikrá según la Masorá",
+      "en": "Tanakh, Hebrew text: Miqra according to the Masorah"
     },
-    "licence": "Hebrew Wikisource: public-domain text; page contributions CC BY-SA 4.0",
+    "short": {
+      "es": "Mikrá según la Masorá",
+      "en": "Miqra according to the Masorah"
+    },
+    "edition": "Miqra according to the Masorah (מקרא על פי המסורה), the cantillated edition of Hebrew Wikisource, based mainly on the Aleppo Codex (Wikisource's own page on its Bible text, ויקיטקסט:מקרא), as Sefaria serves it. The accents are taken off and the maqaf kept. Wikisource's vocalized edition, used until 2026-12-09, is the same text without the maqaf, which that edition drops by policy.",
+    "licence": "CC BY-SA (Sefaria lists Miqra according to the Masorah as CC-BY-SA)",
     "retrieve": {
-      "route": "wikisource",
-      "lang": "he",
-      "verses": "he"
+      "route": "sefaria",
+      "index": "Bible",
+      "verses": "bible",
+      "version": "hebrew|Miqra according to the Masorah",
+      "marks": "vowels"
     }
   },
   {
@@ -272,6 +279,10 @@
     "title": {
       "es": "Biblia Reina-Valera (revisión de 1909)",
       "en": "Reina-Valera Bible (1909 revision)"
+    },
+    "short": {
+      "es": "Reina-Valera 1909",
+      "en": "Reina-Valera 1909"
     },
     "edition": "Revisión de 1909",
     "licence": "Public domain (1909); Spanish Wikisource page contributions CC BY-SA 4.0",
@@ -288,6 +299,10 @@
     "title": {
       "es": "Sagradas Escrituras, traducción JPS (1917)",
       "en": "The Holy Scriptures: A New Translation (JPS 1917)"
+    },
+    "short": {
+      "es": "JPS 1917",
+      "en": "JPS 1917"
     },
     "edition": "JPS 1917",
     "licence": "Public domain (1917); Sefaria lists it as Public Domain",

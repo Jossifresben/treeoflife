@@ -1,10 +1,10 @@
 {
   "work": "tanakh-he",
   "locus": "Genesis 31:53",
-  "url": "https://he.wikisource.org/wiki/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA_%D7%9C%D7%90_%D7%A0%D7%92",
-  "retrieved": "2026-12-05",
-  "licence": "Hebrew Wikisource: public-domain text; page contributions CC BY-SA 4.0",
-  "version": "Hebrew Wikisource, vocalized edition",
+  "url": "https://www.sefaria.org/Genesis.31.53",
+  "retrieved": "2026-12-09",
+  "licence": "CC-BY-SA",
+  "version": "Miqra according to the Masorah",
   "text": "אֱלֹהֵי אַבְרָהָם וֵאלֹהֵי נָחוֹר יִשְׁפְּטוּ בֵינֵינוּ אֱלֹהֵי אֲבִיהֶם וַיִּשָּׁבַע יַעֲקֹב בְּפַחַד אָבִיו יִצְחָק.",
   "sha256": "fdcbfc3bd6cb75e45bb7f58eff133d32f42b88c2902becde50d884a46af1e64d"
 }

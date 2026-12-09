@@ -1,10 +1,10 @@
 {
   "work": "tanakh-he",
   "locus": "Genesis 17:11",
-  "url": "https://he.wikisource.org/wiki/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA_%D7%99%D7%96_%D7%99%D7%90",
-  "retrieved": "2026-12-05",
-  "licence": "Hebrew Wikisource: public-domain text; page contributions CC BY-SA 4.0",
-  "version": "Hebrew Wikisource, vocalized edition",
+  "url": "https://www.sefaria.org/Genesis.17.11",
+  "retrieved": "2026-12-09",
+  "licence": "CC-BY-SA",
+  "version": "Miqra according to the Masorah",
   "text": "וּנְמַלְתֶּם אֵת בְּשַׂר עׇרְלַתְכֶם וְהָיָה לְאוֹת בְּרִית בֵּינִי וּבֵינֵיכֶם.",
   "sha256": "bfe444ea344933a4e5cd9dcec772848c28c29b5bb58f020e82d230a9ac783cdd"
 }

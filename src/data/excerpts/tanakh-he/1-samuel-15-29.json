@@ -1,10 +1,10 @@
 {
   "work": "tanakh-he",
   "locus": "1 Samuel 15:29",
-  "url": "https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98%D7%95_%D7%9B%D7%98",
-  "retrieved": "2026-12-05",
-  "licence": "Hebrew Wikisource: public-domain text; page contributions CC BY-SA 4.0",
-  "version": "Hebrew Wikisource, vocalized edition",
+  "url": "https://www.sefaria.org/1_Samuel.15.29",
+  "retrieved": "2026-12-09",
+  "licence": "CC-BY-SA",
+  "version": "Miqra according to the Masorah",
   "text": "וְגַם נֵצַח יִשְׂרָאֵל לֹא יְשַׁקֵּר וְלֹא יִנָּחֵם כִּי לֹא אָדָם הוּא לְהִנָּחֵם.",
   "sha256": "9956398472167fff701f255d67bb598d74db3a198b9a8c059bd548acc7c20a27"
 }

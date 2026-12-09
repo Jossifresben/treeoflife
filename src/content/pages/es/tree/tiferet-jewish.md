@@ -34,7 +34,7 @@ En el libro, ese nombre tiene su propia puerta. Es la de Tiféret (<span lang="h
 
 Gikatilla explica también por qué la sefirá se llama así. Cuando Dios juzga a sus criaturas, dice, se pone la ropa que pide cada obra. Si se viste de bondad, el juicio sale para hacer el bien. Por eso toma un nombre u otro según lo pida la hora, y todas esas vestiduras se llaman *tiféret*. Lo apoya en el versículo de las vestiduras de Aarón, Éxodo 28:2:
 
-<blockquote lang="he" dir="rtl">וְעָשִׂיתָ בִגְדֵי קֹדֶשׁ לְאַהֲרֹן אָחִיךָ לְכָבוֹד וּלְתִפְאָרֶת.</blockquote>
+<blockquote lang="he" dir="rtl">וְעָשִׂיתָ בִגְדֵי־קֹדֶשׁ לְאַהֲרֹן אָחִיךָ לְכָבוֹד וּלְתִפְאָרֶת.</blockquote>
 
 > Y harás vestidos sagrados á Aarón tu hermano, para honra y hermosura.
 

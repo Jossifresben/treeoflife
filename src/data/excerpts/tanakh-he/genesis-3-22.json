@@ -1,10 +1,10 @@
 {
   "work": "tanakh-he",
   "locus": "Genesis 3:22",
-  "url": "https://he.wikisource.org/wiki/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA_%D7%92_%D7%9B%D7%91",
-  "retrieved": "2026-12-05",
-  "licence": "Hebrew Wikisource: public-domain text; page contributions CC BY-SA 4.0",
-  "version": "Hebrew Wikisource, vocalized edition",
-  "text": "וַיֹּאמֶר יְהֹוָה אֱלֹהִים הֵן הָאָדָם הָיָה כְּאַחַד מִמֶּנּוּ לָדַעַת טוֹב וָרָע וְעַתָּה פֶּן יִשְׁלַח יָדוֹ וְלָקַח גַּם מֵעֵץ הַחַיִּים וְאָכַל וָחַי לְעֹלָם.",
-  "sha256": "eebddb4099e67eabb40c0f8480194bc6b0d9eceacbda8846fef2c2c9204cdb2b"
+  "url": "https://www.sefaria.org/Genesis.3.22",
+  "retrieved": "2026-12-09",
+  "licence": "CC-BY-SA",
+  "version": "Miqra according to the Masorah",
+  "text": "וַיֹּאמֶר יְהֹוָה אֱלֹהִים הֵן הָאָדָם הָיָה כְּאַחַד מִמֶּנּוּ לָדַעַת טוֹב וָרָע וְעַתָּה פֶּן־יִשְׁלַח יָדוֹ וְלָקַח גַּם מֵעֵץ הַחַיִּים וְאָכַל וָחַי לְעֹלָם.",
+  "sha256": "f743af8a3f739c52eaa108f7fa364e7297b3d756b3057287612327cbe009c0cf"
 }

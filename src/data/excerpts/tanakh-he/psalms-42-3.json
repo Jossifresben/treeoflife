@@ -1,10 +1,10 @@
 {
   "work": "tanakh-he",
   "locus": "Psalms 42:3",
-  "url": "https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9E%D7%91_%D7%92",
-  "retrieved": "2026-12-05",
-  "licence": "Hebrew Wikisource: public-domain text; page contributions CC BY-SA 4.0",
-  "version": "Hebrew Wikisource, vocalized edition",
+  "url": "https://www.sefaria.org/Psalms.42.3",
+  "retrieved": "2026-12-09",
+  "licence": "CC-BY-SA",
+  "version": "Miqra according to the Masorah",
   "text": "צָמְאָה נַפְשִׁי לֵאלֹהִים לְאֵל חָי מָתַי אָבוֹא וְאֵרָאֶה פְּנֵי אֱלֹהִים.",
   "sha256": "89a8eb9a543e699357d4173260086340ad27022fc6a940e702c3460080952b3d"
 }

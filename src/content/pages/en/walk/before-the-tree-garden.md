@@ -20,7 +20,7 @@ drafted_on: "2026-12-06"
 ---
 In Genesis, God makes the trees of the garden grow out of the ground, pleasant to the sight and good for food. Two of them have names. Genesis 2:9 tells it. First comes the Hebrew; below it, *The Holy Scriptures*, the 1917 translation of the Jewish Publication Society (JPS), in an older English. If you don’t read Hebrew, the translation is enough.
 
-<blockquote lang="he" dir="rtl">וַיַּצְמַח יְהֹוָה אֱלֹהִים מִן הָאֲדָמָה כׇּל עֵץ נֶחְמָד לְמַרְאֶה וְטוֹב לְמַאֲכָל וְעֵץ הַחַיִּים בְּתוֹךְ הַגָּן וְעֵץ הַדַּעַת טוֹב וָרָע.</blockquote>
+<blockquote lang="he" dir="rtl">וַיַּצְמַח יְהֹוָה אֱלֹהִים מִן־הָאֲדָמָה כׇּל־עֵץ נֶחְמָד לְמַרְאֶה וְטוֹב לְמַאֲכָל וְעֵץ הַחַיִּים בְּתוֹךְ הַגָּן וְעֵץ הַדַּעַת טוֹב וָרָע.</blockquote>
 
 > And out of the ground made the LORD God to grow every tree that is pleasant to the sight, and good for food; the tree of life also in the midst of the garden, and the tree of the knowledge of good and evil.
 

@@ -36,7 +36,7 @@ drafted_on: "2026-12-06"
 ---
 El Pardes Rimonim da nombre a cuatro mundos: Atsilut, Beriá (<span lang="he" dir="rtl">בריאה</span>), Yetsirá (<span lang="he" dir="rtl">יצירה</span>) y Asiyá (<span lang="he" dir="rtl">עשיה</span>). Cada uno, según Cordovero, está más a la vista que el anterior, y el último es el más espeso. El orden de los tres últimos lo encuentra en un solo versículo, Isaías 43:7:
 
-<blockquote lang="he" dir="rtl">כֹּל הַנִּקְרָא בִשְׁמִי וְלִכְבוֹדִי בְּרָאתִיו יְצַרְתִּיו אַף עֲשִׂיתִיו.</blockquote>
+<blockquote lang="he" dir="rtl">כֹּל הַנִּקְרָא בִשְׁמִי וְלִכְבוֹדִי בְּרָאתִיו יְצַרְתִּיו אַף־עֲשִׂיתִיו.</blockquote>
 
 > Todos los llamados de mi nombre; para gloria mía los críe, los formé y los hice.
 

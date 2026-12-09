@@ -31,6 +31,21 @@ const inlineText = (html) => squash(decodeEntities(html.replace(/<br\s*\/?>/gi, 
 
 const flatten = (t) => (Array.isArray(t) ? t.flatMap(flatten) : typeof t === 'string' ? [t] : []);
 
+/**
+ * A cantillated Hebrew verse (Miqra according to the Masorah, as Sefaria serves it) to its vowelled text, as Hebrew
+ * Wikisource's vocalized edition gives it, but with the maqaf (U+05BE) kept: the parashah mark ({פ}, {ס}) goes, the
+ * accents (U+0591–05AF) and meteg (U+05BD) go, the paseq (U+05C0) goes with the space before it, and sof pasuq (U+05C3)
+ * becomes a full stop. NFC, so the stored text compares equal to the same verse typed elsewhere.
+ */
+export const vowelsOnly = (html) => squash(decodeEntities(html
+  .replace(/<span class="mam-spi-[^"]*">[^<]*<\/span>/g, '')
+  .replace(/<br\s*\/?>/gi, ' ')
+  .replace(/<[^>]*>/g, ''))
+  .replace(/[֑-ֽ֯]/g, '')
+  .replace(/\s*׀/g, '')
+  .replace(/׃/g, '.'))
+  .normalize('NFC');
+
 /** OCR line-end hyphens joined: a letter, "-", the line end, a letter become the two letters ("con-\ntraries" is "contraries"). */
 export const joinHyphens = (t) => t.replace(/(\p{L})-[ \t]*\r?\n[ \t]*(\p{L})/gu, '$1$2');
 
@@ -218,7 +233,7 @@ export async function buildExcerpt({ work, locus, quote, through, fetch: fetchFn
     const html = flatten(v?.text).map(noNotes);
     const left = html.find((h) => /<[^>]*\bfootnote/i.test(h));
     if (left) throw new Error(`${api}: a footnote is left in the verse after the notes were taken out: ${left}`);
-    text = html.map(inlineText).filter(Boolean).join('\n');
+    text = html.map(r.marks === 'vowels' ? vowelsOnly : inlineText).filter(Boolean).join('\n');
     if (v?.license) licence = v.license;
     version = v?.versionTitle || undefined;
     url = `https://www.sefaria.org/${encodeURIComponent(`${name.replace(/ /g, '_')}.${chapter}.${verse}`)}`;

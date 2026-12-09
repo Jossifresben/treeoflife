@@ -1,10 +1,10 @@
 {
   "work": "tanakh-he",
   "locus": "Exodus 28:2",
-  "url": "https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%AA_%D7%9B%D7%97_%D7%91",
-  "retrieved": "2026-12-05",
-  "licence": "Hebrew Wikisource: public-domain text; page contributions CC BY-SA 4.0",
-  "version": "Hebrew Wikisource, vocalized edition",
-  "text": "וְעָשִׂיתָ בִגְדֵי קֹדֶשׁ לְאַהֲרֹן אָחִיךָ לְכָבוֹד וּלְתִפְאָרֶת.",
-  "sha256": "da8d59a3729f53bb46dc6ab7d15b6fd78d77bff342bd700fcddc7f8917d433b7"
+  "url": "https://www.sefaria.org/Exodus.28.2",
+  "retrieved": "2026-12-09",
+  "licence": "CC-BY-SA",
+  "version": "Miqra according to the Masorah",
+  "text": "וְעָשִׂיתָ בִגְדֵי־קֹדֶשׁ לְאַהֲרֹן אָחִיךָ לְכָבוֹד וּלְתִפְאָרֶת.",
+  "sha256": "05fd4085b787ae62c14c4fc44a6d1d3ae567f5dbc74ed43e03c38b80a6d577c7"
 }

@@ -9,6 +9,8 @@ export type Work = {
   kind: 'primary' | 'reference' | 'snapshot';
   tradition: 'jewish' | 'western' | 'modern' | 'bible';
   title: { es: string; en: string };
+  // A Bible text's short name, for the one source entry a verse and its translation share (critique of 2026-12-09, item 10).
+  short?: { es: string; en: string };
   author?: { es: string; en: string };
   edition?: string;
   // When the work first appeared, as Wikidata gives it (spec §4, ruling R34): the item, the property read (publication
@@ -20,7 +22,8 @@ export type Work = {
   licence_note?: string;
   retrieve?:
     // `verses: 'bible'` is a Bible translation (JPS 1917): the locus is the verse itself ("Genesis 31:53"), not a node of `index`.
-    | { route: 'sefaria'; index: string; version?: string; verses?: 'bible' }
+    // `marks: 'vowels'` (the Hebrew Bible): the accents are taken off a cantillated text and the maqaf kept (vowelsOnly).
+    | { route: 'sefaria'; index: string; version?: string; verses?: 'bible'; marks?: 'vowels' }
     // A Bible book on Wikisource: `verses` names the deterministic mapper from a locus ("Genesis 2:9") to its page.
     | { route: 'wikisource'; lang: 'he' | 'es'; verses: 'he' | 'rv1909' }
     // A book Wikisource builds from its scan's pages (Waite): `parts` maps the first part of a locus ("Part II") to the

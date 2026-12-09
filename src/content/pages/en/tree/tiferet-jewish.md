@@ -34,7 +34,7 @@ In the book, that name has its own gate. It is the gate of Tiferet (<span lang="
 
 Gikatilla also explains why the sefirah bears this name. When God judges his creatures, Gikatilla says, he puts on the clothing each act calls for. If he dresses in kindness, the judgment goes out to do good. So he takes one name or another as the hour requires, and all those garments are called *tiferet*. He grounds this in the verse about Aaron’s garments, Exodus 28:2:
 
-<blockquote lang="he" dir="rtl">וְעָשִׂיתָ בִגְדֵי קֹדֶשׁ לְאַהֲרֹן אָחִיךָ לְכָבוֹד וּלְתִפְאָרֶת.</blockquote>
+<blockquote lang="he" dir="rtl">וְעָשִׂיתָ בִגְדֵי־קֹדֶשׁ לְאַהֲרֹן אָחִיךָ לְכָבוֹד וּלְתִפְאָרֶת.</blockquote>
 
 > And thou shalt make holy garments for Aaron thy brother, for splendour and for beauty.
 

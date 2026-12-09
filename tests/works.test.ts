@@ -105,8 +105,8 @@ test('schema rejects a locus on a reference work', () => {
   expect(pageSchema.safeParse({ ...validSefirah, sources: [{ work: 'scholem-major-trends', locus: 'p. 3' }] }).success).toBe(false);
   expect(pageSchema.safeParse({ ...validSefirah, sources: [{ work: 'scholem-major-trends' }] }).success).toBe(true);
 });
-test('the two Wikisource works name their verse mapper', () => {
-  expect(workById('tanakh-he').retrieve).toEqual({ route: 'wikisource', lang: 'he', verses: 'he' });
+test('the Hebrew verses come from Miqra according to the Masorah, vowels and maqaf; the Reina-Valera from Wikisource', () => {
+  expect(workById('tanakh-he').retrieve).toEqual({ route: 'sefaria', index: 'Bible', verses: 'bible', version: 'hebrew|Miqra according to the Masorah', marks: 'vowels' });
   expect(workById('rv1909').retrieve).toEqual({ route: 'wikisource', lang: 'es', verses: 'rv1909' });
 });
 test('every url-route work has a text_url that is a plain-text archive.org download', () => {

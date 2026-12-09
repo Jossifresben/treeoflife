@@ -1,10 +1,10 @@
 {
   "work": "tanakh-he",
   "locus": "Isaiah 43:7",
-  "url": "https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%9E%D7%92_%D7%96",
-  "retrieved": "2026-12-06",
-  "licence": "Hebrew Wikisource: public-domain text; page contributions CC BY-SA 4.0",
-  "version": "Hebrew Wikisource, vocalized edition",
-  "text": "כֹּל הַנִּקְרָא בִשְׁמִי וְלִכְבוֹדִי בְּרָאתִיו יְצַרְתִּיו אַף עֲשִׂיתִיו.",
-  "sha256": "cdc9d1f6bcac14c7a399e524dc758673f42cc329f6c60fdc68e0c671fe2581b9"
+  "url": "https://www.sefaria.org/Isaiah.43.7",
+  "retrieved": "2026-12-09",
+  "licence": "CC-BY-SA",
+  "version": "Miqra according to the Masorah",
+  "text": "כֹּל הַנִּקְרָא בִשְׁמִי וְלִכְבוֹדִי בְּרָאתִיו יְצַרְתִּיו אַף־עֲשִׂיתִיו.",
+  "sha256": "bc0ffd80e03b6ef439b1b8dd409ffb6b029c8a044f6dea4e35ba3f762313acb1"
 }

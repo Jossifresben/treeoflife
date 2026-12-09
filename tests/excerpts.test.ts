@@ -91,6 +91,24 @@ test('sefaria: no text refuses', async () => {
   await expect(buildExcerpt({ work: { id: 'w', retrieve: { route: 'sefaria', index: 'X' } }, locus: '1', fetch: fakeFetch(body).f, now: NOW })).rejects.toThrow(/no text/i);
 });
 
+// The Hebrew verses (critique of 2026-12-09, item 9): Hebrew Wikisource's vocalized edition drops the maqaf by policy
+// (ויקיטקסט:מקרא), so the verses come from the cantillated edition it is made from, Miqra according to the Masorah, on
+// Sefaria, with the accents taken off and the maqaf kept.
+const MAM = { id: 'tanakh-he', retrieve: { route: 'sefaria', index: 'Bible', verses: 'bible', version: 'hebrew|Miqra according to the Masorah', marks: 'vowels' } };
+test('sefaria bible, vowels only: the maqaf stays; accents, meteg and the parashah mark go; sof pasuq is a full stop', async () => {
+  const { f, calls } = fakeFetch(rec('sefaria-mam-proverbs-3-18.json'));
+  const e = await buildExcerpt({ work: MAM, locus: 'Proverbs 3:18', fetch: f, now: NOW });
+  expect(calls[0].url).toBe('https://www.sefaria.org/api/v3/texts/Proverbs%203%3A18?version=hebrew%7CMiqra%20according%20to%20the%20Masorah');
+  expect(e.text).toBe('עֵץ־חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ וְתֹמְכֶיהָ מְאֻשָּׁר.'.normalize('NFC'));
+  expect(e).toMatchObject({ version: 'Miqra according to the Masorah', licence: 'CC-BY-SA', url: 'https://www.sefaria.org/Proverbs.3.18' });
+  expect(e.sha256).toBe(sha(e.text));
+});
+test('sefaria bible, vowels only: the paseq goes with the space before it', async () => {
+  const e = await buildExcerpt({ work: MAM, locus: 'Genesis 3:22', fetch: fakeFetch(rec('sefaria-mam-genesis-3-22.json')).f, now: NOW });
+  expect(e.text).toBe('וַיֹּאמֶר יְהֹוָה אֱלֹהִים הֵן הָאָדָם הָיָה כְּאַחַד מִמֶּנּוּ לָדַעַת טוֹב וָרָע וְעַתָּה פֶּן־יִשְׁלַח יָדוֹ וְלָקַח גַּם מֵעֵץ הַחַיִּים וְאָכַל וָחַי לְעֹלָם.'.normalize('NFC'));
+  expect(e.text).not.toMatch(/[֑-ֽ֯׀׃]/);
+});
+
 test('wikisource he: stores the vocalized edition only', async () => {
   const { f, calls } = fakeFetch(rec('wikisource-he-proverbs-3-18.json'));
   const work = { id: 'tanakh-he', retrieve: { route: 'wikisource', lang: 'he', verses: 'he' } };

@@ -20,7 +20,7 @@ drafted_on: "2026-12-05"
 ---
 En el Génesis, Dios hace brotar de la tierra los árboles del jardín, hermosos de ver y buenos para comer. Dos de ellos llevan nombre. Lo cuenta Génesis 2:9. Primero va el hebreo; debajo, la Biblia de Reina-Valera en su revisión de 1909, con la ortografía de entonces. Si no lees hebreo, con la traducción basta.
 
-<blockquote lang="he" dir="rtl">וַיַּצְמַח יְהֹוָה אֱלֹהִים מִן הָאֲדָמָה כׇּל עֵץ נֶחְמָד לְמַרְאֶה וְטוֹב לְמַאֲכָל וְעֵץ הַחַיִּים בְּתוֹךְ הַגָּן וְעֵץ הַדַּעַת טוֹב וָרָע.</blockquote>
+<blockquote lang="he" dir="rtl">וַיַּצְמַח יְהֹוָה אֱלֹהִים מִן־הָאֲדָמָה כׇּל־עֵץ נֶחְמָד לְמַרְאֶה וְטוֹב לְמַאֲכָל וְעֵץ הַחַיִּים בְּתוֹךְ הַגָּן וְעֵץ הַדַּעַת טוֹב וָרָע.</blockquote>
 
 > Y había Jehová Dios hecho nacer de la tierra todo árbol delicioso á la vista, y bueno para comer: también el árbol de vida en medio del huerto, y el árbol de ciencia del bien y del mal.
 
