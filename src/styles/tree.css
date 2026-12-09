@@ -101,7 +101,7 @@
 .tree-index [lang='he'] { font-size: 1.15em; }
 .tree-index .tarot i { font-style: italic; }
 
-/* The Hasidism lens (critique of 2026-12-09, item 1): each sefirah's power of the soul beside it in the list, in one
+/* The Hasidism lens (Jossi, 2026-12-09): each sefirah's power of the soul beside it in the list, in one
    column for the longer lines; no letters on the drawing and no list of paths, since this lens gives the paths nothing. */
 .tree-index .soul { display: none; word-spacing: normal; }
 [data-tree][data-lens='inner'] .tree-index .soul { display: inline; }
@@ -111,7 +111,7 @@
 /* The Tanya counts Da'at among the ten (its note): this lens draws it whole, not dashed. */
 [data-tree][data-lens='inner'] .tree-svg .node.daat circle { fill: var(--node-fill); stroke-dasharray: none; }
 
-/* Kircher's plate draws ten circles and no Da'at (critique item 16), so the tree drawn after it leaves Da'at out. */
+/* Kircher's plate draws ten circles and no Da'at, so the tree drawn after it leaves Da'at out. */
 [data-tree][data-layout='kircher'] .tree-svg .node.daat { display: none; }
 
 /* The notes under the lists (Tree.astro): each shows in the lenses its data-note-lens names. */
@@ -161,7 +161,7 @@
     position: sticky;
     top: var(--space-4);
     margin-block: 0;
-    /* Malkhut in the first screen, under the header (a 1512×797 window cut it in half: critique item 17). */
+    /* Malkhut in the first screen, under the header (a 1512×797 window cut it in half). */
     max-height: calc(100svh - var(--above-main) - var(--space-4));
   }
 }

@@ -141,7 +141,7 @@
 }
 
 @media (min-width: 64rem) {
-  /* The pane fits the first screen, under the header and the bar, so Malkhut is not cut (critique item 17). */
+  /* The pane fits the first screen, under the header and the bar, so Malkhut is not cut. */
   .walk-page { --pane: calc(100svh - var(--above-main) - var(--walk-bar) - var(--space-4)); }
   .walk {
     display: grid;

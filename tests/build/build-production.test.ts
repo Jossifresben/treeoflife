@@ -255,7 +255,7 @@ describe('production', () => {
     expect(lenses.inner.links.hesed).toBe('/en/tree/chesed/hasidism/');
     expect(lenses.western.links.hesed).toBe('/en/tree/chesed/');
     expect(lenses.western.links.aleph).toBe('/en/tree/aleph/hermetic/');
-    // The Hasidism lens gives the paths nothing (critique of 2026-12-09, item 1): its lines link nowhere.
+    // The Hasidism lens gives the paths nothing (Jossi, 2026-12-09): its lines link nowhere.
     expect(lenses.inner.links.aleph).toBeNull();
     for (const l of ['jewish', 'inner', 'western']) {
       expect(lenses[l].links.gevurah).toBeNull();

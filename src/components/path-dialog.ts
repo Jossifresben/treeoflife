@@ -1,7 +1,7 @@
 // The window on a path (home page). PathDialog.astro renders each published letter entry once, into a <template> keyed by
 // its lens and letter ("western:aleph", "jewish:aleph"); this island opens the one for the path the reader clicks, its row
 // in the list or its line in the drawing, in a modal <dialog>. The Hermetic lens opens its Hermetic entries, the Kabbalah
-// lens the Kabbalah ones, from Sefer Yetzirah; the Hasidism lens gives the paths nothing (critique of 2026-12-09). It closes
+// lens the Kabbalah ones, from Sefer Yetzirah; the Hasidism lens gives the paths nothing (Jossi, 2026-12-09). It closes
 // on Esc (the browser's own), on its close button and on a click outside it. Without JS, or with a modifier key or another
 // button, the link goes to the letter's own page as any link does.
 import type { Lens } from '../lib/lenses';

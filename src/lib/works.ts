@@ -9,8 +9,7 @@ export type Work = {
   kind: 'primary' | 'reference' | 'snapshot';
   tradition: 'jewish' | 'western' | 'modern' | 'bible';
   title: { es: string; en: string };
-  // A short name: a Bible text's, for the one source entry a verse and its translation share (critique of 2026-12-09,
-  // item 10); another work's, for a citation inside a sentence's parentheses (the tree page's notes), where its full
+  // A short name: a Bible text's, for the one source entry a verse and its translation share; another work's, for a citation inside a sentence's parentheses (the tree page's notes), where its full
   // title's own parentheses would nest.
   short?: { es: string; en: string };
   author?: { es: string; en: string };
@@ -94,7 +93,7 @@ function referenceLine(lang: Lang, w: Work): string {
 }
 
 /**
- * The entries of a text's source list (critique of 2026-12-09, item 10), in the order the page cites them. A Hebrew
+ * The entries of a text's source list, in the order the page cites them. A Hebrew
  * verse and the translation cited right after it are one entry, «Genesis 2:9 (Hebrew: …; English: JPS 1917)», with the
  * translation's own verse where its numbering differs. A reference work names its author and year. Numeric loci of one
  * work cited in a row share one entry. The rest is citeLine.

@@ -38,7 +38,7 @@ describe('the window on a path', () => {
   // The tree draws the Kabbalah lens; the island applies another lens's link table (tree.ts). In the Kabbalah and
   // Hermetic lenses every path is a link to its letter's page in that lens. A click the window does not take (a modifier,
   // another button) follows that link, so each one must lead to a built page. The Hasidism lens gives the paths nothing
-  // (critique of 2026-12-09, item 1): there no path links anywhere.
+  // (Jossi, 2026-12-09): there no path links anywhere.
   const PAGE_LENS = { western: 'western', jewish: 'jewish' } as const;
   test.each(cases)('%s: in each %s lens, every path links to its built letter page, and none in Hasidism', (build, lang) => {
     const lenses = dataAttr(home(build, lang), 'lenses') as Record<string, { links: Record<string, string | null> }>;

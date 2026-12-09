@@ -91,7 +91,7 @@ test('sefaria: no text refuses', async () => {
   await expect(buildExcerpt({ work: { id: 'w', retrieve: { route: 'sefaria', index: 'X' } }, locus: '1', fetch: fakeFetch(body).f, now: NOW })).rejects.toThrow(/no text/i);
 });
 
-// The Hebrew verses (critique of 2026-12-09, item 9): Hebrew Wikisource's vocalized edition drops the maqaf by policy
+// The Hebrew verses: Hebrew Wikisource's vocalized edition drops the maqaf by policy
 // (ויקיטקסט:מקרא), so the verses come from the cantillated edition it is made from, Miqra according to the Masorah, on
 // Sefaria, with the accents taken off and the maqaf kept.
 const MAM = { id: 'tanakh-he', retrieve: { route: 'sefaria', index: 'Bible', verses: 'bible', version: 'hebrew|Miqra according to the Masorah', marks: 'vowels' } };

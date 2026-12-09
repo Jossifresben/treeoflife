@@ -35,8 +35,8 @@ const page = (id: string, lens: Lens) => {
   return d ? urlOf(d) : null;
 };
 const ids = [...sefirot.map((s) => s.id), ...letters.map((l) => l.id)];
-// The Hasidism lens reads the sefirot as powers of the soul and gives the paths nothing of its own (critique of
-// 2026-12-09, item 1): there its lines link nowhere, rather than to the Kabbalah lens's Sefer Yetzirah pages.
+// The Hasidism lens reads the sefirot as powers of the soul and gives the paths nothing of its own (Jossi,
+// 2026-12-09): there its lines link nowhere, rather than to the Kabbalah lens's Sefer Yetzirah pages.
 const letterIds = new Set(letters.map((l) => l.id));
 const lenses = Object.fromEntries(LENSES.map((l) => [l, {
   layout: layoutForLens(l),
@@ -62,7 +62,7 @@ const texts = Object.fromEntries(LENSES.map((lens) => [lens, Object.fromEntries(
 
 const shown = layouts[lenses.jewish.layout]!;
 
-// The notes under the lists (critique of 2026-12-09, items 1, 4, 5 and 16), each shown in the lenses it names
+// The notes under the lists, each shown in the lenses it names
 // (data-note-lens, tree.css). Every work, locus and planet in them comes from the layout files, the image records and
 // the excerpt store; only the wording is the strings'.
 const withAuthor = (s: { work: string; locus?: string }) => {
@@ -140,7 +140,7 @@ const links = lenses.jewish.links;
         <stop offset="1" stop-opacity="0" />
       </radialGradient>
     </defs>
-    {/* Ein Sof above Keter: a tight halo, not a wide blur (critique of 2026-12-09, item 17). The viewBox runs from its
+    {/* Ein Sof above Keter: a tight halo, not a wide blur. The viewBox runs from its
         top edge to just below Malkhut's name. */}
     <ellipse class="ein-sof" cx="300" cy="-2" rx="120" ry="28" fill="url(#tree-ein-sof)" aria-hidden="true" />
     {shown.paths.map((p) => {

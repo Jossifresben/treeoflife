@@ -64,7 +64,7 @@ type Source = { work: string; locus?: string | number };
 
 /**
  * The English verse at a Hebrew locus: the JPS 1917 as Sefaria serves it, or, where Sefaria's text differs from the
- * printed book, the printing's (jps1917-print; critique of 2026-12-09, item 8: Proverbs 3:18, «holdeth»).
+ * printed book, the printing's (jps1917-print: Proverbs 3:18, «holdeth»).
  */
 export const jpsWork = (locus: string) => (existsSync(excerptPath('jps1917-print', locus)) ? 'jps1917-print' : 'jps1917');
 

@@ -44,7 +44,7 @@ test('citeLine gives a Bible locus its book name in the page language', () => {
   expect(citeLine('es', { work: 'tanakh-he', locus: 'Isaiah 43:7' })).toMatch(/, Isaías 43:7$/);
   expect(citeLine('es', { work: 'rv1909', locus: '1 Chronicles 29:11' })).toMatch(/, 1 Crónicas 29:11$/);
 });
-// The source list under a text (critique of 2026-12-09, item 10): a verse and its translation are one entry, and a
+// The source list under a text: a verse and its translation are one entry, and a
 // reference work names its author and year.
 test('sourceList joins a Hebrew verse and the translation after it into one entry', () => {
   expect(sourceList('en', [{ work: 'tanakh-he', locus: 'Genesis 2:9' }, { work: 'jps1917', locus: 'Genesis 2:9' }]))

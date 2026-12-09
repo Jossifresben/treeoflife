@@ -29,7 +29,7 @@
   --space-4: 1rem;
   --space-6: 1.5rem;
   /* What stands above a page's first block before it scrolls: the site header (about 4.2rem) and main's top padding
-     (--space-6). The home tree and the story's pane subtract it to fit the first screen (critique of 2026-12-09, item 17). */
+     (--space-6). The home tree and the story's pane subtract it to fit the first screen. */
   --above-main: 5.75rem;
   --space-8: 2rem;
   --space-12: 3rem;
