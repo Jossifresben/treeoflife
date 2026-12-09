@@ -14,7 +14,7 @@ sources:
     locus: Genesis 2:9
   - work: tanakh-he
     locus: Proverbs 3:18
-  - work: jps1917
+  - work: jps1917-print
     locus: Proverbs 3:18
   - work: scholem-major-trends
 status: approved

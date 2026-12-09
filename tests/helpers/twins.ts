@@ -62,9 +62,15 @@ const spanishIn = (s: string) => { const t = otherLanguagesOut(s); return SPANIS
 
 type Source = { work: string; locus?: string | number };
 
-/** The Spanish sources as the English page cites them: each rv1909 locus becomes jps1917 at the locus of the tanakh-he entry before it. */
+/**
+ * The English verse at a Hebrew locus: the JPS 1917 as Sefaria serves it, or, where Sefaria's text differs from the
+ * printed book, the printing's (jps1917-print; critique of 2026-12-09, item 8: Proverbs 3:18, «holdeth»).
+ */
+export const jpsWork = (locus: string) => (existsSync(excerptPath('jps1917-print', locus)) ? 'jps1917-print' : 'jps1917');
+
+/** The Spanish sources as the English page cites them: each rv1909 locus becomes the JPS verse (jpsWork) at the locus of the tanakh-he entry before it. */
 const expectedSources = (es: Source[]): Array<{ work: string; locus?: string }> =>
-  es.map((s, i) => (s.work === 'rv1909' ? { work: 'jps1917', locus: String(es[i - 1]?.locus) } : { work: s.work, locus: s.locus === undefined ? undefined : String(s.locus) }));
+  es.map((s, i) => (s.work === 'rv1909' ? { work: jpsWork(String(es[i - 1]?.locus)), locus: String(es[i - 1]?.locus) } : { work: s.work, locus: s.locus === undefined ? undefined : String(s.locus) }));
 const showSources = (l: Array<{ work: string; locus?: string | number }>) => l.map((s) => `${s.work} ${s.locus ?? ''}`.trim()).join('; ');
 
 /** Ruling B3: the whole page keeps between 0.75 and 1.15 times the Spanish word count. */
@@ -233,9 +239,10 @@ export function quoteProblems(en: Page, read: (path: string) => Excerpt | null):
     if (lang === 'en') {
       if (!foundIn(hit.excerpt.text, translation)) out.push(`${en.file}: the English under the quote "${short(quote)}" is not the text of ${where}`);
     } else if (hit.work === 'tanakh-he') {
-      const jps = read(excerptPath('jps1917', hit.locus));
-      if (!jps) out.push(`${en.file}: no jps1917 excerpt at ${hit.locus} for the verse under ${where}`);
-      else if (!foundIn(jps.text, translation)) out.push(`${en.file}: the English under the verse ${where} is not the jps1917 text at ${hit.locus}`);
+      const jw = jpsWork(hit.locus);
+      const jps = read(excerptPath(jw, hit.locus));
+      if (!jps) out.push(`${en.file}: no ${jw} excerpt at ${hit.locus} for the verse under ${where}`);
+      else if (!foundIn(jps.text, translation)) out.push(`${en.file}: the English under the verse ${where} is not the ${jw} text at ${hit.locus}`);
     } else if (!hit.excerpt.translation?.en || !foundIn(hit.excerpt.translation.en, translation)) {
       out.push(`${en.file}: the English under the quote "${short(quote)}" is not the translation.en of ${where}`);
     }

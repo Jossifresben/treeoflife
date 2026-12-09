@@ -24,7 +24,7 @@ sources:
     locus: Proverbs 3:13
   - work: tanakh-he
     locus: Proverbs 3:18
-  - work: jps1917
+  - work: jps1917-print
     locus: Proverbs 3:18
 status: approved
 drafted_by: claude-opus-5-5
@@ -48,7 +48,7 @@ The tree of life appears again in the book of Proverbs. There the subject is wis
 
 <blockquote lang="he" dir="rtl">עֵץ־חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ וְתֹמְכֶיהָ מְאֻשָּׁר.</blockquote>
 
-> She is a tree of life to them that lay hold upon her, And happy is every one that holdest her fast.
+> She is a tree of life to them that lay hold upon her, And happy is every one that holdeth her fast.
 
 In Genesis, a flaming sword keeps the way to the tree of life. In Proverbs, the tree of life is wisdom, within reach of whoever lays hold of her.
 
