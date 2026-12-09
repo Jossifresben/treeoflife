@@ -255,7 +255,8 @@ describe('production', () => {
     expect(lenses.inner.links.hesed).toBe('/en/tree/chesed/hasidism/');
     expect(lenses.western.links.hesed).toBe('/en/tree/chesed/');
     expect(lenses.western.links.aleph).toBe('/en/tree/aleph/hermetic/');
-    expect(lenses.inner.links.aleph).toBe('/en/tree/aleph/');
+    // The Hasidism lens gives the paths nothing (critique of 2026-12-09, item 1): its lines link nowhere.
+    expect(lenses.inner.links.aleph).toBeNull();
     for (const l of ['jewish', 'inner', 'western']) {
       expect(lenses[l].links.gevurah).toBeNull();
       expect(lenses[l].links.tiferet).toBeNull();
@@ -267,10 +268,16 @@ describe('production', () => {
     expect(texts.jewish.gra.he.title).toMatch(/árbol del Gra.*Biná y Tiféret/);
     expect(texts.jewish.kircher.he.title).toMatch(/árbol de Kircher.*Jojmá y Tiféret/);
     expect(texts.jewish.kircher.he.title).toContain('Aries');
-    for (const lens of ['jewish', 'inner', 'western'])
+    for (const lens of ['jewish', 'western'])
       for (const layout of ['gra', 'kircher'])
         for (const [id, { title }] of Object.entries<{ title: string }>(texts[lens][layout]))
           expect(title.match(/árbol de(l Gra| Kircher)/g), `${lens} ${layout} ${id}`).toHaveLength(1);
+    // The Hasidism lens names no tree, letter or attribution on a path: only the two sefirot it joins.
+    for (const layout of ['gra', 'kircher'])
+      for (const [id, { title, line }] of Object.entries<{ title: string; line: string }>(texts.inner[layout])) {
+        expect(title, `inner ${layout} ${id}`).toMatch(/^\S+ – \S+$/u);
+        expect(line).toBe(title);
+      }
   });
   test('the Hermetic lens names each path’s tarot card in its title and its list entry; the others do not', () => {
     for (const [lang, fool] of [['en', 'The Fool'], ['es', 'El Loco']] as const) {

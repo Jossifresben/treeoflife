@@ -15,7 +15,9 @@ import { loadLayout, type Layout, type LayoutId, type SefirahId } from '../lib/l
 import { LENSES, layoutForLens, type Lens } from '../lib/lenses';
 import { mode } from '../lib/mode';
 import { published } from '../lib/publish';
+import { readImages } from '../lib/images';
 import { urlOf } from '../lib/routes';
+import { citeLine, workById } from '../lib/works';
 import { DAAT_R, glyphPoints, NAME, NODE_R, point } from '../lib/tree-geometry';
 interface Props { lang: Lang; class?: string; variant?: 'home' | 'pane' }
 const { lang, class: className, variant = 'home' } = Astro.props;
@@ -33,9 +35,12 @@ const page = (id: string, lens: Lens) => {
   return d ? urlOf(d) : null;
 };
 const ids = [...sefirot.map((s) => s.id), ...letters.map((l) => l.id)];
+// The Hasidism lens reads the sefirot as powers of the soul and gives the paths nothing of its own (critique of
+// 2026-12-09, item 1): there its lines link nowhere, rather than to the Kabbalah lens's Sefer Yetzirah pages.
+const letterIds = new Set(letters.map((l) => l.id));
 const lenses = Object.fromEntries(LENSES.map((l) => [l, {
   layout: layoutForLens(l),
-  links: Object.fromEntries(ids.map((id) => [id, page(id, l) ?? page(id, 'jewish')])),
+  links: Object.fromEntries(ids.map((id) => [id, l === 'inner' && letterIds.has(id) ? null : page(id, l) ?? page(id, 'jewish')])),
 }])) as Record<Lens, { layout: LayoutId; links: Record<string, string | null> }>;
 
 const layouts: Partial<Record<LayoutId, Layout>> = {};
@@ -47,6 +52,7 @@ for (const id of ['gra', 'kircher'] as const) { const l = loadLayout(id); if (l)
 const texts = Object.fromEntries(LENSES.map((lens) => [lens, Object.fromEntries(Object.values(layouts).map((L) => [L.id, Object.fromEntries(L.paths.map((p) => {
   const [tree, a, b, attr] = [t(lang, `layout.${L.id}`), nm(p.from), nm(p.to), t(lang, `attr.${p.attribution}`)];
   const tarot = lens === 'western' && p.tarot ? t(lang, `tarot.${p.tarot}`) : null;
+  if (lens === 'inner') return [p.letter, { title: `${a} – ${b}`, line: `${a} – ${b}` }];
   return [p.letter, {
     title: `${nm(p.letter)}. ${fill(t(lang, 'letter.path'), { tree, a, b, attr })}${tarot ? ` ${t(lang, 'letter.tarot')}: ${tarot}.` : ''}`,
     line: `${nm(p.letter)}: ${a} – ${b} · ${attr}`,
@@ -55,6 +61,62 @@ const texts = Object.fromEntries(LENSES.map((lens) => [lens, Object.fromEntries(
 }))]))])) as Record<Lens, Record<LayoutId, Record<string, { title: string; line: string; tarot?: string }>>>;
 
 const shown = layouts[lenses.jewish.layout]!;
+
+// The notes under the lists (critique of 2026-12-09, items 1, 4, 5 and 16), each shown in the lenses it names
+// (data-note-lens, tree.css). Every work, locus and planet in them comes from the layout files, the image records and
+// the excerpt store; only the wording is the strings'.
+const withAuthor = (s: { work: string; locus?: string }) => {
+  const w = workById(s.work);
+  return `${w.author ? `${w.author[lang]}, ` : ''}${citeLine(lang, s)}`;
+};
+// A layout's drawing: the historical image that stands for it, with its locus and year, else the layout's source.
+const drawing = (L: Layout) => {
+  const img = readImages().find((i) => i.layout === L.id);
+  return img ? `${withAuthor({ work: img.work })}, ${img.locus[lang]}, ${img.year}` : withAuthor(L.source!);
+};
+// A layout's attributions: its attributions source, at its own locus or at the loci its supports give for that work.
+const attrOf = (L: Layout) => {
+  const a = L.attributions_source!;
+  const loci = a.locus ? [a.locus] : (L.supports ?? []).filter((s) => s.work === a.work).map((s) => s.locus);
+  return withAuthor({ work: a.work, locus: loci.join(', ') || undefined });
+};
+// The planet a layout gives ב, with the article English and Spanish put before the Sun and the Moon.
+const ARTICLE: Record<Lang, Record<string, string>> = { es: { moon: 'la', sun: 'el' }, en: { moon: 'the', sun: 'the' } };
+const planet = (id: string) => `${ARTICLE[lang][id] ? `${ARTICLE[lang][id]} ` : ''}${t(lang, `attr.${id}`)}`;
+const betOf = (L: Layout | undefined) => L?.paths.find((p) => p.letter === 'bet')?.attribution;
+// Sefer Yetzirah 4:5-11 as Sefaria gives it (the stored excerpt): «המליך אות ב' … וצר בו שבתי», ב is Saturn.
+const STD_BET = 'saturn';
+const allPages = await getCollection('pages');
+const live5 = published(allPages.map((e) => e.data), mode());
+// A link to a section of the story: its chapter's URL and the section's anchor, with the section's title.
+const sectionLink = (chapterId: string, sectionId: string) => {
+  const chapter = live5.find((d) => d.kind === 'chapter' && d.lang === lang && d.id === chapterId);
+  const section = live5.find((d) => d.kind === 'section' && d.lang === lang && d.id === sectionId);
+  if (!section) return '';
+  const title = 'title' in section ? section.title : sectionId;
+  return chapter ? `<a href="${urlOf(chapter)}#${sectionId}">${title}</a>` : title;
+};
+const notes: Partial<Record<LayoutId, string>> = {};
+const bets = { gra: betOf(layouts.gra), kircher: betOf(layouts.kircher) };
+// A layout without its sources (the test fixtures) gets no note.
+for (const L of Object.values(layouts).filter((L) => L.source && L.attributions_source)) {
+  const std = (L.supports ?? []).find((s) => s.work === 'sefer-yetzirah');
+  notes[L.id] = fill(t(lang, `tree.note.${L.id}`), {
+    source: drawing(L), attr: attrOf(L), std: std ? citeLine(lang, std) : '',
+    stdBet: planet(STD_BET), graBet: bets.gra ? planet(bets.gra) : '', kBet: bets.kircher ? planet(bets.kircher) : '',
+    link: sectionLink('where-it-came-from', 'where-it-came-from-golden-dawn'),
+  });
+}
+const tanya = citeLine(lang, { work: 'tanya', locus: 'Part I; Likkutei Amarim 3:1' });
+const sy14 = citeLine(lang, { work: 'sefer-yetzirah', locus: '1:4' });
+const ten = fill(t(lang, 'tree.note.ten'), { sy: sy14 });
+const noteDaat = `${ten} ${fill(t(lang, 'tree.note.daat'), { daat: nm('daat'), link: sectionLink('ten-lights', 'ten-lights-daat') })}`;
+const noteDaatKircher = `${ten} ${fill(t(lang, 'tree.note.daat.kircher'), { daat: nm('daat') })}`;
+const noteInner = fill(t(lang, 'tree.note.inner'), { tanya });
+const noteDaatInner = fill(t(lang, 'tree.note.daat.inner'), { tanya, daat: nm('daat'), hokhmah: nm('hokhmah'), binah: nm('binah') });
+// The power of the soul each sefirah is in the Hasidism lens, from its published page there (soul_power).
+const soul = Object.fromEntries(live.filter((d) => d.kind === 'sefirah' && 'lens' in d && d.lens === 'inner' && 'soul_power' in d && d.soul_power)
+  .map((d) => [d.id, (d as { soul_power: string }).soul_power]));
 // Each path's letter, drawn on its line. The home tree shows them (Jossi, 2026-12-06: «given that we list the paths and
 // their letters, why not show the letters in the paths on the diagram?»), with or without JS; in the walk they stay
 // hidden until a section asks for them (data-letters, tree.css).
@@ -62,7 +124,7 @@ const glyphAt = glyphPoints(shown);
 const glyphOf = Object.fromEntries(letters.map((l) => [l.id, l.glyph]));
 const links = lenses.jewish.links;
 ---
-<div class:list={['tree', className]} data-tree data-tree-mount={home ? undefined : 'manual'} data-letters={home ? '' : undefined} data-lens="jewish"
+<div class:list={['tree', className]} data-tree data-tree-mount={home ? undefined : 'manual'} data-letters={home ? '' : undefined} data-lens="jewish" data-layout={shown.id}
   data-layouts={JSON.stringify(layouts)} data-lenses={JSON.stringify(lenses)} data-texts={JSON.stringify(texts)}>
   {home && <slot name="title" />}
   {home && (
@@ -110,13 +172,17 @@ const links = lenses.jewish.links;
       <ul class="tree-index-sefirot" data-tree-list>
         {sefirot.map((s) => {
           const Tag = links[s.id] ? 'a' : 'span';
-          return <li><Tag data-id={s.id} href={links[s.id] ?? undefined}>{nm(s.id)}{' '}<span lang="he" dir="rtl">{s.he}</span></Tag></li>;
+          return <li><Tag data-id={s.id} href={links[s.id] ?? undefined}>{nm(s.id)}{' '}<span lang="he" dir="rtl">{s.he}</span></Tag>{soul[s.id] && <span class="soul"> · {soul[s.id]}</span>}</li>;
         })}
       </ul>
+      <p class="tree-note" data-note-lens="jewish" set:html={noteDaat} />
+      {layouts.kircher && <p class="tree-note" data-note-lens="western" set:html={noteDaatKircher} />}
+      <p class="tree-note" data-note-lens="inner" set:html={noteInner} />
+      <p class="tree-note" data-note-lens="inner" set:html={noteDaatInner} />
     </div>
   )}
   {home && (
-    <div class="tree-index">
+    <div class="tree-index tree-paths">
       <h2>{t(lang, 'tree.paths')}</h2>
       <ul class="tree-index-paths" data-tree-list>
         {letters.map((l) => {
@@ -124,6 +190,8 @@ const links = lenses.jewish.links;
           return <li><Tag data-id={l.id} href={links[l.id] ?? undefined}><span lang="he" dir="rtl">{l.glyph}</span>{' '}<span class="line">{texts.jewish[shown.id][l.id].line}</span><span class="tarot" hidden> · <i></i></span></Tag></li>;
         })}
       </ul>
+      {notes.gra && <p class="tree-note" data-note-lens="jewish" set:html={notes.gra} />}
+      {notes.kircher && <p class="tree-note" data-note-lens="western" set:html={notes.kircher} />}
     </div>
   )}
   {home && <LensImages lang={lang} />}

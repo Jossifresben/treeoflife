@@ -101,6 +101,23 @@
 .tree-index [lang='he'] { font-size: 1.15em; }
 .tree-index .tarot i { font-style: italic; }
 
+/* The Hasidism lens (critique of 2026-12-09, item 1): each sefirah's power of the soul beside it in the list, in one
+   column for the longer lines; no letters on the drawing and no list of paths, since this lens gives the paths nothing. */
+.tree-index .soul { display: none; word-spacing: normal; }
+[data-tree][data-lens='inner'] .tree-index .soul { display: inline; }
+[data-tree][data-lens='inner'] .tree-index-sefirot { columns: 1; }
+[data-tree][data-lens='inner'] .tree-svg .path .glyph,
+[data-tree][data-lens='inner'] .tree-paths { display: none; }
+
+/* Kircher's plate draws ten circles and no Da'at (critique item 16), so the tree drawn after it leaves Da'at out. */
+[data-tree][data-layout='kircher'] .tree-svg .node.daat { display: none; }
+
+/* The notes under the lists (Tree.astro): each shows in the lenses its data-note-lens names. */
+.tree-note { font-size: var(--text-xs); line-height: 1.5; color: var(--ink-2); margin: var(--space-3) 0 0; max-width: 65ch; }
+[data-tree][data-lens='jewish'] .tree-note:not([data-note-lens~='jewish']),
+[data-tree][data-lens='western'] .tree-note:not([data-note-lens~='western']),
+[data-tree][data-lens='inner'] .tree-note:not([data-note-lens~='inner']) { display: none; }
+
 /* Historical images beside the lens they belong to (LensImages.astro). Without JS every lens's group shows, under its
    lens's name. Once the island has made the lens buttons live (it unhides their group), only the current lens's group
    shows; a browser without :has() keeps showing them all, which is the no-JS page. */

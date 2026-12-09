@@ -1,7 +1,7 @@
 // The window on a path (home page). PathDialog.astro renders each published letter entry once, into a <template> keyed by
 // its lens and letter ("western:aleph", "jewish:aleph"); this island opens the one for the path the reader clicks, its row
-// in the list or its line in the drawing, in a modal <dialog>. The Hermetic lens opens its Hermetic entries; the Kabbalah
-// and Hasidism lenses both open the Kabbalah entries, from Sefer Yetzirah, since letters have no Hasidism pages. It closes
+// in the list or its line in the drawing, in a modal <dialog>. The Hermetic lens opens its Hermetic entries, the Kabbalah
+// lens the Kabbalah ones, from Sefer Yetzirah; the Hasidism lens gives the paths nothing (critique of 2026-12-09). It closes
 // on Esc (the browser's own), on its close button and on a click outside it. Without JS, or with a modifier key or another
 // button, the link goes to the letter's own page as any link does.
 import type { Lens } from '../lib/lenses';
@@ -9,16 +9,17 @@ import type { Lens } from '../lib/lenses';
 /** What a click asks for: the lens the tree shows, the data-id of the link clicked, and whether it is a plain click. */
 export type PathClick = { lens: Lens | undefined; id: string | null; plain: boolean };
 
-/** The lens whose letter entries a tree lens opens: Hermetic its own, Kabbalah and Hasidism the Kabbalah ones. */
-const ENTRY_LENS: Record<Lens, Lens> = { western: 'western', jewish: 'jewish', inner: 'jewish' };
+/** The lens whose letter entries a tree lens opens: Hermetic and Kabbalah their own; Hasidism none. */
+const ENTRY_LENS: Partial<Record<Lens, Lens>> = { western: 'western', jewish: 'jewish' };
 
 /** A letter entry's key, as PathDialog.astro writes it in data-path-entry. */
 export const entryKey = (lens: Lens, id: string) => `${lens}:${id}`;
 
 /** The entry to open for a click, as its key, or null to leave the click to the link: only a plain click, in a lens, on a path that has an entry in it. */
 export function entryFor(click: PathClick, entries: ReadonlySet<string>): string | null {
-  if (!click.lens || !(click.lens in ENTRY_LENS) || !click.plain || !click.id) return null;
-  const key = entryKey(ENTRY_LENS[click.lens], click.id);
+  const lens = click.lens && ENTRY_LENS[click.lens];
+  if (!lens || !click.plain || !click.id) return null;
+  const key = entryKey(lens, click.id);
   return entries.has(key) ? key : null;
 }
 

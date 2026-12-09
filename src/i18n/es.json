@@ -181,5 +181,12 @@
   "metal.tin": "Estaño",
   "metal.iron": "Hierro",
   "metal.gold": "Oro",
-  "metal.lead": "Plomo"
+  "metal.lead": "Plomo",
+  "tree.note.gra": "El árbol y sus letras siguen la figura del Gra ({source}); los planetas y los signos, la versión del Gra del Séfer Yetsirá ({attr}). Las versiones del Séfer Yetsirá no dan a cada letra el mismo planeta: ב es {graBet} en la del Gra y {stdBet} en otra ({std}).",
+  "tree.note.kircher": "El árbol y sus letras siguen la lámina de Kircher ({source}); los planetas, los signos y los arcanos del tarot, las tablas de la Golden Dawn que publicó Crowley ({attr}). La lámina de Kircher no trae tarot, y estas atribuciones no son las del Séfer Yetsirá: aquí ב es {kBet}; en la versión del Gra, {graBet}. Lévi había casado las cartas con las letras en otro orden: véase {link}.",
+  "tree.note.inner": "El jasidismo lee las sefirot como fuerzas del alma: cada nivel del alma consta de diez aspectos, que corresponden a las diez sefirot ({tanya}). Junto a cada sefirá, la fuerza que le responde. Este lente no atribuye nada a los senderos; el dibujo solo sitúa las sefirot.",
+  "tree.note.ten": "Las sefirot son diez: «diez y no nueve, diez y no once» ({sy}).",
+  "tree.note.daat": "{daat}, con el círculo de trazos, queda fuera de la cuenta: {link} cuenta por qué.",
+  "tree.note.daat.kircher": "La lámina de Kircher dibuja diez círculos, sin {daat}.",
+  "tree.note.daat.inner": "Aquí {daat} sí entra en la cuenta: el Tanya nombra {hokhmah}, {binah} y {daat}, y luego los siete días de la construcción ({tanya})."
 }

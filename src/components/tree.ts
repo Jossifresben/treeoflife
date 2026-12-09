@@ -127,6 +127,7 @@ export function mountTree(root: HTMLElement, opts: { lang: Lang; lens: Lens; let
       move(layouts[drawn]!, layouts[target]!, animate);
       drawn = target;
     }
+    root.dataset.layout = target; // tree.css: Kircher's tree has no Da'at
   }
 
   const controller: TreeController = {

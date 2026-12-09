@@ -102,7 +102,7 @@ export function sourceList(lang: Lang, sources: Array<{ work: string; locus?: st
     const next = sources[i + 1];
     const twin = s.work === 'tanakh-he' && s.locus && next?.locus && next.work !== 'tanakh-he' && workById(next.work).tradition === 'bible'
       && (next.locus === s.locus || sameChapter(s.locus, next.locus) || (sameBook(s.locus, next.locus) && versesDiffer(s.locus)));
-    if (twin) {
+    if (twin && s.locus && next?.locus) {
       const tr = workById(next.work);
       const own = next.locus === s.locus ? '' : `, ${bibleLocus(next.locus, lang).replace(/^.* (?=\d+:\d+$)/, '')}`;
       out.push(`${bibleLocus(s.locus, lang)} (${t(lang, 'prov.hebrew')}: ${w.short![lang]}; ${t(lang, 'prov.translation')}: ${tr.short![lang]}${own})`);

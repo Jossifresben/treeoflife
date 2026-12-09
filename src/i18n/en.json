@@ -181,5 +181,12 @@
   "metal.tin": "Tin",
   "metal.iron": "Iron",
   "metal.gold": "Gold",
-  "metal.lead": "Lead"
+  "metal.lead": "Lead",
+  "tree.note.gra": "The tree and its letters follow the Gra’s figure ({source}); the planets and signs, the Gra’s version of Sefer Yetzirah ({attr}). The versions of Sefer Yetzirah do not give each letter the same planet: ב is {graBet} in the Gra’s and {stdBet} in another ({std}).",
+  "tree.note.kircher": "The tree and its letters follow Kircher’s plate ({source}); the planets, signs and tarot trumps, the Golden Dawn’s tables as Crowley published them ({attr}). Kircher’s plate has no tarot, and these attributions are not Sefer Yetzirah’s: here ב is {kBet}; in the Gra’s version, {graBet}. Lévi had matched the cards to the letters in another order: see {link}.",
+  "tree.note.inner": "Hasidism reads the sefirot as powers of the soul: each level of the soul is made up of ten aspects, corresponding to the ten sefirot ({tanya}). Beside each sefirah, the power that answers to it. This lens assigns nothing to the paths; the drawing only places the sefirot.",
+  "tree.note.ten": "The sefirot are ten: “ten and not nine, ten and not eleven” ({sy}).",
+  "tree.note.daat": "{daat}, the dashed circle, stays outside the count: {link} tells why.",
+  "tree.note.daat.kircher": "Kircher’s plate draws ten circles, without {daat}.",
+  "tree.note.daat.inner": "Here {daat} is counted: the Tanya names {hokhmah}, {binah} and {daat}, then the seven days of building ({tanya})."
 }

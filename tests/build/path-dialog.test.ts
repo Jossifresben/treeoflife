@@ -35,16 +35,17 @@ describe('the window on a path', () => {
     expect(problems).toEqual([]);
   });
 
-  // The tree draws the Kabbalah lens; the island applies another lens's link table (tree.ts). In each lens every path is a
-  // link to its letter's page: the Hermetic page in the Hermetic lens, the Kabbalah page in the Kabbalah and Hasidism
-  // lenses (letters have no Hasidism pages). A click the window does not take (a modifier, another button) follows that
-  // link, so each one must lead to a built page.
-  const PAGE_LENS = { western: 'western', jewish: 'jewish', inner: 'jewish' } as const;
-  test.each(cases)('%s: in each %s lens, every path links to its built letter page', (build, lang) => {
+  // The tree draws the Kabbalah lens; the island applies another lens's link table (tree.ts). In the Kabbalah and
+  // Hermetic lenses every path is a link to its letter's page in that lens. A click the window does not take (a modifier,
+  // another button) follows that link, so each one must lead to a built page. The Hasidism lens gives the paths nothing
+  // (critique of 2026-12-09, item 1): there no path links anywhere.
+  const PAGE_LENS = { western: 'western', jewish: 'jewish' } as const;
+  test.each(cases)('%s: in each %s lens, every path links to its built letter page, and none in Hasidism', (build, lang) => {
     const lenses = dataAttr(home(build, lang), 'lenses') as Record<string, { links: Record<string, string | null> }>;
     for (const [lens, pageLens] of Object.entries(PAGE_LENS)) {
       expect(letters.map((l) => lenses[lens].links[l.id]), lens).toEqual(letters.map((l) => nodeUrl(lang, N[l.id][lang].slug, pageLens)));
       expect(letters.filter((l) => !resolves(builds[build].dir, lenses[lens].links[l.id]!)).map((l) => l.id), lens).toEqual([]);
     }
+    expect(letters.map((l) => lenses.inner.links[l.id]), 'inner').toEqual(letters.map(() => null));
   });
 });
