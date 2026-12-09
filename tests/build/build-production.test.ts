@@ -317,7 +317,8 @@ describe('production', () => {
     const h = html('es/arbol/jesed/index.html');
     expect(h).toContain('/es/arbol/jesed/jasidismo/');
     expect(h).not.toContain('/es/arbol/jesed/hermetica/');
-    // The lens names (Jossi, 2026-12-06): Cabalá · Jasidismo · Hermética / Kabbalah · Hasidism · Hermetic.
+    // The lens names (Jossi, 2026-12-06; the third renamed on 2026-12-09): Cabalá · Jasidismo · Cábala hermética /
+    // Kabbalah · Hasidism · Hermetic Qabalah.
     expect(h).toMatch(/data-lens="inner"[^>]*>Jasidismo</);
     expect(html('en/tree/chesed/index.html')).toMatch(/data-lens="inner"[^>]*>Hasidism</);
     expect(h).toMatch(/<a[^>]*aria-current="page"[^>]*>/);

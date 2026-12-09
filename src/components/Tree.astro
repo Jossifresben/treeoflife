@@ -67,7 +67,7 @@ const shown = layouts[lenses.jewish.layout]!;
 // the excerpt store; only the wording is the strings'.
 const withAuthor = (s: { work: string; locus?: string }) => {
   const w = workById(s.work);
-  return `${w.author ? `${w.author[lang]}, ` : ''}${citeLine(lang, s)}`;
+  return `${w.author ? `${w.author[lang]}, ` : ''}${citeLine(lang, s, { short: true })}`;
 };
 // A layout's drawing: the historical image that stands for it, with its locus and year, else the layout's source.
 const drawing = (L: Layout) => {
@@ -102,18 +102,18 @@ const bets = { gra: betOf(layouts.gra), kircher: betOf(layouts.kircher) };
 for (const L of Object.values(layouts).filter((L) => L.source && L.attributions_source)) {
   const std = (L.supports ?? []).find((s) => s.work === 'sefer-yetzirah');
   notes[L.id] = fill(t(lang, `tree.note.${L.id}`), {
-    source: drawing(L), attr: attrOf(L), std: std ? citeLine(lang, std) : '',
+    source: drawing(L), attr: attrOf(L), std: std ? citeLine(lang, std, { short: true }) : '',
     stdBet: planet(STD_BET), graBet: bets.gra ? planet(bets.gra) : '', kBet: bets.kircher ? planet(bets.kircher) : '',
     link: sectionLink('where-it-came-from', 'where-it-came-from-golden-dawn'),
   });
 }
 const tanya = citeLine(lang, { work: 'tanya', locus: 'Part I; Likkutei Amarim 3:1' });
-const sy14 = citeLine(lang, { work: 'sefer-yetzirah', locus: '1:4' });
+const sy14 = citeLine(lang, { work: 'sefer-yetzirah', locus: '1:4' }, { short: true });
 const ten = fill(t(lang, 'tree.note.ten'), { sy: sy14 });
 const noteDaat = `${ten} ${fill(t(lang, 'tree.note.daat'), { daat: nm('daat'), link: sectionLink('ten-lights', 'ten-lights-daat') })}`;
 const noteDaatKircher = `${ten} ${fill(t(lang, 'tree.note.daat.kircher'), { daat: nm('daat') })}`;
 const noteInner = fill(t(lang, 'tree.note.inner'), { tanya });
-const noteDaatInner = fill(t(lang, 'tree.note.daat.inner'), { tanya, daat: nm('daat'), hokhmah: nm('hokhmah'), binah: nm('binah') });
+const noteDaatInner = fill(t(lang, 'tree.note.daat.inner'), { tanya, daat: nm('daat'), hokhmah: nm('hokhmah'), binah: nm('binah'), keter: nm('keter') });
 // The power of the soul each sefirah is in the Hasidism lens, from its published page there (soul_power).
 const soul = Object.fromEntries(live.filter((d) => d.kind === 'sefirah' && 'lens' in d && d.lens === 'inner' && 'soul_power' in d && d.soul_power)
   .map((d) => [d.id, (d as { soul_power: string }).soul_power]));
@@ -132,14 +132,17 @@ const links = lenses.jewish.links;
       {LENSES.map((l) => <button type="button" data-lens={l} aria-pressed={l === 'jewish' ? 'true' : 'false'}>{t(lang, `lens.${l}`)}</button>)}
     </div>
   )}
-  <svg class="tree-svg" viewBox="70 -60 460 870" aria-label={t(lang, 'tree.label')}>
+  <svg class="tree-svg" viewBox="70 -32 460 848" aria-label={t(lang, 'tree.label')}>
     <defs>
       <radialGradient id="tree-ein-sof" class="ein-sof-glow">
-        <stop offset="0" stop-opacity="0.4" />
+        <stop offset="0" stop-opacity="0.38" />
+        <stop offset="0.55" stop-opacity="0.16" />
         <stop offset="1" stop-opacity="0" />
       </radialGradient>
     </defs>
-    <ellipse class="ein-sof" cx="300" cy="-5" rx="170" ry="55" fill="url(#tree-ein-sof)" aria-hidden="true" />
+    {/* Ein Sof above Keter: a tight halo, not a wide blur (critique of 2026-12-09, item 17). The viewBox runs from its
+        top edge to just below Malkhut's name. */}
+    <ellipse class="ein-sof" cx="300" cy="-2" rx="120" ry="28" fill="url(#tree-ein-sof)" aria-hidden="true" />
     {shown.paths.map((p) => {
       const Tag = links[p.letter] ? 'a' : 'g';
       const [[x1, y1], [x2, y2]] = [point(shown, p.from), point(shown, p.to)];

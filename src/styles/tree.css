@@ -108,6 +108,8 @@
 [data-tree][data-lens='inner'] .tree-index-sefirot { columns: 1; }
 [data-tree][data-lens='inner'] .tree-svg .path .glyph,
 [data-tree][data-lens='inner'] .tree-paths { display: none; }
+/* The Tanya counts Da'at among the ten (its note): this lens draws it whole, not dashed. */
+[data-tree][data-lens='inner'] .tree-svg .node.daat circle { fill: var(--node-fill); stroke-dasharray: none; }
 
 /* Kircher's plate draws ten circles and no Da'at (critique item 16), so the tree drawn after it leaves Da'at out. */
 [data-tree][data-layout='kircher'] .tree-svg .node.daat { display: none; }
@@ -159,6 +161,8 @@
     position: sticky;
     top: var(--space-4);
     margin-block: 0;
+    /* Malkhut in the first screen, under the header (a 1512×797 window cut it in half: critique item 17). */
+    max-height: calc(100svh - var(--above-main) - var(--space-4));
   }
 }
 

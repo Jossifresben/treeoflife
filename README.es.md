@@ -21,8 +21,8 @@ La página de inicio dibuja las diez sefirot, la escondida Dáat y los veintidó
 | Lente | El árbol que dibuja | De dónde leen sus páginas |
 |---|---|---|
 | **Cabalá** | El árbol del Gra, tal como se imprimió con su comentario al Séfer Yetsirá | *Sha’arei Orá* de Gikatilla, los *Tikunei ha-Zohar*, *Pardes Rimonim* de Cordovero |
-| **Hermética** | El árbol de Kircher (*Oedipus Aegyptiacus*) | Lévi, *The Kabbalah Unveiled* de Mathers, *777* de Crowley, el *Aesch Mezareph* alquímico |
-| **Jasidismo** | El árbol del Gra, como en la Cabalá | El *Tanya* y *Likutei Torá*: cada sefirá como una fuerza del alma |
+| **Cábala hermética** | El árbol de Kircher (*Oedipus Aegyptiacus*) | Lévi, *The Kabbalah Unveiled* de Mathers, *777* de Crowley, el *Aesch Mezareph* alquímico |
+| **Jasidismo** | El mismo dibujo, que solo sitúa las sefirot: sin letras ni atribuciones en los senderos | El *Tanya* y *Likutei Torá*: cada sefirá como una fuerza del alma |
 
 Al cambiar de lente, los círculos y las líneas se mueven al otro árbol, y con ellos cambian todos los enlaces y los
 textos. Los botones de las lentes se quedan arriba de la ventana mientras se desplaza la página. Debajo del árbol vienen

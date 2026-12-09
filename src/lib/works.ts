@@ -9,7 +9,9 @@ export type Work = {
   kind: 'primary' | 'reference' | 'snapshot';
   tradition: 'jewish' | 'western' | 'modern' | 'bible';
   title: { es: string; en: string };
-  // A Bible text's short name, for the one source entry a verse and its translation share (critique of 2026-12-09, item 10).
+  // A short name: a Bible text's, for the one source entry a verse and its translation share (critique of 2026-12-09,
+  // item 10); another work's, for a citation inside a sentence's parentheses (the tree page's notes), where its full
+  // title's own parentheses would nest.
   short?: { es: string; en: string };
   author?: { es: string; en: string };
   edition?: string;
@@ -68,14 +70,16 @@ function nodeLocus(w: Work, locus: string, lang: Lang): string {
 /**
  * "<title in lang>, <locus>", or the title alone. A Bible work's locus ("Genesis 2:9") takes the book's name in `lang`,
  * a Sefaria node locus ("Introduction 21") the node's name, and any other locus the site's locus words in `lang`
- * ("Table I" is «Tabla I»). The stored locus never changes: only what is shown.
+ * ("Table I" is «Tabla I»). The stored locus never changes: only what is shown. `short` puts the work's short name, where
+ * it has one, in place of its title.
  */
-export function citeLine(lang: Lang, s: { work: string; locus?: string }): string {
+export function citeLine(lang: Lang, s: { work: string; locus?: string }, opts: { short?: boolean } = {}): string {
   const w = workById(s.work);
-  if (!s.locus) return w.title[lang];
+  const title = (opts.short && w.short?.[lang]) || w.title[lang];
+  if (!s.locus) return title;
   const locus = w.tradition === 'bible' ? bibleLocus(s.locus, lang)
     : w.retrieve?.route === 'sefaria' ? nodeLocus(w, s.locus, lang) : localLocus(s.locus, lang);
-  return `${w.title[lang]}, ${locus}`;
+  return `${title}, ${locus}`;
 }
 
 // A translation numbers some verses differently from the Hebrew (a psalm's heading counted or not, a chapter shifted):

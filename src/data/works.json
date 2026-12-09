@@ -18,6 +18,10 @@
       "es": "Séfer Yetsirá (Libro de la Formación)",
       "en": "Sefer Yetzirah (Book of Formation)"
     },
+    "short": {
+      "es": "Séfer Yetsirá",
+      "en": "Sefer Yetzirah"
+    },
     "licence": "Sefaria: the Hebrew text is public domain; each translation carries its own licence on Sefaria",
     "retrieve": {
       "route": "sefaria",
@@ -361,6 +365,10 @@
     "title": {
       "es": "777 (Liber 777)",
       "en": "777 (Liber 777)"
+    },
+    "short": {
+      "es": "777",
+      "en": "777"
     },
     "author": {
       "es": "Aleister Crowley",

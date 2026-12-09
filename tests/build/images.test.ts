@@ -37,8 +37,8 @@ function groups(h: string) {
 
 describe('fixtures, production: only the approved image', () => {
   test.each([
-    ['es', 'Imágenes históricas · Hermética', 'Esta lente dibuja su árbol según esta lámina.'],
-    ['en', 'Historical images · Hermetic', 'This lens draws its tree after this plate.'],
+    ['es', 'Imágenes históricas · Cábala hermética', 'Esta lente dibuja su árbol según esta lámina.'],
+    ['en', 'Historical images · Hermetic Qabalah', 'This lens draws its tree after this plate.'],
   ] as const)('/%s/ shows the Kircher plate beside the Hermetic lens, with its own terms', (lang, heading, role) => {
     const h = readFileSync(join(outs.production, lang, 'index.html'), 'utf8');
     const g = groups(h);

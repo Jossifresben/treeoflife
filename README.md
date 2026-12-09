@@ -19,8 +19,8 @@ The home page draws the ten sefirot, the hidden Da’at and the twenty-two paths
 | Lens | The tree it draws | What its pages read from |
 |---|---|---|
 | **Kabbalah** | The Gra’s tree, as printed with his commentary on Sefer Yetzirah | Gikatilla’s *Sha’arei Orah*, the *Tikkunei ha-Zohar*, Cordovero’s *Pardes Rimonim* |
-| **Hermetic** | Kircher’s tree (*Oedipus Aegyptiacus*) | Lévi, Mathers’ *Kabbalah Unveiled*, Crowley’s *777*, the alchemical *Aesch Mezareph* |
-| **Hasidism** | The Gra’s tree, as in Kabbalah | The *Tanya* and *Likkutei Torah*: each sefirah as a power of the soul |
+| **Hermetic Qabalah** | Kircher’s tree (*Oedipus Aegyptiacus*) | Lévi, Mathers’ *Kabbalah Unveiled*, Crowley’s *777*, the alchemical *Aesch Mezareph* |
+| **Hasidism** | The same drawing, placing the sefirot only: no letters or attributions on the paths | The *Tanya* and *Likkutei Torah*: each sefirah as a power of the soul |
 
 When the lens changes, the circles and lines move to the other tree, and every link and caption changes with them.
 The lens buttons stay at the top of the window as you scroll. Below the tree come the sefirot, the twenty-two paths,
