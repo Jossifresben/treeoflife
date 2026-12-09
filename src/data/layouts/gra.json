@@ -25,6 +25,11 @@
       "what": "the doubles' planets: ב Moon, ג Mars, ד Sun, כ Venus, פ Mercury, ר Saturn, ת Jupiter"
     },
     {
+      "work": "sefer-yetzirah",
+      "locus": "4:5-11",
+      "what": "the doubles' planets in Sefaria's standard text, another order than the Gra's version: ב Saturn, ג Jupiter, ד Mars, כ Sun, פ Venus, ר Mercury, ת Moon (the tree page's note that the versions disagree)"
+    },
+    {
       "work": "sefer-yetzirah-gra",
       "locus": "5:7-10",
       "what": "the simples' signs, from ה Aries to ק Pisces"

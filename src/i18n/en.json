@@ -61,6 +61,8 @@
   "label.modern": "Modern reading",
   "label.authorial": "Jossi Fresco's reading",
   "prov.where": "Where this comes from:",
+  "prov.hebrew": "Hebrew",
+  "prov.translation": "English",
   "lens.nav": "Lenses",
   "lens.jewish": "Kabbalah",
   "lens.inner": "Hasidism",

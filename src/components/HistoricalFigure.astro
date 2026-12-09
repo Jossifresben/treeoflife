@@ -19,7 +19,7 @@ const w = workById(img.work);
   <figcaption>
     <p class="image-cite">
       <span class="label" data-label={img.label}>{t(lang, `label.${img.label}`)}</span>{' '}
-      {w.author && `${w.author[lang]}, `}<cite>{w.title[lang]}</cite>, {img.locus[lang]}
+      {w.author && `${w.author[lang]}, `}<cite>{w.title[lang]}</cite>, {img.locus[lang]}, {img.year}
     </p>
     <p>{img.caption[lang]}</p>
     {role && <p class="image-role">{role}</p>}

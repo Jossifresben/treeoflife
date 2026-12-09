@@ -32,7 +32,15 @@ const layoutCites: Cite[] = layouts.flatMap(({ file, l }) => [l.source, l.attrib
 const bodyCites: Cite[] = Object.entries(body).map(([name, { source }]) => ({ ...source, by: `src/data/body.json ${name}` }));
 // Every English page cites its JPS 1917 verses itself (Plan 2b), so a jps1917 excerpt counts as cited only when a page
 // cites it: the allowance that let a Hebrew verse stand in for its JPS twin is gone (ruling B5, Task 7).
-const allCites = [...pageCites, ...supportCites, ...layoutCites, ...bodyCites];
+// An image whose caption quotes a verse names the verse's excerpt among its records (the Ricius title page, Psalm 118:20).
+const imageCites: Cite[] = readdirSync('src/data/images').filter((f) => f.endsWith('.json')).flatMap((f) => {
+  const img = JSON.parse(readFileSync(`src/data/images/${f}`, 'utf8')) as { records?: string[] };
+  return (img.records ?? []).filter((p) => p.startsWith(`${ROOT}/`)).map((p) => {
+    const e = read(p);
+    return { work: e.work, locus: e.locus, by: `src/data/images/${f}` };
+  });
+});
+const allCites = [...pageCites, ...supportCites, ...layoutCites, ...bodyCites, ...imageCites];
 
 describe('the excerpt store', () => {
   test('holds the excerpts', () => expect(files.length).toBeGreaterThanOrEqual(227));

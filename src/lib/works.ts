@@ -1,7 +1,7 @@
 // The registry of works the site cites (src/data/works.json). Content and data files name a work by its id.
-import { bibleLocus } from '../../scripts/excerpt-lib.mjs';
+import { bibleLocus, parseBibleLocus, versesDiffer } from '../../scripts/excerpt-lib.mjs';
 import works from '../data/works.json';
-import type { Lang } from './i18n';
+import { t, type Lang } from './i18n';
 import { localLocus } from './locus-words';
 
 export type Work = {
@@ -73,7 +73,42 @@ function nodeLocus(w: Work, locus: string, lang: Lang): string {
 export function citeLine(lang: Lang, s: { work: string; locus?: string }): string {
   const w = workById(s.work);
   if (!s.locus) return w.title[lang];
-  const locus = w.retrieve && 'verses' in w.retrieve ? bibleLocus(s.locus, lang)
+  const locus = w.tradition === 'bible' ? bibleLocus(s.locus, lang)
     : w.retrieve?.route === 'sefaria' ? nodeLocus(w, s.locus, lang) : localLocus(s.locus, lang);
   return `${w.title[lang]}, ${locus}`;
+}
+
+// A translation numbers some verses differently from the Hebrew (a psalm's heading counted or not, a chapter shifted):
+// such a pair is the same book, and the same chapter or a chapter versesDiffer knows.
+const sameBook = (a: string, b: string) => parseBibleLocus(a).name === parseBibleLocus(b).name;
+const sameChapter = (a: string, b: string) => sameBook(a, b) && parseBibleLocus(a).chapter === parseBibleLocus(b).chapter;
+
+/** A reference work's author and year: «Gershom Scholem, Major Trends in Jewish Mysticism (1941)». */
+function referenceLine(lang: Lang, w: Work): string {
+  const year = w.edition && /^\d{4}$/.test(w.edition) ? ` (${w.edition})` : '';
+  return `${w.author ? `${w.author[lang]}, ` : ''}${w.title[lang]}${year}`;
+}
+
+/**
+ * The entries of a text's source list (critique of 2026-12-09, item 10), in the order the page cites them. A Hebrew
+ * verse and the translation cited right after it are one entry, «Genesis 2:9 (Hebrew: …; English: JPS 1917)», with the
+ * translation's own verse where its numbering differs. A reference work names its author and year. The rest is citeLine.
+ */
+export function sourceList(lang: Lang, sources: Array<{ work: string; locus?: string }>): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < sources.length; i++) {
+    const s = sources[i];
+    const w = workById(s.work);
+    const next = sources[i + 1];
+    const twin = s.work === 'tanakh-he' && s.locus && next?.locus && next.work !== 'tanakh-he' && workById(next.work).tradition === 'bible'
+      && (next.locus === s.locus || sameChapter(s.locus, next.locus) || (sameBook(s.locus, next.locus) && versesDiffer(s.locus)));
+    if (twin) {
+      const tr = workById(next.work);
+      const own = next.locus === s.locus ? '' : `, ${bibleLocus(next.locus, lang).replace(/^.* (?=\d+:\d+$)/, '')}`;
+      out.push(`${bibleLocus(s.locus, lang)} (${t(lang, 'prov.hebrew')}: ${w.short![lang]}; ${t(lang, 'prov.translation')}: ${tr.short![lang]}${own})`);
+      i++;
+    } else if (w.kind === 'reference' && !s.locus) out.push(referenceLine(lang, w));
+    else out.push(citeLine(lang, s));
+  }
+  return out;
 }

@@ -3,10 +3,10 @@
 // them already (Jossi, 2026-12-07). The list of sources stays plain.
 import { t, type Lang } from '../lib/i18n';
 import PeopleLinks from './PeopleLinks.astro';
-import { citeLine } from '../lib/works';
+import { sourceList } from '../lib/works';
 interface Props { label: string; period: string; sources: Array<{ work: string; locus?: string }>; lang: Lang }
 const { label, period, sources, lang } = Astro.props;
-const list = sources.map((s) => citeLine(lang, s)).join('; ');
+const list = sourceList(lang, sources).join('; ');
 ---
 <aside class="provenance">
   <p><span class="label" data-label={label}>{t(lang, `label.${label}`)}</span> <PeopleLinks lang={lang}><span class="period md">{period}</span></PeopleLinks></p>

@@ -12,8 +12,8 @@
     "western"
   ],
   "caption": {
-    "es": "La portada de la traducción latina de Las puertas de la luz de Gikatilla que hizo Paulus Ricius, impresa en 1516. Un anciano sostiene un árbol de diez círculos con los nombres hebreos de las sefirot, de Kéter arriba a Maljut abajo. Encima, en latín y en hebreo: «Esta es la puerta del Tetragrámaton; los justos entrarán por ella».",
-    "en": "The title page of Paulus Ricius’s Latin translation of Gikatilla’s Gates of Light, printed in 1516. An old man holds a tree of ten circles bearing the Hebrew names of the sefirot, from Keter at the top to Malkhut at the bottom. Above, in Latin and in Hebrew: “This is the gate of the Tetragrammaton; the righteous shall enter through it.”"
+    "es": "La portada de la traducción latina de Las puertas de la luz de Gikatilla que hizo Paulus Ricius, impresa en 1516. Un anciano sostiene un árbol de diez círculos con los nombres hebreos de las sefirot, de Kéter arriba a Maljut abajo. Encima, en latín y en hebreo: «Esta es la puerta del Tetragrámaton; los justos entrarán por ella» (Salmo 118:20).",
+    "en": "The title page of Paulus Ricius’s Latin translation of Gikatilla’s Gates of Light, printed in 1516. An old man holds a tree of ten circles bearing the Hebrew names of the sefirot, from Keter at the top to Malkhut at the bottom. Above, in Latin and in Hebrew: “This is the gate of the Tetragrammaton; the righteous shall enter through it” (Psalm 118:20)."
   },
   "alt": {
     "es": "Grabado en madera: bajo el título «PORTAE LVCIS» en rojo, un anciano barbado con gorro, sentado bajo un arco, sostiene con la mano el tronco de un árbol de diez círculos con nombres hebreos.",
@@ -40,6 +40,7 @@
     "height": 2436
   },
   "records": [
-    "src/data/records/images/ricius-portae-lucis-commons.json"
+    "src/data/records/images/ricius-portae-lucis-commons.json",
+    "src/data/excerpts/tanakh-he/psalms-118-20.json"
   ]
 }

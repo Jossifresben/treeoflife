@@ -4,7 +4,7 @@ import { firstPublishedFrom } from '../scripts/fetch-first-published.mjs';
 import { pageSchema } from '../src/lib/schema';
 import { t } from '../src/lib/i18n';
 import { localLocus } from '../src/lib/locus-words';
-import { citeLine, loadWorks, workById } from '../src/lib/works';
+import { citeLine, loadWorks, sourceList, workById } from '../src/lib/works';
 
 const validSefirah = {
   label: 'tradition', period: 'Medieval', sources: [{ work: 'sefer-yetzirah', locus: '1:1' }],
@@ -44,6 +44,30 @@ test('citeLine gives a Bible locus its book name in the page language', () => {
   expect(citeLine('es', { work: 'tanakh-he', locus: 'Isaiah 43:7' })).toMatch(/, Isaías 43:7$/);
   expect(citeLine('es', { work: 'rv1909', locus: '1 Chronicles 29:11' })).toMatch(/, 1 Crónicas 29:11$/);
 });
+// The source list under a text (critique of 2026-12-09, item 10): a verse and its translation are one entry, and a
+// reference work names its author and year.
+test('sourceList joins a Hebrew verse and the translation after it into one entry', () => {
+  expect(sourceList('en', [{ work: 'tanakh-he', locus: 'Genesis 2:9' }, { work: 'jps1917', locus: 'Genesis 2:9' }]))
+    .toEqual(['Genesis 2:9 (Hebrew: Miqra according to the Masorah; English: JPS 1917)']);
+  expect(sourceList('es', [{ work: 'tanakh-he', locus: 'Genesis 2:9' }, { work: 'rv1909', locus: 'Genesis 2:9' }]))
+    .toEqual(['Génesis 2:9 (hebreo: Mikrá según la Masorá; castellano: Reina-Valera 1909)']);
+  expect(sourceList('en', [{ work: 'tanakh-he', locus: 'Proverbs 3:18' }, { work: 'jps1917-print', locus: 'Proverbs 3:18' }]))
+    .toEqual(['Proverbs 3:18 (Hebrew: Miqra according to the Masorah; English: JPS 1917)']);
+});
+test('sourceList gives the translation its own verse where its numbering differs', () => {
+  expect(sourceList('es', [{ work: 'tanakh-he', locus: 'Psalms 22:29' }, { work: 'rv1909', locus: 'Psalms 22:28' }]))
+    .toEqual(['Salmos 22:29 (hebreo: Mikrá según la Masorá; castellano: Reina-Valera 1909, 22:28)']);
+});
+test('sourceList leaves a lone verse, other works and their order as they are', () => {
+  const s = [{ work: 'etz-chaim', locus: '1:2:2' }, { work: 'tanakh-he', locus: 'Genesis 2:9' }, { work: 'jps1917', locus: 'Genesis 3:22' }];
+  expect(sourceList('en', s)).toEqual(s.map((x) => citeLine('en', x)));
+});
+test('sourceList names a reference work’s author, and its year when the edition is one', () => {
+  expect(sourceList('en', [{ work: 'scholem-major-trends' }])).toEqual(['Gershom Scholem, Major Trends in Jewish Mysticism (1941)']);
+  expect(sourceList('es', [{ work: 'scholem-major-trends' }])).toEqual(['Gershom Scholem, Las grandes tendencias de la mística judía (1941)']);
+  expect(sourceList('en', [{ work: 'chajes-kabbalistic-tree' }])).toEqual(['J. H. Chajes, The Kabbalistic Tree']);
+});
+
 // A Sefaria node locus ("Introduction 21") is stored as Sefaria spells it; only its display takes the page language.
 test('citeLine gives a Sefaria node locus its name in the page language', () => {
   expect(citeLine('es', { work: 'shaarei-orah', locus: 'Introduction 21' })).toBe(`${workById('shaarei-orah').title.es}, Introducción 21`);
