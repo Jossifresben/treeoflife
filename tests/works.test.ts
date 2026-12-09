@@ -62,6 +62,14 @@ test('sourceList leaves a lone verse, other works and their order as they are', 
   const s = [{ work: 'etz-chaim', locus: '1:2:2' }, { work: 'tanakh-he', locus: 'Genesis 2:9' }, { work: 'jps1917', locus: 'Genesis 3:22' }];
   expect(sourceList('en', s)).toEqual(s.map((x) => citeLine('en', x)));
 });
+test('sourceList gives numeric loci of one work, cited in a row, one entry; a worded locus keeps its own', () => {
+  const ec = workById('etz-chaim').title.en;
+  expect(sourceList('en', [{ work: 'etz-chaim', locus: '1:2:1' }, { work: 'etz-chaim', locus: '5:6:2' }, { work: 'etz-chaim', locus: '5:7:3-4' },
+    { work: 'sefer-yetzirah', locus: '1:2' }, { work: 'etz-chaim', locus: '9:1:1' }]))
+    .toEqual([`${ec}, 1:2:1, 5:6:2, 5:7:3-4`, citeLine('en', { work: 'sefer-yetzirah', locus: '1:2' }), `${ec}, 9:1:1`]);
+  const intro = [{ work: 'shaar-hahakdamot', locus: 'Introductions 1:11' }, { work: 'shaar-hahakdamot', locus: 'Introductions 1:12' }];
+  expect(sourceList('en', intro)).toEqual(intro.map((x) => citeLine('en', x)));
+});
 test('sourceList names a reference work’s author, and its year when the edition is one', () => {
   expect(sourceList('en', [{ work: 'scholem-major-trends' }])).toEqual(['Gershom Scholem, Major Trends in Jewish Mysticism (1941)']);
   expect(sourceList('es', [{ work: 'scholem-major-trends' }])).toEqual(['Gershom Scholem, Las grandes tendencias de la mística judía (1941)']);

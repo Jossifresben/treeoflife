@@ -50,6 +50,8 @@ The tree of life appears again in the book of Proverbs. There the subject is wis
 
 > She is a tree of life to them that lay hold upon her, And happy is every one that holdeth her fast.
 
+Here the Hebrew says *etz chaim* (<span lang="he" dir="rtl">עֵץ חַיִּים</span>), without the article: “a tree of life.” Genesis says *etz ha-chaim* (<span lang="he" dir="rtl">עֵץ הַחַיִּים</span>), “the tree of life.”
+
 In Genesis, a flaming sword keeps the way to the tree of life. In Proverbs, the tree of life is wisdom, within reach of whoever lays hold of her.
 
-Wisdom, in Hebrew, is *chokhmah* (<span lang="he" dir="rtl">חכמה</span>). The word will come back: it is the name of one of the circles of the tree.
+Wisdom, in Hebrew, is *chokhmah* (<span lang="he" dir="rtl">חכמה</span>), the name of one of the circles of the tree.

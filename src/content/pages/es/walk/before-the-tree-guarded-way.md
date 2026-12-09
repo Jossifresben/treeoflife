@@ -50,6 +50,8 @@ El árbol de la vida vuelve a aparecer en el libro de Proverbios. Allí se habla
 
 > Ella es árbol de vida á los que de ella asen: Y bienaventurados son los que la mantienen.
 
+El hebreo dice aquí *ets jaim* (<span lang="he" dir="rtl">עֵץ חַיִּים</span>), sin artículo: «árbol de vida». El Génesis dice *ets ha-jaim* (<span lang="he" dir="rtl">עֵץ הַחַיִּים</span>), «el árbol de la vida».
+
 En el Génesis, una espada encendida guarda el camino al árbol de la vida. En Proverbios, el árbol de la vida es la sabiduría, y queda al alcance de quien la toma.
 
-Sabiduría, en hebreo, es *jojmá* (<span lang="he" dir="rtl">חכמה</span>). La palabra volverá: es el nombre de uno de los círculos del árbol.
+Sabiduría, en hebreo, es *jojmá* (<span lang="he" dir="rtl">חכמה</span>), el nombre de uno de los círculos del árbol.

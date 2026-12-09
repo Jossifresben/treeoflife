@@ -96,7 +96,8 @@ function referenceLine(lang: Lang, w: Work): string {
 /**
  * The entries of a text's source list (critique of 2026-12-09, item 10), in the order the page cites them. A Hebrew
  * verse and the translation cited right after it are one entry, «Genesis 2:9 (Hebrew: …; English: JPS 1917)», with the
- * translation's own verse where its numbering differs. A reference work names its author and year. The rest is citeLine.
+ * translation's own verse where its numbering differs. A reference work names its author and year. Numeric loci of one
+ * work cited in a row share one entry. The rest is citeLine.
  */
 export function sourceList(lang: Lang, sources: Array<{ work: string; locus?: string }>): string[] {
   const out: string[] = [];
@@ -112,7 +113,13 @@ export function sourceList(lang: Lang, sources: Array<{ work: string; locus?: st
       out.push(`${bibleLocus(s.locus, lang)} (${t(lang, 'prov.hebrew')}: ${w.short![lang]}; ${t(lang, 'prov.translation')}: ${tr.short![lang]}${own})`);
       i++;
     } else if (w.kind === 'reference' && !s.locus) out.push(referenceLine(lang, w));
-    else out.push(citeLine(lang, s));
+    else if (w.tradition !== 'bible' && numeric(s.locus)) {
+      // Numeric loci of one work, cited one after another, share its title: «Etz Chaim, 1:2:1, 5:6:2».
+      const loci = [s.locus!];
+      while (sources[i + 1]?.work === s.work && numeric(sources[i + 1].locus)) loci.push(sources[++i].locus!);
+      out.push(citeLine(lang, { work: s.work, locus: loci.join(', ') }));
+    } else out.push(citeLine(lang, s));
   }
   return out;
 }
+const numeric = (locus?: string) => !!locus && /^\d+(?:[:.]\d+)*(?:[-–]\d+(?:[:.]\d+)*)?$/.test(locus);

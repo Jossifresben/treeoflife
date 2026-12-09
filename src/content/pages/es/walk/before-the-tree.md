@@ -16,7 +16,6 @@ sources:
     locus: Proverbs 3:18
   - work: rv1909
     locus: Proverbs 3:18
-  - work: scholem-major-trends
 status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-05"
@@ -25,10 +24,8 @@ Este es el Árbol de la Vida de la Cabalá, la tradición mística judía. Unos 
 
 Este sitio es una guía para quien quiera saber más. Se puede entrar de dos maneras: por este relato, que lo cuenta en cinco capítulos, o por el árbol, donde cada círculo y cada sendero tienen su propia página.
 
-En la vista del árbol, tres botones eligen la tradición desde la que se lee: la Cabalá, la tradición hermética o el jasidismo. Cada una explica con sus propios textos las sefirot y los senderos que las unen, y así el mismo árbol se lee de tres maneras. Un clic en cualquier sefirá o en cualquier sendero abre su explicación.
+En la vista del árbol, tres botones eligen la tradición desde la que se lee: la Cabalá, la Cábala hermética o el jasidismo. La Cábala hermética dibuja otro árbol y da a sus senderos otras correspondencias. Del jasidismo, este sitio lee solo las sefirot, como fuerzas del alma. Un clic en una sefirá o en un sendero abre su explicación.
 
 Al pie de cada parte de este relato hay una línea que dice de dónde viene lo que acabas de leer: de qué tradición, de qué época, de qué textos. La página *Sobre el sitio* reúne todas las obras citadas.
 
 El nombre es más antiguo que el dibujo. Las palabras «árbol de vida» ya están en la Biblia hebrea: en el relato del jardín, en el Génesis, y en el libro de Proverbios. La Cabalá llegó mucho después, con una pregunta propia.
-
-Empecemos por el jardín.
