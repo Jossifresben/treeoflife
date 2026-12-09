@@ -8,6 +8,8 @@ dist/
 # the backlog, agent ledgers, worktrees and launch configs
 docs/superpowers/
 docs/BACKLOG.md
+# social posts drafted from the site (kept local, Jossi 2026-12-09)
+docs/social/
 .superpowers/
 .claude/
 
