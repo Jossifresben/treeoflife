@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
 title: "Árbol de la Vida / Tree of Life: a bilingual guide to the Kabbalistic Tree of Life"
-version: "1.2.0"
-date-released: "2026-12-07"
+version: "1.3.0"
+date-released: "2026-12-09"
 license:
   - MIT
   - CC-BY-SA-4.0
@@ -12,6 +12,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24899326"
     description: "All versions (always resolves to the latest)"
+  - type: doi
+    value: "10.5281/zenodo.25021209"
+    description: "Version 1.3.0"
   - type: doi
     value: "10.5281/zenodo.24909010"
     description: "Version 1.2.0"
@@ -28,12 +31,12 @@ repository-code: "https://github.com/Jossifresben/treeoflife"
 url: "https://etzhachaim.netlify.app"
 abstract: >-
   A bilingual (Spanish/English) guide to the Kabbalistic Tree of Life for curious readers who are not scholars. The
-  tree is drawn through three lenses, Kabbalah, Hasidism and the Hermetic tradition, with a page for each sefirah in
+  tree is drawn through three lenses, Kabbalah, Hasidism and Hermetic Qabalah, with a page for each sefirah in
   each lens, a Hermetic entry for each of the twenty-two paths with its card from the 1909 Waite–Smith tarot, a story
   in five chapters, and a Who's who of the people the pages name. Every claim rests on
   a cited source: each primary citation points to an excerpt stored in the repository, and every date to a retrieved
   record that the tests check.
-keywords: [Kabbalah, Tree of Life, sefirot, Sefer Yetzirah, Zohar, Hasidism, Tanya, Hermeticism, Western esotericism, tarot, Christian Cabala, provenance, bilingual, digital humanities, Jewish mysticism, history of Kabbalah, Isaac Luria, Moses Cordovero, Joseph Gikatilla, Athanasius Kircher, Golden Dawn, historical maps, Cábala, Árbol de la Vida, jasidismo, humanidades digitales, alchemy, alquimia, Aesch Mezareph, Waite–Smith tarot, Pamela Colman Smith, biography, Wikidata]
+keywords: [Kabbalah, Tree of Life, sefirot, Sefer Yetzirah, Zohar, Hasidism, Tanya, Hermeticism, Western esotericism, tarot, Christian Cabala, provenance, bilingual, digital humanities, Jewish mysticism, history of Kabbalah, Isaac Luria, Moses Cordovero, Joseph Gikatilla, Athanasius Kircher, Golden Dawn, historical maps, Cábala, Árbol de la Vida, jasidismo, humanidades digitales, alchemy, alquimia, Aesch Mezareph, Waite–Smith tarot, Pamela Colman Smith, biography, Wikidata, Hermetic Qabalah, Cábala hermética, Talmud]
 authors:
   - family-names: "Fresco Benaim"
     given-names: "Jose"
