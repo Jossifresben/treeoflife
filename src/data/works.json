@@ -255,6 +255,22 @@
     }
   },
   {
+    "id": "talmud-berakhot",
+    "kind": "primary",
+    "tradition": "jewish",
+    "title": {
+      "es": "Talmud de Babilonia, tratado Berajot",
+      "en": "Babylonian Talmud, tractate Berakhot"
+    },
+    "edition": "Sefaria, version \"Wikisource Talmud Bavli\" (CC-BY-SA; the William Davidson editions are CC-BY-NC); Sefaria's index gives compDate 450–550 (with an error margin), compPlace Talmudic Babylon and pubDate 1483, pubPlace Soncino (https://www.sefaria.org/api/v2/raw/index/Berakhot)",
+    "licence": "Sefaria, version \"Wikisource Talmud Bavli\": CC BY-SA",
+    "retrieve": {
+      "route": "sefaria",
+      "index": "Berakhot",
+      "version": "hebrew|Wikisource Talmud Bavli"
+    }
+  },
+  {
     "id": "tanakh-he",
     "kind": "primary",
     "tradition": "bible",

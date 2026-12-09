@@ -1,0 +1,21 @@
+{
+  "work": "talmud-berakhot",
+  "url": "https://www.sefaria.org/api/v2/raw/index/Berakhot",
+  "retrieved": "2026-12-08",
+  "record": {
+    "title": "Berakhot",
+    "authors": [],
+    "enDesc": "Berakhot (“Blessings”) is the first tractate of Zeraim (“Seeds”), the first order of the Mishnah, and the only tractate in Zeraim included in the Babylonian Talmud. Its nine chapters discuss the laws of prayers, focusing on the Shema, the Amidah, and blessings, including those recited in the context of eating.",
+    "compDate": [
+      450,
+      550
+    ],
+    "compPlace": "Talmudic Babylon",
+    "pubDate": [
+      1483
+    ],
+    "pubPlace": "Soncino",
+    "hasErrorMargin": true,
+    "era": "A"
+  }
+}
