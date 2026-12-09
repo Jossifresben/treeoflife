@@ -78,10 +78,9 @@ describe('the real content', () => {
   // The 34 Hermetic pages the alchemy work revised (the ten sefirot but Da'at, the seven double letters, in both
   // languages) were approved by Jossi on 2026-12-06 («Approve all 34»).
   // Ezra and Azriel of Girona's entries, drafted on 2026-12-07, were approved by Jossi the same day («Approve all four»).
-  // Chapter 2's «Nombres en un versículo» (1 Chronicles 29:11), drafted on 2026-12-09, waits for Jossi's approval. A
-  // chapter ships only when every section of it is approved (src/lib/publish.ts), so until then production holds back
-  // the whole of chapter 2: its page and its six sections, in both languages. Approve before main is pushed.
-  test('production publishes only pairs approved in both languages: today, every real page but chapter 2, held back by its draft', () => {
+  // Chapter 2's «Nombres en un versículo» (1 Chronicles 29:11), drafted on 2026-12-09, was approved by Jossi the same
+  // day («I reviewed both, approved»). A chapter ships only when every section of it is approved (src/lib/publish.ts).
+  test('production publishes only pairs approved in both languages: today, every real page', () => {
     const all = entries() as unknown as PageData[];
     expect(all.length).toBeGreaterThan(0);
     const live = published(all, 'production');
@@ -92,11 +91,7 @@ describe('the real content', () => {
     }
     // Chapter 5 is approved in both languages (Jossi, 2026-12-06), and so are the 54 Who's who bios (Jossi, 2026-12-06:
     // «bios approved») and the Who's who page pair (Jossi, 2026-12-06: «who is who is reviewed and approved»).
-    // Production publishes every page but chapter 2, held back by its draft.
-    const chapter2 = all.filter((e) => (e.kind === 'chapter' && e.id === 'ten-lights') || (e.kind === 'section' && e.chapter === 'ten-lights'));
-    expect(chapter2).toHaveLength(14);
-    expect(all.filter((e) => !live.includes(e)).map((e) => `${e.lang} ${key(e)}`).sort())
-      .toEqual(chapter2.map((e) => `${e.lang} ${key(e)}`).sort());
+    expect(all.filter((e) => !live.includes(e)).map((e) => `${e.lang} ${key(e)}`)).toEqual([]);
     expect(live.filter((e) => e.kind === 'page' && e.id === 'whos-who')).toHaveLength(2);
     expect(live.filter((e) => e.kind === 'person')).toHaveLength(58);
   });

@@ -24,7 +24,7 @@ sources:
     locus: Fifth Gate, Sixth Sefirah 264
   - work: pardes-rimonim
     locus: "1:8:4"
-status: draft
+status: approved
 drafted_by: claude-opus-5-5
 drafted_on: "2026-12-09"
 ---
