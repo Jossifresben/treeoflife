@@ -15,6 +15,7 @@ import { builds, expectDaatWhereChannelsMeet, order, scenes, visualOf } from './
 
 describe('the real content: the walk', () => {
   const outDir = builds['real-preview'].dir;
+  const NAMES = 'ten-lights-names';
 
   test('builds in preview mode, and every primary citation in it has an excerpt', () => {
     expect(builds['real-preview'].status, builds['real-preview'].output).toBe(0);
@@ -42,7 +43,9 @@ describe('the real content: the walk', () => {
   // Chapter 2 builds the tree up: each section's `show` keeps every sefirah the one before it showed and adds more.
   // It names sefirot only, so the paths stay hidden; it starts from Kéter and Maljut and ends with every sefirah but Dáat.
   // The last section, the hidden one, then shows the whole tree, paths and Dáat (Jossi, 2026-12-06: «we should show the
-  // paths between the sephirots, and showing the hidden Da'at»): no `show`, and Dáat highlighted.
+  // paths between the sephirots, and showing the hidden Da'at»): no `show`, and Dáat highlighted. One section adds no
+  // sefirah: «Nombres en un versículo» (1 Crónicas 29:11), placed after the middle line (Jossi, 2026-12-09), keeps the
+  // tree the middle line drew and lights the seven sefirot the verse names.
   test('es/relato/diez-luces/ shows the tree growing, sefirot only, from Kéter and Maljut, then the whole tree with Dáat', () => {
     const h = readFileSync(join(outDir, 'es/relato/diez-luces/index.html'), 'utf8');
     const ids = sefirot.map((s) => s.id);
@@ -57,12 +60,23 @@ describe('the real content: the walk', () => {
       expect(s, `section ${i + 1} has no show list`).toBeDefined();
       for (const id of s!) expect(ids, `section ${i + 1} shows "${id}", not a sefirah`).toContain(id);
       if (i > 0) {
-        expect(s!.length, `section ${i + 1} adds no sefirah`).toBeGreaterThan(shows[i - 1]!.length);
+        if (sections[i] !== NAMES) expect(s!.length, `section ${i + 1} adds no sefirah`).toBeGreaterThan(shows[i - 1]!.length);
         expect(s, `section ${i + 1} drops a sefirah`).toEqual(expect.arrayContaining(shows[i - 1]!));
       }
     });
     expect([...shows[0]!].sort()).toEqual(['keter', 'malkhut']);
     expect([...shows.at(-1)!].sort()).toEqual(ids.filter((id) => id !== 'daat').sort());
+  });
+
+  // 1 Crónicas 29:11 names the seven lower sefirot, in the tree's order, as Cordovero reads it (Pardes Rimonim 1:8:4).
+  test('es/relato/diez-luces/: «Nombres en un versículo» comes before the hidden one, keeps the drawing and lights the seven lower', () => {
+    const h = readFileSync(join(outDir, 'es/relato/diez-luces/index.html'), 'utf8');
+    const sections = order(h);
+    expect(sections.at(-2)).toBe(NAMES);
+    const names = visualOf(h, NAMES) as { show?: string[]; highlight?: string[] };
+    const before = visualOf(h, sections.at(-3)!) as { show?: string[] };
+    expect([...names.show!].sort()).toEqual([...before.show!].sort());
+    expect([...names.highlight!].sort()).toEqual(['gevurah', 'hesed', 'hod', 'malkhut', 'netzah', 'tiferet', 'yesod']);
   });
 
   // Chapter 3 lights the paths as it names them, on the Gra's tree. Every section's visual is a tree on the Gra's layout

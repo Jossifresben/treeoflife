@@ -2,7 +2,7 @@
 kind: section
 id: ten-lights-daat
 chapter: ten-lights
-order: 5
+order: 6
 visual:
   kind: tree
   highlight: [daat, hokhmah, binah, tiferet]

@@ -43,8 +43,9 @@ describe('the English twins on the real preview build', () => {
 
   test('every English page is built, its language link goes to its Spanish twin, and the twin’s comes back', () => {
     // 56, the 22 Hermetic and the 22 Kabbalah letter entries, the About page and chapter 5’s 16 (2026-12-06); then the
-    // Who's who page and its 27 person entries (whos-who plan, Task 4); then Ezra and Azriel of Girona (2026-12-07).
-    expect(en).toHaveLength(147);
+    // Who's who page and its 27 person entries (whos-who plan, Task 4); then Ezra and Azriel of Girona (2026-12-07); then
+    // chapter 2's «Names in a verse» (2026-12-09).
+    expect(en).toHaveLength(148);
     const problems = en.flatMap((p) => {
       // A person entry has no page of its own; people-links.test.ts checks it on the Who's who page.
       if (p.front.kind === 'person') return [];
